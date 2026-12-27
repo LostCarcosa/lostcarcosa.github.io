@@ -5,6 +5,11 @@
 				"MM",
 				"VGM"
 			]
+		},
+		"otherSources": {
+			"monster": {
+				"MM": "LLK"
+			}
 		}
 	},
 	"monster": [
@@ -67,22 +72,23 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The brain in a jar's innate spellcasting ability is Intelligence (spell save {@dc 15}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
 						"{@spell detect thoughts}",
 						"{@spell mage hand}",
-						"{@spell zone of truth}"
+						"{@spell zone of truth|MOD}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell command}",
 							"{@spell hold person}"
 						],
 						"1e": [
-							"{@spell compulsion}",
+							"{@spell compulsion|MOD}",
 							"{@spell hold monster}",
 							"{@spell sleep} (cast at 3rd level)",
 							"{@spell Tasha's hideous laughter}"
@@ -138,6 +144,13 @@
 				"paralyzed",
 				"prone",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -234,6 +247,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -322,12 +336,13 @@
 						"items": {
 							"name": "Polymorph Blade",
 							"entries": [
-								"{@atk mw,rw} {@hit 5} to hit, reach 5 ft., one creature. {@h}7 ({@damage 1d8 + 3}) piercing damage. If East Wind rolls a 20 on the attack roll, the target must succeed on a {@dc 15} Wisdom saving throw or suffer the effects of a {@spell polymorph} spell."
+								"{@atk mw,rw} {@hit 5} to hit, reach 5 ft., one creature. {@h}7 ({@damage 1d8 + 3}) piercing damage. If East Wind rolls a 20 on the attack roll, the target must succeed on a {@dc 15} Wisdom saving throw or suffer the effects of a {@spell polymorph|MOD} spell."
 							]
 						}
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -355,11 +370,13 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Garret Levistusson",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LLK",
 			"page": 41,
 			"size": [
@@ -410,6 +427,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Garret is a 2nd-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following bard spells prepared:"
 					],
@@ -417,16 +435,16 @@
 						"0": {
 							"spells": [
 								"{@spell blade ward}",
-								"{@spell vicious mockery}"
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"1": {
 							"slots": 3,
 							"spells": [
-								"{@spell charm person}",
-								"{@spell detect magic}",
+								"{@spell charm person|MOD}",
+								"{@spell detect magic|MOD}",
 								"{@spell disguise self}",
-								"{@spell identify}",
+								"{@spell identify|MOD}",
 								"{@spell Tasha's hideous laughter}"
 							]
 						}
@@ -450,13 +468,13 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of his turns, Garret can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of his turns, Garret can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"Garret deals an extra 7 ({@dice 2d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Garret that isn't {@condition incapacitated} and Garret doesn't have disadvantage on the attack roll."
+						"Garret deals an extra 7 ({@damage 2d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Garret that isn't {@condition incapacitated} and Garret doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -467,6 +485,9 @@
 						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"shortsword|phb"
 			],
 			"traitTags": [
 				"Sneak Attack"
@@ -487,6 +508,7 @@
 				"CB"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -496,6 +518,9 @@
 				"charmed",
 				"incapacitated",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -534,6 +559,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Gearbox can cast the {@spell light} cantrip at will."
 					],
@@ -552,14 +578,23 @@
 			"spellcastingTags": [
 				"O"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Gloine Nathair-Nathair",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LLK",
 			"page": 23,
+			"otherSources": [
+				{
+					"source": "IMR"
+				}
+			],
 			"_copy": {
 				"name": "Medusa",
 				"source": "MM",
@@ -585,8 +620,8 @@
 				{
 					"name": "Petrifying Gaze",
 					"entries": [
-						"When a creature that can see the medusa's eyes starts its turn within 30 feet of the medusa, the medusa can force it to make a {@dc 14} Constitution saving throw if the medusa isn't {@condition incapacitated} and can see the creature. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to glass and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the  {@spell greater restoration} spell or other magic.",
-						"Unless {@quickref Surprise|PHB|3|0|surprised}, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the medusa until the start of its next turn, when it can avert its eyes again. If the creature looks at the medusa in the meantime, it must immediately make the save.",
+						"When a creature that can see the medusa's eyes starts its turn within 30 feet of the medusa, the medusa can force it to make a {@dc 14} Constitution saving throw if the medusa isn't {@condition incapacitated} and can see the creature. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to glass and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the  {@spell greater restoration|MOD} spell or other magic.",
+						"Unless {@status surprised}, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the medusa until the start of its next turn, when it can avert its eyes again. If the creature looks at the medusa in the meantime, it must immediately make the save.",
 						"If the medusa sees itself reflected on a polished surface within 30 feet of it and in an area of bright light, the medusa is, due to its curse, affected by its own gaze."
 					]
 				}
@@ -595,12 +630,16 @@
 				"petrified",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Mary Greymalkin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LLK",
 			"page": 41,
 			"size": [
@@ -657,14 +696,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Mary is a 5th-level spellcaster. Her spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). She regains her expended spell slots when she finishes a short or long rest. She knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell eldritch blast}",
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell mage hand}"
 							]
 						},
@@ -712,6 +752,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -735,6 +778,8 @@
 				"CL"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -744,6 +789,13 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -810,6 +862,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -861,7 +914,7 @@
 				{
 					"name": "Transparent",
 					"entries": [
-						"Even when an ooze-folk is in plain sight, it takes a {@dc 12} Wisdom ({@skill Perception}) check to spot an ooze-folk that has neither moved nor attacked. A creature that tries to enter the ooze-folk's space while unaware of the ooze-folk is {@quickref Surprise|PHB|3|0|surprised} by the ooze-folk."
+						"Even when an ooze-folk is in plain sight, it takes a {@dc 12} Wisdom ({@skill Perception}) check to spot an ooze-folk that has neither moved nor attacked. A creature that tries to enter the ooze-folk's space while unaware of the ooze-folk is {@status surprised} by the ooze-folk."
 					]
 				},
 				{
@@ -891,6 +944,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"B"
 			],
@@ -902,6 +956,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -942,6 +997,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		}
 	]

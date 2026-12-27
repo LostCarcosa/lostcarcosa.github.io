@@ -115,8 +115,8 @@
 							"page": 4,
 							"entries": [
 								"Green can choose to pay 1 sp and enter by the main gate or to sneak in. The circus is patrolled by tough-looking clowns wearing colorful costumes, big boots, and red noses. Although the clowns honk horns and act jolly, it's clear they could handle themselves in a fight.",
-								"Should anyone try to break into the circus or cause trouble, they run afoul of a couple of these clowns. Avoiding the clowns requires a successful DC 12 Dexterity ({@skill Stealth}) check. On a failure, {@dice 1d4} {@creature clown|NRH-CoI|clowns} investigate, ready to pummel and eject any trespassers or ne'er-do-wells. If Green turns to run away, the clowns don't give chase, but shout taunts and honk horns at them.",
-								"Charming the clowns takes real skill and can only be done with a successful DC 15 Charisma ({@skill Persuasion}) check."
+								"Should anyone try to break into the circus or cause trouble, they run afoul of a couple of these clowns. Avoiding the clowns requires a successful {@dc 12} Dexterity ({@skill Stealth}) check. On a failure, {@dice 1d4} {@creature clown|NRH-CoI|clowns} investigate, ready to pummel and eject any trespassers or ne'er-do-wells. If Green turns to run away, the clowns don't give chase, but shout taunts and honk horns at them.",
+								"Charming the clowns takes real skill and can only be done with a successful {@dc 15} Charisma ({@skill Persuasion}) check."
 							],
 							"id": "009"
 						},
@@ -221,7 +221,7 @@
 													"id": "012"
 												},
 												"If Green goes along with the excited ringmaster, Rubina takes Green to the backstage area in the main tent (see area C2, below).",
-												"Rubina tells Green that Filippo Fleetfingers, her best musical act, suddenly canceled on account of melancholy over the color outages, and now Green must take his place and entertain the crowd gathered in the big tent. She offers Green up to 10 gp to do a show.",
+												"Rubina tells Green that Filippo Fleetfinger, her best musical act, suddenly canceled on account of melancholy over the color outages, and now Green must take his place and entertain the crowd gathered in the big tent. She offers Green up to 10 gp to do a show.",
 												"If Green declines, Rubina is beside herself with anxiety and doesn't know how she'll appease the growing ire of the crowd.",
 												"If Green accepts, Rubina claps her hands with delight. She asks Green what their stage name is. If your player has a stage name for Green, have Rubina give a big introduction to the crowd using the stage name. If your player can't think of anything, Rubina says not to worry and rushes out on stage to announce the following:",
 												{
@@ -242,14 +242,14 @@
 															"type": "item",
 															"name": "Play It Safe",
 															"entries": [
-																"Green plays it safe and gives a solid, but uninspired, performance. If your player does some inspired roleplaying, give them advantage on the check. Green must make a DC 12 Charisma ({@skill Performance}) check. On a failure, there are some frowning faces and maybe a couple of yawns. Clearly, they weren't expecting much. On a success, the crowd claps politely and then quickly forgets the performance as they wait for the next show."
+																"Green plays it safe and gives a solid, but uninspired, performance. If your player does some inspired roleplaying, give them advantage on the check. Green must make a {@dc 12} Charisma ({@skill Performance}) check. On a failure, there are some frowning faces and maybe a couple of yawns. Clearly, they weren't expecting much. On a success, the crowd claps politely and then quickly forgets the performance as they wait for the next show."
 															]
 														},
 														{
 															"type": "item",
 															"name": "Go for It!",
 															"entries": [
-																"Green attempts the performance of a lifetime with a DC 15 Charisma ({@skill Performance}) check. If your player does some inspired roleplaying, they have advantage on the check, or you could even allow them to succeed outright. On a failure, there are audible groans from the crowd and Rubina manages to crack a supportive smile, but looks crestfallen. On a success, minds are blown, the crowd goes wild, and there are calls for encores. After the show, signatures are demanded. From now on, Green is a celebrity in the city of Harmony. At the end of all the hubbub, Rubina approaches Green with tears in her eyes and gives Green a doss lute. There's an audible gasp from the crowd. \"It was sublime. A gift that has lifted my spirits forever,\" Rubina says."
+																"Green attempts the performance of a lifetime with a {@dc 15} Charisma ({@skill Performance}) check. If your player does some inspired roleplaying, they have advantage on the check, or you could even allow them to succeed outright. On a failure, there are audible groans from the crowd and Rubina manages to crack a supportive smile, but looks crestfallen. On a success, minds are blown, the crowd goes wild, and there are calls for encores. After the show, signatures are demanded. From now on, Green is a celebrity in the city of Harmony. At the end of all the hubbub, Rubina approaches Green with tears in her eyes and gives Green a doss lute. There's an audible gasp from the crowd. \"It was sublime. A gift that has lifted my spirits forever,\" Rubina says."
 															]
 														}
 													]
@@ -621,13 +621,14 @@
 									"grid": {
 										"type": "square",
 										"size": 70,
-										"distance": 10
+										"scale": 2
 									},
 									"hrefThumbnail": {
 										"type": "internal",
 										"path": "adventure/NRH-CoI/thumbnail/008.webp"
 									},
-									"id": "023"
+									"id": "023",
+									"credit": "Red Central"
 								},
 								{
 									"type": "entries",
@@ -660,7 +661,7 @@
 											"name": "Sneaking In",
 											"page": 6,
 											"entries": [
-												"If Green wishes to enter stealthily, they must make a successful DC 12 Dexterity ({@skill Stealth}) check or alert the clowns or Finster (an {@creature imp}), who's inside the tent in rat form."
+												"If Green wishes to enter stealthily, they must make a successful {@dc 12} Dexterity ({@skill Stealth}) check or alert the clowns or Finster (an {@creature imp}), who's inside the tent in rat form."
 											],
 											"id": "018"
 										},
@@ -670,7 +671,7 @@
 											"page": 6,
 											"entries": [
 												"Inside the tent is a small table with two chairs, surrounded by the tools of {@creature Magnifico|NRH-CoI}'s trade: a top hat, silken handkerchiefs, a cabinet with a false back, a deck of playing cards, a crystal ball, a large mirror in an ornate frame, and a white dove in a cage. If Finster is alive, they're also in the tent in rat form. If Green successfully sneaked in, they surprise Finster, who pretends to be a simple magician's rat, but carefully observes what Green does. You can also throw a wrench in Finster's plans by having Green surprise them while in imp form.",
-												"If Finster heard Green coming, they hide and observe Green from the shadows. Spotting Finster while they're hidden requires a successful DC 15 Wisdom ({@skill Perception}) check.",
+												"If Finster heard Green coming, they hide and observe Green from the shadows. Spotting Finster while they're hidden requires a successful {@dc 15} Wisdom ({@skill Perception}) check.",
 												"If Green appears to be searching for the Emerald Gem, Finster makes themselves known and offers to reveal its location\u2014for a price (see \"Impish Deals,\" above)."
 											],
 											"id": "019"
@@ -680,7 +681,7 @@
 											"name": "The Emerald Gem",
 											"page": 6,
 											"entries": [
-												"{@creature Magnifico|NRH-CoI} has hidden the Emerald Gem inside the magic mirror in the ornate frame. The mirror is actually a portal to a small 5-footsquare demiplane where the Emerald Gem is kept inside a locked box. If the mirror is touched, its surface ripples like water. Green can step through the mirror's surface into the demiplane where the locked box is. Inside the demiplane, it's totally dark."
+												"{@creature Magnifico|NRH-CoI} has hidden the Emerald Gem inside the magic mirror in the ornate frame. The mirror is actually a portal to a small 5-foot square demiplane where the Emerald Gem is kept inside a locked box. If the mirror is touched, its surface ripples like water. Green can step through the mirror's surface into the demiplane where the locked box is. Inside the demiplane, it's totally dark."
 											],
 											"id": "01a"
 										},
@@ -690,7 +691,7 @@
 											"page": 6,
 											"entries": [
 												"This simple ebony box with a magic lock contains the Emerald Gem. The box has AC 12, 10 hit points, a damage threshold of 5, and immunity to poison and psychic damage. (The box's damage threshold means has immunity to all damage unless it takes 5 or more damage, in which case it takes damage as normal. Dealing the box 4 damage or less is considered superficial damage and doesn't reduce the box's hit points.)",
-												"The box's lock can be picked with a successful DC 14 Dexterity ({@skill Sleight of Hand}) check."
+												"The box's lock can be picked with a successful {@dc 14} Dexterity ({@skill Sleight of Hand}) check."
 											],
 											"id": "01b"
 										}
@@ -731,7 +732,7 @@
 									"name": "C7. Vendors",
 									"page": 7,
 									"entries": [
-										"These tents are for vendors of tasty treats like kettle corn, caramel apples, and toad-in-the-holes. You can also put in a strength test game where you hit the lever with a hammer to ring the bell. Green must make a successful DC 14 Strength ({@skill Athletics}) check to ring the bell and win a prize (a stuffed monster of the player's choice)."
+										"These tents are for vendors of tasty treats like kettle corn, caramel apples, and toad-in-the-holes. You can also put in a strength test game where you hit the lever with a hammer to ring the bell. Green must make a successful {@dc 14} Strength ({@skill Athletics}) check to ring the bell and win a prize (a stuffed monster of the player's choice)."
 									],
 									"id": "01f"
 								}
@@ -806,6 +807,191 @@
 				}
 			],
 			"id": "000"
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"columns": 2,
+							"items": [
+								{
+									"type": "entries",
+									"name": "Dungeons & Dragons Team:",
+									"entries": [
+										{
+											"type": "list",
+											"style": "list-hang-notitle",
+											"items": [
+												{
+													"type": "item",
+													"name": "Adventure Design",
+													"entries": [
+														"Kat Kruger, Adam Lee"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Additional Development",
+													"entries": [
+														"Bill Benham"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Character Design",
+													"entries": [
+														"Chris Tulach"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Graphic Design",
+													"entries": [
+														"Emma Ekblad"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Editors",
+													"entries": [
+														"Ashley Michaela Lawson, Hannah Rose"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Creator Manager",
+													"entries": [
+														"Pelham Greene"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Illustrations",
+													"entries": [
+														"Red Central"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Producer",
+													"entries": [
+														"Bill Benham"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Brand Manager",
+													"entries": [
+														"Shelly Mazzanoble"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Director of Category Licensing",
+													"entries": [
+														"Ann Earp"
+													]
+												}
+											]
+										}
+									],
+									"id": "026"
+								},
+								{
+									"type": "entries",
+									"name": "Ferrara Team:",
+									"entries": [
+										{
+											"type": "list",
+											"style": "list-hang-notitle",
+											"items": [
+												{
+													"type": "item",
+													"name": "Sr. Associate Brand Manager, NERDS:",
+													"entries": [
+														"Lukas Krause"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Content Manager, NERDS:",
+													"entries": [
+														"Annie Belgrade"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Brand Manager, NERDS:",
+													"entries": [
+														"Joey Rath"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Director of Licensing & Partnerships, Ferrara Candy Co.",
+													"entries": [
+														"Amy Pagels"
+													]
+												}
+											]
+										}
+									],
+									"id": "027"
+								},
+								{
+									"type": "entries",
+									"name": "Tripleclix Team:",
+									"entries": [
+										{
+											"type": "list",
+											"style": "list-hang-notitle",
+											"items": [
+												{
+													"type": "item",
+													"name": "Managing Partner",
+													"entries": [
+														"Jennifer Erb"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Founder, Managing Partner",
+													"entries": [
+														"Christopher Erb"
+													]
+												},
+												{
+													"type": "item",
+													"name": "VP, Head of Partnership Marketing",
+													"entries": [
+														"Kenneth Lindenbaum"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Additional Support",
+													"entries": [
+														"VMLY&R Commerce, Taxi, Pep, and Golin"
+													]
+												}
+											]
+										}
+									],
+									"id": "028"
+								}
+							]
+						}
+					],
+					"id": "025"
+				}
+			],
+			"id": "024"
 		}
 	]
 }

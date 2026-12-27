@@ -1,21 +1,22 @@
 {
 	"_meta": {
+		"dependencies": {
+			"monster": [
+				"MM"
+			]
+		},
 		"otherSources": {
 			"monster": {
 				"MM": "RMBRE",
 				"LMoP": "RMBRE"
 			}
-		},
-		"dependencies": {
-			"monster": [
-				"MM"
-			]
 		}
 	},
 	"monster": [
 		{
 			"name": "Billy Beaver",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RMBRE",
 			"page": 27,
 			"size": [
@@ -75,7 +76,7 @@
 				{
 					"name": "Keen Sight and Smell",
 					"entries": [
-						"Billy Beaver has advantage on Wisdom (Perception) checks that rely on sight or smell."
+						"Billy Beaver has advantage on Wisdom ({@skill Perception}) checks that rely on sight or smell."
 					]
 				}
 			],
@@ -87,6 +88,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -108,6 +110,7 @@
 		{
 			"name": "Buster the Bear",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RMBRE",
 			"page": 27,
 			"size": [
@@ -170,7 +173,7 @@
 				{
 					"name": "Surprise Attack",
 					"entries": [
-						"If Buster the Bear surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 7 ({@dice 2d6}) damage from the attack."
+						"If Buster the Bear surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 7 ({@damage 2d6}) damage from the attack."
 					]
 				}
 			],
@@ -182,6 +185,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -200,7 +204,7 @@
 		{
 			"name": "Large Mimic",
 			"source": "RMBRE",
-			"page": 122,
+			"page": 24,
 			"_copy": {
 				"name": "Mimic",
 				"source": "MM",
@@ -230,11 +234,13 @@
 			"actionTags": [
 				"Multiattack"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Layla the Lizard",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RMBRE",
 			"page": 28,
 			"size": [
@@ -311,7 +317,8 @@
 				"MW"
 			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lycanthropickle",
@@ -352,6 +359,7 @@
 		{
 			"name": "Piggy Wiggle Butt",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RMBRE",
 			"page": 28,
 			"size": [
@@ -424,6 +432,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Aggressive"
 			],
@@ -445,6 +454,7 @@
 		{
 			"name": "Thomas T. Toad",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RMBRE",
 			"page": 28,
 			"size": [
@@ -506,6 +516,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -524,6 +535,7 @@
 		{
 			"name": "Tommy Two-Butts",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RMBRE",
 			"page": 18,
 			"_copy": {
@@ -539,7 +551,8 @@
 				}
 			},
 			"int": 21,
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		}
 	]
 }

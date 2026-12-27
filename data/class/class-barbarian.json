@@ -646,7 +646,7 @@
 					"innate": {
 						"10": [
 							"commune",
-							"clairvoyance"
+							"clairvoyance|mod"
 						]
 					}
 				}
@@ -1882,7 +1882,7 @@
 			"level": 10,
 			"header": 2,
 			"entries": [
-				"At 10th level, you gain the ability to consult with your ancestral spirits. When you do so, you cast the {@spell commune} or {@spell clairvoyance} spell, without using a spell slot or material components. Rather than creating a spherical sensor, this use of {@spell clairvoyance} invisibly summons one of your ancestral spirits to the chosen location. Wisdom is your spellcasting ability for these spells. Rather than contacting the gods, this use of {@spell commune} allows you to seek advice from the collective wisdom of your ancestors.",
+				"At 10th level, you gain the ability to consult with your ancestral spirits. When you do so, you cast the {@spell commune} or {@spell clairvoyance|MOD} spell, without using a spell slot or material components. Rather than creating a spherical sensor, this use of {@spell clairvoyance|MOD} invisibly summons one of your ancestral spirits to the chosen location. Wisdom is your spellcasting ability for these spells. Rather than contacting the gods, this use of {@spell commune} allows you to seek advice from the collective wisdom of your ancestors.",
 				"After you cast either spell in this way, you can't use this feature again until you finish a short or long rest."
 			]
 		},
@@ -2091,8 +2091,8 @@
 			"level": 3,
 			"header": 1,
 			"entries": [
-				"At 3rd level, your soul is marked for endless battle. If a spell, such as {@spell raise dead}, has the sole effect of restoring you to life (but not undeath), the caster doesn't need material components to cast the spell on you.",
-				"Additionally, if such a spell imposes a resurrection penalty (like {@spell raise dead}), your resurrection penalty is halved."
+				"At 3rd level, your soul is marked for endless battle. If a spell, such as {@spell raise dead|MOD}, has the sole effect of restoring you to life (but not undeath), the caster doesn't need material components to cast the spell on you.",
+				"Additionally, if such a spell imposes a resurrection penalty (like {@spell raise dead|MOD}), your resurrection penalty is halved."
 			]
 		},
 		{

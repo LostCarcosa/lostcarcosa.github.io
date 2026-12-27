@@ -1,6 +1,6 @@
 "use strict";
 
-class PageFilterRewards extends PageFilter {
+class PageFilterRewards extends PageFilterBase {
 	constructor () {
 		super();
 
@@ -16,20 +16,41 @@ class PageFilterRewards extends PageFilter {
 			header: "Rarity",
 			items: ["unknown", ...Parser.RARITIES],
 			itemSortFn: null,
-			displayFn: StrUtil.toTitleCase,
+			displayFn: StrUtil.toTitleCase.bind(StrUtil),
+		});
+		this._benefitsFilter = new Filter({
+			header: "Benefits",
+			items: [
+				"Spellcasting",
+			],
+		});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Legacy", "Has Images", "Has Info"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});
 	}
 
 	static mutateForFilters (it) {
+		this._mutateForFilters_commonSources(it);
+
 		it._fRarity = it.rarity || "unknown";
+		it._fBenefits = [
+			it.additionalSpells ? "Spellcasting" : null,
+		].filter(Boolean);
+
+		this._mutateForFilters_commonMisc(it);
 	}
 
-	addToFilters (reward, isExcluded) {
+	addToFilters (ent, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(reward.source);
-		this._typeFilter.addItem(reward.type);
-		this._rarityFilter.addItem(reward._fRarity);
+		this._sourceFilter.addItem(ent._fSources);
+		this._typeFilter.addItem(ent.type);
+		this._rarityFilter.addItem(ent._fRarity);
+		this._benefitsFilter.addItem(ent._fBenefits);
+		this._miscFilter.addItem(ent._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -37,6 +58,8 @@ class PageFilterRewards extends PageFilter {
 			this._sourceFilter,
 			this._typeFilter,
 			this._rarityFilter,
+			this._benefitsFilter,
+			this._miscFilter,
 		];
 	}
 
@@ -46,6 +69,8 @@ class PageFilterRewards extends PageFilter {
 			r.source,
 			r.type,
 			r._fRarity,
+			r._fBenefits,
+			r._fMisc,
 		);
 	}
 }

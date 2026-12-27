@@ -109,6 +109,12 @@
 			"name": "Cult of the Dragon Infiltrator",
 			"source": "HotDQ",
 			"page": 87,
+			"otherSources": [
+				{
+					"source": "ToD",
+					"page": 176
+				}
+			],
 			"optionType": [
 				"RF:B"
 			],
@@ -143,6 +149,12 @@
 			"name": "Dragon Scholar",
 			"source": "HotDQ",
 			"page": 87,
+			"otherSources": [
+				{
+					"source": "ToD",
+					"page": 176
+				}
+			],
 			"optionType": [
 				"RF:B"
 			],
@@ -352,7 +364,7 @@
 							"type": "entries",
 							"name": "Spirit Whispers",
 							"entries": [
-								"You learn the {@spell message} cantrip if you don't already know it, and require no components to cast it. When you cast the spell, the messages are delivered by one of your whispering spirits rather than you or the target's voice. Your spellcasting ability for this spell is Intelligence, Wisdom, or Charisma (your choice when you gain this Dark Gift)."
+								"You learn the {@spell message|MOD} cantrip if you don't already know it, and require no components to cast it. When you cast the spell, the messages are delivered by one of your whispering spirits rather than you or the target's voice. Your spellcasting ability for this spell is Intelligence, Wisdom, or Charisma (your choice when you gain this Dark Gift)."
 							]
 						},
 						{
@@ -393,7 +405,7 @@
 										],
 										[
 											"4",
-											"Within the next 10 minutes, you can ask your spirits about the results of a specific course of action that you plan to take within the next 30 minutes. You can receive an omen as if you had cast the {@spell augury} spell. The omen manifests as whisperings from your spirits perceptible only to you."
+											"Within the next 10 minutes, you can ask your spirits about the results of a specific course of action that you plan to take within the next 30 minutes. You can receive an omen as if you had cast the {@spell augury|MOD} spell. The omen manifests as whisperings from your spirits perceptible only to you."
 										]
 									]
 								}
@@ -514,7 +526,8 @@
 						}
 					]
 				}
-			]
+			],
+			"hasFluffImages": true
 		},
 		{
 			"name": "Iconoclast",
@@ -534,7 +547,7 @@
 							"name": "Enlightened Protection",
 							"page": 12,
 							"entries": [
-								"You can cast {@spell protection from evil and good} with this trait, targeting only yourself and requiring no material components. Once you do so, you can't cast it in this way again until you finish a long rest. Wisdom is your spellcasting ability for this trait."
+								"You can cast {@spell protection from extraplanar beings|MOD} with this trait, targeting only yourself and requiring no material components. Once you do so, you can't cast it in this way again until you finish a long rest. Wisdom is your spellcasting ability for this trait."
 							]
 						},
 						{
@@ -552,7 +565,7 @@
 					"page": 12,
 					"entries": [
 						"{@i 5th-level Iconoclast trait}",
-						"You can cast {@spell dispel magic} with this trait. Once you do so, you can't cast it in this way again until you finish a long rest."
+						"You can cast {@spell dispel magic|MOD} with this trait. Once you do so, you can't cast it in this way again until you finish a long rest."
 					]
 				},
 				{
@@ -562,7 +575,7 @@
 					"entries": [
 						"{@i 11th-level Iconoclast trait}",
 						"You can cast {@spell dispel evil and good} with this trait, requiring no material components. Once you do so, you can't cast it in this way again until you finish a long rest.",
-						"In addition, when you cast {@spell dispel magic} using your Iconoclast Hero trait, you cast it as a 4th-level spell."
+						"In addition, when you cast {@spell dispel magic|MOD} using your Iconoclast Hero trait, you cast it as a 4th-level spell."
 					]
 				},
 				{
@@ -572,7 +585,7 @@
 					"entries": [
 						"{@i 17th-level Iconoclast trait}",
 						"You can cast {@spell antimagic field} with this trait, requiring no material components. Once you do so, you can't cast it in this way again until you finish a long rest.",
-						"In addition, when you cast {@spell dispel magic} using your Iconoclast Hero trait, you cast it as a 5th-level spell.",
+						"In addition, when you cast {@spell dispel magic|MOD} using your Iconoclast Hero trait, you cast it as a 5th-level spell.",
 						{
 							"type": "table",
 							"caption": "Iconoclast Characteristics",
@@ -925,7 +938,7 @@
 							"type": "entries",
 							"name": "Poisoned Roots",
 							"entries": [
-								"When you finish a long rest, the world around you in a 10-mile radius becomes a siphon that will eventually leech away your vitality. You can remain in the area safely for a number of weeks equal to your Constitution modifier (minimum of 1 week). Thereafter, each time you finish a long rest in the area, you must succeed on a DC 15 Constitution saving throw or gain 1 level of {@condition exhaustion} that can't be removed while you remain in the area."
+								"When you finish a long rest, the world around you in a 10-mile radius becomes a siphon that will eventually leech away your vitality. You can remain in the area safely for a number of weeks equal to your Constitution modifier (minimum of 1 week). Thereafter, each time you finish a long rest in the area, you must succeed on a {@dc 15} Constitution saving throw or gain 1 level of {@condition exhaustion} that can't be removed while you remain in the area."
 							]
 						}
 					]
@@ -988,7 +1001,7 @@
 					"rows": [
 						[
 							"1",
-							"One of my parents is a nyxborn, a nymph, or some other supernatural creature."
+							"One of my parents is a Nyxborn, a nymph, or some other supernatural creature."
 						],
 						[
 							"2",
@@ -1108,7 +1121,7 @@
 					"page": 16,
 					"entries": [
 						"{@i Piety 3+ Oracle trait}",
-						"You can cast {@spell augury} as a ritual with this trait. Once you do so, you can't cast it in this way again until you finish a long rest."
+						"You can cast {@spell augury|MOD} as a ritual with this trait. Once you do so, you can't cast it in this way again until you finish a long rest."
 					]
 				},
 				{
@@ -1117,7 +1130,7 @@
 					"page": 16,
 					"entries": [
 						"{@i Piety 10+ Oracle trait}",
-						"You can cast {@spell divination} as a ritual with this trait. Once you do so, you can't cast it in this way again until you finish a long rest."
+						"You can cast {@spell divination|MOD} as a ritual with this trait. Once you do so, you can't cast it in this way again until you finish a long rest."
 					]
 				},
 				{
@@ -1127,7 +1140,7 @@
 					"entries": [
 						"{@i Piety 25+ Oracle trait}",
 						"You can cast {@spell commune} as a ritual with this trait. Once you do so, you can't cast it in this way again until you finish a long rest.",
-						"You also can't be surprised, provided you aren't {@condition incapacitated}."
+						"You also can't be {@status surprised}, provided you aren't {@condition incapacitated}."
 					]
 				},
 				{
@@ -1335,7 +1348,7 @@
 				"CS"
 			],
 			"entries": [
-				"I died and was brought back to life by a friendly human druid using the {@spell reincarnate} spell. I have no idea what became of the druid, whose name I don't know. I retain the memories of my previous life, some or all of which was spent in Icewind Dale. (Roll on the table in the spell's description to determine your character's previous race, or choose a race from the table that you like, then flesh out the story of your previous life.)"
+				"I died and was brought back to life by a friendly human druid using the {@spell reincarnate|MOD} spell. I have no idea what became of the druid, whose name I don't know. I retain the memories of my previous life, some or all of which was spent in Icewind Dale. (Roll on the table in the spell's description to determine your character's previous race, or choose a race from the table that you like, then flesh out the story of your previous life.)"
 			]
 		},
 		{
@@ -1423,7 +1436,7 @@
 							"type": "entries",
 							"name": "Involuntary Change",
 							"entries": [
-								"Certain circumstances can activate your Dark Gift. After you experience this catalyst, at the start of your next turn you must succeed on a DC 15 Charisma saving throw or use your action to cast {@spell alter self} as described in the Transformation trait, even if you have already used it.",
+								"Certain circumstances can activate your Dark Gift. After you experience this catalyst, at the start of your next turn you must succeed on a {@dc 15} Charisma saving throw or use your action to cast {@spell alter self} as described in the Transformation trait, even if you have already used it.",
 								"Roll on or choose an option from the Change Catalyst table to determine what triggers your involuntary change.",
 								{
 									"type": "table",
@@ -1488,7 +1501,7 @@
 				"RF:B"
 			],
 			"entries": [
-				"After a fateful experience, you believe you're aligned with spirits and can serve as a conduit for their insights and goals. You have advantage on any {@skill Arcana} or {@skill Religion} check you make to remember or research information about spirits and the afterlife. Additionally, you begin your adventuring career with a custom-made device for communing with otherworldly forces, perhaps a spirit board, a tarokka deck, an automatic writing planchette, dowsing rods, a cup for tea leaves, or a device of your own design. Add your proficiency bonus to any ability check you make using this type of divining tool."
+				"After a fateful experience, you believe you're aligned with spirits and can serve as a conduit for their insights and goals. You have advantage on any {@skill Arcana} or {@skill Religion} check you make to remember or research information about spirits and the afterlife. Additionally, you begin your adventuring career with a custom-made device for communing with otherworldly forces, perhaps a spirit board, a {@deck tarokka deck|CoS}, an automatic writing planchette, dowsing rods, a cup for tea leaves, or a device of your own design. Add your proficiency bonus to any ability check you make using this type of divining tool."
 			]
 		},
 		{
@@ -1575,7 +1588,7 @@
 							"type": "entries",
 							"name": "Symbiotic Agenda",
 							"entries": [
-								"Your symbiote has an agenda that drives it, and it expects you to assist it in achieving those goals. How permissive or patient it is in resolving its agenda depends on its personality (work with your DM to determine these details). If you have an opportunity to advance its agenda and don't act on it, the symbiote can try to force your hand. You must succeed on a Charisma saving throw (DC 12 + the symbiote's Charisma modifier) or be {@condition charmed} by the symbiote for {@dice 1d12} hours. While {@condition charmed}, you must try to follow the symbiote's commands. If you take damage that is not self-inflicted, you can repeat the saving throw, ending the effect on a success.",
+								"Your symbiote has an agenda that drives it, and it expects you to assist it in achieving those goals. How permissive or patient it is in resolving its agenda depends on its personality (work with your DM to determine these details). If you have an opportunity to advance its agenda and don't act on it, the symbiote can try to force your hand. You must succeed on a Charisma saving throw ({@dc 12} + the symbiote's Charisma modifier) or be {@condition charmed} by the symbiote for {@dice 1d12} hours. While {@condition charmed}, you must try to follow the symbiote's commands. If you take damage that is not self-inflicted, you can repeat the saving throw, ending the effect on a success.",
 								"Roll or choose from the Symbiotic Agenda table to determine the symbiote's goal, working with your DM to detail the specifics or create another agenda.",
 								{
 									"type": "table",
@@ -1676,7 +1689,7 @@
 							"type": "entries",
 							"name": "Death Touch",
 							"entries": [
-								"You can focus your deadly touch against your foes. As an action, make one unarmed strike. On a hit, the target takes an additional {@dice 1d10} necrotic damage. This damage increases by {@dice 1d10} when you reach 5th level ({@dice 2d10}), 11th level ({@dice 3d10}), and 17th level ({@dice 4d10})."
+								"You can focus your deadly touch against your foes. As an action, make one unarmed strike. On a hit, the target takes an additional {@damage 1d10} necrotic damage. This damage increases by {@damage 1d10} when you reach 5th level ({@damage 2d10}), 11th level ({@damage 3d10}), and 17th level ({@damage 4d10})."
 							]
 						},
 						{
@@ -1690,7 +1703,7 @@
 							"type": "entries",
 							"name": "Withering Contact",
 							"entries": [
-								"When you start your turn grappling a creature or {@condition grappled} by it, the creature takes {@dice 1d10} necrotic damage."
+								"When you start your turn grappling a creature or {@condition grappled} by it, the creature takes {@damage 1d10} necrotic damage."
 							]
 						}
 					]
@@ -1861,8 +1874,8 @@
 							"type": "entries",
 							"name": "Dread Presence",
 							"entries": [
-								"You have disadvantage on Charisma ({@skill Deception}), Charisma ({@skill Performance}), and Charisma ({@skill Persuasion}) checks made against creatures that can see the watchers, and you have disadvantage on saving throws made against the {@spell scrying} spell.",
-								"You can temporarily disperse or hide the watchers with some effort. With 1 minute of work and a successful DC 15 Charisma ({@skill Animal Handling}) check, you can suppress your Borrowed Eyes and Dread Presence for 1 hour. Once you successfully suppress these features, you can't do so again until you finish a long rest."
+								"You have disadvantage on Charisma ({@skill Deception}), Charisma ({@skill Performance}), and Charisma ({@skill Persuasion}) checks made against creatures that can see the watchers, and you have disadvantage on saving throws made against the {@spell scrying|MOD} spell.",
+								"You can temporarily disperse or hide the watchers with some effort. With 1 minute of work and a successful {@dc 15} Charisma ({@skill Animal Handling}) check, you can suppress your Borrowed Eyes and Dread Presence for 1 hour. Once you successfully suppress these features, you can't do so again until you finish a long rest."
 							]
 						}
 					]

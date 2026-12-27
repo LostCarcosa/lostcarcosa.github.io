@@ -64,6 +64,7 @@
 				"petrified",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Rejuvenation"
 			],
@@ -167,6 +168,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Diderius is a 10th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
@@ -180,10 +182,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
-								"{@spell detect magic}",
+								"{@spell charm person|MOD}",
+								"{@spell detect magic|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -198,7 +200,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell dispel magic}"
+								"{@spell dispel magic|MOD}"
 							]
 						},
 						"4": {
@@ -218,6 +220,12 @@
 					},
 					"ability": "int"
 				}
+			],
+			"tokenCustom": true,
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -301,7 +309,7 @@
 				{
 					"name": "Fanatic Advantage",
 					"entries": [
-						"Once per turn, if the dragonfang makes a weapon attack with advantage on the attack roll and hits, the target takes an extra 10 ({@dice 3d6}) damage."
+						"Once per turn, if the dragonfang makes a weapon attack with advantage on the attack roll and hits, the target takes an extra 10 ({@damage 3d6}) damage."
 					]
 				},
 				{
@@ -327,15 +335,18 @@
 				{
 					"name": "Shortsword",
 					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage plus 7 ({@dice 2d6}) damage of the type to which the dragonfang has resistance."
+						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage plus 7 ({@damage 2d6}) damage of the type to which the dragonfang has resistance."
 					]
 				},
 				{
 					"name": "Orb of Dragon's Breath (2/Day)",
 					"entries": [
-						"{@atk rs} {@hit 5} to hit, range 50 ft., one target. {@h}22 ({@dice 5d8}) damage of the type to which the dragonfang has damage resistance."
+						"{@atk rs} {@hit 5} to hit, range 50 ft., one target. {@h}22 ({@damage 5d8}) damage of the type to which the dragonfang has damage resistance."
 					]
 				}
+			],
+			"attachedItems": [
+				"shortsword|phb"
 			],
 			"traitTags": [
 				"Pack Tactics"
@@ -353,6 +364,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -437,7 +449,7 @@
 				{
 					"name": "Fanatic Advantage",
 					"entries": [
-						"Once per turn, if the dragonsoul makes a weapon attack with advantage on the attack roll and hits, the target takes an extra 10 ({@dice 3d6}) damage."
+						"Once per turn, if the dragonsoul makes a weapon attack with advantage on the attack roll and hits, the target takes an extra 10 ({@damage 3d6}) damage."
 					]
 				},
 				{
@@ -463,20 +475,24 @@
 				{
 					"name": "Shortsword",
 					"entries": [
-						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage plus 10 ({@dice 3d6}) damage of the type to which the dragonsoul has resistance."
+						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage plus 10 ({@damage 3d6}) damage of the type to which the dragonsoul has resistance."
 					]
 				},
 				{
 					"name": "Orb of Dragon's Breath (3/Day)",
 					"entries": [
-						"{@atk rs} {@hit 7} to hit, range 90 ft., one target. {@h}27 ({@dice 6d8}) damage of the type to which the dragonsoul has damage resistance."
+						"{@atk rs} {@hit 7} to hit, range 90 ft., one target. {@h}27 ({@damage 6d8}) damage of the type to which the dragonsoul has damage resistance."
 					]
 				}
+			],
+			"attachedItems": [
+				"shortsword|phb"
 			],
 			"traitTags": [
 				"Pack Tactics"
 			],
 			"actionTags": [
+				"Breath Weapon",
 				"Multiattack"
 			],
 			"languageTags": [
@@ -488,6 +504,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -495,6 +512,7 @@
 		{
 			"name": "Galvan",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 9,
 			"otherSources": [
@@ -594,10 +612,12 @@
 			"_copy": {
 				"name": "Gladiator",
 				"source": "MM",
-				"_trait": {
-					"name": "Large or Smaller Half-Blue Dragon",
-					"source": "MM"
-				},
+				"_templates": [
+					{
+						"name": "Large or Smaller Half-Blue Dragon",
+						"source": "MM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -606,6 +626,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"senseTags": [
 				"B",
 				"D"
@@ -646,10 +667,12 @@
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
-				"_trait": {
-					"name": "Large or Smaller Half-Green Dragon",
-					"source": "MM"
-				},
+				"_templates": [
+					{
+						"name": "Large or Smaller Half-Green Dragon",
+						"source": "MM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -658,6 +681,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"senseTags": [
 				"B",
 				"D"
@@ -692,10 +716,12 @@
 			"_copy": {
 				"name": "Gladiator",
 				"source": "MM",
-				"_trait": {
-					"name": "Large or Smaller Half-Red Dragon",
-					"source": "MM"
-				},
+				"_templates": [
+					{
+						"name": "Large or Smaller Half-Red Dragon",
+						"source": "MM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -855,6 +881,7 @@
 		{
 			"name": "Iskander",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 62,
 			"otherSources": [
@@ -893,6 +920,7 @@
 		{
 			"name": "Maccath the Crimson",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 33,
 			"otherSources": [
@@ -904,10 +932,12 @@
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"trait": {
 						"mode": "prependArr",
@@ -928,14 +958,14 @@
 				"X"
 			],
 			"spellcastingTags": [
-				"CW",
-				"I"
+				"CW"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Marfulb",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 35,
 			"otherSources": [
@@ -949,11 +979,13 @@
 				"source": "RoT"
 			},
 			"int": 13,
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Mend-nets",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 32,
 			"otherSources": [
@@ -972,11 +1004,13 @@
 					"human"
 				]
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Naergoth Bladelord",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 90,
 			"otherSources": [
@@ -1074,7 +1108,7 @@
 				{
 					"name": "Longsword",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}9 ({@damage 1d8 + 5}) slashing damage, or 10 ({@dice 1d10 + 5}) if used with two hands, plus 10 ({@damage 3d6}) necrotic damage."
+						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}9 ({@damage 1d8 + 5}) slashing damage, or 10 ({@damage 1d10 + 5}) if used with two hands, plus 10 ({@damage 3d6}) necrotic damage."
 					]
 				},
 				{
@@ -1083,6 +1117,10 @@
 						"{@atk rw} {@hit 5} to hit, range 150/600 ft., one target. {@h}5 ({@damage 1d8 + 1}) piercing damage plus 10 ({@damage 3d6}) necrotic damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
 			],
 			"traitTags": [
 				"Sunlight Sensitivity"
@@ -1104,9 +1142,13 @@
 			],
 			"miscTags": [
 				"HPR",
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1114,6 +1156,7 @@
 		{
 			"name": "Neronvain",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 91,
 			"otherSources": [
@@ -1218,6 +1261,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -1240,10 +1286,14 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1430,12 +1480,10 @@
 					]
 				}
 			],
+			"legendaryHeader": [
+				"If Severin is wearing the Mask of the Dragon Queen, he can take 3 legendary actions, choosing from the options listed. Only one legendary action option can be used at a time and only at the end of another creature's turn. Severin regains spent legendary actions at the start of his turn."
+			],
 			"legendary": [
-				{
-					"entries": [
-						"If Severin is wearing the Mask of the Dragon Queen, he can take 3 legendary actions, choosing from the options listed. Only one legendary action option can be used at a time and only at the end of another creature's turn. Severin regains spent legendary actions at the start of his turn."
-					]
-				},
 				{
 					"name": "Attack",
 					"entries": [
@@ -1469,8 +1517,15 @@
 			"damageTags": [
 				"F"
 			],
+			"miscTags": [
+				"AOE"
+			],
 			"conditionInflict": [
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1523,12 +1578,14 @@
 						"items": {
 							"name": "Longsword",
 							"entries": [
-								"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}8 ({@damage 1d8 + 4}) slashing damage, or 9 ({@damage 1d10 + 4}) slashing damage if used with two hands, and the target must make a DC 12 Constitution saving throw, taking 9 ({@damage 2d8}) poison damage on a failed save, or half as much damage on a successful one."
+								"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}8 ({@damage 1d8 + 4}) slashing damage, or 9 ({@damage 1d10 + 4}) slashing damage if used with two hands, and the target must make a {@dc 12} Constitution saving throw, taking 9 ({@damage 2d8}) poison damage on a failed save, or half as much damage on a successful one."
 							]
 						}
 					}
 				}
 			},
+			"tokenCredit": "FromSoftware",
+			"tokenCustom": true,
 			"damageTags": [
 				"I",
 				"S"
@@ -1628,6 +1685,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Tiamat can innately cast the following spell, her spellcasting ability is Charisma (spell save {@dc 26}):"
 					],
@@ -1789,12 +1847,21 @@
 				"deafened",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Varram",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "RoT",
 			"page": 9,
 			"otherSources": [
@@ -1806,10 +1873,12 @@
 			"_copy": {
 				"name": "Dragonsoul",
 				"source": "RoT",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",

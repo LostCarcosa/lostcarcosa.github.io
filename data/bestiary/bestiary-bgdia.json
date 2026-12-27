@@ -7,6 +7,9 @@
 				"MTF"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "BGDIA",
@@ -16,10 +19,7 @@
 				"RoT": "BGDIA",
 				"DMG": "BGDIA"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -137,6 +137,7 @@
 		{
 			"name": "Amrik Vanthampur",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 30,
 			"size": [
@@ -214,6 +215,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -226,6 +230,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -237,6 +242,7 @@
 		{
 			"name": "Archduke Zariel of Avernus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 243,
 			"_copy": {
@@ -314,6 +320,7 @@
 		{
 			"name": "Arkhan the Cruel",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 111,
 			"size": [
@@ -333,7 +340,7 @@
 				{
 					"ac": 23,
 					"from": [
-						"{@item obsidian flint dragon plate|bgdia}",
+						"{@item obsidian flint dragon plate|BGDIA}",
 						"{@item shield|phb}"
 					]
 				}
@@ -388,6 +395,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Arkhan's spellcasting ability is Charisma (spell save {@dc 17}). He can cast the following spells, requiring no material components:"
 					],
@@ -395,11 +403,11 @@
 						"3e": [
 							"{@spell animate dead}",
 							"{@spell branding smite} (at 4th level)",
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						],
 						"1e": [
-							"{@spell geas}",
-							"{@spell raise dead}"
+							"{@spell geas|MOD}",
+							"{@spell raise dead|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -415,13 +423,13 @@
 				{
 					"name": "Hand of Vecna",
 					"entries": [
-						"The {@item Hand of Vecna} has 8 charges and regains {@dice 1d4 + 4} expended charges daily at dawn. Arkhan can cast the following spells from the hand by expending the specified number of charges (spell save {@dc 18}): {@spell finger of death} (5 charges), {@spell sleep} (1 charge), {@spell slow} (2 charges), and {@spell teleport} (3 charges)."
+						"The {@item Hand of Vecna} has 8 charges and regains {@dice 1d4 + 4} expended charges daily at dawn. Arkhan can cast the following spells from the hand by expending the specified number of charges (spell save {@dc 18}): {@spell finger of death} (5 charges), {@spell sleep} (1 charge), {@spell slow|MOD} (2 charges), and {@spell teleport} (3 charges)."
 					]
 				},
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Arkhan wields {@item Fane-Eater|bgdia} and wears a suit of {@item Obsidian Flint Dragon Plate|bgdia}. The armor gives Arkhan advantage on ability checks and saving throws made to avoid or end the {@condition grappled} condition on him."
+						"Arkhan wields {@item Fane-Eater|BGDIA} and wears a suit of {@item Obsidian Flint Dragon Plate|BGDIA}. The armor gives Arkhan advantage on ability checks and saving throws made to avoid or end the {@condition grappled} condition on him."
 					]
 				}
 			],
@@ -444,6 +452,10 @@
 						"{@atk mw,rw} {@hit 10} to hit, reach 5 ft. or range 30/120 ft., one target. {@h}8 ({@damage 1d6 + 5}) piercing damage, plus 4 piercing damage and 9 ({@damage 2d8}) cold damage if the javelin was used to make a melee attack."
 					]
 				}
+			],
+			"attachedItems": [
+				"fane-eater|bgdia",
+				"javelin|phb"
 			],
 			"senseTags": [
 				"D"
@@ -469,12 +481,16 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -483,6 +499,7 @@
 		{
 			"name": "Bel",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 115,
 			"size": [
@@ -563,25 +580,26 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Bel's spellcasting ability is Charisma (spell save {@dc 23}). Bel can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
-						"{@spell fireball}"
+						"{@spell detect magic|MOD}",
+						"{@spell fireball|MOD}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell hold monster}",
 							"{@spell mirror image}",
-							"{@spell mislead}",
-							"{@spell raise dead}",
+							"{@spell mislead|MOD}",
+							"{@spell raise dead|MOD}",
 							"{@spell teleport}",
 							"{@spell wall of fire}"
 						],
 						"1e": [
-							"{@spell imprisonment}",
+							"{@spell imprisonment|MOD}",
 							"{@spell meteor swarm}"
 						]
 					},
@@ -638,7 +656,7 @@
 				{
 					"name": "Fireball",
 					"entries": [
-						"Bel casts {@spell fireball}."
+						"Bel casts {@spell fireball|MOD}."
 					]
 				},
 				{
@@ -653,6 +671,9 @@
 						"Bel magically summons an ice devil with an ice spear (as described in the ice devil's entry in the Monster Manual). The ice devil appears in an unoccupied space within 60 feet of Bel, acts as Bel's ally, and can summon other devils if it has such power. The ice devil remains until Bel dies or until he dismisses it as an action."
 					]
 				}
+			],
+			"attachedItems": [
+				"greatsword|phb"
 			],
 			"traitTags": [
 				"Legendary Resistances",
@@ -682,6 +703,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -696,6 +718,14 @@
 				"paralyzed",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -703,6 +733,7 @@
 		{
 			"name": "Bitter Breath",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 90,
 			"_copy": {
@@ -720,7 +751,8 @@
 			"speed": {
 				"walk": 20
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Black Gauntlet of Bane",
@@ -778,14 +810,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The black gauntlet is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). It has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
-								"{@spell sacred flame}",
+								"{@spell guidance|MOD}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -809,7 +842,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell sending}",
+								"{@spell sending|MOD}",
 								"{@spell spirit guardians}"
 							]
 						}
@@ -847,9 +880,12 @@
 				{
 					"name": "Guiding Bolt (1st-Level Spell; Requires a Spell Slot)",
 					"entries": [
-						"{@atk rs} {@hit 7} to hit, range 120 ft., one creature. {@h}14 ({@damage 4d6}) radiant damage, and the next attack roll made against the target before the end of the black gauntlet's next turn has advantage. If the black gauntlet casts this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d6} for each slot level above 1st."
+						"{@atk rs} {@hit 7} to hit, range 120 ft., one creature. {@h}14 ({@damage 4d6}) radiant damage, and the next attack roll made against the target before the end of the black gauntlet's next turn has advantage. If the black gauntlet casts this spell using a spell slot of 2nd level or higher, the damage increases by {@damage 1d6} for each slot level above 1st."
 					]
 				}
+			],
+			"attachedItems": [
+				"mace|phb"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -870,12 +906,19 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"blinded",
 				"deafened",
 				"paralyzed"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -958,6 +1001,7 @@
 				"P"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"hasToken": true,
@@ -999,7 +1043,7 @@
 											"Unless Burney decided otherwise, once any creature less powerful than a deity has taken three steps from her, they can no longer remember her or having interacted with her specifically.",
 											"Burney is under the effect of a permanent {@spell mind blank} spell, and cannot be detected by magical or mundane means unless she wishes it. In exchange for this blessing, Burney can take no direct action against the denizens of the Nine Hells, though she can certainly enlist the help of those who can.",
 											"Burney always knows the location of the Wandering Emporium and can transport herself there as though by a {@spell word of recall} spell. This explains why Burney simply seems to appear amid the fully deployed marketplace each morning it is active to provide service and tell stories.",
-											"Once each day, when Burney so desires, she can instantly transport herself to the court of Bahamut via a powerful blessing akin to the {@spell plane shift} spell."
+											"Once each day, when Burney so desires, she can instantly transport herself to the court of Bahamut via a powerful blessing akin to the {@spell plane shift|MOD} spell."
 										]
 									}
 								]
@@ -1014,6 +1058,7 @@
 		{
 			"name": "Chukka",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 83,
 			"_copy": {
@@ -1036,14 +1081,20 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"silvered pike|phb"
+			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Clonk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 83,
 			"_copy": {
@@ -1066,17 +1117,23 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hellfire warhammer|bgdia"
+			],
 			"damageTags": [
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Crokek'toeck",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 231,
 			"size": [
@@ -1306,6 +1363,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -1322,12 +1382,16 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1352,6 +1416,7 @@
 		{
 			"name": "Duke Thalamra Vanthampur",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 38,
 			"size": [
@@ -1461,6 +1526,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1468,6 +1536,7 @@
 		{
 			"name": "Elliach",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 130,
 			"_copy": {
@@ -1500,7 +1569,11 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW",
@@ -1511,6 +1584,7 @@
 		{
 			"name": "Feonor",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 130,
 			"_copy": {
@@ -1535,7 +1609,8 @@
 				"N",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Fiendish Flesh Golem",
@@ -1611,7 +1686,7 @@
 				{
 					"name": "Berserk",
 					"entries": [
-						"Whenever the golem starts its turn with 100 hit points or fewer, roll a {@dice d6}. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points. If the golem's creator is within 60 feet of the berserk golem, the creator can try to calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a {@dc 15} Charisma (Persuasion) check. If the check succeeds, the golem ceases being berserk. If it takes damage while still at 100 hit points or fewer, the golem might go berserk again."
+						"Whenever the golem starts its turn with 100 hit points or fewer, roll a {@dice d6}. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points. If the golem's creator is within 60 feet of the berserk golem, the creator can try to calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a {@dc 15} Charisma ({@skill Persuasion}) check. If the check succeeds, the golem ceases being berserk. If it takes damage while still at 100 hit points or fewer, the golem might go berserk again."
 					]
 				},
 				{
@@ -1746,6 +1821,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"mace|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -1754,6 +1833,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1802,6 +1882,7 @@
 		{
 			"name": "Gideon Lightward",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 65,
 			"size": [
@@ -1915,6 +1996,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1922,6 +2006,7 @@
 		{
 			"name": "Harkina Hunt",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 53,
 			"_copy": {
@@ -1933,7 +2018,7 @@
 						"items": {
 							"name": "Longbow",
 							"entries": [
-								"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d8}) piercing damage."
+								"{@atk rw} {@hit 2} to hit, range 150/600 ft., one target. {@h}4 ({@damage 1d8}) piercing damage."
 							]
 						}
 					}
@@ -2064,6 +2149,9 @@
 				"paralyzed",
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2143,6 +2231,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The hollyphant's innate spellcasting ability is Wisdom (spell save {@dc 15}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -2153,13 +2242,13 @@
 						"2e": [
 							"{@spell bless}",
 							"{@spell cure wounds}",
-							"{@spell protection from evil and good}"
+							"{@spell protection from extraplanar beings|MOD}"
 						],
 						"1e": [
 							"{@spell banishment}",
 							"{@spell heal}",
-							"{@spell raise dead}",
-							"{@spell shapechange} (into a golden-furred {@creature mammoth} with feathered wings and a flying speed of 120 ft.)",
+							"{@spell raise dead|MOD}",
+							"{@spell shapechange|MOD} (into a golden-furred {@creature mammoth} with feathered wings and a flying speed of 120 ft.)",
 							"{@spell teleport} (with no chance of error)"
 						]
 					},
@@ -2170,7 +2259,7 @@
 				{
 					"name": "Aura of Invulnerability",
 					"entries": [
-						"An {@condition invisible} aura forms a 10-foot-radius sphere around the hollyphant for as long as it lives. Any spell of 5th level or lower cast from outside the barrier can't affect creatures or objects within it, even if the spell is cast using a higher level spell slot. Such a spell can target creatures and objects within the barrier, but the spell has no effect on them. Similarly, the area within the barrier is excluded from the areas affected by such spells. The hollyphant can use an action to suppress this trait until its concentration ends (as if concentrating on a spell)."
+						"An {@condition invisible} aura forms a 10-foot-radius sphere around the hollyphant for as long as it lives. Any spell of 5th level or lower cast from outside the barrier can't affect creatures or objects within it, even if the spell is cast using a higher level spell slot. Such a spell can target creatures and objects within the barrier, but the spell has no effect on them. Similarly, the area within the barrier is excluded from the areas affected by such spells. The hollyphant can use an action to suppress this trait until its {@status concentration} ends (as if {@status concentration||concentrating} on a spell)."
 					]
 				},
 				{
@@ -2230,6 +2319,13 @@
 			],
 			"conditionInflictSpell": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2316,6 +2412,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2326,6 +2425,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2418,6 +2518,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kostchtchie's innate spellcasting ability is Charisma (spell save {@dc 20}). He can innately cast the following spells, requiring no material components:"
 					],
@@ -2428,7 +2529,7 @@
 					"daily": {
 						"1e": [
 							"{@spell dispel evil and good}",
-							"{@spell gate}",
+							"{@spell gate|MOD}",
 							"{@spell harm}",
 							"{@spell telekinesis}",
 							"{@spell teleport}",
@@ -2492,6 +2593,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"matalotok|bgdia"
+			],
 			"traitTags": [
 				"Legendary Resistances",
 				"Magic Resistance"
@@ -2519,8 +2623,15 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2529,6 +2640,7 @@
 		{
 			"name": "Krull",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 110,
 			"size": [
@@ -2585,17 +2697,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Krull is a 14th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell mending}",
-								"{@spell resistance}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}",
+								"{@spell resistance|MOD}",
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2603,7 +2716,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell cure wounds}",
-								"{@spell detect evil and good}",
+								"{@spell detect extraplanar beings|MOD}",
 								"{@spell false life}",
 								"{@spell inflict wounds}",
 								"{@spell ray of sickness}"
@@ -2613,7 +2726,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blindness/deafness}",
-								"{@spell gentle repose}",
+								"{@spell gentle repose|MOD}",
 								"{@spell hold person}",
 								"{@spell ray of enfeeblement}",
 								"{@spell spiritual weapon}"
@@ -2623,7 +2736,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell magic circle}",
+								"{@spell magic circle|MOD}",
 								"{@spell speak with dead}",
 								"{@spell spirit guardians}",
 								"{@spell vampiric touch}"
@@ -2634,9 +2747,9 @@
 							"spells": [
 								"{@spell banishment}",
 								"{@spell blight}",
-								"{@spell death ward}",
-								"{@spell divination}",
-								"{@spell locate creature}"
+								"{@spell death ward|MOD}",
+								"{@spell divination|MOD}",
+								"{@spell locate creature|MOD}"
 							]
 						},
 						"5": {
@@ -2644,15 +2757,15 @@
 							"spells": [
 								"{@spell antilife shell}",
 								"{@spell cloudkill}",
-								"{@spell contagion}",
-								"{@spell greater restoration}"
+								"{@spell contagion|MOD}",
+								"{@spell greater restoration|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell create undead}",
-								"{@spell true seeing}"
+								"{@spell create undead|MOD}",
+								"{@spell true seeing|MOD}"
 							]
 						},
 						"7": {
@@ -2700,6 +2813,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 maul|dmg"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -2723,6 +2839,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -2733,12 +2850,19 @@
 				"poisoned",
 				"stunned"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Lulu",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 5,
 			"_copy": {
@@ -2753,11 +2877,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Mad Maggie",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 74,
 			"_copy": {
@@ -2772,11 +2898,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Mahadi the Rakshasa",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 127,
 			"size": [
@@ -2851,6 +2979,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Mahadi's innate spellcasting ability is Charisma (spell save {@dc 18}, {@hit 9} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
@@ -2862,24 +2991,24 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person}",
-							"{@spell detect magic}",
-							"{@spell dispel magic}",
+							"{@spell charm person|MOD}",
+							"{@spell detect magic|MOD}",
+							"{@spell dispel magic|MOD}",
 							"{@spell hellish rebuke}",
 							"{@spell invisibility}",
 							"{@spell major image}",
 							"{@spell speak with dead}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						],
 						"1e": [
 							"{@spell banishment}",
 							"{@spell demiplane}",
-							"{@spell dominate person}",
+							"{@spell dominate person|MOD}",
 							"{@spell fly}",
 							"{@spell forcecage}",
-							"{@spell geas}",
-							"{@spell plane shift}",
-							"{@spell true seeing}"
+							"{@spell geas|MOD}",
+							"{@spell plane shift|MOD}",
+							"{@spell true seeing|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -2944,7 +3073,13 @@
 				"I"
 			],
 			"miscTags": [
+				"CUR",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3000,15 +3135,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The master of souls is a 5th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch} (see \"Actions\" below)",
+								"{@spell grave assault|MOD} (see \"Actions\" below)",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}"
 							]
 						},
@@ -3016,7 +3152,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell burning hands}",
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell ray of sickness} (see \"Actions\" below)",
 								"{@spell shield}"
 							]
@@ -3033,7 +3169,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell fireball}"
+								"{@spell fireball|MOD}"
 							]
 						}
 					},
@@ -3070,7 +3206,7 @@
 				{
 					"name": "Ray of Sickness (1st-Level Spell; Requires a Spell Slot)",
 					"entries": [
-						"{@atk rs} {@hit 6} to hit, range 60 ft., one creature. {@h}9 ({@damage 2d8}) poison damage, and the target must succeed on a {@dc 14} Constitution saving throw or be {@condition poisoned} until the end of the master of souls' next turn. If the master of souls casts this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d8} for each slot level above 1st."
+						"{@atk rs} {@hit 6} to hit, range 60 ft., one creature. {@h}9 ({@damage 2d8}) poison damage, and the target must succeed on a {@dc 14} Constitution saving throw or be {@condition poisoned} until the end of the master of souls' next turn. If the master of souls casts this spell using a spell slot of 2nd level or higher, the damage increases by {@damage 1d8} for each slot level above 1st."
 					]
 				},
 				{
@@ -3103,6 +3239,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -3111,12 +3248,20 @@
 			"conditionInflictSpell": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Mortlock Vanthampur",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 26,
 			"size": [
@@ -3185,6 +3330,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatclub|phb",
+				"heavy crossbow|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3196,6 +3345,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -3272,6 +3422,7 @@
 				"N"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -3383,6 +3534,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -3393,6 +3547,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3403,6 +3558,7 @@
 		{
 			"name": "Nine-Fingers Keene",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 170,
 			"size": [
@@ -3461,7 +3617,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of her turns in combat, Nine-Fingers can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of her turns in combat, Nine-Fingers can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -3493,6 +3649,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3504,6 +3663,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3532,6 +3692,7 @@
 		{
 			"name": "Princeps Kovik",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 91,
 			"_copy": {
@@ -3546,11 +3707,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Raggadragga",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 87,
 			"_copy": {
@@ -3569,7 +3732,8 @@
 				"average": 120,
 				"formula": "12d8 + 24"
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Reaper of Bhaal",
@@ -3621,12 +3785,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The reaper's innate spellcasting ability is Charisma (spell save {@dc 13}). It can innately cast the following spells, requiring no material components:"
 					],
 					"daily": {
 						"1e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell disguise self}",
 							"{@spell sanctuary}"
 						]
@@ -3662,6 +3827,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -3678,6 +3846,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3688,6 +3857,9 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3695,6 +3867,7 @@
 		{
 			"name": "Rilsa Rael",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 199,
 			"size": [
@@ -3752,7 +3925,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of her turns in combat, Rilsa can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of her turns in combat, Rilsa can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -3788,6 +3961,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3799,6 +3976,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3871,6 +4049,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The skull lasher is a 3rd-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
@@ -3878,15 +4057,15 @@
 						"0": {
 							"spells": [
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell protection from evil and good}",
+								"{@spell detect magic|MOD}",
+								"{@spell protection from extraplanar beings|MOD}",
 								"{@spell ray of sickness} (see \"Actions\" below)",
 								"{@spell shield}"
 							]
@@ -3918,7 +4097,7 @@
 				{
 					"name": "Ray of Sickness (1st-Level Spell; Requires a Spell Slot)",
 					"entries": [
-						"{@atk rs} {@hit 5} to hit, range 60 ft., one creature. {@h}9 ({@damage 2d8}) poison damage, and the target must succeed on a {@dc 13} Constitution saving throw or be {@condition poisoned} until the end of the skull lasher's next turn. If the skull lasher casts this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d8} for each slot level above 1st."
+						"{@atk rs} {@hit 5} to hit, range 60 ft., one creature. {@h}9 ({@damage 2d8}) poison damage, and the target must succeed on a {@dc 13} Constitution saving throw or be {@condition poisoned} until the end of the skull lasher's next turn. If the skull lasher casts this spell using a spell slot of 2nd level or higher, the damage increases by {@damage 1d8} for each slot level above 1st."
 					]
 				}
 			],
@@ -3942,6 +4121,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -3950,12 +4130,19 @@
 			"conditionInflictSpell": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Smiler the Defiler",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 133,
 			"size": [
@@ -4020,22 +4207,23 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Smiler's innate spellcasting ability is Charisma (spell save {@dc 15}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell Tasha's hideous laughter}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell confusion}",
-							"{@spell enthrall}",
-							"{@spell suggestion}"
+							"{@spell enthrall|MOD}",
+							"{@spell suggestion|MOD}"
 						],
 						"1e": [
 							"{@spell hallucinatory terrain}",
-							"{@spell Otto's irresistible dance}"
+							"{@spell Irresistible Dance|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -4075,6 +4263,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 shortsword|dmg"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -4096,7 +4287,11 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4105,15 +4300,18 @@
 		{
 			"name": "Sylvira Savikas",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 46,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4152,14 +4350,14 @@
 				"P"
 			],
 			"spellcastingTags": [
-				"CW",
-				"I"
+				"CW"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Thavius Kreeg",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 42,
 			"size": [
@@ -4220,6 +4418,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"mace|phb"
+			],
 			"languageTags": [
 				"AB",
 				"C",
@@ -4229,13 +4430,16 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Thurstwell Vanthampur",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 34,
 			"size": [
@@ -4283,14 +4487,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Thurstwell is a 2nd-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 13}). He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
-								"{@spell sacred flame} (see \"Actions\" below)",
+								"{@spell guidance|MOD}",
+								"{@spell sacred flame|MOD} (see \"Actions\" below)",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -4298,7 +4503,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell command}",
-								"{@spell detect evil and good}",
+								"{@spell detect extraplanar beings|MOD}",
 								"{@spell sanctuary}"
 							]
 						}
@@ -4339,6 +4544,13 @@
 			"conditionInflictSpell": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4346,6 +4558,7 @@
 		{
 			"name": "Torogar Steelfist",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 112,
 			"size": [
@@ -4394,7 +4607,7 @@
 				{
 					"name": "Goring Rush",
 					"entries": [
-						"Immediately after using the Dash action, Torogar can make one melee attack with his horns."
+						"Immediately after using the {@action Dash} action, Torogar can make one melee attack with his horns."
 					]
 				},
 				{
@@ -4415,7 +4628,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Torogar wears {@item gauntlets of flaming fury|bgdia} and a {@item belt of fire giant strength}. Without the belt, his Strength is 21. He also carries a {@item soul coin|bgdia}."
+						"Torogar wears {@item gauntlets of flaming fury|BGDIA} and a {@item belt of fire giant strength}. Without the belt, his Strength is 21. He also carries a {@item soul coin|BGDIA}."
 					]
 				}
 			],
@@ -4439,6 +4652,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -4455,6 +4671,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -4463,6 +4680,7 @@
 		{
 			"name": "Traxigor",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 50,
 			"_copy": {
@@ -4481,7 +4699,7 @@
 							"7": [
 								{
 									"replace": "{@spell teleport}",
-									"with": "{@spell plane shift}"
+									"with": "{@spell plane shift|MOD}"
 								}
 							]
 						}
@@ -4529,6 +4747,7 @@
 		{
 			"name": "Ulder Ravengard",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "BGDIA",
 			"page": 70,
 			"size": [
@@ -4607,6 +4826,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 longsword|dmg"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4618,6 +4840,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,

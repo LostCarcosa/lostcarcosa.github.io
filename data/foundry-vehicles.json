@@ -6,20 +6,22 @@
 			"effects": [
 				{
 					"name": "HP Increase",
+					"transfer": true,
 					"changes": [
 						{
-							"key": "data.attributes.hp.max",
+							"key": "system.attributes.hp.max",
 							"mode": "MULTIPLY",
 							"value": "2"
 						},
 						{
-							"key": "data.attributes.hp.value",
+							"key": "system.attributes.hp.value",
 							"mode": "MULTIPLY",
 							"value": "2"
 						}
 					]
 				}
-			]
+			],
+			"migrationVersion": 3
 		}
 	]
 }

@@ -16,7 +16,7 @@
 				}
 			],
 			"entries": [
-				"When you cast {@spell eldritch blast}, add your Charisma modifier to the damage it deals on a hit."
+				"When you cast {@spell eldritch blast|MOD}, add your Charisma modifier to the damage it deals on a hit."
 			]
 		},
 		{
@@ -152,13 +152,13 @@
 				{
 					"innate": {
 						"_": [
-							"levitate"
+							"levitate|mod"
 						]
 					}
 				}
 			],
 			"entries": [
-				"You can cast {@spell levitate} on yourself at will, without expending a spell slot or material components."
+				"You can cast {@spell levitate|MOD} on yourself at will, without expending a spell slot or material components."
 			]
 		},
 		{
@@ -283,7 +283,7 @@
 						"_": {
 							"daily": {
 								"1e": [
-									"compulsion"
+									"compulsion|mod"
 								]
 							}
 						}
@@ -291,7 +291,7 @@
 				}
 			],
 			"entries": [
-				"You can cast {@spell compulsion} once using a warlock spell slot. You can't do so again until you finish a long rest."
+				"You can cast {@spell compulsion|MOD} once using a warlock spell slot. You can't do so again until you finish a long rest."
 			]
 		},
 		{
@@ -807,13 +807,13 @@
 				{
 					"innate": {
 						"_": [
-							"detect magic"
+							"detect magic|mod"
 						]
 					}
 				}
 			],
 			"entries": [
-				"You can cast {@spell detect magic} at will, without expending a spell slot."
+				"You can cast {@spell detect magic|MOD} at will, without expending a spell slot."
 			]
 		},
 		{
@@ -854,7 +854,7 @@
 				}
 			],
 			"entries": [
-				"When you cast {@spell eldritch blast}, its range is 300 feet."
+				"When you cast {@spell eldritch blast|MOD}, its range is 300 feet."
 			]
 		},
 		{
@@ -1009,7 +1009,7 @@
 						"_": {
 							"resource": {
 								"5": [
-									"stoneskin"
+									"stoneskin|mod"
 								]
 							}
 						}
@@ -1018,7 +1018,7 @@
 				}
 			],
 			"entries": [
-				"You can spend 5 ki points to cast {@spell stoneskin}, targeting yourself."
+				"You can spend 5 ki points to cast {@spell stoneskin|MOD}, targeting yourself."
 			]
 		},
 		{
@@ -1093,14 +1093,14 @@
 				{
 					"innate": {
 						"_": [
-							"sending"
+							"sending|mod"
 						]
 					}
 				}
 			],
 			"entries": [
 				"A new page appears in your Book of Shadows. With your permission, a creature can use its action to write its name on that page, which can contain a number of names equal to your proficiency bonus.",
-				"You can cast the {@spell sending} spell, targeting a creature whose name is on the page, without using a spell slot and without using material components. To do so, you must write the message on the page. The target hears the message in their mind, and if the target replies, their message appears on the page, rather than in your mind. The writing disappears after 1 minute.",
+				"You can cast the {@spell sending|MOD} spell, targeting a creature whose name is on the page, without using a spell slot and without using material components. To do so, you must write the message on the page. The target hears the message in their mind, and if the target replies, their message appears on the page, rather than in your mind. The writing disappears after 1 minute.",
 				"As an action, you can magically erase a name on the page by touching it."
 			]
 		},
@@ -1162,7 +1162,7 @@
 						"_": {
 							"resource": {
 								"2": [
-									"thunderwave"
+									"thunderwave|mod"
 								]
 							}
 						}
@@ -1171,7 +1171,7 @@
 				}
 			],
 			"entries": [
-				"You can spend 2 ki points to cast {@spell thunderwave}."
+				"You can spend 2 ki points to cast {@spell thunderwave|MOD}."
 			]
 		},
 		{
@@ -1200,7 +1200,7 @@
 						"_": {
 							"resource": {
 								"4": [
-									"fireball"
+									"fireball|mod"
 								]
 							}
 						}
@@ -1209,7 +1209,7 @@
 				}
 			],
 			"entries": [
-				"You can spend 4 ki points to cast {@spell fireball}."
+				"You can spend 4 ki points to cast {@spell fireball|MOD}."
 			]
 		},
 		{
@@ -1410,7 +1410,7 @@
 				}
 			],
 			"entries": [
-				"Once on each of your turns when you hit a creature with your {@spell eldritch blast}, you can move that creature in a straight line 10 feet closer to you."
+				"Once on each of your turns when you hit a creature with your {@spell eldritch blast|MOD}, you can move that creature in a straight line 10 feet closer to you."
 			]
 		},
 		{
@@ -1585,7 +1585,7 @@
 				}
 			],
 			"entries": [
-				"When you cast {@spell find familiar}, you infuse the summoned familiar with a measure of your eldritch power, granting the creature the following benefits:",
+				"When you cast {@spell find familiar|MOD}, you infuse the summoned familiar with a measure of your eldritch power, granting the creature the following benefits:",
 				{
 					"type": "list",
 					"items": [
@@ -1613,7 +1613,7 @@
 				}
 			],
 			"entries": [
-				"Once on each of your turns when you hit a creature with your {@spell eldritch blast}, you can reduce that creature's speed by 10 feet until the end of your next turn."
+				"Once on each of your turns when you hit a creature with your {@spell eldritch blast|MOD}, you can reduce that creature's speed by 10 feet until the end of your next turn."
 			]
 		},
 		{
@@ -1790,7 +1790,7 @@
 						"_": {
 							"daily": {
 								"1e": [
-									"conjure elemental"
+									"summon elemental|tce"
 								]
 							}
 						}
@@ -1798,7 +1798,7 @@
 				}
 			],
 			"entries": [
-				"You can cast {@spell conjure elemental} once using a warlock spell slot. You can't do so again until you finish a long rest."
+				"You can cast {@spell summon elemental|TCE} once using a warlock spell slot. You can't do so again until you finish a long rest."
 			]
 		},
 		{
@@ -1825,7 +1825,7 @@
 						"_": {
 							"daily": {
 								"1e": [
-									"slow"
+									"slow|mod"
 								]
 							}
 						}
@@ -1833,7 +1833,7 @@
 				}
 			],
 			"entries": [
-				"You can cast {@spell slow} once using a warlock spell slot. You can't do so again until you finish a long rest."
+				"You can cast {@spell slow|MOD} once using a warlock spell slot. You can't do so again until you finish a long rest."
 			]
 		},
 		{
@@ -1976,14 +1976,14 @@
 					"innate": {
 						"_": {
 							"ritual": [
-								"find familiar"
+								"find familiar|mod"
 							]
 						}
 					}
 				}
 			],
 			"entries": [
-				"You learn the {@spell find familiar} spell and can cast it as a ritual. The spell doesn't count against your number of spells known.",
+				"You learn the {@spell find familiar|MOD} spell and can cast it as a ritual. The spell doesn't count against your number of spells known.",
 				"When you cast the spell, you can choose one of the normal forms for your familiar or one of the following special forms: {@creature imp}, {@creature pseudodragon}, {@creature quasit}, or {@creature sprite}.",
 				"Additionally, when you take the {@action Attack} action, you can forgo one of your own attacks to allow your familiar to use its reaction to make one attack of its own."
 			]
@@ -2269,7 +2269,7 @@
 				}
 			],
 			"entries": [
-				"When you hit a creature with {@spell eldritch blast}, you can push the creature up to 10 feet away from you in a straight line."
+				"When you hit a creature with {@spell eldritch blast|MOD}, you can push the creature up to 10 feet away from you in a straight line."
 			]
 		},
 		{
@@ -2771,7 +2771,7 @@
 						"_": {
 							"daily": {
 								"1e": [
-									"polymorph"
+									"polymorph|mod"
 								]
 							}
 						}
@@ -2779,7 +2779,7 @@
 				}
 			],
 			"entries": [
-				"You can cast {@spell polymorph} once using a warlock spell slot. You can't do so again until you finish a long rest."
+				"You can cast {@spell polymorph|MOD} once using a warlock spell slot. You can't do so again until you finish a long rest."
 			]
 		},
 		{
@@ -3188,7 +3188,7 @@
 			},
 			"entries": [
 				"When you cast a spell that targets only one creature and doesn't have a range of self, you can spend a number of sorcery points equal to the spell's level to target a second creature in range with the same spell (1 sorcery point if the spell is a cantrip).",
-				"To be eligible, a spell must be incapable of targeting more than one creature at the spell's current level. For example, {@spell magic missile} and {@spell scorching ray} aren't eligible, but {@spell ray of frost} and {@spell chromatic orb} are."
+				"To be eligible, a spell must be incapable of targeting more than one creature at the spell's current level. For example, {@spell magic missile|MOD} and {@spell scorching ray} aren't eligible, but {@spell ray of frost} and {@spell chromatic orb|MOD} are."
 			]
 		},
 		{
@@ -3202,7 +3202,7 @@
 					"page": 15
 				},
 				{
-					"source": "PHB", 	
+					"source": "PHB",
 					"page": 91
 				}
 			],

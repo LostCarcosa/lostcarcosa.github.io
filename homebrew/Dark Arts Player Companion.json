@@ -19,7 +19,8 @@
 			}
 		],
 		"dateAdded": 1595181963,
-		"dateLastModified": 1638642793
+		"dateLastModified": 1638642793,
+		"edition": "classic"
 	},
 	"book": [
 		{
@@ -121,7 +122,7 @@
 						{
 							"type": "entries",
 							"entries": [
-								"{@i Disclaimer: Always be sure to remember your Dark Magic Safety Guidelines when handling dangerous magics and magical beings: a) don't let the vampires bite, b) try not to die, and c) don't anger an archlich."
+								"{@i Disclaimer: Always be sure to remember your Dark Magic Safety Guidelines when handling dangerous magics and magical beings: a) don't let the vampires bite, b) try not to die, and c) don't anger an archlich.}"
 							]
 						}
 					]
@@ -1080,13 +1081,13 @@
 				"Inflict Wounds",
 				"Ray of Sickness",
 				"Blindness/Deafness",
-				"Melf's Acid Arror",
+				"Melf's Acid Arrow",
 				"Lightning Bolt",
 				"maim|dapc",
 				"fire shield",
 				"vitriolic sphere|xge",
 				"cone of cold",
-				"contagion"
+				"Contagion|MOD"
 			],
 			"subclassFeatures": [
 				"The Archlich|Warlock||Archlich|DAPC|1",
@@ -1151,8 +1152,8 @@
 			"classSource": "PHB",
 			"subclassSpells": [
 				"Feather Fall",
-				"Thunderwave",
-				"cuase fear|xge",
+				"Thunderwave|MOD",
+				"Cause Fear|MOD",
 				"invisibility",
 				"gust of wind",
 				"darkness",
@@ -1164,7 +1165,7 @@
 				"sickening radiance|xge",
 				"seeming",
 				"control winds|xge",
-				"contagion"
+				"Contagion|MOD"
 			],
 			"subclassFeatures": [
 				"Nightstalker|Ranger||Nightstalker|DAPC|3",
@@ -1182,10 +1183,10 @@
 			"classSource": "PHB",
 			"subclassSpells": [
 				"Inflict Wounds",
-				"ice knife|xge",
-				"Gentle Repose",
-				"snilloc's snowball swarm|xge",
-				"sleet storm",
+				"Ice Knife|MOD",
+				"Gentle Repose|MOD",
+				"Snowball Swarm|MOD",
+				"Sleet Storm|MOD",
 				"Speak with Dead",
 				"Blight",
 				"Ice Storm",
@@ -1241,92 +1242,92 @@
 						[
 							2,
 							1,
-							"{@filter 1st|spells|level=1|subschool=hemomancy"
+							"{@filter 1st|spells|level=1|subschool=hemomancy}"
 						],
 						[
 							2,
 							1,
-							"{@filter 1st|spells|level=1|subschool=hemomancy"
+							"{@filter 1st|spells|level=1|subschool=hemomancy}"
 						],
 						[
 							2,
 							2,
-							"{@filter 1st|spells|level=1|subschool=hemomancy"
+							"{@filter 1st|spells|level=1|subschool=hemomancy}"
 						],
 						[
 							2,
 							2,
-							"{@filter 1st|spells|level=1|subschool=hemomancy"
-						],
-						[
-							3,
-							2,
-							"{@filter 2nd|spells|level=2|subschool=hemomancy"
+							"{@filter 1st|spells|level=1|subschool=hemomancy}"
 						],
 						[
 							3,
 							2,
-							"{@filter 2nd|spells|level=2|subschool=hemomancy"
+							"{@filter 2nd|spells|level=2|subschool=hemomancy}"
 						],
 						[
 							3,
 							2,
-							"{@filter 2nd|spells|level=2|subschool=hemomancy"
+							"{@filter 2nd|spells|level=2|subschool=hemomancy}"
+						],
+						[
+							3,
+							2,
+							"{@filter 2nd|spells|level=2|subschool=hemomancy}"
 						],
 						[
 							4,
 							2,
-							"{@filter 2nd|spells|level=2|subschool=hemomancy"
+							"{@filter 2nd|spells|level=2|subschool=hemomancy}"
 						],
 						[
 							4,
 							2,
-							"{@filter 2nd|spells|level=2|subschool=hemomancy"
+							"{@filter 2nd|spells|level=2|subschool=hemomancy}"
 						],
 						[
 							4,
 							2,
-							"{@filter 2nd|spells|level=2|subschool=hemomancy"
+							"{@filter 2nd|spells|level=2|subschool=hemomancy}"
 						],
 						[
 							5,
 							2,
-							"{@filter 3rd|spells|level=3|subschool=hemomancy"
+							"{@filter 3rd|spells|level=3|subschool=hemomancy}"
 						],
 						[
 							5,
 							2,
-							"{@filter 3rd|spells|level=3|subschool=hemomancy"
+							"{@filter 3rd|spells|level=3|subschool=hemomancy}"
 						],
 						[
 							5,
 							2,
-							"{@filter 3rd|spells|level=3|subschool=hemomancy"
+							"{@filter 3rd|spells|level=3|subschool=hemomancy}"
 						],
 						[
 							6,
 							2,
-							"{@filter 3rd|spells|level=3|subschool=hemomancy"
-						],
-						[
-							6,
-							3,
-							"{@filter 3rd|spells|level=3|subschool=hemomancy"
+							"{@filter 3rd|spells|level=3|subschool=hemomancy}"
 						],
 						[
 							6,
 							3,
-							"{@filter 3rd|spells|level=3|subschool=hemomancy"
+							"{@filter 3rd|spells|level=3|subschool=hemomancy}"
+						],
+						[
+							6,
+							3,
+							"{@filter 3rd|spells|level=3|subschool=hemomancy}"
 						],
 						[
 							7,
 							3,
-							"{@filter 4th|spells|level=4|subschool=hemomancy"
+							"{@filter 4th|spells|level=4|subschool=hemomancy}"
 						],
 						[
 							7,
 							3,
-							"{@filter 4th|spells|level=4|subschool=hemomancy"
+							"{@filter 4th|spells|level=4|subschool=hemomancy}"
 						]
 					]
 				}
@@ -1370,7 +1371,7 @@
 			"classSource": "PHB",
 			"subclassSpells": [
 				"Darkness",
-				"Gentle Repose",
+				"Gentle Repose|MOD",
 				"Speak with Dead",
 				"tides of blood|dapc",
 				"Dominate Beast",
@@ -1383,7 +1384,7 @@
 					"prepared": {
 						"2": [
 							"darkness",
-							"gentle repose"
+							"gentle repose|mod"
 						],
 						"3": [
 							"speak with dead",
@@ -1656,7 +1657,7 @@
 						],
 						[
 							"5th",
-							"{@spell cone of cold}, {@spell contagion}"
+							"{@spell cone of cold}, {@spell contagion|MOD}"
 						]
 					]
 				}
@@ -2133,8 +2134,8 @@
 						[
 							"3rd",
 							"{@spell feather fall}",
-							"{@spell thunderwave}",
-							"{@spell cause fear|XGE}"
+							"{@spell thunderwave|MOD}",
+							"{@spell cause fear|MOD}"
 						],
 						[
 							"5th",
@@ -2158,7 +2159,7 @@
 							"17th",
 							"{@spell seeming}",
 							"{@spell control winds|XGE}",
-							"{@spell contagion}"
+							"{@spell contagion|MOD}"
 						]
 					]
 				}
@@ -2320,8 +2321,8 @@
 						[
 							"3rd",
 							"{@spell feather fall}",
-							"{@spell thunderwave}",
-							"{@spell cause fear|XGE}"
+							"{@spell thunderwave|MOD}",
+							"{@spell cause fear|MOD}"
 						],
 						[
 							"5th",
@@ -2345,7 +2346,7 @@
 							"17th",
 							"{@spell seeming}",
 							"{@spell control winds|XGE}",
-							"{@spell contagion}"
+							"{@spell contagion|MOD}"
 						]
 					]
 				}
@@ -2506,15 +2507,15 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell inflict wounds}, {@spell ice knife|XGE}"
+							"{@spell inflict wounds}, {@spell ice knife|MOD}"
 						],
 						[
 							"5th",
-							"{@spell gentle repose}, {@spell Snilloc's snowball swarm|XGE}"
+							"{@spell gentle repose|MOD}, {@spell Snowball Swarm|MOD}"
 						],
 						[
 							"9th",
-							"{@spell sleet storm}, {@spell speak with dead}"
+							"{@spell sleet storm|MOD}, {@spell speak with dead}"
 						],
 						[
 							"13th",
@@ -2553,7 +2554,7 @@
 					"name": "Restbringer",
 					"type": "entries",
 					"entries": [
-						"As a bonus action, you can imbue one weapon that you are holding with necrotic energy, using your Channel Divinity. For 1 minute, you add 1 + your Charisma modifier necrotic damage (minimum 1) to your damage rolls made with that weapon. Additionally, hitting a target with the weapon marks them until the end of your next turn. A marked target can't regain hit points, and if it dies while marked, it is automatically placed under the effects of a {@spell gentle repose} spell.",
+						"As a bonus action, you can imbue one weapon that you are holding with necrotic energy, using your Channel Divinity. For 1 minute, you add 1 + your Charisma modifier necrotic damage (minimum 1) to your damage rolls made with that weapon. Additionally, hitting a target with the weapon marks them until the end of your next turn. A marked target can't regain hit points, and if it dies while marked, it is automatically placed under the effects of a {@spell gentle repose|MOD} spell.",
 						"You can end this effect on your turn as part of any other action. If you are no longer holding or carrying this weapon, or if you fall unconscious, this effect ends."
 					]
 				}
@@ -2938,7 +2939,7 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell darkness}, {@spell gentle repose}"
+							"{@spell darkness}, {@spell gentle repose|MOD}"
 						],
 						[
 							"5th",
@@ -3507,8 +3508,9 @@
 				]
 			},
 			"entries": [
-				"An opaque wall of writhing bones and skeletons springs into existence at a point you choose within range. The wall is 6 inches thick and is composed of three 10-foot-by-10-foot panels. Each panel must be contiguous with at least one other panel. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (your choice). Any creature that starts its turn next to a wall must make a Dexterity saving throw or take {@damage 1d8} bludgeoning damage and become {@condition restrained}. The creature can make a Strength saving throw at the start of each of its turns, taking the same damage on a failure or freeing itself on a success.",
-				"The wall is an object that can be damaged and thus breached. Each panel has AC 10 and 20 hit points per inch of thickness. Reducing a panel to 0 hit points destroys it."
+				"You conjure a wall made of writhing bones and skeletons, which form a barrier that can grab and hold nearby foes.",
+				"{@b Target:} Wall 6 Height 2; Each tile is an Object (AC 10, HP 20, immune to poison/psychic) that can be destroyed.",
+				"{@b Effect:} Upon creation, any creature in the wall's space is shunted to one side of the wall (your choice). Whenever a creature starts its turn next to the wall, it must make a Strength saving throw or take {@damage 1d8} bludgeoning damage and become {@condition restrained}. At the start of subsequent turns, they may repeat the Strength save, taking another {@damage 1d8} bludgeoning on a failure or freeing itself on a success."
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3524,8 +3526,7 @@
 				"bludgeoning"
 			],
 			"savingThrow": [
-				"strength",
-				"dexterity"
+				"strength"
 			],
 			"areaTags": [
 				"MT",
@@ -3696,9 +3697,14 @@
 				]
 			},
 			"entries": [
-				"You transform a willing creature you touch, along with everything it's wearing and carrying, into an animated shadow for the duration. The spell ends if the creature drops to 0 hit points.",
-				"While in this form, the target has an AC of 18, its only method of movement is a walking and climbing speed of 20 feet, and it cannot jump or otherwise remove itself from the surface it moves on. This movement is completely noiseless, and allows the target to move up, down, and across vertical surfaces and upside down on ceilings. The target can enter and occupy the space of another creature. It has advantage on Dexterity saving throws, Dexterity ({@skill Stealth}) checks, and is always hidden in darkness. The target can pass through small holes, narrow openings, and even mere cracks, though it treats liquids as though they were solid surfaces. The target can't fall and remains on the surface it was on even when {@condition stunned} or otherwise {@condition incapacitated}.",
-				"While in the shadowy form, the target can't talk or manipulate objects, and any objects it was carrying or holding can't be dropped, used, or otherwise interacted with. The target can't attack or cast spells."
+				"You transform a willing creature into an animated shadow, allowing them to move silently, blend into darkness, and slip through impossible cracks.",
+				"{@b Target:} Touch",
+				"{@b Restrictions:} Must target a willing creature",
+				"{@b Effect:} The target, as well as everything its wearing/carrying, transforms into an animated shadow for the duration.",
+				"While in this form, the target has an AC of 18, its only method of movement is a walking and climbing speed of 20 feet, and it cannot jump or otherwise remove itself from the surface it moves on. This movement is completely noiseless, and allows the target to move up, down, and across vertical surfaces and upside down on ceilings. The target can enter and occupy the space of another creature.",
+				"It has advantage on Dexterity saving throws, Dexterity ({@skill Stealth}) checks, and is always hidden in darkness. The target can pass through small holes, narrow openings, and even mere cracks, though it treats liquids as though they were solid surfaces. The target can't fall and remains on the surface it was on even when {@condition stunned} or otherwise {@condition incapacitated}.",
+				"While in the shadowy form, the target can't talk or manipulate objects, and any objects it was carrying or holding can't be dropped, used, or otherwise interacted with. The target can't attack or cast spells.",
+				"{@b End:} The spell ends if the target is reduced to 0 hit points."
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3818,6 +3824,7 @@
 			},
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d6} for each slot level above 3rd."
@@ -3883,8 +3890,9 @@
 				]
 			},
 			"entries": [
-				"You transform your blood into a 10-foot-radius protective dome that forms around and above you and remains stationary for the duration. The dome can be damaged, and it has a number of hit points equal to 20 + double the amount of hit points spent in the casting of this spell. Any creature within the dome cannot be targeted by creatures outside the dome, and vice versa. Spells and attacks that would pass or extend through the dome instead hit the dome, dealing it damage, and do not extend farther. As long as the dome lasts you can use your action to spend a number of hit points and add this amount to the dome's current hit points. The dome automatically fails saving throws, is automatically hit by attacks, is immune to psychic damage and is vulnerable to force damage.",
-				"Nine creatures of Medium size or smaller can fit inside the dome with you. The spell fails if its area includes a larger creature or more than nine creatures. All creatures and objects are barred from passing through the walls of the dome.",
+				"You transform your blood into a protective dome.",
+				"{@b Target:} Sphere 2, centered on self. Dome has HP equal to 20 + double the amount of hit points spent to cast this spell.",
+				"{@b Effect:} The boundary of the sphere forms a protective Dome. Creatures and objects cannot pass through the dome, and no line-of-effect can be drawn into or out of it. Any harmful effect that would pass through or extend through the dome instead hits the dome, damaging it and halting. The dome automatically fails all saving throws, is automatically hit by attacks, and is immune to psychic damage. As long as the Dome exists, you may use your action to spend any number of your hit points and add this amount to the Dome's current hit points.",
 				"The dome is semi-transparent. It can be seen through, but things seen through the walls appear distorted and blurred with the red color of the dome."
 			],
 			"source": "DAPC",
@@ -3900,7 +3908,7 @@
 				{
 					"name": "At Higher Levels",
 					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the dome's base hit point value increases by 5 for each slot level above 4th."
+						"When you cast this spell using a spell slot of 5th level or higher, the dome's base hit point value increases by 10 for each slot level above 4th."
 					]
 				}
 			],
@@ -4072,9 +4080,11 @@
 				]
 			},
 			"entries": [
-				"Choose up to 4 creatures within range. Each creature has their shadow forcibly ripped from their body, conjuring a {@creature shadow|MM} (Monster Manual pg. 269) in an unoccupied space next to them. As long as the shadow is separate from their body, they do not cast a shadow. A shadow created through this spell reforms with its host when it drops to 0 hit points or when the spell ends, and it disappears if its host dies. If its host dies, a new shadow does not rise from the corpse.",
-				"The shadows seek only to attack the creature they were separated from, and disappear when that creature is killed. Roll initiative for the shadows as a group, which has its own turns. They spend their turns attacking their host, without any thought for strategy or tactics.",
-				"The DM has the creature's statistics."
+				"You rip the shadows from four creatures, animating them into malicious wraiths.",
+				"{@b Target:} Range 12, 4 Targets, Sight",
+				"{@b Effect:} Create one Summon ({@creature shadow|MM}) per target in a free space next to them. The creature that a shadow was created from is referred to as its Host.",
+				"{@b Summon:} Each Shadow acts immediately before their Host, and seeks only to attack them. Shadows can only take the Strength Drain and Dash actions, and always spend their turns moving directly toward their Host (even through hazardous terrain) and attacking them.",
+				"The Host does not cast a shadow while their Shadow is separate. If the Shadow is killed, the Host resumes casting a shadow after 1 minute. If the Host dies, their Shadow disappears."
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4138,7 +4148,7 @@
 			},
 			"entries": [
 				"You create a scythe out of necrotic energy in your free hands. The scythe is a large weapon, requires both hands to wield, and lasts for the duration. If you let go of the scythe, it disappears, but you can conjure it again as a bonus action.",
-				"You can use your action to make a melee spell attack with the scythe. On a hit, the target takes {@damage 2d4} necrotic damage, and you gain temporary hit points equal to half the damage dealt."
+				"When you attack using the scythe, you may make melee spell attacks instead of melee weapon attacks. Whenever you hit a creature with the scythe, the target takes {@damage 2d6} necrotic damage, and you gain temporary hit points equal to half the damage dealt."
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4151,7 +4161,7 @@
 				{
 					"name": "At Higher Levels",
 					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d4} for each slot level above 1st."
+						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d6} for each slot level above 1st."
 					]
 				}
 			],
@@ -4201,7 +4211,10 @@
 				]
 			},
 			"entries": [
-				"You cause a creature of your choice to be overtaken by {@condition exhaustion}. The creature must make a Constitution saving throw. On a failed save, the creature gains a level of {@condition exhaustion}. On a successful save, the creature suffers no effect and the spell ends. At the start of each of their turns, the creature must repeat the saving throw. It gains a level of {@condition exhaustion} on a failed save, and the spell ends on a successful one. The spell ends early if the target's {@condition exhaustion} level becomes 4 or greater."
+				"You cause a creature of your choice to be overtaken by {@condition exhaustion}.",
+				"{@b Target:} Range 2",
+				"{@b Save:} Constitution",
+				"{@b Fail:} Target gains one level of {@condition exhaustion}, and at the end of their turns, repeats the save. They gain one more level of exhaustion if they fail (to a max of 4), but the spell ends if they pass."
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4855,7 +4868,11 @@
 				]
 			},
 			"entries": [
-				"You draw out a portion of your blood, infecting it with a vile poison before causing it to streak towards creatures within range. As you cast this spell, you must spend a number of hit points, allowing you to target 1 creature for every 5 hit points spent. Each creature must make a Constitution saving throw. On a failed save, a target takes {@damage 6d8} necrotic damage and is also infected for the duration. On a success, the target takes half damage and suffers no additional effect. An infected target is {@condition poisoned}, can't regain hit points, and whenever they take bludgeoning, piercing, or slashing damage, they take an additional {@damage 2d8} necrotic damage as they bleed profusely. A creature repeats the saving throw at the start of each of its turns, ending the effect on a success."
+				"You draw out a portion of your blood, infecting it with a vile poison before causing it to streak towards your foes.",
+				"{@b Target:} Range 12, Sight; targets one creature per 5 hit points spent on this spell.",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 6d8} necrotic and becomes {@condition poisoned}. While poisoned, they cannot regain hit points, and whenever they take bludgeoning, peircing, or slashing damage, they take an extra {@damage 2d8} necrotic damage. Target may repeat the save at the end of their turns, ending the effect on a success.",
+				"{@b Pass:} Half damage, and is {@condition poisoned} (with above rider effects) until the end of their next turn."
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -4953,7 +4970,7 @@
 			]
 		},
 		{
-			"name": "Flicker",
+			"name": "Shadow Flicker",
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -4996,7 +5013,11 @@
 				]
 			},
 			"entries": [
-				"Your body begins to flicker in and out of existence as shadow magic envelops you. For the duration of the spell, you can use your bonus action to teleport 5 feet. Additionally, when you are targeted by an attack you can use your reaction to attempt to teleport out of harm's way. Roll a {@dice d20}. On a roll of 11 or higher, the attack automatically misses, and you teleport 5 feet. Otherwise, the attack is made as normal and you teleport 5 feet shortly after."
+				"Your body begins to flicker in and out of existence as shadow magic envelops you.",
+				"{@b Target:} Self",
+				"You gain the following actions for the spell's duration:",
+				"{@b Bonus:} You can teleport 5 feet.",
+				"{@b Reaction:} When hit by an attack, you can use a reaction to attempt to teleport out of harms way. Roll a {@dice d20}; on a 10 or lower, the attack misses and you teleport 5 feet. Otherwise, the attack hits and you teleport afterward. If the d20 rolls a 1 or a 2, the spell ends afterward."
 			],
 			"source": "DAPC",
 			"page": 27,
@@ -5159,7 +5180,7 @@
 				]
 			},
 			"entries": [
-				"You open a wound on your body, shooting out a thread of blood between yourself and a creature within range. As you cast the spell, you must spend a number of hit points. The creature must then succeed on a Dexterity saving throw or take {@damage 7d6} + the number of hit points spent as necrotic damage. If this damage brings the target to 0 hit points, half the hit point cost is refunded as blood drains through the thread back into your body."
+				"You open a wound on your body, shooting out a thread of blood between yourself and a creature within range. As you cast the spell, you must spend a number of hit points. The creature must then succeed on a Dexterity saving throw or take {@damage 7d6} + the number of hit points spent as necrotic damage; on a failure, they take half damage. If this damage brings the target to 0 hit points, half the hit point cost is refunded as blood drains through the thread back into your body."
 			],
 			"source": "DAPC",
 			"page": 27,
@@ -5240,8 +5261,19 @@
 				]
 			},
 			"entries": [
-				"You create a 15-foot radius dome of magical darkness that lasts for the duration. A creature with darkvision cannot see through the walls of the dome, and nonmagical light can't illuminate it. The dome is filled with dim light, and the inside of the dome shows an accurate representation of the night sky, including the current location of the stars and moon.",
+				"You conjure up a small dome of darkness, filled with a glorious mirror of the night sky.",
+				"{@b Target:} Range 12 Sphere 3",
+				"{@b Effect:} The boundary of the Sphere is magical darkness; creatures cannot see into or out of the Sphere, unless they can see through magical darkness. Creatures on the boundary of the sphere are unaffected.",
+				"The interior of the sphere is dim light, and shows an accurate reprsentation of the night sky, including the current location of the stars. Nonmagical light cannot illuminate the inside, or pierce the boundary.",
 				"If any of this spell's area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled."
+			],
+			"entriesHigherLevel": [
+				{
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell at 3rd level or higher, the radius of the sphere is increased by 2 spaces for every level above 2nd."
+					]
+				}
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5375,9 +5407,12 @@
 				]
 			},
 			"entries": [
-				"You choose an area of dim light or darkness that you can see within range and that fits within a 20-foot cube. Each creature within the area must succeed on Strength saving throw or be {@condition restrained} by shadows until the spell ends. A creature {@condition restrained} by the shadows can use its action to make a Strength check against your spell save DC. On a success, it frees itself.",
-				"Until the spell ends, you can use an action on each of your turns to cause a tendril of shadow to reach out and grab a creature within 15 feet of the area. The creature must repeat the saving throw. On a failed save, the creature is pulled into the area and becomes {@condition restrained}.",
-				"If the area becomes bathed in bright light, the spell has no effect until the bright light fades."
+				"{@b Target:} Range 12 Cube 4",
+				"{@b Restrictions:} Only affects areas of dim light or darkness.",
+				"{@b Save:} Strength",
+				"{@b Fail:} Target is {@condition restrained} by shadows until spell expires.",
+				"{@b End:} A creature restrained by shadows can use an action to make a Strength ({@skill Athletics}) check against your spell save DC. On success, it frees itself.",
+				"{@b Action:} While the spell is active, you can use an action to cause a tendril of shadow to reach out and grab a creature within 15 feet of the area; that creature must make a Strength save. On failure, they are {@condition restrained} and pulled into the area."
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5436,8 +5471,17 @@
 				]
 			},
 			"entries": [
-				"You draw out a portion of your blood, causing your eyes to take on a crimson hue. For the duration, you can see the life force of nearby creatures. The range of this vision is a number of feet equal to 5 times the number of hit points spent on this spell.",
-				"When a creature is at full health, they appear perfectly normal, but as they become more wounded a red aura begins to surround them. You can notice when a creature's current hit points are below 1/2 or 1/4 of their hit point maximum. If a creature is below 1/2 of their hit point maximum, you can see them even through walls and invisibility."
+				"You draw out a portion of your blood, causing your eyes to take on a crimson hue and granting yourself the ability to see the life force of nearby creatures.",
+				"{@b Target:} Self",
+				"{@b Effect:} You gain bloodsight with a range (in spaces) equal to the number of hit points spent on this spell.",
+				"In that range, you can detect when a creature is below 1/4 and 1/2 of their hit point maximums. If a creature is bloodied (below 1/2), you can see them even if they are invisible, and you can detect their location through walls.",
+				{
+					"type": "inset",
+					"name": "DM Note",
+					"entries": [
+						"Most abilities require line of effect to use; even if you can see a creature through a solid wall, you generally cannot target it."
+					]
+				}
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5756,6 +5800,19 @@
 						"name": "Cleric",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Shadow Magic",
+							"shortName": "Shadow",
+							"source": "XGE"
+						}
+					}
 				]
 			},
 			"entries": [
@@ -5902,7 +5959,9 @@
 				]
 			},
 			"entries": [
-				"Necromantic energy emanates from you in a 30-foot radius area. Until the spell ends, the area moves with you, centered on you. While within the area, you and every creature that you have under your control (such as through an {@spell animate dead} spell) gains {@dice 2d4} temporary hit points at the start of each of their turns. These temporary hit points last until they leave the area."
+				"You project an area of necromantic energy to bolster yourself and your summons.",
+				"{@b Target:} Aura 30",
+				"{@b Effect:} While in the area, you and your allied {@b Summons} gain {@dice 2d4} temporary hit points at the start of each of their turns. These temporary hit points last until they leave the area."
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -5958,6 +6017,19 @@
 					{
 						"name": "Bard",
 						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Shadow Magic",
+							"shortName": "Shadow",
+							"source": "XGE"
+						}
 					}
 				]
 			},
@@ -6108,9 +6180,11 @@
 				"m": "droplets of blood"
 			},
 			"entries": [
-				"You animate droplets of your own blood to act under your command. For every three hit points spent in the casting of this spell, you create a droplet of animated blood.",
-				"As you cast the spell, and as a bonus action on each of your turns thereafter, you can mentally command the droplets to move as long as they are within 120 feet of you. The droplets have a speed of 30 feet, and a climbing speed of 15 feet.",
-				"As an action on your turn, you can choose to see and hear from the location of one of the blood droplets until the end of your turn, becoming {@condition blinded} and {@condition deafened} to your own surroundings. Additionally, you may instead use your action to cause one of the droplets to explode in a burst of necromantic energy, destroying the droplet and damaging surrounding creatures. Each creature within 5 feet of the droplet must make a Dexterity saving throw. A creature takes {@damage 6d4} necrotic damage on a failed save, or half as much damage on a successful one."
+				"You animate small globules of your own blood to act under your command.",
+				"{@b Target:} Create 1 Nexus (Blood Droplet) per 3 HP spent, within Range 2 of self, and then move each up to 30 feet.",
+				"{@b Bonus:} As a bonus action, you may move all active Blood Droplets up to 30 feet, and you may choose to see and hear from the location of one Dropletuntil the end of your turn (becoming {@condition blinded} and {@condition deafened} to your own surroundings.",
+				"{@b Action:} You can cause one Blood Droplet to explode; all adjacent creatures must make a Dexterity save, taking {@damage 6d4} necrotic on a failed save (half on success).",
+				"{@b Nexus:} If a Blood Droplet is more than Range 24 (120 feet) from you, they are inert and cannot be controlled until you are back within range."
 			],
 			"entriesHigherLevel": [
 				{
@@ -6315,7 +6389,7 @@
 				}
 			],
 			"entries": [
-				"When you reduce a creature to 0 hit points with {@spell eldritch blast}, you can cause the beam to continue through the creature, taking on a crimson hue. Select a new target within range and make a ranged spell attack against it. That creature takes force damage equal to any excess damage left over from the previous attack, plus an additional {@dice 1d4} necrotic damage."
+				"When you reduce a creature to 0 hit points with {@spell eldritch blast|MOD}, you can cause the beam to continue through the creature, taking on a crimson hue. Select a new target within range and make a ranged spell attack against it. That creature takes force damage equal to any excess damage left over from the previous attack, plus an additional {@dice 1d4} necrotic damage."
 			],
 			"featureType": [
 				"EI"
@@ -7312,7 +7386,7 @@
 					"name": "Dominate {@recharge}",
 					"entries": [
 						"The rothorror releases a maggot into the ear of an {@condition incapacitated} creature that the rothorror is grappling. As the maggot reaches the brain, the creature must succeed on a Wisdom saving throw or lose control of its body as the maggot latches onto the creature's brain, taking total control of it. The creature's Intelligence, Wisdom, and Charisma scorce are replaced by the rothorrors, but it otherwise retains its statistics, though the rothorror doesn't gain access to the target's knowledge, class features, or proficiencies.",
-						"If the host body or the rothorror drops to 0 hit points, the maggot disintegrates and the creature regains control. A {@spell protection from evil and good} spell cast on the body drives the maggot out. The target is immune to this rothorror's dominate for 24 hours after succeeding on the saving throw or after the domination ends."
+						"If the host body or the rothorror drops to 0 hit points, the maggot disintegrates and the creature regains control. A {@spell protection from extraplanar beings|MOD} spell cast on the body drives the maggot out. The target is immune to this rothorror's dominate for 24 hours after succeeding on the saving throw or after the domination ends."
 					]
 				}
 			],
@@ -7552,7 +7626,7 @@
 					],
 					"will": [
 						"{@spell cloudkill}",
-						"{@spell contagion}",
+						"{@spell contagion|MOD}",
 						"{@spell insect plague}"
 					],
 					"ability": "wis",
@@ -8023,7 +8097,7 @@
 				{
 					"name": "Horrifying Visage",
 					"entries": [
-						"Each non-undead creature within 60ft. of the ghost that can see it must succeed on a {@dc 15} Wisdom saving throw or be {@condition frightened} for 1 minute. If the save fails by 5 or more, the target also ages {@dice 1d4 * 10|1d4 x 10} years. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the {@condition frightened} condition on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to this ghost's Horrifying Visage for the next 24 hours. The aging effect can be reversed with a {@spell greater restoration} spell, but only within 24 hours of it occurring."
+						"Each non-undead creature within 60ft. of the ghost that can see it must succeed on a {@dc 15} Wisdom saving throw or be {@condition frightened} for 1 minute. If the save fails by 5 or more, the target also ages {@dice 1d4 * 10|1d4 x 10} years. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the {@condition frightened} condition on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to this ghost's Horrifying Visage for the next 24 hours. The aging effect can be reversed with a {@spell greater restoration|MOD} spell, but only within 24 hours of it occurring."
 					]
 				},
 				{
@@ -9400,7 +9474,7 @@
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}"
@@ -9408,10 +9482,10 @@
 						},
 						"1": {
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							],
 							"slots": 4
 						},
@@ -9427,9 +9501,9 @@
 						},
 						"3": {
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							],
 							"slots": 3
 						},
@@ -9444,7 +9518,7 @@
 						"5": {
 							"spells": [
 								"{@spell cloudkill}",
-								"{@spell scrying}",
+								"{@spell scrying|MOD}",
 								"{@spell wall of force}"
 							],
 							"slots": 3
@@ -9459,13 +9533,13 @@
 						"7": {
 							"spells": [
 								"{@spell finger of death}",
-								"{@spell plane shift}"
+								"{@spell plane shift|MOD}"
 							],
 							"slots": 2
 						},
 						"8": {
 							"spells": [
-								"{@spell dominate monster}",
+								"{@spell dominate monster|MOD}",
 								"{@spell power word stun}"
 							],
 							"slots": 1
@@ -9500,7 +9574,7 @@
 				{
 					"name": "Reanimating Presence",
 					"entries": [
-						"Whenever a humanoid dies within 60 feet of the archlich, it rises at the start of the archlich's next turn as a {@creature zombie|mm} under its control. If the humanoid's body was protected against raising or was too heavily damaged before being raised, such as through the {@spell disintegrate} spell, the {@spell gentle repose} spell, or decapitation, the rising fails."
+						"Whenever a humanoid dies within 60 feet of the archlich, it rises at the start of the archlich's next turn as a {@creature zombie|mm} under its control. If the humanoid's body was protected against raising or was too heavily damaged before being raised, such as through the {@spell disintegrate} spell, the {@spell gentle repose|MOD} spell, or decapitation, the rising fails."
 					]
 				},
 				{
@@ -9512,7 +9586,7 @@
 				{
 					"name": "Spell Mastery",
 					"entries": [
-						"The archlich can cast {@spell magic missile} and {@spell mirror image} at their lowest level without expending a spell slot, and may add its Intelligence modifier to any damage dealt by a spell."
+						"The archlich can cast {@spell magic missile|MOD} and {@spell mirror image} at their lowest level without expending a spell slot, and may add its Intelligence modifier to any damage dealt by a spell."
 					]
 				},
 				{

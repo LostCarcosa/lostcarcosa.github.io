@@ -219,7 +219,7 @@ class ListUtilEntity {
 			...others
 		},
 	) {
-		const {jsons, errors} = await DataUtil.pUserUpload({
+		const {jsons, errors} = await InputUiUtil.pGetUserUploadJson({
 			expectedFileTypes: this._getFileTypes({page}),
 		});
 
@@ -424,7 +424,7 @@ class SaveManager extends BaseComponent {
 			});
 	}
 
-	async pDoNew (exportedSublist) {
+	async pDoNew (exportedSublist = null) {
 		const isWarnUnsaved = this._isWarnUnsavedChanges(exportedSublist);
 		if (
 			isWarnUnsaved
@@ -444,8 +444,8 @@ class SaveManager extends BaseComponent {
 		return true;
 	}
 
-	_doNew () {
-		const nxt = this._getNewSave();
+	_doNew (nxt = null) {
+		nxt = nxt || this._getNewSave();
 		this._state.saves = [
 			...this._state.saves,
 			nxt,
@@ -494,15 +494,15 @@ class SaveManager extends BaseComponent {
 		// Sort (and save) on opening
 		doSortSaves();
 
-		const $wrpIsReference = !this._isReferencable
+		const wrpIsReference = !this._isReferencable
 			? null
-			: $$`<label class="ve-flex-v-center mr-2">
+			: ee`<label class="ve-flex-v-center mr-2">
 				<div class="mr-1 help" title="Turning this on will make a copy of the list as it currently exists, allowing the original to be modified or deleted without affecting the copy. Leaving this off will instead keep a reference to the list, so any change to the list will be reflected in applications which make use of it.">Make Copy</div>
 				${ComponentUiUtil.$getCbBool(this, "isLoadAsCopy")}
 			</label>`;
 
-		const $btnExportAll = $(`<button class="btn btn-default btn-xs" title="Save All Lists to File">Export All</button>`)
-			.click(() => {
+		const btnExportAll = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="Save All Lists to File">Export All</button>`
+			.onn("click", () => {
 				DataUtil.userDownload(
 					ListUtil.getDownloadNameSaves({page: this._page}),
 					{saves: MiscUtil.copyFast(this._state.saves)},
@@ -512,11 +512,11 @@ class SaveManager extends BaseComponent {
 				);
 			});
 
-		const $btnImportAll = this._isReadOnlyUi
+		const btnImportAll = this._isReadOnlyUi
 			? null
-			: $(`<button class="btn btn-default btn-xs" title="Load Lists from File">Import All</button>`)
-				.click(async () => {
-					const {jsons, errors} = await DataUtil.pUserUpload({
+			: ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="Load Lists from File">Import All</button>`
+				.onn("click", async () => {
+					const {jsons, errors} = await InputUiUtil.pGetUserUploadJson({
 						expectedFileTypes: [ListUtil.getDownloadFiletypeSaves({page: this._page})],
 					});
 
@@ -536,32 +536,32 @@ class SaveManager extends BaseComponent {
 					this._proxyAssignSimple("state", nxt);
 				});
 
-		const $titleSplit = $$`<div class="ve-flex-vh-center">
-			${$wrpIsReference}
-			<div class="ve-flex-v-center btn-group">
-				${$btnExportAll}
-				${$btnImportAll}
+		const eleTitleSplit = ee`<div class="ve-flex-vh-center">
+			${wrpIsReference}
+			<div class="ve-flex-v-center ve-btn-group">
+				${btnExportAll}
+				${btnImportAll}
 			</div>
 		</div>`;
 
-		const {$modalInner, doClose, pGetResolved} = await UiUtil.pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved} = await UiUtil.pGetShowModal({
 			title: "Load Saved List",
 			isMinHeight0: true,
 			isHeight100: true,
 			isWidth100: true,
 			isUncappedHeight: true,
 			zIndex: VeCt.Z_INDEX_BENEATH_HOVER,
-			$titleSplit,
+			eleTitleSplit,
 		});
 
 		const isEveryExpanded = saves => saves.every(it => it.entity.manager_loader_isExpanded);
 
-		const $wrpRows = $(`<div class="ve-flex-col"></div>`);
+		const wrpRows = ee`<div class="ve-flex-col"></div>`;
 
-		const $dispNoSaves = $(`<div class="ve-flex-col"><i class="ve-muted text-center">No saves found.</i></div>`);
+		const dispNoSaves = ee`<div class="ve-flex-col"><i class="ve-muted ve-text-center">No saves found.</i></div>`;
 
-		const $btnExpandCollapseAll = $(`<button class="btn btn-default btn-xs px-1 ve-flex-vh-center h-100 no-shrink"></button>`)
-			.click(() => {
+		const btnExpandCollapseAll = ee`<button class="ve-btn ve-btn-default ve-btn-xs px-1 ve-flex-vh-center h-100 no-shrink"></button>`
+			.onn("click", () => {
 				const usableSaves = this._getUsableSaves();
 				if (!usableSaves.length) return;
 
@@ -571,11 +571,11 @@ class SaveManager extends BaseComponent {
 			});
 
 		let isDescending = false;
-		const $btnSortName = $$`<button class="btn btn-default btn-xs w-100">
+		const btnSortName = ee`<button class="ve-btn ve-btn-default ve-btn-xs w-100">
 			<span>Name</span>
 			${dispCaret}
 		</button>`
-			.click(evt => {
+			.onn("click", evt => {
 				evt.stopPropagation();
 				isDescending = !isDescending;
 				doSortSaves(isDescending);
@@ -584,7 +584,7 @@ class SaveManager extends BaseComponent {
 		const renderableCollectionSaves = new SaveManager._RenderableCollectionSaves_Load(
 			{
 				comp: this,
-				$wrpRows,
+				wrpRows,
 				doClose,
 				page: this._page,
 				isReadOnlyUi: this._isReadOnlyUi,
@@ -596,9 +596,9 @@ class SaveManager extends BaseComponent {
 
 			const usableSaves = this._getUsableSaves();
 
-			$dispNoSaves.toggleVe(!usableSaves.length);
+			dispNoSaves.toggleVe(!usableSaves.length);
 
-			$btnExpandCollapseAll.text(
+			btnExpandCollapseAll.txt(
 				!usableSaves.length
 					? `[+]`
 					: isEveryExpanded(usableSaves) ? `[\u2013]` : `[+]`,
@@ -607,15 +607,15 @@ class SaveManager extends BaseComponent {
 		hkSaves();
 		this._addHookBase("saves", hkSaves);
 
-		$$($modalInner)`
-		<div class="ve-flex-v-center my-1 px-2p btn-group">
-			<button class="btn btn-default btn-xs w-30p no-shrink" disabled>&nbsp;</button>
-			${$btnExpandCollapseAll}
-			${$btnSortName}
-			<button class="btn btn-default btn-xs w-50p no-shrink" disabled>&nbsp;</button>
+		ee(eleModalInner)`
+		<div class="ve-flex-v-center my-1 px-2p ve-btn-group">
+			<button class="ve-btn ve-btn-default ve-btn-xs w-30p no-shrink" disabled>&nbsp;</button>
+			${btnExpandCollapseAll}
+			${btnSortName}
+			<button class="ve-btn ve-btn-default ve-btn-xs w-50p no-shrink" disabled>&nbsp;</button>
 		</div>
-		${$dispNoSaves}
-		${$wrpRows}`;
+		${dispNoSaves}
+		${wrpRows}`;
 
 		const [isSelected, exportedSublist] = (await pGetResolved());
 
@@ -660,43 +660,65 @@ class SaveManager extends BaseComponent {
 		return save.entity;
 	}
 
-	_isWarnUnsavedChanges (exportedSublist) {
+	async pDoDuplicate (exportedSublist) {
+		const isWarnUnsaved = this._isWarnUnsavedChanges(exportedSublist);
+		if (
+			isWarnUnsaved
+			&& !await InputUiUtil.pGetUserBoolean({title: "Discard Unsaved Changes", htmlDescription: `You have unsaved changes.<br>Are you sure you want to create a new list, discarding these changes?`, textYes: "Yes", textNo: "Cancel"})
+		) return false;
+
+		// (If the list has never been saved, just let the user dupe it)
+
+		const save = this._getOrCreateActiveSave();
+
+		const duplicate = this._getSaveCopy(save);
+
+		this._doNew(duplicate);
+
+		return true;
+	}
+
+	_isWarnUnsavedChanges (exportedSublist = null) {
 		if (!exportedSublist) return false;
 
-		const save = this._getActiveSave();
-		if (!save?.entity.manager_isSaved) return false;
+		if (!this.isActiveListSaved()) return false;
 
 		return !CollectionUtil.deepEquals(
-			ListUtil.getWithoutManagerState(save.entity),
+			ListUtil.getWithoutManagerState(this._getActiveSave().entity),
 			ListUtil.getWithoutManagerState(exportedSublist),
 		);
 	}
 
-	_isWarnNeverSaved (exportedSublist) {
+	_isWarnNeverSaved (exportedSublist = null) {
 		if (!exportedSublist) return false;
 
-		const save = this._getActiveSave();
-		if (save?.entity.manager_isSaved) return false;
+		if (this.isActiveListSaved()) return false;
 
 		return !!exportedSublist.items?.length;
 	}
 
-	$getRenderedSummary (
+	isActiveListSaved () {
+		return this._getActiveSave()?.entity?.manager_isSaved;
+	}
+
+	getRenderedSummary (
 		{
 			cbOnNew,
+			cbOnDuplicate,
 			cbOnSave,
 			cbOnLoad,
 			cbOnReset,
 			cbOnUpload,
 		},
 	) {
-		const $wrp = $(`<div class="pt-2 ve-flex-col"></div>`);
+		const wrp = ee`<div class="pt-2 ve-flex-col no-print"></div>`;
 
 		const renderableCollectionSummary = new SaveManager._RenderableCollectionSaves_Summary(
 			{
 				comp: this,
-				$wrp,
+				wrp,
 				cbOnNew,
+				cbOnDuplicate,
 				cbOnSave,
 				cbOnLoad,
 				cbOnReset,
@@ -711,12 +733,15 @@ class SaveManager extends BaseComponent {
 		this._addHookBase("saves", hkSaves);
 		this._addHookBase("activeId", hkSaves);
 
-		return $wrp;
+		return {
+			wrp,
+			cbOnListUpdated: renderableCollectionSummary.cbOnListUpdated.bind(renderableCollectionSummary),
+		};
 	}
 
-	$getBtnDownloadSave_ ({save, title = "Download", cbOnSave = null}) {
-		return $(`<button class="btn btn-5et btn-xs btn-default" title="${title.qq()}"><span class="glyphicon glyphicon-download"></span></button>`)
-			.click(async evt => {
+	getBtnDownloadSave_ ({save, title = "Download", cbOnSave = null}) {
+		return ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="${title.qq()}"><span class="glyphicon glyphicon-download"></span></button>`
+			.onn("click", async evt => {
 				evt.stopPropagation();
 
 				if (cbOnSave) {
@@ -757,6 +782,29 @@ class SaveManager extends BaseComponent {
 		};
 	}
 
+	_getSaveCopy (save) {
+		save = MiscUtil.copyFast(save);
+
+		save.id = CryptUtil.uid();
+		save.entity.saveId = CryptUtil.uid();
+
+		if (save.entity.name) {
+			let isReplaced = false;
+
+			save.entity.name = save.entity.name
+				.replace(/(?<prefix> \()(?<num>\d+)(?<suffix>\)\s*)$/i, (...m) => {
+					isReplaced = true;
+					return `${m.last().prefix}${Number(m.last().num) + 1}${m.last().suffix}`;
+				});
+
+			if (!isReplaced) {
+				save.entity.name = `${save.entity.name} (1)`;
+			}
+		}
+
+		return save;
+	}
+
 	_getDefaultState () {
 		const save = this._getNewSave();
 		return {
@@ -769,45 +817,40 @@ class SaveManager extends BaseComponent {
 	}
 }
 
-SaveManager._RenderableCollectionSaves_Load = class extends RenderableCollectionBase {
+SaveManager._RenderableCollectionSaves_Load = class extends RenderableCollectionGenericRows {
 	constructor (
 		{
 			comp,
 
 			doClose,
-			$wrpRows,
+			wrpRows,
 			page,
 			isReadOnlyUi,
 		},
 	) {
-		super(comp, "saves", {namespace: "load"});
+		super(comp, "saves", wrpRows, {namespace: "load"});
 		this._doClose = doClose;
-		this._$wrpRows = $wrpRows;
 		this._page = page;
 		this._isReadOnlyUi = isReadOnlyUi;
 	}
 
 	getNewRender (save, i) {
-		const comp = BaseComponent.fromObject(save.entity, "*");
-		comp._addHookAll("state", () => {
-			this._getCollectionItem(save.id).entity = comp.toObject("*");
-			this._comp._triggerCollectionUpdate("saves");
-		});
+		const comp = this._utils.getNewRenderComp(save, i);
 
-		const $wrpPreviewInner = $(`<div class="ve-flex-col py-3 ml-4 lst__wrp-preview-inner w-100"></div>`);
+		const wrpPreviewInner = ee`<div class="ve-flex-col py-3 ml-4 accordion__wrp-preview-inner w-100"></div>`;
 
-		const $wrpPreview = $$`<div class="ve-flex ve-hidden relative lst__wrp-preview">
-			<div class="vr-0 absolute lst__vr-preview"></div>
-			${$wrpPreviewInner}
+		const wrpPreview = ee`<div class="ve-flex ve-hidden relative accordion__wrp-preview">
+			<div class="vr-0 absolute accordion__vr-preview"></div>
+			${wrpPreviewInner}
 		</div>`;
 
 		let pExpandLoadList = null;
-		const $btnExpand = $(`<div class="px-1 ve-flex-vh-center h-100 mr-2 relative top-n1p"></div>`);
+		const btnExpand = ee`<div class="px-1 ve-flex-vh-center h-100 mr-2 relative top-n1p clickable no-select"></div>`;
 		const hkIsExpanded = () => {
-			$wrpPreview.toggleVe(!!comp._state.manager_loader_isExpanded);
-			$btnExpand
-				.text(comp._state.manager_loader_isExpanded ? `[\u2013]` : `[+]`)
-				.title(comp._state.manager_loader_isExpanded ? "Collapse Preview" : "Expand Preview");
+			wrpPreview.toggleVe(!!comp._state.manager_loader_isExpanded);
+			btnExpand
+				.txt(comp._state.manager_loader_isExpanded ? `[\u2013]` : `[+]`)
+				.tooltip(comp._state.manager_loader_isExpanded ? "Collapse Preview" : "Expand Preview");
 
 			if (!comp._state.manager_loader_isExpanded) return;
 
@@ -824,73 +867,60 @@ SaveManager._RenderableCollectionSaves_Load = class extends RenderableCollection
 						})
 						.join("");
 
-					$wrpPreviewInner
+					wrpPreviewInner
 						.empty()
-						.fastSetHtml(lis ? `<ul class="my-0">${lis}</ul>` : Renderer.get().render(`{@note This list is empty.}`));
+						.html(lis ? `<ul class="my-0" onclick="event.stopPropagation()">${lis}</ul>` : Renderer.get().render(`{@note This list is empty.}`));
 				});
 		};
 		comp._addHookBase("manager_loader_isExpanded", hkIsExpanded);
 		hkIsExpanded();
 
-		const $btnLoad = $(`<button class="btn btn-5et btn-xs btn-primary" title="Load"><span class="glyphicon glyphicon-ok"></span></button>`)
-			.click(evt => {
+		const btnLoad = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-primary" title="Load"><span class="glyphicon glyphicon-ok"></span></button>`
+			.onn("click", evt => {
 				evt.stopPropagation();
 				this._comp._state.activeId = save.id;
 				this._doClose(true, ListUtil.getWithoutManagerState(comp.toObject("*")));
 			});
 
-		const $dispName = ComponentUiUtil.$getDisp(comp, "name", {$ele: $(`<div class="w-100"></div>`)});
+		const dispName = ComponentUiUtil.getDisp(comp, "name", {ele: ee`<div class="w-100"></div>`});
 
-		const $btnDownload = this._comp.$getBtnDownloadSave_({save});
+		const btnDownload = this._comp.getBtnDownloadSave_({save});
 
-		const $btnDelete = this._isReadOnlyUi
+		const btnDelete = this._isReadOnlyUi
 			? null
-			: $(`<button class="btn btn-5et btn-xs btn-danger" title="Delete"><span class="glyphicon glyphicon-trash"></span></button>`)
-				.click(evt => {
+			: ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-danger" title="Delete"><span class="glyphicon glyphicon-trash"></span></button>`
+				.onn("click", evt => {
 					evt.stopPropagation();
 					this._comp._state.saves = this._comp._state.saves.filter(it => it.id !== save.id);
 					if (this._comp._state.activeId === save.id) this._comp._doNew();
 				});
 
-		const $wrpRow = $$`<div class="ve-flex-col w-100">
-			<div class="ve-flex-v-center w-100 py-1 clickable lst__row lst__row lst--border lst__row-inner">
+		const wrpRow = ee`<div class="ve-flex-col w-100">
+			<div class="ve-flex-v-center w-100 py-1 clickable lst__row lst__row-border lst__row-inner">
 				<div class="ve-flex-vh-center w-30p no-shrink">
-					${$btnLoad}
+					${btnLoad}
 				</div>
-				${$btnExpand}
-				${$dispName}
-				<div class="ve-flex-vh-center btn-group ml-2 w-50p">
-					${$btnDownload}
-					${$btnDelete}
+				${btnExpand}
+				${dispName}
+				<div class="ve-flex-vh-center ve-btn-group ml-2 w-50p">
+					${btnDownload}
+					${btnDelete}
 				</div>
 			</div>
-			${$wrpPreview}
+			${wrpPreview}
 		</div>`
-			.click(() => comp._state.manager_loader_isExpanded = !comp._state.manager_loader_isExpanded)
-			.appendTo(this._$wrpRows);
+			.onn("click", () => comp._state.manager_loader_isExpanded = !comp._state.manager_loader_isExpanded)
+			.appendTo(this._wrpRows);
 
-		const hkDisplay = () => $wrpRow.toggleVe(comp._state.name && comp._state.manager_isSaved);
+		const hkDisplay = () => wrpRow.toggleVe(comp._state.name && comp._state.manager_isSaved);
 		comp._addHookBase("name", hkDisplay);
 		comp._addHookBase("manager_isSaved", hkDisplay);
 		hkDisplay();
 
 		return {
 			comp,
-			$wrpRow,
+			wrpRow,
 		};
-	}
-
-	doUpdateExistingRender (renderedMeta, save, i) {
-		renderedMeta.comp._proxyAssignSimple("state", save.entity, true);
-		if (!renderedMeta.$wrpRow.parent().is(this._$wrpRows)) renderedMeta.$wrpRow.appendTo(this._$wrpRows);
-	}
-
-	doReorderExistingComponent (renderedMeta, save, i) {
-		const ix = this._comp._state.saves.map(it => it.id).indexOf(save.id);
-		const curIx = this._$wrpRows.find(`> *`).index(renderedMeta.$wrpRow);
-
-		const isMove = !this._$wrpRows.length || curIx !== ix;
-		if (isMove) renderedMeta.$wrpRow.detach().appendTo(this._$wrpRows);
 	}
 };
 
@@ -899,8 +929,9 @@ SaveManager._RenderableCollectionSaves_Summary = class extends RenderableCollect
 		{
 			comp,
 
-			$wrp,
+			wrp,
 			cbOnNew,
+			cbOnDuplicate,
 			cbOnSave,
 			cbOnLoad,
 			cbOnReset,
@@ -908,12 +939,18 @@ SaveManager._RenderableCollectionSaves_Summary = class extends RenderableCollect
 		},
 	) {
 		super(comp, "saves", {namespace: "summary"});
-		this._$wrp = $wrp;
+		this._wrp = wrp;
 		this._cbOnNew = cbOnNew;
+		this._cbOnDuplicate = cbOnDuplicate;
 		this._cbOnSave = cbOnSave;
 		this._cbOnLoad = cbOnLoad;
 		this._cbOnReset = cbOnReset;
 		this._cbOnUpload = cbOnUpload;
+	}
+
+	cbOnListUpdated ({cntVisibleItems}) {
+		const renderedCollection = this._comp._getRenderedCollection({prop: "saves", namespace: "summary"});
+		Object.values(renderedCollection).forEach(renderedMeta => renderedMeta.dispCount.html(`<span class="glyphicon glyphicon-pushpin mr-1"></span> ${cntVisibleItems}`));
 	}
 
 	getNewRender (save, i) {
@@ -923,54 +960,62 @@ SaveManager._RenderableCollectionSaves_Summary = class extends RenderableCollect
 			this._comp._triggerCollectionUpdate("saves");
 		});
 
-		const $iptName = ComponentUiUtil.$getIptStr(comp, "name", {placeholder: "(Unnamed List)"});
+		const iptName = ComponentUiUtil.getIptStr(comp, "name", {placeholder: "(Unnamed List)"});
 
-		const $btnNew = $(`<button class="btn btn-5et btn-xs btn-default" title="New Pinned List"><span class="glyphicon glyphicon glyphicon-file"></span></button>`)
-			.click(evt => this._cbOnNew(evt));
+		const dispCount = ee`<div class="absolute right-0 z-index-1 no-events ve-flex-vh-center ve-muted pr-2 ve-small" title="Number of Pinned List Items"></div>`;
 
-		const $btnSave = $(`<button class="btn btn-5et btn-xs btn-default" title="Save Pinned List"><span class="glyphicon glyphicon-floppy-disk"></span></button>`)
-			.click(evt => this._cbOnSave(evt));
+		const btnNew = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="New Pinned List"><span class="glyphicon glyphicon-file"></span></button>`
+			.onn("click", evt => this._cbOnNew(evt));
 
-		const $btnLoad = $(`<button class="btn btn-5et btn-xs btn-default" title="Load Pinned List"><span class="glyphicon glyphicon-folder-open"></span></button>`)
-			.click(evt => this._cbOnLoad(evt));
+		const btnDuplicate = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Duplicate Pinned List"><span class="glyphicon glyphicon-duplicate"></span></button>`
+			.onn("click", evt => this._cbOnDuplicate(evt));
 
-		const $btnDownload = this._comp.$getBtnDownloadSave_({save, title: "Download Pinned List", cbOnSave: this._cbOnSave});
+		const btnSave = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Save Pinned List"><span class="glyphicon glyphicon-floppy-disk"></span></button>`
+			.onn("click", evt => this._cbOnSave(evt));
 
-		const $btnUpload = $(`<button class="btn btn-5et btn-xs btn-default" title="Upload Pinned List"><span class="glyphicon glyphicon-upload"></span></button>`)
-			.click(evt => this._cbOnUpload(evt));
+		const btnLoad = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Load Pinned List"><span class="glyphicon glyphicon-folder-open"></span></button>`
+			.onn("click", evt => this._cbOnLoad(evt));
 
-		const $btnReset = $(`<button class="btn btn-5et btn-xs btn-default" title="Reload Pinned List"><span class="glyphicon glyphicon-refresh"></span></button>`)
-			.click(evt => this._cbOnReset(evt, ListUtil.getWithoutManagerState(comp.toObject("*"))));
+		const btnDownload = this._comp.getBtnDownloadSave_({save, title: "Download Pinned List", cbOnSave: this._cbOnSave});
 
-		const hkBtnReset = () => $btnReset.prop("disabled", !comp._state.manager_isSaved);
+		const btnUpload = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Upload Pinned List"><span class="glyphicon glyphicon-upload"></span></button>`
+			.onn("click", evt => this._cbOnUpload(evt));
+
+		const btnReset = ee`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Reload Pinned List"><span class="glyphicon glyphicon-refresh"></span></button>`
+			.onn("click", evt => this._cbOnReset(evt, ListUtil.getWithoutManagerState(comp.toObject("*"))));
+
+		const hkBtnReset = () => btnReset.prop("disabled", !comp._state.manager_isSaved);
 		comp._addHookBase("name", hkBtnReset);
 		comp._addHookBase("manager_isSaved", hkBtnReset);
 		hkBtnReset();
 
-		const $wrpRow = $$`<div class="ve-flex-col my-2 w-100">
+		const wrpRow = ee`<div class="ve-flex-col my-2 w-100">
 			<div class="ve-flex-v-center">
-				<div class="ve-flex-v-center mr-1 w-100 min-w-0">
+				<div class="ve-flex-v-center mr-1 w-100 min-w-0 relative">
 					<div class="mr-2 ve-muted">List:</div>
-					${$iptName}
+					${iptName}
+					${dispCount}
 				</div>
-				<div class="ve-flex-h-right ve-flex-v-center btn-group no-shrink">
-					${$btnNew}
-					${$btnSave}
-					${$btnLoad}
-					${$btnDownload}
-					${$btnUpload}
-					${$btnReset}
+				<div class="ve-flex-h-right ve-flex-v-center ve-btn-group no-shrink">
+					${btnNew}
+					${btnDuplicate}
+					${btnSave}
+					${btnLoad}
+					${btnDownload}
+					${btnUpload}
+					${btnReset}
 				</div>
 			</div>
-		</div>`.appendTo(this._$wrp);
+		</div>`.appendTo(this._wrp);
 
-		const hkDisplay = () => $wrpRow.toggleVe(this._comp._state.activeId === save.id);
+		const hkDisplay = () => wrpRow.toggleVe(this._comp._state.activeId === save.id);
 		hkDisplay();
 
 		return {
 			comp,
-			$wrpRow,
-			$iptName,
+			wrpRow,
+			dispCount,
+			iptName,
 			hkDisplay,
 		};
 	}
@@ -978,27 +1023,25 @@ SaveManager._RenderableCollectionSaves_Summary = class extends RenderableCollect
 	doUpdateExistingRender (renderedMeta, save, i) {
 		renderedMeta.hkDisplay();
 		renderedMeta.comp._proxyAssignSimple("state", save.entity, true);
-		if (!renderedMeta.$wrpRow.parent().is(this._$wrp)) renderedMeta.$wrpRow.appendTo(this._$wrp);
+		if (!renderedMeta.wrpRow.parente().is(this._wrp)) renderedMeta.wrpRow.appendTo(this._wrp);
 	}
 };
 
-class SublistPlugin extends BaseComponent {
-	async pLoadData ({exportedSublist, isMemoryOnly = false}) { throw new Error(`Unimplemented!`); }
-	async pMutSaveableData ({exportedSublist, isMemoryOnly = false}) { throw new Error(`Unimplemented!`); }
-
+class SublistPlugin {
 	initLate () { /* Implement as required */ }
-	async pHandleRemoveAll () { /* Implement as required */ }
-	async pDoInitNewState ({prevExportableSublist, evt}) { /* Implement as required */ }
-	getDownloadName () { /* Implement as required */ }
-	getDownloadFileType () { /* Implement as required */ }
+
+	async pLoadData ({exportedSublist, isMemoryOnly = false}) { throw new Error(`Unimplemented!`); }
 	async pMutLegacyData ({exportedSublist, isMemoryOnly = false}) { /* Implement as required */ }
 
-	doPulseSublistUpdate () { this._state.pulse_sublist = !this._state.pulse_sublist; }
-	addHookPulseSublist (hk) { this._addHookBase("pulse_sublist", hk); }
+	async pMutSaveableData ({exportedSublist, isMemoryOnly = false}) { throw new Error(`Unimplemented!`); }
 
-	_getDefaultState () {
-		return {
-			pulse_sublist: false,
-		};
-	}
+	async pHandleRemoveAll () { /* Implement as required */ }
+
+	async pDoInitNewState ({prevExportableSublist, evt}) { /* Implement as required */ }
+
+	getDownloadName () { /* Implement as required */ }
+	getDownloadFileType () { /* Implement as required */ }
+	getUploadFileTypes ({downloadFileTypeBase}) { /* Implement as required */ }
+
+	onSublistUpdate () { /* Implement as required */ }
 }

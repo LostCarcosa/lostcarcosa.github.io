@@ -21,10 +21,12 @@
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
-				"_trait": {
-					"name": "Aarakocra",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Aarakocra",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -33,6 +35,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -155,6 +158,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 29,
 			"_copy": {
 				"name": "Void Scavver",
 				"source": "BAM",
@@ -167,7 +171,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Commodore Krux",
@@ -175,6 +180,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 22,
 			"_copy": {
 				"name": "Giff Shipmate",
 				"source": "BAM",
@@ -187,13 +193,15 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Elaina Sartell",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 11,
 			"_copy": {
 				"name": "Bandit Captain",
 				"source": "MM",
@@ -210,20 +218,24 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Fel Ardra",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 23,
 			"_copy": {
 				"name": "Cult Fanatic",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -237,7 +249,8 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Flapjack",
@@ -260,6 +273,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Flapjack casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 12}):"
 					],
@@ -269,7 +283,7 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell magic missile}",
+							"{@spell magic missile|MOD}",
 							"{@spell unseen servant}"
 						]
 					},
@@ -292,6 +306,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 32,
 			"_copy": {
 				"name": "Vampirate Captain",
 				"source": "BAM",
@@ -308,13 +323,15 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Hastain",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 25,
 			"_copy": {
 				"name": "Reigar",
 				"source": "BAM",
@@ -331,7 +348,8 @@
 				"C",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Prince Xeleth",
@@ -339,6 +357,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 48,
 			"_copy": {
 				"name": "Astral Elf Aristocrat",
 				"source": "BAM",
@@ -355,7 +374,8 @@
 				"C",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Princess Xedalli",
@@ -363,6 +383,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 60,
 			"_copy": {
 				"name": "Astral Elf Aristocrat",
 				"source": "BAM",
@@ -379,13 +400,15 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Topolah",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 27,
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
@@ -402,13 +425,15 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Vocath",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 42,
 			"_copy": {
 				"name": "Mercane",
 				"source": "BAM",
@@ -421,13 +446,15 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Warwyck Blastimoff",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "LoX",
+			"page": 39,
 			"_copy": {
 				"name": "Giff Shipmate",
 				"source": "BAM",
@@ -444,7 +471,8 @@
 				"L",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		}
 	]
 }

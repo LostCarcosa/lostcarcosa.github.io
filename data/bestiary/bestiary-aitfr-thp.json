@@ -59,7 +59,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the horror can take the Hide action as a bonus action."
+						"While in dim light or darkness, the horror can take the {@action Hide} action as a bonus action."
 					]
 				},
 				{
@@ -71,7 +71,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -121,6 +121,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Incorporeal Movement",
 				"Legendary Resistances",
@@ -144,6 +145,10 @@
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -199,6 +204,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Morwena is a 10th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 6} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
@@ -208,15 +214,15 @@
 								"{@spell friends}",
 								"{@spell mage hand}",
 								"{@spell mending}",
-								"{@spell message}"
+								"{@spell message|MOD}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}*",
+								"{@spell charm person|MOD}*",
 								"{@spell mage armor}",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -224,13 +230,13 @@
 							"spells": [
 								"{@spell hold person}*",
 								"{@spell invisibility}",
-								"{@spell suggestion}*"
+								"{@spell suggestion|MOD}*"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell fireball}",
+								"{@spell fireball|MOD}",
 								"{@spell haste}",
 								"{@spell tongues}"
 							]
@@ -272,6 +278,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"X"
 			],
@@ -284,6 +294,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -291,6 +302,13 @@
 				"frightened",
 				"invisible",
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -363,6 +381,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The usagt's innate spellcasting ability is Charisma (spell save {@dc 15}). It can cast the following spells, requiring no spell components:"
 					],
@@ -404,7 +423,7 @@
 				{
 					"name": "Personal Insight",
 					"entries": [
-						"The usagt targets one creature it can see within 30 feet of it. The target must contest its Charisma ({@skill Deception}) check against the usagt's Wisdom (Insight) check.",
+						"The usagt targets one creature it can see within 30 feet of it. The target must contest its Charisma ({@skill Deception}) check against the usagt's Wisdom ({@skill Insight}) check.",
 						"The target has advantage on the roll if it is immune to being {@condition charmed}. A target can choose to fail this check.",
 						"If the usagt wins, it magically learns the identity of a creature from the target's past, someone the target wishes it could speak to again or with whom the target has left something unsaid. If somehow no such creature exists in the target's past, the usagt learns that instead."
 					]
@@ -418,6 +437,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Shapechanger"
 			],
@@ -442,6 +462,10 @@
 			],
 			"conditionInflictSpell": [
 				"incapacitated"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true

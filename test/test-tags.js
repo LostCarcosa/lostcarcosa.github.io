@@ -1,424 +1,144 @@
+import {Command} from "commander";
 import "../js/parser.js";
 import "../js/utils.js";
+import "../js/utils-ui.js";
 import "../js/render.js";
 import "../js/render-dice.js";
 import "../js/hist.js";
 import "../js/utils-dataloader.js";
-import * as utS from "../node/util-search-index.js";
+import "../js/utils-config.js";
+import "../js/filter.js";
+import "../js/utils-brew.js";
 import "../js/omnidexer.js";
 import * as ut from "../node/util.js";
 import {DataTesterBase, DataTester, ObjectWalker, BraceCheck, EscapeCharacterCheck} from "5etools-utils";
+import {readJsonSync} from "5etools-utils/lib/UtilFs.js";
+import {TagTestUrlLookup} from "./test-tags/test-tags-entity-registry.js";
+import {EntityFileHandlerLoot} from "./test-tags/entity-file/test-tags-entity-file-loot.js";
+import {EntityFileHandlerItems} from "./test-tags/entity-file/test-tags-entity-file-items.js";
+import {EntityFileHandlerAction} from "./test-tags/entity-file/test-tags-entity-file-action.js";
+import {EntityFileHandlerBackground} from "./test-tags/entity-file/test-tags-entity-file-background.js";
+import {EntityFileHandlerBestiary} from "./test-tags/entity-file/test-tags-entity-file-bestiary.js";
+import {EntityFileHandlerClass} from "./test-tags/entity-file/test-tags-entity-file-class.js";
+import {EntityFileHandlerConditionDisease} from "./test-tags/entity-file/test-tags-entity-file-condition-disease.js";
+import {EntityFileHandlerCultsBoons} from "./test-tags/entity-file/test-tags-entity-file-cults-boons.js";
+import {EntityFileHandlerDeck} from "./test-tags/entity-file/test-tags-entity-file-deck.js";
+import {EntityFileHandlerDeity} from "./test-tags/entity-file/test-tags-entity-file-deity.js";
+import {EntityFileHandlerFeat} from "./test-tags/entity-file/test-tags-entity-file-feat.js";
+import {EntityFileHandlerFoundryClass} from "./test-tags/entity-file/test-tags-entity-file-foundry-class.js";
+import {EntityFileHandlerFoundrySpells} from "./test-tags/entity-file/test-tags-entity-file-foundry-spells.js";
+import {EntityFileHandlerOptionalfeature} from "./test-tags/entity-file/test-tags-entity-file-optionalfeature.js";
+import {EntityFileHandlerRace} from "./test-tags/entity-file/test-tags-entity-file-race.js";
+import {EntityFileHandlerRewards} from "./test-tags/entity-file/test-tags-entity-file-rewards.js";
+import {EntityFileHandlerSenses} from "./test-tags/entity-file/test-tags-entity-file-senses.js";
+import {EntityFileHandlerSkills} from "./test-tags/entity-file/test-tags-entity-file-skills.js";
+import {EntityFileHandlerSpell} from "./test-tags/entity-file/test-tags-entity-file-spell.js";
+import {EntityFileHandlerVariantrule} from "./test-tags/entity-file/test-tags-entity-file-variantrule.js";
 
-const TIME_TAG = "\tRun duration";
-console.time(TIME_TAG);
+const program = new Command()
+	.option("--log-similar", `If, when logging a missing link, a list of potentially-similar links should additionally be logged.`)
+	.option("--file-additional <filepath>", `An additional file (e.g. homebrew JSON) to load/check [WIP/unstable].`)
+	.option("--skip-non-additional", `If checking non-additional files (i.e., the "data" directory) should be skipped [WIP/unstable].`)
+;
+
+program.parse(process.argv);
+const params = program.opts();
+
+const tagTestUrlLookup = new TagTestUrlLookup({
+	fileAdditional: params.fileAdditional,
+	isLogSimilar: params.logSimilar,
+});
 
 const WALKER = MiscUtil.getWalker({
 	keyBlocklist: MiscUtil.GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST,
 	isNoModification: true,
 });
 
-const ALL_URLS = new Set();
-
-class TagTestUtil {
-	static _CLASS_SUBCLASS_LOOKUP = {};
-
-	static async pInit () {
-		await this._pInit_pPopulateUrls();
-		await this._pInit_pPopulateClassSubclassIndex();
-	}
-
-	static async _pInit_pPopulateUrls () {
-		const primaryIndex = Omnidexer.decompressIndex(await utS.UtilSearchIndex.pGetIndex({doLogging: false, noFilter: true}));
-		primaryIndex.forEach(it => ALL_URLS.add(`${UrlUtil.categoryToPage(it.c)}#${(it.u).toLowerCase().trim()}`));
-		const highestId = primaryIndex.last().id;
-		const secondaryIndexItem = Omnidexer.decompressIndex(await utS.UtilSearchIndex.pGetIndexAdditionalItem({baseIndex: highestId + 1, doLogging: false}));
-		secondaryIndexItem.forEach(it => ALL_URLS.add(`${UrlUtil.categoryToPage(it.c)}#${(it.u).toLowerCase().trim()}`));
-	}
-
-	static async _pInit_pPopulateClassSubclassIndex () {
-		const classData = await DataUtil.class.loadJSON();
-
-		const tmpClassIxFeatures = {};
-		classData.class.forEach(cls => {
-			cls.name = cls.name.toLowerCase();
-			cls.source = (cls.source || Parser.SRC_PHB).toLowerCase();
-
-			this._CLASS_SUBCLASS_LOOKUP[cls.source] = this._CLASS_SUBCLASS_LOOKUP[cls.source] || {};
-			this._CLASS_SUBCLASS_LOOKUP[cls.source][cls.name] = {};
-
-			const ixFeatures = [];
-			cls.classFeatures.forEach((levelFeatures, ixLevel) => {
-				levelFeatures.forEach((_, ixFeature) => {
-					ixFeatures.push(`${ixLevel}-${ixFeature}`);
-				});
-			});
-			MiscUtil.set(tmpClassIxFeatures, cls.source, cls.name, ixFeatures);
-		});
-
-		classData.subclass.forEach(sc => {
-			sc.shortName = (sc.shortName || sc.name).toLowerCase();
-			sc.source = (sc.source || sc.classSource).toLowerCase();
-			sc.className = sc.className.toLowerCase();
-			sc.classSource = sc.classSource.toLowerCase();
-
-			if (sc.className === VeCt.STR_GENERIC.toLowerCase() && sc.classSource === VeCt.STR_GENERIC.toLowerCase()) return;
-
-			this._CLASS_SUBCLASS_LOOKUP[sc.classSource][sc.className][sc.source] = this._CLASS_SUBCLASS_LOOKUP[sc.classSource][sc.className][sc.source] || {};
-			this._CLASS_SUBCLASS_LOOKUP[sc.classSource][sc.className][sc.source][sc.shortName] = MiscUtil.copyFast(MiscUtil.get(tmpClassIxFeatures, sc.classSource, sc.className));
-		});
-	}
-
-	static getSubclassFeatureIndex (className, classSource, subclassName, subclassSource) {
-		classSource = classSource || Parser.getTagSource("class");
-		subclassSource = subclassSource || Parser.SRC_PHB;
-
-		className = className.toLowerCase();
-		classSource = classSource.toLowerCase();
-		subclassName = subclassName.toLowerCase();
-		subclassSource = subclassSource.toLowerCase();
-
-		return MiscUtil.get(this._CLASS_SUBCLASS_LOOKUP, classSource, className, subclassSource, subclassName);
-	}
-}
-
-class GenericDataCheck extends DataTesterBase {
-	static _doCheckSeeAlso ({entity, prop, tag, file}) {
-		if (!entity[prop]) return;
-
-		const defaultSource = Parser.getTagSource(tag).toLowerCase();
-
-		const deduped = entity[prop].map(it => {
-			it = it.toLowerCase();
-			if (!it.includes("|")) it += `|${defaultSource}`;
-			return it;
-		}).unique();
-		if (deduped.length !== entity[prop].length) {
-			this._addMessage(`Duplicate "${prop}" in ${file} for ${entity.source}, ${entity.name}\n`);
-		}
-
-		entity[prop].forEach(s => {
-			const url = getEncoded(s, tag);
-			if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${s} in file ${file} (evaluates to "${url}") in "${prop}"\nSimilar URLs were:\n${getSimilar(url)}\n`);
-		});
-	}
-
-	static _testAdditionalSpells_testSpellExists (file, spellOrObj) {
-		if (typeof spellOrObj === "object") {
-			if (spellOrObj.choose || spellOrObj.all) {
-				// e.g. "level=0|class=Sorcerer"
-				// (no-op)
-			} else throw new Error(`Unhandled additionalSpells special object: ${JSON.stringify(spellOrObj)}`);
-
-			return;
-		}
-
-		spellOrObj = spellOrObj.split("#")[0]; // An optional "cast at spell level" can be added with a "#", remove it
-		const url = getEncoded(spellOrObj, "spell");
-
-		if (!ALL_URLS.has(url)) {
-			this._addMessage(`Missing link: ${url} in file ${file} (evaluates to "${url}") in "additionalSpells"\nSimilar URLs were:\n${getSimilar(url)}\n`);
-		}
-	}
-
-	static _ADDITIONAL_SPELLS_IGNORED_KEYS = new Set([
-		"ability",
-		"name",
-		"resourceName",
-	]);
-
-	static _testAdditionalSpells (file, obj) {
-		if (!obj.additionalSpells) return;
-		obj.additionalSpells
-			.forEach(additionalSpellOption => {
-				Object.entries(additionalSpellOption)
-					.forEach(([k, levelToSpells]) => {
-						if (this._ADDITIONAL_SPELLS_IGNORED_KEYS.has(k)) return;
-
-						Object.values(levelToSpells).forEach(spellListOrMeta => {
-							if (spellListOrMeta instanceof Array) {
-								return spellListOrMeta.forEach(sp => this._testAdditionalSpells_testSpellExists(file, sp));
-							}
-
-							Object.entries(spellListOrMeta)
-								.forEach(([prop, val]) => {
-									switch (prop) {
-										case "daily":
-										case "rest":
-										case "resource":
-											Object.values(val).forEach(spellList => spellList.forEach(sp => this._testAdditionalSpells_testSpellExists(file, sp)));
-											break;
-										case "will":
-										case "ritual":
-										case "_":
-											val.forEach(sp => this._testAdditionalSpells_testSpellExists(file, sp));
-											break;
-										default: throw new Error(`Unhandled additionalSpells prop "${prop}"`);
-									}
-								});
-						});
-					});
-			});
-	}
-
-	static _testAdditionalFeats (file, obj) {
-		if (!obj.feats) return;
-
-		obj.feats.forEach(featsObj => {
-			Object.entries(featsObj)
-				.forEach(([k, v]) => {
-					if (k === "any") return;
-
-					const url = getEncoded(k, "feat");
-					if (!ALL_URLS.has(url)) {
-						this._addMessage(`Missing link: ${url} in file ${file} (evaluates to "${url}") in "feats"\nSimilar URLs were:\n${getSimilar(url)}\n`);
-					}
-				});
-		});
-	}
-}
-
-function getSimilar (url) {
-	// scan for a list of similar entries, to aid debugging
-	const similarUrls = [];
-	const similar = /^\w+\.html#\w+/.exec(url);
-	Array.from(ALL_URLS).forEach(it => {
-		if (similar && it.startsWith(similar[0])) similarUrls.push(it);
-	});
-	return JSON.stringify(similarUrls, null, 2);
-}
-
-function getEncoded (str, tag) {
-	const [name, source] = str.split("|");
-	return `${Renderer.hover.TAG_TO_PAGE[tag]}#${UrlUtil.encodeForHash([name, Parser.getTagSource(tag, source)])}`.toLowerCase().trim();
-}
-
-function getEncodedDeity (str, tag) {
-	const [name, pantheon, source] = str.split("|");
-	return `${Renderer.hover.TAG_TO_PAGE[tag]}#${UrlUtil.encodeForHash([name, pantheon, Parser.getTagSource(tag, source)])}`.toLowerCase().trim();
-}
-
 class LinkCheck extends DataTesterBase {
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
+	static _RE_TAG_BLOCKLIST = new Set(["quickref"]);
+	static _RE = RegExp(`{@(${Renderer.tag.TAGS.filter(it => it.defaultSource).map(it => it.tagName).filter(tag => !LinkCheck._RE_TAG_BLOCKLIST.has(tag)).join("|")}) ([^}]*?)}`, "g");
+
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
 		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
+		parsedJsonChecker.addPrimitiveHandler("object", this._checkObject.bind(this));
 	}
 
-	static _checkString (str, {filePath}) {
+	_checkString (str, {filePath}) {
 		let match;
-		while ((match = LinkCheck.RE.exec(str))) {
-			const tag = match[1];
-			const parts = match[2].split("|");
-
-			const toEncode = [];
-
-			switch (tag) {
-				case "deity": {
-					toEncode.push(parts[0], parts[1] || "forgotten realms", Parser.getTagSource(tag, parts[2]));
-					break;
-				}
-				case "card": {
-					toEncode.push(parts[0], parts[1] || "none", Parser.getTagSource(tag, parts[2]));
-					break;
-				}
-				case "classFeature": {
-					const {name, source, className, classSource, level} = DataUtil.class.unpackUidClassFeature(match[2]);
-					toEncode.push(name, className, classSource, level, source);
-					break;
-				}
-				case "subclassFeature": {
-					const {name, source, className, classSource, subclassShortName, subclassSource, level} = DataUtil.class.unpackUidSubclassFeature(match[2]);
-					toEncode.push(name, className, classSource, subclassShortName, subclassSource, level, source);
-					break;
-				}
-				default: {
-					toEncode.push(parts[0], Parser.getTagSource(tag, parts[1]));
-					break;
-				}
-			}
-
-			const url = `${Renderer.hover.TAG_TO_PAGE[tag]}#${UrlUtil.encodeForHash(toEncode)}`.toLowerCase().trim()
-				.replace(/%5c/gi, ""); // replace slashes
-			if (!ALL_URLS.has(url)) {
-				this._addMessage(`Missing link: ${match[0]} in file ${filePath} (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-			}
+		while ((match = this.constructor._RE.exec(str))) {
+			const [original, tag, text] = match;
+			this._checkTagText({original, tag, text, filePath});
 		}
 	}
-}
-LinkCheck._RE_TAG_BLOCKLIST = new Set(["quickref"]);
-LinkCheck.RE = RegExp(`{@(${Renderer.tag.TAGS.filter(it => it.defaultSource).map(it => it.tagName).filter(tag => !LinkCheck._RE_TAG_BLOCKLIST.has(tag)).join("|")}) ([^}]*?)}`, "g");
 
-class ClassLinkCheck extends DataTesterBase {
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
-		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
+	_checkTagText ({original, tag, text, filePath, isStatblock = false}) {
+		const tagMeta = Renderer.utils.getTagMeta(`@${tag}`, text);
+
+		// Prefer `hashHover`, as we expect it to point to the actual entity
+		const encoded = tagMeta.hashHover || tagMeta.hash;
+
+		const url = `${tagMeta.page || Renderer.tag.getPage(tag)}#${encoded}`.toLowerCase().trim();
+		if (!tagTestUrlLookup.hasUrl(url)) {
+			this._addMessage(`Missing link: ${isStatblock ? `(as "statblock" entry) ` : ""}${original} in file ${filePath} (evaluates to "${url}")\n${tagTestUrlLookup.getLogPtSimilarUrls({url})}`);
+		}
+
+		// Additional checks
+		switch (tag) {
+			case "class": this._checkTagText_class({original, tag, text, filePath, isStatblock, tagMeta}); break;
+		}
 	}
 
-	static _checkString (str, {filePath}) {
+	_checkTagText_class ({original, tag, text, filePath, isStatblock, tagMeta}) {
 		// e.g. "{@class fighter|phb|and class feature added|Eldritch Knight|phb|2-0}"
+		if (!tagMeta.others?.length) return;
 
-		let match;
-		while ((match = ClassLinkCheck.RE.exec(str))) {
-			const className = match[1];
-			const classSource = match[3];
-			const subclassShortName = match[7];
-			const subclassSource = match[9];
-			const ixFeature = match[11];
+		let [subclassShortName, subclassSource, featurePart] = tagMeta.others;
 
-			if (!subclassShortName) return; // Regular tags will be handled by the general tag checker
+		if (!subclassShortName) return;
+		subclassSource ||= tagMeta.source;
 
-			const featureIndex = TagTestUtil.getSubclassFeatureIndex(className, classSource, subclassShortName, subclassSource);
-			if (!featureIndex) {
-				this._addMessage(`Missing subclass link: ${match[0]} in file ${filePath} -- could not find subclass with matching shortname/source\n`);
-			}
-
-			if (featureIndex && ixFeature && !featureIndex.includes(ixFeature)) {
-				this._addMessage(`Malformed subclass link: ${match[0]} in file ${filePath} -- feature index "${ixFeature}" was outside expected range\n`);
-			}
+		const featureIndex = tagTestUrlLookup.getSubclassFeatureIndex(tagMeta.name, tagMeta.source, subclassShortName, subclassSource);
+		if (!featureIndex) {
+			this._addMessage(`Missing subclass link: ${isStatblock ? `(as "statblock" entry) ` : ""}${original} in file ${filePath} -- could not find subclass with matching subclassShortName/source\n`);
 		}
-	}
-}
-ClassLinkCheck.RE = /{@class (.*?)(\|(.*?))?(\|(.*?))?(\|(.*?))?(\|(.*?))?(\|(.*?))?(\|(.*?))?}/g;
 
-class ItemDataCheck extends GenericDataCheck {
-	static _checkArrayDuplicates (file, name, source, arr, prop, tag) {
-		const asUrls = arr
-			.map(it => {
-				if (it.item) it = it.item;
-				if (it.special) return null;
-
-				return getEncoded(it, tag);
-			})
-			.filter(Boolean);
-
-		if (asUrls.length !== new Set(asUrls).size) {
-			this._addMessage(`Duplicate ${prop} in ${file} for ${source}, ${name}: ${asUrls.filter(s => asUrls.filter(it => it === s).length > 1).join(", ")}\n`);
+		if (featureIndex && featurePart && !featureIndex.includes(featurePart)) {
+			this._addMessage(`Malformed subclass link: ${isStatblock ? `(as "statblock" entry) ` : ""}${original} in file ${filePath} -- feature index "${featurePart}" was outside expected range\n`);
 		}
 	}
 
-	static _checkArrayItemsExist (file, name, source, arr, prop, tag) {
-		arr.forEach(s => {
-			if (s.item) s = s.item;
-			if (s.special) return;
+	_checkObject (obj, {filePath}) {
+		if (obj.type !== "statblock") return obj;
 
-			const url = getEncoded(s, tag);
-			if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${s} in file ${file} (evaluates to "${url}") in "${prop}"\nSimilar URLs were:\n${getSimilar(url)}\n`);
-		});
-	}
+		const prop = obj.prop || Parser.getTagProps(obj.tag)[0];
+		const tag = obj.tag || Parser.getPropTag(prop);
 
-	static _checkReqAttuneTags (file, root, name, source, prop) {
-		const tagsArray = root[prop];
+		if (!tag && prop?.endsWith("Fluff")) {
+			const tagNonFluff = Parser.getPropTag(prop.replace(/Fluff$/, ""));
+			const tagFaux = `${tagNonFluff}Fluff`;
 
-		tagsArray.forEach(tagBlock => {
-			Object.entries(tagBlock)
-				.forEach(([prop, val]) => {
-					switch (prop) {
-						case "background":
-						case "race":
-						case "class": {
-							const url = getEncoded(val, prop);
-							if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${val} in file ${file} "${prop}" (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-						}
-					}
-				});
-		});
-	}
+			const sourceDefault = Renderer.tag.TAG_LOOKUP[tagNonFluff].defaultSource;
+			const uid = DataUtil.proxy.getUid(prop, {...obj, source: obj.source || sourceDefault});
 
-	static _checkRoot (file, root, name, source) {
-		if (!root) return;
+			this._checkTagText({original: JSON.stringify(obj), tag: tagFaux, text: uid, filePath, isStatblock: true});
 
-		if (root.attachedSpells) {
-			ItemDataCheck._checkArrayDuplicates(file, name, source, root.attachedSpells, "attachedSpells", "spell");
-			ItemDataCheck._checkArrayItemsExist(file, name, source, root.attachedSpells, "attachedSpells", "spell");
+			return obj;
 		}
 
-		if (root.optionalfeatures) {
-			ItemDataCheck._checkArrayDuplicates(file, name, source, root.optionalfeatures, "optionalfeatures", "optfeature");
-			ItemDataCheck._checkArrayItemsExist(file, name, source, root.optionalfeatures, "optionalfeatures", "optfeature");
-		}
+		const sourceDefault = Renderer.tag.TAG_LOOKUP[tag].defaultSource;
+		const uid = DataUtil.proxy.getUid(prop, {...obj, source: obj.source || sourceDefault});
+		this._checkTagText({original: JSON.stringify(obj), tag, text: uid, filePath, isStatblock: true});
 
-		if (root.items) {
-			ItemDataCheck._checkArrayDuplicates(file, name, source, root.items, "items", "item");
-			ItemDataCheck._checkArrayItemsExist(file, name, source, root.items, "items", "item");
-		}
-
-		if (root.packContents) {
-			ItemDataCheck._checkArrayDuplicates(file, name, source, root.packContents, "packContents", "item");
-			ItemDataCheck._checkArrayItemsExist(file, name, source, root.packContents, "packContents", "item");
-		}
-
-		if (root.containerCapacity && root.containerCapacity.item) {
-			root.containerCapacity.item.forEach(itemToCount => {
-				ItemDataCheck._checkArrayItemsExist(file, name, source, Object.keys(itemToCount), "containerCapacity", "item");
-			});
-		}
-
-		if (root.ammoType) {
-			ItemDataCheck._checkArrayItemsExist(file, name, source, [root.ammoType], "ammoType", "item");
-		}
-
-		if (root.baseItem) {
-			const url = `${Renderer.hover.TAG_TO_PAGE.item}#${UrlUtil.encodeForHash(root.baseItem.split("|"))}`
-				.toLowerCase()
-				.trim()
-				.replace(/%5c/gi, "");
-
-			if (!ALL_URLS.has(url)) {
-				this._addMessage(`Missing link: ${root.baseItem} in file ${file} (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-			}
-		}
-
-		this._doCheckSeeAlso({entity: root, prop: "seeAlsoDeck", tag: "deck", file});
-		this._doCheckSeeAlso({entity: root, prop: "seeAlsoVehicle", tag: "vehicle", file});
-
-		if (root.reqAttuneTags) this._checkReqAttuneTags(file, root, name, source, "reqAttuneTags");
-		if (root.reqAttuneAltTags) this._checkReqAttuneTags(file, root, name, source, "reqAttuneAltTags");
-	}
-
-	static pRun () {
-		const basicItems = ut.readJson(`./data/items-base.json`);
-		basicItems.baseitem.forEach(it => this._checkRoot("data/items-base.json", it, it.name, it.source));
-
-		const items = ut.readJson(`./data/items.json`);
-		items.item.forEach(it => this._checkRoot("data/items.json", it, it.name, it.source));
-		items.itemGroup.forEach(it => this._checkRoot("data/items.json", it, it.name, it.source));
-
-		const magicVariants = ut.readJson(`./data/magicvariants.json`);
-		magicVariants.magicvariant.forEach(va => this._checkRoot("data/magicvariants.json", va, va.name, va.source) || (va.inherits && this._checkRoot("data/magicvariants.json", va.inherits, `${va.name} (inherits)`, va.source)));
-	}
-}
-
-class ActionDataCheck extends GenericDataCheck {
-	static pRun () {
-		const file = `data/actions.json`;
-		const actions = ut.readJson(`./${file}`);
-		actions.action.forEach(it => {
-			if (it.fromVariant) {
-				const url = getEncoded(it.fromVariant, "variantrule");
-				if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${it.fromVariant} in file ${file} (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-			}
-
-			this._doCheckSeeAlso({entity: it, prop: "seeAlsoAction", tag: "action", file});
-		});
-	}
-}
-
-class DeityDataCheck extends GenericDataCheck {
-	static pRun () {
-		const file = `data/deities.json`;
-		const deities = ut.readJson(`./${file}`);
-		deities.deity.forEach(it => {
-			if (!it.customExtensionOf) return;
-
-			const url = getEncodedDeity(it.customExtensionOf, "deity");
-			if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${it.customExtensionOf} in file ${file} (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-		});
+		return obj;
 	}
 }
 
 class FilterCheck extends DataTesterBase {
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
 		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
 	}
 
-	static _checkString (str, {filePath}) {
+	_checkString (str, {filePath}) {
 		str.replace(/{@filter ([^}]*)}/g, (m0, m1) => {
 			const spl = m1.split("|");
 			if (spl.length < 3) {
@@ -433,6 +153,9 @@ class FilterCheck extends DataTesterBase {
 			const missingEq = [];
 			for (let i = 2; i < spl.length; ++i) {
 				const part = spl[i];
+
+				if (part === "preserve") continue;
+
 				if (!part.includes("=")) {
 					missingEq.push(part);
 				}
@@ -444,7 +167,7 @@ class FilterCheck extends DataTesterBase {
 						this._addMessage(`Invalid filter tag in file ${filePath}: malformed range expression in  "${str}"\n`);
 					}
 
-					const [header, values] = part.split("=");
+					const [, values] = part.split("=");
 					const valuesSpl = values.replace(/^\[/, "").replace(/]$/, "").split(";");
 					if (valuesSpl.length > 2) {
 						this._addMessage(`Invalid filter tag in file ${filePath}: too many values in range expression in "${str}" (expected 1-2)\n`);
@@ -461,16 +184,16 @@ class FilterCheck extends DataTesterBase {
 }
 
 class ScaleDiceCheck extends DataTesterBase {
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
 		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
 	}
 
-	static _checkString (str, {filePath}) {
+	_checkString (str, {filePath}) {
 		str.replace(/{@(scaledice|scaledamage) ([^}]*)}/g, (m0, m1, m2) => {
 			const spl = m2.split("|");
 			if (spl.length < 3) {
 				this._addMessage(`${m1} tag "${str}" was too short!\n`);
-			} else if (spl.length > 4) {
+			} else if (spl.length > 5) {
 				this._addMessage(`${m1} tag "${str}" was too long!\n`);
 			} else {
 				let range;
@@ -481,7 +204,7 @@ class ScaleDiceCheck extends DataTesterBase {
 					return;
 				}
 				if (range.size < 2) this._addMessage(`Invalid scaling dice in file ${filePath}: range "${spl[1]}" has too few entries! Should be 2 or more.\n`);
-				if (spl[4] && spl[4] !== "psi") this._addMessage(`Unknown mode "${spl[4]}".\n`);
+				if (spl[3] && spl[3] !== "psi") this._addMessage(`Unknown mode "${spl[4]}".\n`);
 			}
 			return m0;
 		});
@@ -489,37 +212,73 @@ class ScaleDiceCheck extends DataTesterBase {
 }
 
 class StripTagTest extends DataTesterBase {
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
+	_seenErrors = new Set();
+
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
 		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
 	}
 
-	static _checkString (str, {filePath}) {
-		if (filePath === "./data/bestiary/traits.json") return;
+	_checkString (str, {filePath}) {
+		if (filePath === "./data/bestiary/template.json") return;
 
 		try {
 			Renderer.stripTags(str);
 		} catch (e) {
-			if (!StripTagTest._seenErrors.has(e.message)) {
-				StripTagTest._seenErrors.add(e.message);
+			if (!this._seenErrors.has(e.message)) {
+				this._seenErrors.add(e.message);
 				this._addMessage(`Tag stripper error: ${e.message} (${filePath})\n`);
 			}
 		}
 	}
 }
-StripTagTest._seenErrors = new Set();
+
+class StandaloneTagTest extends DataTesterBase {
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
+		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
+	}
+
+	_checkString (str, {filePath}) {
+		const tagSplit = Renderer.splitByTags(str);
+		const len = tagSplit.length;
+		for (let i = 0; i < len; ++i) {
+			const s = tagSplit[i];
+			if (!s) continue;
+
+			if (!s.startsWith("{@")) {
+				continue;
+			}
+
+			const [tag, text] = Renderer.splitFirstSpace(s.slice(1, -1));
+
+			const tagInfo = Renderer.tag.TAG_LOOKUP[tag];
+			if (!tagInfo) continue;
+
+			if (!tagInfo.isStandalone && !text) {
+				this._addMessage(`Empty non-standalone tag "${tag}" in "${str}" (${filePath})\n`);
+			}
+
+			const stripped = tagInfo.getStripped(tag, text);
+
+			this._checkString(stripped, {filePath});
+		}
+	}
+}
 
 class TableDiceTest extends DataTesterBase {
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
+	static _INF_CAP = 999;
+
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
 		parsedJsonChecker.addPrimitiveHandler("object", this._checkTable.bind(this));
 	}
 
-	static _checkTable (obj, {filePath}) {
+	_checkTable (obj, {filePath}) {
 		if (obj.type !== "table") return;
 
-		const autoRollMode = Renderer.getAutoConvertedTableRollMode(obj);
+		const headerRowMetas = Renderer.table.getHeaderRowMetas(obj);
+		const autoRollMode = Renderer.table.getAutoConvertedRollMode(obj, {headerRowMetas});
 		if (!autoRollMode) return;
 
-		const toRenderLabel = autoRollMode ? RollerUtil.getFullRollCol(obj.colLabels[0]) : null;
+		const toRenderLabel = autoRollMode ? RollerUtil.getFullRollCol(headerRowMetas.last()[0]) : null;
 		const isInfiniteResults = autoRollMode === RollerUtil.ROLL_COL_VARIABLE;
 
 		const possibleResults = new Set();
@@ -539,7 +298,7 @@ class TableDiceTest extends DataTesterBase {
 				if (cell.max === 0) cell.max = 100;
 				// convert inf to a reasonable range (no official table goes to 999+ or into negatives as of 2020-09-19)
 				if (cell.min === -Renderer.dice.POS_INFINITE) cell.min = cell.displayMin; // Restore the original minimum
-				if (cell.max === Renderer.dice.POS_INFINITE) cell.max = TableDiceTest._INF_CAP;
+				if (cell.max === Renderer.dice.POS_INFINITE) cell.max = this.constructor._INF_CAP;
 				for (let i = cell.min; i <= cell.max; ++i) {
 					if (possibleResults.has(i)) {
 						// if the table is e.g. 0-110, avoid double-counting the 0
@@ -554,7 +313,7 @@ class TableDiceTest extends DataTesterBase {
 		let cleanHeader = toRenderLabel
 			.trim()
 			.replace(/^{@dice ([^}]+)}/g, (...m) => {
-				tmpParts.push(m[1]);
+				tmpParts.push(m[1].split("|")[0]);
 				return `__TMP_DICE__${tmpParts.length - 1}__`;
 			});
 		cleanHeader = Renderer.stripTags(cleanHeader).replace(/__TMP_DICE__(\d+)__/g, (...m) => tmpParts[Number(m[1])]);
@@ -570,18 +329,18 @@ class TableDiceTest extends DataTesterBase {
 				const max = wrpRollTree.tree.max({});
 				for (let i = min; i < max + 1; ++i) possibleRolls.add(i);
 			} else {
-				if (!hasPrompt) errors.push(`"${obj.colLabels[0]}" was not a valid rollable header?!`);
+				if (!hasPrompt) errors.push(`${JSON.stringify(obj.colLabels[0])} was not a valid rollable header?!`);
 			}
 		});
 
 		if (!CollectionUtil.setEq(possibleResults, possibleRolls) && !hasPrompt) {
-			errors.push(`Possible results did not match possible rolls!\nPossible results: (${TableDiceTest._flattenSequence([...possibleResults])})\nPossible rolls: (${TableDiceTest._flattenSequence([...possibleRolls])})`);
+			errors.push(`Possible results did not match possible rolls!\nPossible results: (${this._flattenSequence([...possibleResults])})\nPossible rolls: (${this._flattenSequence([...possibleRolls])})`);
 		}
 
 		if (errors.length) this._addMessage(`Errors in ${obj.caption ? `table "${obj.caption}"` : `${JSON.stringify(obj.rows[0]).substring(0, 30)}...`} in ${filePath}:\n${errors.map(it => `\t${it}`).join("\n")}\n`);
 	}
 
-	static _flattenSequence (nums) {
+	_flattenSequence (nums) {
 		const out = [];
 		let l = null; let r = null;
 		nums.sort(SortUtil.ascSort).forEach(n => {
@@ -602,290 +361,118 @@ class TableDiceTest extends DataTesterBase {
 		return out.join(", ");
 	}
 }
-TableDiceTest._INF_CAP = 999;
 
 class AreaCheck extends DataTesterBase {
-	static registerParsedFileCheckers (parsedJsonChecker) {
+	_headerMap = null;
+	_errorSet = new Set();
+	_fileMatcherValid = /\/(adventure-|book-).*\.json/;
+
+	registerParsedFileCheckers (parsedJsonChecker) {
 		parsedJsonChecker.registerFileHandler(this);
 	}
 
-	static _buildMap (file, data) {
-		AreaCheck.headerMap = Renderer.adventureBook.getEntryIdLookup(data, false);
+	_buildMap (file, data) {
+		this._headerMap = Renderer.adventureBook.getEntryIdLookup(data, false);
 	}
 
-	static _checkString (str) {
+	_checkStringAreaNotSupported (file, str) {
+		str.replace(/{@area ([^}]*)}/g, (...m) => {
+			this._addMessage(`Unexpected @area tag: ${m[0]} in file ${file}\n`);
+			return m[0];
+		});
+	}
+
+	_handleFile_areaNotSupported (file, contents) {
+		ObjectWalker.walk({
+			obj: contents,
+			filePath: file,
+			primitiveHandlers: {
+				string: this._checkStringAreaNotSupported.bind(this, file),
+			},
+		});
+	}
+
+	_checkStringAreaSupported (str) {
 		str.replace(/{@area ([^}]*)}/g, (m0, m1) => {
-			const [text, areaId, ...otherData] = m1.split("|");
-			if (!AreaCheck.headerMap[areaId]) {
-				AreaCheck.errorSet.add(m0);
+			const [, areaId] = m1.split("|");
+			if (!this._headerMap[areaId]) {
+				this._errorSet.add(m0);
 			}
 			return m0;
 		});
 	}
 
-	static handleFile (file, contents) {
-		if (!AreaCheck.fileMatcher.test(file)) return;
-
-		AreaCheck.errorSet = new Set();
-		AreaCheck._buildMap(file, contents.data);
+	_handleFile_areaSupported (file, contents) {
+		this._errorSet = new Set();
+		this._buildMap(file, contents.data);
 		ObjectWalker.walk({
 			obj: contents,
 			filePath: file,
 			primitiveHandlers: {
-				string: this._checkString.bind(this),
+				string: this._checkStringAreaSupported.bind(this),
 			},
 		});
-		if (AreaCheck.errorSet.size) {
-			this._addMessage(`Errors in ${file}! See below:\n`);
 
-			const toPrint = [...AreaCheck.errorSet].sort(SortUtil.ascSortLower);
+		if (this._errorSet.size || this._headerMap.__BAD?.length) this._addMessage(`Errors in ${file}! See below:\n`);
+
+		if (this._errorSet.size) {
+			const toPrint = [...this._errorSet].sort(SortUtil.ascSortLower);
 			toPrint.forEach(tp => this._addMessage(`${tp}\n`));
 		}
 
-		if (AreaCheck.headerMap.__BAD) {
-			AreaCheck.headerMap.__BAD.forEach(dupId => this._addMessage(`Duplicate ID: "${dupId}"\n`));
+		if (this._headerMap.__BAD) {
+			this._headerMap.__BAD.forEach(dupId => this._addMessage(`Duplicate ID: "${dupId}"\n`));
 		}
 	}
+
+	handleFile (file, contents) {
+		if (!this._fileMatcherValid.test(file)) return this._handleFile_areaNotSupported(file, contents);
+		return this._handleFile_areaSupported(file, contents);
+	}
 }
-AreaCheck.errorSet = new Set();
-AreaCheck.fileMatcher = /\/(adventure-).*\.json/;
 
-class LootDataCheck extends GenericDataCheck {
-	static pRun () {
-		function handleItem (it) {
-			const toCheck = typeof it === "string" ? {name: it, source: Parser.SRC_DMG} : it;
-			const url = `${Renderer.hover.TAG_TO_PAGE["item"]}#${UrlUtil.encodeForHash([toCheck.name, toCheck.source])}`.toLowerCase().trim();
-			if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${JSON.stringify(it)} in file "${LootDataCheck.file}" (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-		}
+class EntriesCheck extends DataTesterBase {
+	registerParsedFileCheckers (parsedJsonChecker) {
+		parsedJsonChecker.registerFileHandler(this);
+	}
 
-		const loot = ut.readJson(`./${LootDataCheck.file}`);
-		loot.magicItems.forEach(it => {
-			if (it.table) {
-				it.table.forEach(row => {
-					if (row.choose) {
-						if (row.choose.fromGeneric) {
-							row.choose.fromGeneric.forEach(handleItem);
-						}
+	handleFile (file, contents) {
+		const errors = [];
 
-						if (row.choose.fromGroup) {
-							row.choose.fromGroup.forEach(handleItem);
-						}
+		ObjectWalker.walk({
+			obj: contents,
+			filePath: file,
+			primitiveHandlers: {
+				object: (obj) => {
+					if (["entries", "section"].includes(obj.type) || obj.entries) {
+						if (obj.entries?.mode) return obj;
+						if (!obj.entries) return obj;
+						if (!(obj.entries instanceof Array)) return obj;
 
-						if (row.choose.fromItems) {
-							row.choose.fromItems.forEach(handleItem);
-						}
+						if (!obj.entries.length) errors.push(`Empty entries in "${JSON.stringify(obj)}"`);
+						return obj;
 					}
-				});
-			}
-		});
-	}
-}
-LootDataCheck.file = `data/loot.json`;
 
-class ClassDataCheck extends GenericDataCheck {
-	static _doCheckClass (file, data, cls) {
-		// region Check `classFeatures` -> `classFeature` links
-		const featureLookup = {};
-		(data.classFeature || []).forEach(cf => {
-			const hash = UrlUtil.URL_TO_HASH_BUILDER["classFeature"](cf);
-			featureLookup[hash] = true;
-		});
+					if (["list"].includes(obj.type)) {
+						if (!obj.items?.length) errors.push(`No items in list "${JSON.stringify(obj)}"`);
+						return obj;
+					}
 
-		cls.classFeatures.forEach(ref => {
-			const uid = ref.classFeature || ref;
-			const unpacked = DataUtil.class.unpackUidClassFeature(uid, {isLower: true});
-			const hash = UrlUtil.URL_TO_HASH_BUILDER["classFeature"](unpacked);
-			if (!featureLookup[hash]) this._addMessage(`Missing class feature: ${uid} in file ${file} not found in the files "classFeature" array\n`);
-		});
-
-		const handlersNestedRefsClass = {
-			array: (arr) => {
-				arr.forEach(it => {
-					if (it.type !== "refClassFeature") return;
-
-					const uid = it.classFeature || it;
-					const unpacked = DataUtil.class.unpackUidClassFeature(uid, {isLower: true});
-					const hash = UrlUtil.URL_TO_HASH_BUILDER["classFeature"](unpacked);
-
-					if (!featureLookup[hash]) this._addMessage(`Missing class feature: ${uid} in file ${file} not found in the files "classFeature" array\n`);
-				});
-				return arr;
+					return obj;
+				},
 			},
-		};
-		(data.classFeature || []).forEach(cf => {
-			WALKER.walk(cf.entries, handlersNestedRefsClass);
-		});
-		// endregion
-
-		// region Referenced optional features
-		const handlersNestedRefsOptionalFeatures = {
-			array: (arr) => {
-				arr.forEach(it => {
-					if (it.type !== "refOptionalfeature") return;
-
-					const url = getEncoded(it.optionalfeature, "optfeature");
-					if (!ALL_URLS.has(url)) this._addMessage(`Missing optional feature: ${it.optionalfeature} in file ${file} (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-				});
-				return arr;
-			},
-		};
-		(data.classFeature || []).forEach(cf => {
-			WALKER.walk(cf.entries, handlersNestedRefsOptionalFeatures);
-		});
-		(data.subclassFeature || []).forEach(scf => {
-			WALKER.walk(scf.entries, handlersNestedRefsOptionalFeatures);
-		});
-		// endregion
-	}
-
-	static _doCheckSubclass (file, data, subclassFeatureLookup, sc) {
-		if (sc._copy && !sc.subclassFeatures) return;
-
-		sc.subclassFeatures.forEach(ref => {
-			const uid = ref.subclassFeature || ref;
-			const unpacked = DataUtil.class.unpackUidSubclassFeature(uid, {isLower: true});
-			const hash = UrlUtil.URL_TO_HASH_BUILDER["subclassFeature"](unpacked);
-
-			if (!subclassFeatureLookup[hash]) this._addMessage(`Missing subclass feature: ${uid} in file ${file} not found in the files "subclassFeature" array\n`);
 		});
 
-		this._testAdditionalSpells(file, sc);
-	}
-
-	static pRun () {
-		const index = ut.readJson("./data/class/index.json");
-		Object.values(index)
-			.map(filename => ({filename: filename, data: ut.readJson(`./data/class/${filename}`)}))
-			.forEach(({filename, data}) => {
-				this._run_handleFileClasses({filename, data});
-				this._run_handleFileSubclasses({filename, data});
-			});
-	}
-
-	static _run_handleFileClasses ({filename, data}) {
-		(data.class || []).forEach(cls => ClassDataCheck._doCheckClass(filename, data, cls));
-	}
-
-	static _run_handleFileSubclasses ({filename, data}) {
-		if (!data.subclass) return;
-
-		const subclassFeatureLookup = {};
-		(data.subclassFeature || []).forEach(scf => {
-			const hash = UrlUtil.URL_TO_HASH_BUILDER["subclassFeature"](scf);
-			subclassFeatureLookup[hash] = true;
-		});
-
-		data.subclass.forEach(sc => this._doCheckSubclass(filename, data, subclassFeatureLookup, sc));
-
-		// Check `subclassFeatures` -> `subclassFeature` links
-		const handlersNestedRefsSubclass = {
-			array: (arr) => {
-				arr.forEach(it => {
-					if (it.type !== "refSubclassFeature") return;
-
-					const uid = it.subclassFeature || it;
-					const unpacked = DataUtil.class.unpackUidSubclassFeature(uid, {isLower: true});
-					const hash = UrlUtil.URL_TO_HASH_BUILDER["subclassFeature"](unpacked);
-
-					if (!subclassFeatureLookup[hash]) this._addMessage(`Missing subclass feature in "refSubclassFeature": ${it.subclassFeature} in file ${filename} not found in the files "subclassFeature" array\n`);
-				});
-				return arr;
-			},
-		};
-		(data.subclassFeature || []).forEach(scf => {
-			WALKER.walk(scf.entries, handlersNestedRefsSubclass);
-		});
-	}
-}
-
-class RaceDataCheck extends GenericDataCheck {
-	static _handleRaceOrSubraceRaw (file, rsr, r) {
-		this._testAdditionalSpells(file, rsr);
-		this._testAdditionalFeats(file, rsr);
-	}
-
-	static pRun () {
-		const file = `data/races.json`;
-		const races = ut.readJson(`./${file}`);
-		races.race.forEach(r => this._handleRaceOrSubraceRaw(file, r));
-		races.subrace.forEach(sr => this._handleRaceOrSubraceRaw(file, sr));
-	}
-}
-
-class FeatDataCheck extends GenericDataCheck {
-	static _handleFeat (file, feat) {
-		this._testAdditionalSpells(file, feat);
-	}
-
-	static pRun () {
-		const file = `data/feats.json`;
-		const featJson = ut.readJson(`./${file}`);
-		featJson.feat.forEach(f => this._handleFeat(file, f));
-	}
-}
-
-class BackgroundDataCheck extends GenericDataCheck {
-	static _handleBackground (file, bg) {
-		this._testAdditionalSpells(file, bg);
-		this._testAdditionalFeats(file, bg);
-	}
-
-	static pRun () {
-		const file = `data/backgrounds.json`;
-		const backgroundJson = ut.readJson(`./${file}`);
-		backgroundJson.background.forEach(f => this._handleBackground(file, f));
-	}
-}
-
-class BestiaryDataCheck extends GenericDataCheck {
-	static _handleCreature (file, mon) {
-		if (mon.summonedBySpell) {
-			const url = getEncoded(mon.summonedBySpell, "spell");
-			if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${mon.summonedBySpell} in file ${file} "summonedBySpell" (evaluates to "${url}")\nSimilar URLs were:\n${getSimilar(url)}\n`);
-		}
-	}
-
-	static pRun () {
-		const index = ut.readJson(`data/bestiary/index.json`, "utf-8");
-		const fileMetas = Object.values(index)
-			.map(filename => {
-				const file = `data/bestiary/${filename}`;
-				return {
-					file,
-					contents: ut.readJson(file, "utf-8"),
-				};
-			});
-		fileMetas.forEach(({file, contents}) => {
-			(contents.monster || []).forEach(mon => this._handleCreature(file, mon));
-		});
-	}
-}
-
-class DeckDataCheck extends GenericDataCheck {
-	static _handleDeck (file, deck) {
-		(deck.cards || [])
-			.forEach(cardMeta => {
-				const uid = typeof cardMeta === "string" ? cardMeta : cardMeta.uid;
-				const unpacked = DataUtil.deck.unpackUidCard(uid, {isLower: true});
-				const hash = UrlUtil.URL_TO_HASH_BUILDER["card"](unpacked);
-				const url = `card#${hash}`.toLowerCase().trim();
-				if (!ALL_URLS.has(url)) this._addMessage(`Missing link: ${uid} in file ${file} (evaluates to "${url}") in "cards"\nSimilar URLs were:\n${getSimilar(url)}\n`);
-			});
-	}
-
-	static pRun () {
-		const file = `data/decks.json`;
-		const featJson = ut.readJson(`./${file}`);
-		featJson.deck.forEach(f => this._handleDeck(file, f));
+		if (errors.length) this._addMessage(`Errors in ${file}! See below:\n${errors.map(error => `\t${error}`).join("\n")}`);
 	}
 }
 
 class DuplicateEntityCheck extends DataTesterBase {
-	static registerParsedFileCheckers (parsedJsonChecker) {
+	registerParsedFileCheckers (parsedJsonChecker) {
 		parsedJsonChecker.registerFileHandler(this);
 	}
 
-	static handleFile (file, contents, {isSkipVersionCheck = false, isSkipBaseCheck = false} = {}) {
+	handleFile (file, contents, {isSkipVersionCheck = false, isSkipBaseCheck = false} = {}) {
 		DuplicateEntityCheck.errors = [];
 
 		if (file.endsWith("data/races.json") && !isSkipVersionCheck) {
@@ -903,11 +490,16 @@ class DuplicateEntityCheck extends DataTesterBase {
 			.forEach(([prop, arr]) => {
 				const positions = {};
 				arr.forEach((ent, i) => {
+					if (ent == null) return;
+					if (typeof ent !== "object" || ent instanceof Array) return;
+
+					ent.__prop = prop;
+
 					isSkipBaseCheck || this._doAddPosition({prop, ent, ixArray: i, positions});
 
 					if (!ent._versions) return;
 
-					isSkipVersionCheck || DataUtil.proxy.getVersions(prop, ent)
+					isSkipVersionCheck || DataUtil.proxy.getVersions(prop, ent, {isExternalApplicationIdentityOnly: true})
 						.forEach((entVer, j) => {
 							this._doAddPosition({prop, ent: entVer, ixArray: i, ixVersion: j, positions});
 						});
@@ -926,12 +518,13 @@ class DuplicateEntityCheck extends DataTesterBase {
 			});
 	}
 
-	static _doAddPosition ({prop, ent, ixArray, ixVersion, positions}) {
+	_doAddPosition ({prop, ent, ixArray, ixVersion, positions}) {
 		const keyIx = [ixArray, ixVersion].filter(it => it != null).join("-v");
 
 		const name = ent.name;
 		const source = SourceUtil.getEntitySource(ent);
 
+		// TODO(Future) simplify/use hash
 		switch (prop) {
 			case "deity": {
 				if (name != null && source != null) {
@@ -994,14 +587,17 @@ class DuplicateEntityCheck extends DataTesterBase {
 }
 
 class RefTagCheck extends DataTesterBase {
-	static registerParsedFileCheckers (parsedJsonChecker) {
+	static _RE_TAG = /^ref[A-Z]/;
+	static _TO_CHECK = [];
+
+	registerParsedFileCheckers (parsedJsonChecker) {
 		parsedJsonChecker.registerFileHandler(this);
 	}
 
-	static handleFile (file, contents) {
+	handleFile (file, contents) {
 		Object.entries(contents)
 			.filter(([_, arr]) => arr instanceof Array)
-			.forEach(([prop, arr]) => {
+			.forEach(([, arr]) => {
 				arr.forEach(ent => {
 					if (!ent.hasRefs) return;
 					WALKER.walk(
@@ -1022,7 +618,7 @@ class RefTagCheck extends DataTesterBase {
 			});
 	}
 
-	static async pPostRun () {
+	async pPostRun () {
 		if (!RefTagCheck._TO_CHECK.length) return;
 
 		for (const toCheck of RefTagCheck._TO_CHECK) {
@@ -1040,15 +636,13 @@ class RefTagCheck extends DataTesterBase {
 		}
 	}
 }
-RefTagCheck._RE_TAG = /^ref[A-Z]/;
-RefTagCheck._TO_CHECK = [];
 
 class TestCopyCheck extends DataTesterBase {
-	static registerParsedFileCheckers (parsedJsonChecker) {
+	registerParsedFileCheckers (parsedJsonChecker) {
 		parsedJsonChecker.registerFileHandler(this);
 	}
 
-	static handleFile (file, contents) {
+	handleFile (file, contents) {
 		if (!contents._meta) return;
 
 		const fileErrors = [];
@@ -1082,10 +676,10 @@ class TestCopyCheck extends DataTesterBase {
 	}
 }
 
-class HasFluffCheck extends GenericDataCheck {
+class HasFluffCheck extends DataTesterBase {
 	static _LEN_PAD_HASH = 70;
 
-	static async pRun () {
+	async pRun () {
 		const withLoaders = Object.entries(DataUtil)
 			.filter(([, impl]) => Object.getPrototypeOf(impl).name !== "_DataUtilPropConfig" && impl.loadJSON);
 
@@ -1114,16 +708,17 @@ class HasFluffCheck extends GenericDataCheck {
 			.segregate(it => it.propFluff);
 
 		for (const {prop, propFluff, dataFluff, dataFluffUnmerged, data, page} of metasWithFluff) {
-			const fluffLookup = dataFluff[propFluff]
+			const fluffLookup = (dataFluff[propFluff] || [])
 				.mergeMap(flf => ({
 					[UrlUtil.URL_TO_HASH_BUILDER[page](flf)]: {
 						hasFluff: !!flf.entries,
 						hasFluffImages: !!flf.images,
 					},
 				}));
+			const fluffLookupUsed = {};
 
 			// Tag parent fluff, so we can ignore e.g. "unused" fluff which is only used by `_copy`s
-			dataFluffUnmerged[propFluff].forEach(flfUm => {
+			(dataFluffUnmerged[propFluff] || []).forEach(flfUm => {
 				if (!flfUm._copy) return;
 				const hashParent = UrlUtil.URL_TO_HASH_BUILDER[page](flfUm._copy);
 				// Track fluff vs. images, as e.g. the child overwriting the images means we don't use the parent images
@@ -1135,10 +730,16 @@ class HasFluffCheck extends GenericDataCheck {
 				if (!ent.hasFluff && !ent.hasFluffImages) return;
 
 				const hash = UrlUtil.URL_TO_HASH_BUILDER[page](ent);
+				// Replacement hashes, to be used instead of the main hash
+				const hashesAlt = this._getHashesAlt({page, ent});
+				const hashUsed = [hash, ...hashesAlt].find(h => fluffLookup[h] || fluffLookupUsed[h]) || hash;
 
-				const fromLookup = fluffLookup[hash];
+				// This fluff has already been completely marked as "used"
+				if (fluffLookupUsed[hashUsed]) return;
+
+				const fromLookup = fluffLookup[hashUsed];
 				if (!fromLookup) {
-					this._addMessage(`${prop} hash ${`"${hash}"`.padEnd(this._LEN_PAD_HASH, " ")} not found in corresponding "${propFluff}" fluff!\n`);
+					this._addMessage(`${prop} hash ${`"${hash}"`.padEnd(this.constructor._LEN_PAD_HASH, " ")} not found in corresponding "${propFluff}" fluff!\n`);
 					return;
 				}
 
@@ -1147,20 +748,23 @@ class HasFluffCheck extends GenericDataCheck {
 				if (!!ent.hasFluff !== fromLookup.hasFluff) {
 					ptsMessage.push(`hasFluff mismatch (entity ${ent.hasFluff} | fluff ${fromLookup.hasFluff})`);
 				} else if (ent.hasFluff) {
-					delete fluffLookup[hash].hasFluff;
+					delete fluffLookup[hashUsed]?.hasFluff;
 				}
 
 				if (!!ent.hasFluffImages !== fromLookup.hasFluffImages) {
 					ptsMessage.push(`hasFluffImages mismatch (entity ${ent.hasFluffImages} | fluff ${fromLookup.hasFluffImages})`);
 				} else if (ent.hasFluffImages) {
-					delete fluffLookup[hash].hasFluffImages;
+					delete fluffLookup[hashUsed]?.hasFluffImages;
 				}
 
-				if (!fluffLookup[hash].hasFluff && !fluffLookup[hash].hasFluffImages) delete fluffLookup[hash];
+				if (!fluffLookup[hashUsed].hasFluff && !fluffLookup[hashUsed].hasFluffImages) {
+					delete fluffLookup[hashUsed];
+					fluffLookupUsed[hashUsed] = true;
+				}
 
 				if (!ptsMessage.length) return;
 
-				this._addMessage(`${prop} hash ${`"${hash}"`.padEnd(this._LEN_PAD_HASH, " ")} fluff did not match fluff file: ${ptsMessage.join("; ")}\n`);
+				this._addMessage(`${prop} hash ${`"${hashUsed}"`.padEnd(this.constructor._LEN_PAD_HASH, " ")} fluff did not match fluff file: ${ptsMessage.join("; ")}\n`);
 			});
 
 			const unusedFluff = Object.entries(fluffLookup)
@@ -1168,17 +772,29 @@ class HasFluffCheck extends GenericDataCheck {
 
 			if (unusedFluff.length) {
 				const errors = unusedFluff
-					.map(([hash, {hasFluff, hasFluffImages}]) => `${`"${hash}"`.padEnd(this._LEN_PAD_HASH, " ")} ${[hasFluff ? "hasFluff" : null, hasFluffImages ? "hasFluffImages" : null].filter(Boolean).join(" | ")}`);
+					.map(([hash, {hasFluff, hasFluffImages}]) => `${`"${hash}"`.padEnd(this.constructor._LEN_PAD_HASH, " ")} ${[hasFluff ? "hasFluff" : null, hasFluffImages ? "hasFluffImages" : null].filter(Boolean).join(" | ")}`);
 				this._addMessage(`Extra ${propFluff} fluff found!\n${errors.map(it => `\t${it}`).join("\n")}\n`);
 			}
 		}
 	}
+
+	_getHashesAlt ({page, ent}) {
+		if (ent.__prop === "item" && ent._variantName) return [UrlUtil.URL_TO_HASH_BUILDER[page]({name: ent._variantName, source: ent.source})];
+		return [];
+	}
 }
 
 class AdventureBookTagCheck extends DataTesterBase {
-	static _ADV_BOOK_LOOKUP = {};
+	_ADV_BOOK_LOOKUP = {};
 
-	static registerParsedPrimitiveHandlers (parsedJsonChecker) {
+	constructor ({fileAdditional}) {
+		super();
+		this._fileAdditional = fileAdditional;
+	}
+
+	registerParsedPrimitiveHandlers (parsedJsonChecker) {
+		const jsonAdditional = this._fileAdditional ? readJsonSync(this._fileAdditional) : null;
+
 		[
 			{
 				path: "./data/adventures.json",
@@ -1193,77 +809,129 @@ class AdventureBookTagCheck extends DataTesterBase {
 		].forEach(({path, prop, tag}) => {
 			const json = ut.readJson(path);
 			this._ADV_BOOK_LOOKUP[tag] = json[prop].mergeMap(({id}) => ({[id.toLowerCase()]: true}));
+
+			if (!jsonAdditional?.[prop]) return;
+
+			jsonAdditional[prop]
+				.forEach(({id}) => this._ADV_BOOK_LOOKUP[tag][id.toLowerCase()] = true);
 		});
 
 		parsedJsonChecker.addPrimitiveHandler("string", this._checkString.bind(this));
 	}
 
-	static _checkString (str, {filePath}) {
+	static _ALLOWED_SUB_TAGS = new Set([
+		"@i",
+		"@b",
+	]);
+
+	_checkString (str, {filePath}) {
 		const tagSplit = Renderer.splitByTags(str);
 
 		const len = tagSplit.length;
 		for (let i = 0; i < len; ++i) {
 			const s = tagSplit[i];
+
 			if (!s) continue;
 			if (s.startsWith("{@")) {
 				const [tag, text] = Renderer.splitFirstSpace(s.slice(1, -1));
 				if (!["@adventure", "@book"].includes(tag)) continue;
 
-				const [, id] = text.toLowerCase().split("|");
+				const [displayText, id, chap] = text.toLowerCase().split("|");
 				if (!id) throw new Error(`${tag} tag had ${s} no source!`); // Should never occur
 
-				if (this._ADV_BOOK_LOOKUP[tag.slice(1)][id]) return;
+				if (!this._ADV_BOOK_LOOKUP[tag.slice(1)][id]) this._addMessage(`Missing link: ${s} in file ${filePath} had unknown "${tag}" ID "${id}"\n`);
 
-				this._addMessage(`Missing link: ${s} in file ${filePath} had unknown "${tag}" ID "${id}"\n`);
+				if (chap && Number(chap) < 0) this._addMessage(`Missing link: ${s} in file ${filePath} had unknown "${tag}" chapter "${chap}"\n`);
+
+				if (!displayText.includes("{@")) return;
+
+				const tagSplitSub = Renderer.splitByTags(displayText);
+				for (let j = 0; j < len; ++j) {
+					const sSub = tagSplitSub[j];
+
+					if (!sSub) continue;
+					if (!sSub.startsWith("{@")) continue;
+
+					const [tagSub] = Renderer.splitFirstSpace(sSub.slice(1, -1));
+					if (this.constructor._ALLOWED_SUB_TAGS.has(tagSub)) continue;
+
+					this._addMessage(`Link contained sub-tag "${tagSub}": ${s}\n`);
+				}
 			}
 		}
 	}
 }
 
 async function main () {
+	const TIME_TAG = "\tRun duration";
+	console.time(TIME_TAG);
+
 	ut.patchLoadJson();
 
-	await TagTestUtil.pInit();
+	await tagTestUrlLookup.pInit();
 
-	const ClazzDataTesters = [
-		LinkCheck,
-		ClassLinkCheck,
-		BraceCheck,
-		FilterCheck,
-		ScaleDiceCheck,
-		StripTagTest,
-		TableDiceTest,
-		AdventureBookTagCheck,
-		AreaCheck,
-		EscapeCharacterCheck,
-		DuplicateEntityCheck,
-		RefTagCheck,
-		TestCopyCheck,
-		HasFluffCheck,
-		ItemDataCheck,
-		ActionDataCheck,
-		DeityDataCheck,
-		LootDataCheck,
-		ClassDataCheck,
-		RaceDataCheck,
-		FeatDataCheck,
-		BackgroundDataCheck,
-		BestiaryDataCheck,
-		DeckDataCheck,
+	const sharedParamsEntityTypeTester = {tagTestUrlLookup};
+
+	const dataTesters = [
+		new LinkCheck(),
+		new BraceCheck(),
+		new FilterCheck(),
+		new ScaleDiceCheck(),
+		new StripTagTest(),
+		new StandaloneTagTest(),
+		new TableDiceTest(),
+		new AdventureBookTagCheck({fileAdditional: params.fileAdditional}),
+		new AreaCheck(),
+		new EntriesCheck(),
+		new EscapeCharacterCheck(),
+		new DuplicateEntityCheck(),
+		new RefTagCheck(),
+		new TestCopyCheck(),
+		new HasFluffCheck(),
+
+		new EntityFileHandlerAction(sharedParamsEntityTypeTester),
+		new EntityFileHandlerBackground(sharedParamsEntityTypeTester),
+		new EntityFileHandlerBestiary(sharedParamsEntityTypeTester),
+		new EntityFileHandlerClass(sharedParamsEntityTypeTester),
+		new EntityFileHandlerConditionDisease(sharedParamsEntityTypeTester),
+		new EntityFileHandlerCultsBoons(sharedParamsEntityTypeTester),
+		new EntityFileHandlerDeck(sharedParamsEntityTypeTester),
+		new EntityFileHandlerDeity(sharedParamsEntityTypeTester),
+		new EntityFileHandlerFeat(sharedParamsEntityTypeTester),
+		new EntityFileHandlerItems(sharedParamsEntityTypeTester),
+		new EntityFileHandlerLoot(sharedParamsEntityTypeTester),
+		new EntityFileHandlerOptionalfeature(sharedParamsEntityTypeTester),
+		new EntityFileHandlerRace(sharedParamsEntityTypeTester),
+		new EntityFileHandlerRewards(sharedParamsEntityTypeTester),
+		new EntityFileHandlerSenses(sharedParamsEntityTypeTester),
+		new EntityFileHandlerSkills(sharedParamsEntityTypeTester),
+		new EntityFileHandlerSpell(sharedParamsEntityTypeTester),
+		new EntityFileHandlerVariantrule(sharedParamsEntityTypeTester),
+
+		new EntityFileHandlerFoundryClass(sharedParamsEntityTypeTester),
+		new EntityFileHandlerFoundrySpells(sharedParamsEntityTypeTester),
 	];
-	DataTester.register({ClazzDataTesters});
+	DataTester.register({dataTesters});
 
-	await DataTester.pRun(
-		"./data",
-		ClazzDataTesters,
-		{
-			fnIsIgnoredFile: filePath => filePath.endsWith("changelog.json"),
-		},
-	);
+	if (!params.skipNonAdditional) {
+		await DataTester.pRun(
+			"./data",
+			dataTesters,
+			{
+				fnIsIgnoredFile: filePath => filePath.endsWith("changelog.json")
+					|| filePath.includes("/generated/")
+					|| filePath.endsWith("converter.json"),
+			},
+		);
+	}
+
+	if (params.fileAdditional) {
+		await DataTester.pRun(params.fileAdditional, dataTesters);
+	}
 
 	ut.unpatchLoadJson();
 
-	const outMessage = DataTester.getLogReport(ClazzDataTesters);
+	const outMessage = DataTester.getLogReport(dataTesters);
 
 	console.timeEnd(TIME_TAG);
 

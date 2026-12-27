@@ -772,7 +772,7 @@
 				{
 					"prepared": {
 						"1": [
-							"tasha's hideous laughter|MOD",
+							"tasha's hideous laughter",
 							"identify|MOD"
 						],
 						"3": [
@@ -788,8 +788,8 @@
 							"confusion"
 						],
 						"9": [
-							"legend lore",
-							"scrying"
+							"legend lore|mod",
+							"scrying|mod"
 						]
 					}
 				}
@@ -820,11 +820,11 @@
 						],
 						"3": [
 							"lesser restoration",
-							"warding bond"
+							"warding bond|mod"
 						],
 						"5": [
-							"life transference|MOD",
-							"revivify"
+							"life transference|xge",
+							"revivify|mod"
 						],
 						"7": [
 							"insect plague",
@@ -864,7 +864,7 @@
 							"silence"
 						],
 						"5": [
-							"illuminate",
+							"illuminate|mod",
 							"slow|MOD"
 						],
 						"7": [
@@ -872,8 +872,8 @@
 							"confusion"
 						],
 						"9": [
-							"angelic rebuke|BDPC",
-							"dawn|XGE"
+							"angelic rebuke|cofsa",
+							"dawn|mod"
 						]
 					},
 					"known": {
@@ -1082,20 +1082,20 @@
 							"false life"
 						],
 						"3": [
-							"gentle repose",
+							"gentle repose|mod",
 							"ray of enfeeblement"
 						],
 						"5": [
-							"revivify",
+							"revivify|mod",
 							"vampiric touch"
 						],
 						"7": [
 							"blight",
-							"death ward"
+							"death ward|mod"
 						],
 						"9": [
 							"antilife shell",
-							"raise dead"
+							"raise dead|mod"
 						]
 					},
 					"known": {
@@ -1176,19 +1176,19 @@
 						],
 						"3": [
 							"aid",
-							"warding bond"
+							"warding bond|mod"
 						],
 						"5": [
 							"beacon of hope",
-							"sending"
+							"sending|mod"
 						],
 						"7": [
 							"aura of purity|MOD",
-							"Otiluke's resilient sphere|MOD"
+							"resilient sphere|mod"
 						],
 						"9": [
-							"greater restoration",
-							"Rary's telepathic bond|MOD"
+							"greater restoration|mod",
+							"telepathic bond|mod"
 						]
 					}
 				}
@@ -1221,7 +1221,7 @@
 						],
 						"5": [
 							"aura of vitality|MOD",
-							"Leomund's tiny hut"
+							"catnap|xge"
 						],
 						"7": [
 							"aura of life|MOD",
@@ -1809,11 +1809,11 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell tasha's hideous laughter|MOD}, {@spell identify|MOD}"
+							"{@spell tasha's hideous laughter|PHB}, {@spell identify|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell detect thoughts}, {@spell dark secret|COFS:A}"
+							"{@spell detect thoughts}, {@spell dark secret|COFSA}"
 						],
 						[
 							"5th",
@@ -1825,7 +1825,7 @@
 						],
 						[
 							"9th",
-							"{@spell modify memory}, {@spell scrying}"
+							"{@spell modify memory}, {@spell scrying|MOD}"
 						]
 					]
 				},
@@ -1885,7 +1885,7 @@
 			},
 			"entries": [
 				"{@i 6th level Unblinking Eye feature}",
-				"You can cast {@spell legend lore} once per long rest without spending a spell slot or material components."
+				"You can cast {@spell legend lore|MOD} once per long rest without spending a spell slot or material components."
 			]
 		},
 		{
@@ -1966,11 +1966,11 @@
 						],
 						[
 							"3rd",
-							"{@spell lesser restoration}, {@spell warding bond}"
+							"{@spell lesser restoration}, {@spell warding bond|MOD}"
 						],
 						[
 							"5th",
-							"{@spell life transference|MOD}, {@spell revivify}"
+							"{@spell life transference|XGE}, {@spell revivify|MOD}"
 						],
 						[
 							"7th",
@@ -2134,7 +2134,7 @@
 						],
 						[
 							"5th",
-							"{@spell illuminate}, {@spell slow|MOD}"
+							"{@spell illuminate|MOD}, {@spell slow|MOD}"
 						],
 						[
 							"7th",
@@ -2142,7 +2142,7 @@
 						],
 						[
 							"9th",
-							"{@spell angelic rebuke|BDPC}, {@spell dawn|XGE}"
+							"{@spell angelic rebuke|COFSA}, {@spell dawn|MOD}"
 						]
 					]
 				},
@@ -2856,23 +2856,23 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell detect magic}, {@spell magic missile}"
+							"{@spell detect magic|MOD}, {@spell magic missile|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell magic weapon}, {@spell Nystul's magic aura}"
+							"{@spell magic weapon}, {@spell Mask Aura|MOD}"
 						],
 						[
 							"5th",
-							"{@spell dispel magic}, {@spell magic circle}"
+							"{@spell dispel magic|MOD}, {@spell magic circle|MOD}"
 						],
 						[
 							"7th",
-							"{@spell arcane eye}, {@spell Leomund's secret chest}"
+							"{@spell arcane eye}, {@spell Secret Chest|MOD}"
 						],
 						[
 							"9th",
-							"{@spell planar binding}, {@spell teleportation circle}"
+							"{@spell planar binding|MOD}, {@spell teleportation circle|MOD}"
 						]
 					]
 				},
@@ -3219,11 +3219,11 @@
 								],
 								[
 									"3rd",
-									"{@spell aid}, {@spell warding bond}"
+									"{@spell aid}, {@spell warding bond|MOD}"
 								],
 								[
 									"5th",
-									"{@spell beacon of hope}, {@spell sending}"
+									"{@spell beacon of hope}, {@spell sending|MOD}"
 								],
 								[
 									"7th",
@@ -3231,7 +3231,7 @@
 								],
 								[
 									"9th",
-									"{@spell greater restoration}, {@spell telepathic bond|MOD}"
+									"{@spell greater restoration|MOD}, {@spell telepathic bond|MOD}"
 								]
 							]
 						}
@@ -3509,7 +3509,7 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell identify}, {@spell searing smite}"
+							"{@spell identify|MOD}, {@spell searing smite}"
 						],
 						[
 							"3rd",
@@ -3517,7 +3517,7 @@
 						],
 						[
 							"5th",
-							"{@spell elemental weapon}, {@spell protection from energy}"
+							"{@spell elemental weapon|MOD}, {@spell protection from energy}"
 						],
 						[
 							"7th",
@@ -3525,7 +3525,7 @@
 						],
 						[
 							"9th",
-							"{@spell animate objects}, {@spell creation}"
+							"{@spell animate objects|MOD}, {@spell creation}"
 						]
 					]
 				},
@@ -3689,11 +3689,11 @@
 						],
 						[
 							"3rd",
-							"{@spell gentle repose}, {@spell ray of enfeeblement}"
+							"{@spell gentle repose|MOD}, {@spell ray of enfeeblement}"
 						],
 						[
 							"5th",
-							"{@spell revivify}, {@spell vampiric touch}"
+							"{@spell revivify|MOD}, {@spell vampiric touch}"
 						],
 						[
 							"7th",
@@ -3701,7 +3701,7 @@
 						],
 						[
 							"9th",
-							"{@spell antilife shell}, {@spell raise dead}"
+							"{@spell antilife shell}, {@spell raise dead|MOD}"
 						]
 					]
 				},

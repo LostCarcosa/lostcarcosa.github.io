@@ -22,6 +22,7 @@
 					"simple",
 					"{@item hand crossbow|phb|hand crossbows}",
 					"{@item rapier|phb|rapiers}",
+					"{@item shortsword|phb|shortswords}",
 					"{@item shortsword|phb|shortswords}"
 				],
 				"tools": [
@@ -1048,7 +1049,8 @@
 			"entries": [
 				"Beginning at 1st level, you know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra {@damage 1d6} damage to one creature you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or a ranged weapon.",
 				"You don't need advantage on the attack roll if another enemy of the target is within 5 feet of it, that enemy isn't {@condition incapacitated}, and you don't have disadvantage on the attack roll.",
-				"The amount of the extra damage increases as you gain levels in this class, as shown in the Sneak Attack column of the Rogue table."
+				"The amount of the extra damage increases as you gain levels in this class, as shown in the Sneak Attack column of the Rogue table.",
+				"If you trigger sneak attack with a melee weapon, your sneak attack are {@dice 1d8} instead."
 			]
 		},
 		{
@@ -1410,7 +1412,7 @@
 							"name": "Spell Slots",
 							"entries": [
 								"The Arcane Trickster Spellcasting table shows how many spell slots you have to cast your {@filter wizard spells|spells|class=wizard} of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
-								"For example, if you know the 1st-level spell {@spell charm person} and have a 1st-level and a 2nd-level spell slot available, you can cast {@spell charm person} using either slot."
+								"For example, if you know the 1st-level spell {@spell charm person|MOD} and have a 1st-level and a 2nd-level spell slot available, you can cast {@spell charm person|MOD} using either slot."
 							]
 						}
 					]

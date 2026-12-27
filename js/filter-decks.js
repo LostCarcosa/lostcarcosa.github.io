@@ -1,27 +1,29 @@
 "use strict";
 
-class PageFilterDecks extends PageFilter {
+class PageFilterDecks extends PageFilterBase {
 	constructor () {
 		super();
 
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
-			items: ["Has Card Art", "SRD"],
+			items: ["Has Card Art", "Legacy"],
 			isMiscFilter: true,
 			selFn: it => it === "Has Card Art",
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});
 	}
 
 	static mutateForFilters (ent) {
-		ent._fMisc = [];
-		if (ent.srd) ent._fMisc.push("SRD");
+		this._mutateForFilters_commonSources(ent);
+		this._mutateForFilters_commonMisc(ent);
 		if (ent.hasCardArt) ent._fMisc.push("Has Card Art");
 	}
 
 	addToFilters (ent, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(ent.source);
+		this._sourceFilter.addItem(ent._fSources);
+		this._miscFilter.addItem(ent._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -34,7 +36,7 @@ class PageFilterDecks extends PageFilter {
 	toDisplay (values, ent) {
 		return this._filterBox.toDisplay(
 			values,
-			ent.source,
+			ent._fSources,
 			ent._fMisc,
 		);
 	}
@@ -43,17 +45,10 @@ class PageFilterDecks extends PageFilter {
 globalThis.PageFilterDecks = PageFilterDecks;
 
 class ListSyntaxDecks extends ListUiUtil.ListSyntax {
-	static _INDEXABLE_PROPS = [
+	static _INDEXABLE_PROPS_ENTRIES = [
 		"entries",
 		"cards",
 	];
-
-	_getSearchCacheStats (entity) {
-		if (this.constructor._INDEXABLE_PROPS.every(it => !entity[it])) return "";
-		const ptrOut = {_: ""};
-		this.constructor._INDEXABLE_PROPS.forEach(it => this._getSearchCache_handleEntryProp(entity, it, ptrOut));
-		return ptrOut._;
-	}
 }
 
 globalThis.ListSyntaxDecks = ListSyntaxDecks;

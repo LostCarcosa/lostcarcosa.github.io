@@ -7,6 +7,9 @@
 				"VGM"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "IMR",
@@ -19,15 +22,13 @@
 				"LLK": "IMR",
 				"SKT": "IMR"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
 			"name": "\"The Demogorgon\"",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 53,
 			"size": [
@@ -75,7 +76,7 @@
 				{
 					"name": "Two Heads",
 					"entries": [
-						"The ettin has advantage on Wisdom (Perception) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
+						"The ettin has advantage on Wisdom ({@skill Perception}) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
 					]
 				},
 				{
@@ -142,6 +143,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"battleaxe|phb",
+				"morningstar|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -161,6 +166,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -168,12 +174,18 @@
 				"incapacitated",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Andras",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 31,
 			"_copy": {
@@ -219,6 +231,12 @@
 					]
 				}
 			},
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
 			"alignment": [
 				"N",
 				"E"
@@ -227,6 +245,7 @@
 				"Common",
 				"Giant Owl"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses",
 				"Sneak Attack"
@@ -239,11 +258,37 @@
 			"damageTags": [
 				"P"
 			],
+			"miscTags": [
+				"CUR"
+			],
 			"hasToken": true
+		},
+		{
+			"name": "Banrion",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "IMR",
+			"page": 91,
+			"_copy": {
+				"name": "Unicorn",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the unicorn",
+						"with": "Banrion",
+						"flags": "i"
+					}
+				}
+			},
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Barbatos",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 52,
 			"size": [
@@ -297,6 +342,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Barbatos is a 6th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following ranger spells prepared:"
 					],
@@ -305,7 +351,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell ensnaring strike}",
-								"{@spell hail of thorns}",
+								"{@spell hail of thorns|MOD}",
 								"{@spell hunter's mark}"
 							]
 						},
@@ -360,6 +406,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"light crossbow|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -377,6 +427,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -387,6 +438,14 @@
 			],
 			"conditionInflictSpell": [
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true
 		},
@@ -424,6 +483,7 @@
 			"speed": {
 				"walk": 20
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -433,10 +493,12 @@
 			"_copy": {
 				"name": "Cultist",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -454,6 +516,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"D",
@@ -482,6 +545,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The medusa's innate spellcasting ability is Charisma (spell save {@dc 13}). The medusa can innately cast the following spells, requiring no material components:"
 					],
@@ -499,12 +563,13 @@
 				{
 					"name": "Petrifying Gaze",
 					"entries": [
-						"When a creature that can see the medusa's eyes starts its turn within 30 feet of the medusa, the medusa can force it to make a {@dc 14} Constitution saving throw if the medusa isn't {@condition incapacitated} and can see the creature. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to metal, wood, or porcelain (the medusa's choice) and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the  {@spell greater restoration} spell or other magic.",
-						"Unless {@quickref Surprise|PHB|3|0|surprised}, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the medusa until the start of its next turn, when it can avert its eyes again. If the creature looks at the medusa in the meantime, it must immediately make the save.",
+						"When a creature that can see the medusa's eyes starts its turn within 30 feet of the medusa, the medusa can force it to make a {@dc 14} Constitution saving throw if the medusa isn't {@condition incapacitated} and can see the creature. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to metal, wood, or porcelain (the medusa's choice) and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the  {@spell greater restoration|MOD} spell or other magic.",
+						"Unless {@status surprised}, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the medusa until the start of its next turn, when it can avert its eyes again. If the creature looks at the medusa in the meantime, it must immediately make the save.",
 						"If the medusa sees itself reflected on a polished surface within 30 feet of it and in an area of bright light, the medusa is, due to its curse, affected by its own gaze."
 					]
 				}
 			],
+			"tokenCustom": true,
 			"spellcastingTags": [
 				"I"
 			],
@@ -512,11 +577,18 @@
 				"petrified",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Grandfather Oak",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 5,
 			"_copy": {
@@ -540,11 +612,13 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Lynx Creatlach",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 54,
 			"size": [
@@ -615,7 +689,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Lynx's crystal eye is a magically shrunken crystal ball of true seeing. One of her teeth is a refashioned ring of mind shielding, while another has been magicked to place her under a permanent {@spell Nystul's magic aura} spell, concealing the magic of these items and hiding her true nature from magic or features that can detect undead."
+						"Lynx's crystal eye is a magically shrunken {@item crystal ball} of true seeing. One of her teeth is a refashioned {@item ring of mind shielding}, while another has been magicked to place her under a permanent {@spell Mask Aura|MOD} spell, concealing the magic of these items and hiding her true nature from magic or features that can detect undead."
 					]
 				},
 				{
@@ -669,6 +743,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Damage Absorption",
 				"Immutable Form",
@@ -690,6 +768,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -698,6 +777,7 @@
 		{
 			"name": "Moghadam",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 55,
 			"size": [
@@ -756,6 +836,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Moghadam is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). He has the following artificer spells prepared:"
 					],
@@ -764,17 +845,17 @@
 							"spells": [
 								"{@spell dancing lights}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell shocking grasp}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell comprehend languages}",
+								"{@spell comprehend languages|MOD}",
 								"{@spell cure wounds}",
 								"{@spell grease}",
-								"{@spell identify}"
+								"{@spell identify|MOD}"
 							]
 						},
 						"2": {
@@ -788,8 +869,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
-								"{@spell flame arrows|XGE}",
+								"{@spell dispel magic|MOD}",
+								"{@spell flame arrows|MOD}",
 								"{@spell hypnotic pattern}"
 							]
 						},
@@ -798,7 +879,7 @@
 							"spells": [
 								"{@spell fabricate}",
 								"{@spell stone shape}",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
@@ -857,6 +938,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"ruinblade|imr"
+			],
 			"languageTags": [
 				"AB",
 				"C",
@@ -877,6 +961,14 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -930,6 +1022,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The neo-otyugh's innate spellcasting ability is Intelligence (spell save {@dc 12}). It can innately cast the following spells, requiring no components:"
 					],
@@ -998,6 +1091,7 @@
 				"P"
 			],
 			"miscTags": [
+				"DIS",
 				"MW",
 				"RCH"
 			],
@@ -1011,6 +1105,12 @@
 				"paralyzed",
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1018,6 +1118,7 @@
 		{
 			"name": "Seodra",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 41,
 			"_copy": {
@@ -1061,6 +1162,7 @@
 				"Common",
 				"Primordial"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"P"
@@ -1070,6 +1172,7 @@
 		{
 			"name": "Sir Ursas",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 56,
 			"size": [
@@ -1129,7 +1232,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Sir Ursas wears a ring of mind shielding and plate armor of fire resistance."
+						"Sir Ursas wears a {@item ring of mind shielding} and {@item plate armor of fire resistance}."
 					]
 				},
 				{
@@ -1179,6 +1282,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Brute"
 			],
@@ -1196,12 +1303,16 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1225,6 +1336,7 @@
 				"exhaustion",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1246,6 +1358,7 @@
 				"exhaustion",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1267,6 +1380,7 @@
 				"exhaustion",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1288,11 +1402,13 @@
 				"exhaustion",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Stolos",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 33,
 			"_copy": {
@@ -1323,6 +1439,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"damageTags": [
 				"S",
 				"Y"
@@ -1335,6 +1452,7 @@
 		{
 			"name": "Tarnhem",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 19,
 			"_copy": {
@@ -1358,6 +1476,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"damageTags": [
 				"B",
 				"F",
@@ -1369,6 +1488,7 @@
 		{
 			"name": "Thessalar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 57,
 			"size": [
@@ -1434,6 +1554,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Thessalar is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). He has the following artificer spells prepared:"
 					],
@@ -1442,7 +1563,7 @@
 							"spells": [
 								"{@spell light}",
 								"{@spell mending}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell shocking grasp}"
 							]
 						},
@@ -1451,7 +1572,7 @@
 							"spells": [
 								"{@spell alarm}",
 								"{@spell cure wounds}",
-								"{@spell identify}",
+								"{@spell identify|MOD}",
 								"{@spell ray of sickness}"
 							]
 						},
@@ -1460,13 +1581,13 @@
 							"spells": [
 								"{@spell invisibility}",
 								"{@spell Melf's acid arrow}",
-								"{@spell web}"
+								"{@spell web|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell haste}",
 								"{@spell stinking cloud}"
 							]
@@ -1476,7 +1597,7 @@
 							"spells": [
 								"{@spell blight}",
 								"{@spell Mordenkainen's faithful hound}",
-								"{@spell Otiluke's resilient sphere}"
+								"{@spell Resilient Sphere|MOD}"
 							]
 						},
 						"5": {
@@ -1511,7 +1632,7 @@
 				{
 					"name": "Greater Restoration (1/Day)",
 					"entries": [
-						"Thessalar can cast {@spell greater restoration} if he has access to {@item Alchemist's Supplies|phb|alchemical supplies}."
+						"Thessalar can cast {@spell greater restoration|MOD} if he has access to {@item Alchemist's Supplies|phb|alchemical supplies}."
 					]
 				}
 			],
@@ -1519,9 +1640,12 @@
 				{
 					"name": "Dagger",
 					"entries": [
-						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}3 ({@damage 1d4 + 1}) piercing damage, and the target must succeed on a {@dc 15} Constitution saving throw. On a failed save, the target is affected as if by the {@spell polymorph} spell, transforming into a random {@filter beast|bestiary|type=beast|miscellaneous=!swarm} or a creature it has seen within the last 24 hours (as chosen by the DM). This effect lasts until the target finishes a long rest."
+						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}3 ({@damage 1d4 + 1}) piercing damage, and the target must succeed on a {@dc 15} Constitution saving throw. On a failed save, the target is affected as if by the {@spell polymorph|MOD} spell, transforming into a random {@filter beast|bestiary|type=beast|miscellaneous=!swarm} or a creature it has seen within the last 24 hours (as chosen by the DM). This effect lasts until the target finishes a long rest."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"languageTags": [
 				"C",
@@ -1544,9 +1668,17 @@
 				"CA"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1555,6 +1687,7 @@
 		{
 			"name": "Thessalar's Homunculus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IMR",
 			"page": 35,
 			"_copy": {
@@ -1663,6 +1796,9 @@
 				"poisoned",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1766,7 +1902,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}20 ({@damage 3d8 + 7}) piercing damage plus 5 ({@damage 1d10}) acid damage. If the target is a Medium or smaller creature {@condition grappled} by the thessalkraken, that creature is swallowed, and the grapple ends. While swallowed, the creature is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the thessalkraken, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the thessalkraken's turns.",
+						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}20 ({@damage 3d8 + 7}) piercing damage plus 5 ({@damage 1d10}) acid damage. If the target is a Medium or smaller creature {@condition grappled} by the thessalkraken, that creature is swallowed, and the grapple ends. While swallowed, the creature is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the thessalkraken, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the thessalkraken's turns.",
 						"If the thessalkraken takes 35 damage or more on a single turn from a creature inside it, it must succeed on a {@dc 23} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the thessalkraken. If the thessalkraken dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse using 10 feet of movement, exiting {@condition prone}."
 					]
 				},
@@ -1813,6 +1949,7 @@
 				"name": "Thessalkraken",
 				"source": "IMR"
 			},
+			"tokenCustom": true,
 			"traitTags": [
 				"Amphibious"
 			],
@@ -1850,6 +1987,14 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -1860,10 +2005,12 @@
 			"_copy": {
 				"name": "Cultist",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1872,6 +2019,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"I",
@@ -1879,9 +2027,6 @@
 			],
 			"damageTagsSpell": [
 				"F"
-			],
-			"spellcastingTags": [
-				"I"
 			],
 			"hasToken": true
 		},
@@ -1934,7 +2079,7 @@
 				{
 					"name": "Two Heads",
 					"entries": [
-						"The two-headed crocodile has advantage on Wisdom (Perception) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
+						"The two-headed crocodile has advantage on Wisdom ({@skill Perception}) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
 					]
 				},
 				{
@@ -1958,6 +2103,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -2020,7 +2166,7 @@
 				{
 					"name": "Two Heads",
 					"entries": [
-						"The two-headed owlbear has advantage on Wisdom (Perception) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
+						"The two-headed owlbear has advantage on Wisdom ({@skill Perception}) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
 					]
 				},
 				{

@@ -1,0 +1,89 @@
+@use "../vars/vars";
+@use "../vars/vars-night";
+
+/* Lost Carcosa: spell layout; see `Renderer.spell.getLayoutMeta` */
+@layer vetools {
+	.rd-spell {
+		&__header {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+			gap: 2px 14px;
+			padding-bottom: 5px;
+		}
+
+		&__header-target {
+			grid-column: 1 / -1;
+			margin-top: 3px;
+			padding: 2px 7px;
+			border-left: 3px solid vars.$rgb-name-red;
+			background-color: rgb(130 32 0 / 9%);
+		}
+
+		&__panel {
+			display: grid;
+			grid-template-columns: max-content minmax(0, 1fr);
+			gap: 2px 11px;
+			margin: 6px 0;
+			padding: 6px 10px;
+			border-radius: 4px;
+			background-color: rgb(128 128 128 / 15%);
+		}
+
+		&__panel-label {
+			font-weight: bold;
+		}
+
+		&__panel-text > p,
+		&__panel-text > ul,
+		&__panel-text > ul > li,
+		&__panel-text > ul > li > p {
+			margin-bottom: 0;
+		}
+
+		&__panel-text > ul {
+			padding-left: 18px;
+		}
+
+		&__action {
+			margin: 8px 0;
+			padding: 6px 10px;
+			border: 1px solid rgb(128 128 128 / 75%);
+			border-radius: 4px;
+
+			> *:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		&__action-title,
+		&__section-title {
+			font-weight: bold;
+		}
+
+		&__action-type {
+			font-weight: normal;
+			font-style: italic;
+		}
+
+		&__section {
+			margin: 10px 0;
+			padding-left: 10px;
+			border-left: 3px solid rgb(128 128 128 / 60%);
+
+			> *:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		&__section-title {
+			font-size: 1.1em;
+		}
+	}
+
+	.ve-night-mode .rd-spell {
+		&__header-target {
+			border-left-color: vars-night.$rgb-name-red--night;
+			background-color: rgb(210 154 56 / 14%);
+		}
+	}
+}

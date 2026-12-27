@@ -17,10 +17,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/VRGR/113-04-009.png"
+								"path": "book/VRGR/113-04-009.webp"
 							},
 							"width": 850,
-							"height": 2200
+							"height": 2200,
+							"credit": "Robin Olausson"
 						},
 						"Ages ago, the vicious warlord Dalk Dranzorg ravaged the countryside at the head of a bandit army. After conquering the lands of Count Cordon Silvra, he took the lord's fortress, Castle Laventz, as his own.",
 						"Months later, the relentless knight Mara Silvra received word of her father's defeat. Calling in debts and intimidating mercenaries, Mara forged a small army during her grueling march home. Upon arriving, she expected to find her homeland's nobility ready to rise to her cause, but they'd been cowed and terrified by reports of Dranzorg entombing captives and rivals in his castle's walls. Calling them cowards, Mara drove her troops harshly on, suffering daily ambushes and desertions. When Castle Laventz finally came into view, Mara led less than a dozen irresolute knights. Shouting her frustrations into the night, Mara was answered by a voice from the shadows. This sinister force would give her the power to take back her home and rule her lands, but she would never leave Castle Laventz again. Without hesitation, Mara accepted the arrangement. In the same instant, Dranzorg's troops swept in and took Mara and her knights captive.",
@@ -93,11 +94,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VRGR/114-04-010.the-spirit-of-lady-theodora-halvhrest.png"
+										"path": "book/VRGR/114-04-010.the-spirit-of-lady-theodora-halvhrest.webp"
 									},
 									"title": "The Spirit of Lady Theodora Halvhrest",
 									"width": 850,
-									"height": 1144
+									"height": 1144,
+									"credit": "Katerina Ladon"
 								},
 								"When the party enters the house, few menaces initially present themselves. As characters explore, though, spirits gradually stir to life, transforming the house into a supernatural deathtrap. The haunting within the house has two states:",
 								{
@@ -347,7 +349,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VRGR/115-04-011.png"
+										"path": "book/VRGR/115-04-011.webp"
 									},
 									"width": 850,
 									"height": 628
@@ -843,7 +845,7 @@
 					"page": 210,
 					"id": "4d7",
 					"entries": [
-						"The House of Lament appears to be an ordinary structure. It's in ill repair and the floorboards are exceptionally creaky, but the construction overall seems sturdy. The house is unlit, but abundant half-burned candles and empty lanterns appear throughout the rooms. Unless otherwise noted, ceilings inside the house are about 10 feet high, and the doors are made of stout mahogany. Any of the doors might be swollen shut, requiring a successful DC 10 Strength ({@skill Athletics}) check to open.",
+						"The House of Lament appears to be an ordinary structure. It's in ill repair and the floorboards are exceptionally creaky, but the construction overall seems sturdy. The house is unlit, but abundant half-burned candles and empty lanterns appear throughout the rooms. Unless otherwise noted, ceilings inside the house are about 10 feet high, and the doors are made of stout mahogany. Any of the doors might be swollen shut, requiring a successful {@dc 10} Strength ({@skill Athletics}) check to open.",
 						"Less obviously, the structure supernaturally resists damage. While dormant, the house appears to take damage normally, though soggy woods prevent fire from spreading. After 24 hours, though, any damage to the house repairs itself. After the house wakes, damage to the structure heals immediately, accompanied by bleeding boards or glimpses of horrifying spaces beyond the woodwork.",
 						"Discourage characters from trying to destroy the house while it's dormant (the investigators oppose demolition attempts). Should the party obsessively persist in their destructiveness, the house eventually wakes to defend itself."
 					]
@@ -862,14 +864,14 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VRGR/116-map-4.1-the-house-of-lament.jpg"
+										"path": "book/VRGR/116-map-4.1-the-house-of-lament.webp"
 									},
 									"imageType": "map",
 									"grid": {
 										"type": "square",
 										"size": 150,
-										"offsetX": -57,
-										"distance": 10
+										"offsetX": -114,
+										"scale": 2
 									},
 									"title": "Map 4.1: The House of Lament",
 									"width": 4000,
@@ -3166,27 +3168,29 @@
 									"hrefThumbnail": {
 										"type": "internal",
 										"path": "book/VRGR/thumbnail/116-map-4.1-the-house-of-lament.webp"
-									}
+									},
+									"credit": "Dyson Logos"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VRGR/117-map-4.1-the-house-of-lament-player.jpg"
+										"path": "book/VRGR/117-map-4.1-the-house-of-lament-player.webp"
 									},
 									"imageType": "mapPlayer",
 									"grid": {
 										"type": "square",
 										"size": 150,
-										"offsetX": -60,
-										"distance": 10
+										"offsetX": -120,
+										"scale": 2
 									},
 									"title": "Player Version",
 									"width": 4000,
 									"height": 5700,
 									"mapParent": {
 										"id": "000"
-									}
+									},
+									"credit": "Dyson Logos"
 								}
 							]
 						},
@@ -3196,7 +3200,7 @@
 							"page": 210,
 							"id": "4d9",
 							"entries": [
-								"The porch is creaky, covered in dead vines, and infested with earwigs, but otherwise unremarkable. An unlocked double door opens from the front of the house into area 2. An unlocked door on the east side of the house leads to {@adventure area 10|HoL|0|10. Kitchen}. Characters who succeed on a DC 12 Strength ({@skill Athletics}) check can climb the porch's supports to {@adventure area 19|HoL|0|19. Exterior Balcony} above.",
+								"The porch is creaky, covered in dead vines, and infested with earwigs, but otherwise unremarkable. An unlocked double door opens from the front of the house into area 2. An unlocked door on the east side of the house leads to {@adventure area 10|HoL|0|10. Kitchen}. Characters who succeed on a {@dc 12} Strength ({@skill Athletics}) check can climb the porch's supports to {@adventure area 19|HoL|0|19. Exterior Balcony} above.",
 								{
 									"type": "entries",
 									"id": "4da",
@@ -3280,11 +3284,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VRGR/118-04-012.dalk-dranzorg.png"
+										"path": "book/VRGR/118-04-012.dalk-dranzorg.webp"
 									},
 									"title": "Dalk Dranzorg",
 									"width": 850,
-									"height": 1300
+									"height": 1300,
+									"credit": "Paul Scott Canavan"
 								},
 								"Theodora Halvhrest used this room to tastefully indulge her interest in spiritualism. Wards and images here deter the house's spirits from entering the room unless summoned via magic or an implement such as the spirit board.",
 								"At present, the investigators stashed their equipment here and plan to \"make camp\" in this room.",
@@ -3307,7 +3312,7 @@
 											"page": 212,
 											"id": "4e6",
 											"entries": [
-												"Portraits on the walls depict members of the Halvhrest family as well as members of the {@book Keepers of the Feather|VRGR|3|Keepers of the Feather} (detailed in {@book chapter 3|VRGR|3}), many of whom wear the Mark of the Raven. Any character who succeeds on a DC 16 Wisdom ({@skill Perception}) check notices a cloaked figure like the one at the crossroads standing in the background of a portrait."
+												"Portraits on the walls depict members of the Halvhrest family as well as members of the {@book Keepers of the Feather|VRGR|3|Keepers of the Feather} (detailed in {@book chapter 3|VRGR|3}), many of whom wear the Mark of the Raven. Any character who succeeds on a {@dc 16} Wisdom ({@skill Perception}) check notices a cloaked figure like the one at the crossroads standing in the background of a portrait."
 											]
 										},
 										{
@@ -3411,7 +3416,7 @@
 							"page": 213,
 							"id": "4f2",
 							"entries": [
-								"The stairs along the tower's interior lack railings and climb 40 feet into {@adventure area 26|HoL|0|26. Tower Chamber}. Creatures can climb the tower's interior or exterior walls with a successful DC 14 Strength ({@skill Athletics}) check.",
+								"The stairs along the tower's interior lack railings and climb 40 feet into {@adventure area 26|HoL|0|26. Tower Chamber}. Creatures can climb the tower's interior or exterior walls with a successful {@dc 14} Strength ({@skill Athletics}) check.",
 								{
 									"type": "entries",
 									"id": "4f3",
@@ -3423,7 +3428,7 @@
 											"id": "4f4",
 											"entries": [
 												"Any creature that climbs the tower hears a horrified scream. The sound of the scream originates from above, passes any climbers, moves to the tower's floor, and then repeats. The effect sounds like someone repeatedly falling through the tower. This scream is an effect created by a malicious spirit called the Leaper.",
-												"While the house is dormant, the Leaper manifests as a sound and a powerful wind issuing from above. Any creature that climbs more than 30 feet up the tower, using the stairs or otherwise, must make a DC 15 Strength saving throw. On a successful save, the creature is halted in its movement and can't climb higher due to the strong wind. On a failed save, it is thrown from the stairs and takes 10 ({@dice 3d6}) bludgeoning damage upon landing in area 5a. The wind supernaturally prevents flying creatures from rising more than 30 feet."
+												"While the house is dormant, the Leaper manifests as a sound and a powerful wind issuing from above. Any creature that climbs more than 30 feet up the tower, using the stairs or otherwise, must make a {@dc 15} Strength saving throw. On a successful save, the creature is halted in its movement and can't climb higher due to the strong wind. On a failed save, it is thrown from the stairs and takes 10 ({@dice 3d6}) bludgeoning damage upon landing in area 5a. The wind supernaturally prevents flying creatures from rising more than 30 feet."
 											]
 										},
 										{
@@ -3489,7 +3494,7 @@
 											"page": 213,
 											"id": "4fc",
 											"entries": [
-												"When the scene ends, a haunted trap with a +2 Haunt Bonus activates (see \"{@variantrule Haunted Traps|VRGR}\" earlier in this chapter). Any creature in the room with a passive {@skill Perception} score of 12 or higher notices rusty gardening tools levitating from the tables and floors. Those who notice can take an action. After this, the haunted trap activates. Numerous troughs and gardening implements lance through the room. Every creature in the room is targeted by a ranged attack with a +2 bonus. A target that is hit takes 2 ({@dice 1d4}) piercing damage and must make a DC 14 Strength saving throw. Those who fail are {@condition restrained} and begin suffocating as black vines erupt from their clothes and mouths then tighten around their bodies. Any creature adjacent to an affected creature can remove the vines by spending an action and succeeding on a DC 14 Strength check.",
+												"When the scene ends, a haunted trap with a +2 Haunt Bonus activates (see \"{@variantrule Haunted Traps|VRGR}\" earlier in this chapter). Any creature in the room with a passive {@skill Perception} score of 12 or higher notices rusty gardening tools levitating from the tables and floors. Those who notice can take an action. After this, the haunted trap activates. Numerous troughs and gardening implements lance through the room. Every creature in the room is targeted by a ranged attack with a +2 bonus. A target that is hit takes 2 ({@dice 1d4}) piercing damage and must make a {@dc 14} Strength saving throw. Those who fail are {@condition restrained} and begin suffocating as black vines erupt from their clothes and mouths then tighten around their bodies. Any creature adjacent to an affected creature can remove the vines by spending an action and succeeding on a {@dc 14} Strength check.",
 												"After the trap activates, cracks run through the conservatory's windows. The fractures form the word \"Uninvited.\""
 											]
 										},
@@ -3551,7 +3556,7 @@
 														{
 															"type": "item",
 															"name": "Forsake Lady Silvra or Silence",
-															"entry": "Those who say they'll abandon Lady Silvra or who stay silent must make a DC 14 Wisdom saving throw, taking 10 ({@dice 3d6}) psychic damage on a failed save, or half as much damage on a successful one. In either case, the character's ears bleed until the end of their next turn."
+															"entry": "Those who say they'll abandon Lady Silvra or who stay silent must make a {@dc 14} Wisdom saving throw, taking 10 ({@dice 3d6}) psychic damage on a failed save, or half as much damage on a successful one. In either case, the character's ears bleed until the end of their next turn."
 														},
 														{
 															"type": "item",
@@ -3749,7 +3754,7 @@
 											"id": "516",
 											"entries": [
 												"This haunted harp stands 6 feet tall and weighs nearly 300 pounds. It's in fine condition and looks as if it's been oiled regularly.",
-												"Any character who touches the harp must succeed on a DC 14 Wisdom saving throw or be compelled to play it. A character compelled to play must make a DC 16 Charisma ({@skill Performance}) check. If the character succeeds, they spend the next minute flawlessly playing a fast-paced, glass-sharp tune they've never heard before. If the character fails, they play the song brilliantly, but cut themselves messily on the harp strings, taking {@dice 1d2} slashing damage at the start of each of their turns for 1 minute. The character can't stop playing, but another creature can yank them away from the harp by succeeding on a DC 12 Strength check. After this, the harp ceases to compel characters to play it.",
+												"Any character who touches the harp must succeed on a {@dc 14} Wisdom saving throw or be compelled to play it. A character compelled to play must make a {@dc 16} Charisma ({@skill Performance}) check. If the character succeeds, they spend the next minute flawlessly playing a fast-paced, glass-sharp tune they've never heard before. If the character fails, they play the song brilliantly, but cut themselves messily on the harp strings, taking {@dice 1d2} slashing damage at the start of each of their turns for 1 minute. The character can't stop playing, but another creature can yank them away from the harp by succeeding on a {@dc 12} Strength check. After this, the harp ceases to compel characters to play it.",
 												"Anyone compelled to play the harp learns the song {@i Blood-Tears of Claveria}, knows it was written by the composer Lyron Evensong, and has advantage on subsequent Charisma ({@skill Performance}) checks made to play the chilling tune on any instrument."
 											]
 										}
@@ -3847,7 +3852,7 @@
 											"page": 216,
 											"id": "522",
 											"entries": [
-												"The first character to enter the room sees a gigantic eye staring through the window. The character must succeed on a DC 12 Constitution throw or be {@condition frightened} for 1 minute."
+												"The first character to enter the room sees a gigantic eye staring through the window. The character must succeed on a {@dc 12} Constitution throw or be {@condition frightened} for 1 minute."
 											]
 										},
 										{
@@ -3968,7 +3973,7 @@
 											"page": 216,
 											"id": "531",
 											"entries": [
-												"The books and papers in the room include copious documents, Loren's business files interspersed with personal papers. Most are ruined by age, but any character who success on a DC 14 Wisdom ({@skill Perception}) check finds the room's treasure and one of the following documents:",
+												"The books and papers in the room include copious documents, Loren's business files interspersed with personal papers. Most are ruined by age, but any character who success on a {@dc 14} Wisdom ({@skill Perception}) check finds the room's treasure and one of the following documents:",
 												{
 													"type": "list",
 													"style": "list-hang-notitle",
@@ -4058,7 +4063,7 @@
 											"page": 217,
 											"id": "53a",
 											"entries": [
-												"This room is locked, and the only key is inside. A character using thieves' tools can try to pick the lock, which requires 1 minute and a successful DC 14 Dexterity check.",
+												"This room is locked, and the only key is inside. A character using thieves' tools can try to pick the lock, which requires 1 minute and a successful {@dc 14} Dexterity check.",
 												"This room belonged to Agatha Kavenza, the nursemaid of Regan and Vastion Halvhrest. A devotee of the god Ezra, Agatha decorated her room with a plaque of her god's symbol, a shield crossed with a spring of belladonna. This displays the missing part of the symbol that appears in area 23. Agatha hid herself here when spirits overwhelmed the house. Her fate is unknown, but a series of long scratches and broken fingernails end at a conspicuous bag on the floor. This is a {@item bag of holding}. A superstitious character of your choice might consider this scene evidence of the {@book Bagman|VRGR|5|Beware the Bagman} (detailed in \"Horror Monsters\" in {@book chapter 5|VRGR|5})."
 											]
 										},
@@ -4068,7 +4073,7 @@
 											"page": 217,
 											"id": "53b",
 											"entries": [
-												"Victro's bed is unusually long, built to accommodate his 7-foot-tall frame. The key to his locked footlocker is in {@adventure area 27|HoL|0|27. Wine Cellar}. A character using thieves' tools can try to pick the lock, which requires 1 minute and a successful DC 12 Dexterity check. Inside the footlocker are suits custom-made for a very tall man, a pouch containing 13 sp, and an amulet bearing the symbol of a skull surrounded by a skeletal ouroboros\u2014the icon of the {@creature Priest of Osybus|VRGR|priests of Osybus} (see {@book chapter 5|VRGR|5|Priests of Osybus})."
+												"Victro's bed is unusually long, built to accommodate his 7-foot-tall frame. The key to his locked footlocker is in {@adventure area 27|HoL|0|27. Wine Cellar}. A character using thieves' tools can try to pick the lock, which requires 1 minute and a successful {@dc 12} Dexterity check. Inside the footlocker are suits custom-made for a very tall man, a pouch containing 13 sp, and an amulet bearing the symbol of a skull surrounded by a skeletal ouroboros\u2014the icon of the {@creature Priest of Osybus|VRGR|priests of Osybus} (see {@book chapter 5|VRGR|5|Priests of Osybus})."
 											]
 										}
 									]
@@ -4093,11 +4098,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VRGR/119-04-013.agatha.png"
+										"path": "book/VRGR/119-04-013.agatha.webp"
 									},
 									"title": "Agatha Kavenza's fate remains a mystery",
 									"width": 850,
-									"height": 2515
+									"height": 2515,
+									"credit": "Steven Oakley"
 								},
 								{
 									"type": "entries",
@@ -4109,7 +4115,7 @@
 											"page": 217,
 											"id": "53f",
 											"entries": [
-												"This oil painting depicts the four members of the Halvhrest family, Loren, Theodora, Regan, and Vastion. Any character who examines the painting and succeeds on a DC 12 Wisdom ({@skill Perception}) check notices a hinge that allows the frame to swing open. Doing so reveals a hidden shelf with a lockbox inside. The key from area 18 opens the lockbox. A character using thieves' tools can try to pick the lock, which requires 1 minute and a successful DC 14 Dexterity check. The \"Treasure\" section below details the box's contents."
+												"This oil painting depicts the four members of the Halvhrest family, Loren, Theodora, Regan, and Vastion. Any character who examines the painting and succeeds on a {@dc 12} Wisdom ({@skill Perception}) check notices a hinge that allows the frame to swing open. Doing so reveals a hidden shelf with a lockbox inside. The key from area 18 opens the lockbox. A character using thieves' tools can try to pick the lock, which requires 1 minute and a successful {@dc 14} Dexterity check. The \"Treasure\" section below details the box's contents."
 											]
 										},
 										{
@@ -4159,7 +4165,7 @@
 											"page": 218,
 											"id": "545",
 											"entries": [
-												"The door to area 24 is under divine protection that manifests as an {@spell arcane lock} spell. The first time a creature touches the door, an incomplete symbol of the god Ezra appears amid the woodwork for an instant, then vanishes. This shield symbol doesn't bear the belladonna sprig that traditionally crosses it. If a character presents a belladonna sprig, such as from the plant in {@adventure area 7|HoL|0|7. Conservatory}, the {@spell arcane lock} is suppressed for 10 minutes.",
+												"The door to area 24 is under divine protection that manifests as an {@spell arcane lock|MOD} spell. The first time a creature touches the door, an incomplete symbol of the god Ezra appears amid the woodwork for an instant, then vanishes. This shield symbol doesn't bear the belladonna sprig that traditionally crosses it. If a character presents a belladonna sprig, such as from the plant in {@adventure area 7|HoL|0|7. Conservatory}, the {@spell arcane lock|MOD} is suppressed for 10 minutes.",
 												"Each time the door is damaged, a blast of energy erupts from it, dealing 7 ({@dice 2d6}) radiant damage to all creatures within 10 feet of the door. The door takes no damage."
 											]
 										},
@@ -4228,7 +4234,7 @@
 											"page": 218,
 											"id": "54c",
 											"entries": [
-												"Thanks to the fervent prayers of Theodora Halvhrest, the god Ezra warded this room with a {@spell hallow} spell that affects only this room and prevents all Undead (besides Regan and Vastion) from entering or seeing inside."
+												"Thanks to the fervent prayers of Theodora Halvhrest, the god Ezra warded this room with a {@spell hallow|MOD} spell that affects only this room and prevents all Undead (besides Regan and Vastion) from entering or seeing inside."
 											]
 										},
 										{
@@ -4261,7 +4267,7 @@
 											"page": 218,
 											"id": "550",
 											"entries": [
-												"The roof beyond the Widow's Walk is treacherously angled, covered in loose shingles, and slick with moss. A character moving across the roof without the aid of magic or gear to steady themselves must succeed on a DC 15 Strength ({@skill Athletics}) check or slide off the roof to the ground, taking 14 ({@dice 4d6}) bludgeoning damage."
+												"The roof beyond the Widow's Walk is treacherously angled, covered in loose shingles, and slick with moss. A character moving across the roof without the aid of magic or gear to steady themselves must succeed on a {@dc 15} Strength ({@skill Athletics}) check or slide off the roof to the ground, taking 14 ({@dice 4d6}) bludgeoning damage."
 											]
 										},
 										{
@@ -4270,7 +4276,7 @@
 											"page": 218,
 											"id": "551",
 											"entries": [
-												"A ledge juts from a chimney about 30 feet east of the northeast corner of the widow's walk. This is a witch stone, a mundane architectural superstition said to provide a place for witches to rest during their nightly travels. The chimney bearing the witch stone connects to the haunted chimney detailed in {@adventure area 10|HoL|0|10. Kitchen}. Any character who succeeds on a DC 14 Intelligence ({@skill History}) check knows this fact, which might help them understand a request Theodora makes during a séance. Characters with the Stonecunning trait may apply it to this check. This stone has no special properties, but a character who lights a candle here satisfies Theodora's request."
+												"A ledge juts from a chimney about 30 feet east of the northeast corner of the widow's walk. This is a witch stone, a mundane architectural superstition said to provide a place for witches to rest during their nightly travels. The chimney bearing the witch stone connects to the haunted chimney detailed in {@adventure area 10|HoL|0|10. Kitchen}. Any character who succeeds on a {@dc 14} Intelligence ({@skill History}) check knows this fact, which might help them understand a request Theodora makes during a séance. Characters with the Stonecunning trait may apply it to this check. This stone has no special properties, but a character who lights a candle here satisfies Theodora's request."
 											]
 										}
 									]
@@ -4314,7 +4320,7 @@
 										"Creaking stairs lead into a damp, cobweb-draped cellar containing dusty racks and eight-foot-tall wine tuns. One of the casks has burst, covering the stone floor in crimson stains."
 									]
 								},
-								"All three wine tuns are empty, though the one farthest from the stairs looks as though something burst from within. The racks are packed with bottles bearing obscure names, such as \"Purple Grapemash No. 3\" and \"Ludendorf Arsenic Wine.\" All the wine either leaked or spoiled long ago.",
+								"All three wine tuns are empty, though the one farthest from the stairs looks as though something burst from within. The racks are packed with bottles bearing obscure names, such as \"{@recipe Purple Grapemash No. 3|HFFotM}\" and \"Ludendorf Arsenic Wine.\" All the wine either leaked or spoiled long ago.",
 								{
 									"type": "entries",
 									"id": "557",
@@ -4334,7 +4340,7 @@
 											"page": 219,
 											"id": "559",
 											"entries": [
-												"Anyone who investigates the wine racks and succeeds on a DC 8 Wisdom ({@skill Perception}) check finds an especially long apron. In its pocket is a silver tastevin worth 10 gp and the key to the footlocker in {@adventure area 21|HoL|0|21. Servants' Quarters}."
+												"Anyone who investigates the wine racks and succeeds on a {@dc 8} Wisdom ({@skill Perception}) check finds an especially long apron. In its pocket is a silver tastevin worth 10 gp and the key to the footlocker in {@adventure area 21|HoL|0|21. Servants' Quarters}."
 											]
 										}
 									]
@@ -4362,7 +4368,7 @@
 										"Old furnishings, rotten pantry staples, and boxes of mundane junk fills this musty storage space."
 									]
 								},
-								"Any character who sifts through the room's contents and succeeds on a DC 14 Wisdom ({@skill Perception}) check finds nothing special but notes the room's west wall is distinct from the other walls. A character can make a DC 14 Intelligence ({@skill History}) check to discern the wall's nature. (A dwarf's Stonecunning trait proves useful here.) On a successful check, the character realizes that this wall is part of a buried fortification. If the character has been in area 4 or 5, they note the similarity to the tower above.",
+								"Any character who sifts through the room's contents and succeeds on a {@dc 14} Wisdom ({@skill Perception}) check finds nothing special but notes the room's west wall is distinct from the other walls. A character can make a {@dc 14} Intelligence ({@skill History}) check to discern the wall's nature. (A dwarf's Stonecunning trait proves useful here.) On a successful check, the character realizes that this wall is part of a buried fortification. If the character has been in area 4 or 5, they note the similarity to the tower above.",
 								{
 									"type": "entries",
 									"id": "55d",
@@ -4430,7 +4436,7 @@
 									"type": "insetReadaloud",
 									"id": "565",
 									"entries": [
-										"Nothing is natural about this buried cavity or the amber light flooding the space. Petrified figures lie trapped among the pale stone walls, their faces contorted in terror. Deeper, the floor forms a craterlike depression filled with inky muck. From the center of the pit rises a jagged amber monolith. A faint glow issues from within, backlighting a vague, elusive shape."
+										"Nothing is natural about this buried cavity or the amber light flooding the space. Petrified figures lie trapped among the pale stone walls, their faces contorted in terror. Deeper, the floor forms a crater-like depression filled with inky muck. From the center of the pit rises a jagged amber monolith. A faint glow issues from within, backlighting a vague, elusive shape."
 									]
 								},
 								"The cavern's walls are contorted in the shapes of the hundreds of souls trapped within the house. This is the heart of the House of Lament, a tortured space formed around the amber monolith that contains the Entity.",
@@ -4473,7 +4479,7 @@
 											"page": 220,
 											"id": "56a",
 											"entries": [
-												"The opaque water hides the skeletal remains of dozens of the house's past victims. Any character who uses an action to sift through the water and succeeds on a DC 10 Wisdom ({@skill Perception}) check finds one of the following six treasures: one of four {@item Potion of Healing||potions of healing}, a {@item deck of illusions} in a watertight lacquered box, or Mara's crimson sword, Oathmaker\u2014a {@item sword of vengeance} haunted by Mara Silvra (these magic items are detailed in the {@book Dungeon Master's Guide|DMG}). All of these treasures become obvious if the liquid is drained, as do 220 sp, 30 gp, and twelve amulets bearing the Mark of the Raven (each worth 5 gp)."
+												"The opaque water hides the skeletal remains of dozens of the house's past victims. Any character who uses an action to sift through the water and succeeds on a {@dc 10} Wisdom ({@skill Perception}) check finds one of the following six treasures: one of four {@item Potion of Healing||potions of healing}, a {@item deck of illusions} in a watertight lacquered box, or Mara's crimson sword, Oathmaker\u2014a {@item sword of vengeance} haunted by Mara Silvra (these magic items are detailed in the {@book Dungeon Master's Guide|DMG}). All of these treasures become obvious if the liquid is drained, as do 220 sp, 30 gp, and twelve amulets bearing the Mark of the Raven (each worth 5 gp)."
 											]
 										},
 										{
@@ -4614,11 +4620,12 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/VRGR/120-04-014.the-evil-beneath.png"
+														"path": "book/VRGR/120-04-014.the-evil-beneath.webp"
 													},
 													"title": "The evil beneath the House of Lament adds to its prison of souls.",
 													"width": 1700,
-													"height": 1100
+													"height": 1100,
+													"credit": "Sam Keiser"
 												}
 											]
 										}
@@ -4668,6 +4675,297 @@
 					]
 				}
 			]
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"columns": 2,
+							"items": [
+								{
+									"type": "list",
+									"style": "list-hang-notitle",
+									"items": [
+										{
+											"type": "item",
+											"name": "Project Lead",
+											"entries": [
+												"F. Wesley Schneider"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Art Director",
+											"entries": [
+												"Kate Irwin"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Writing",
+											"entries": [
+												"Whitney Beltrán, Bill Benham, K. Tempest Bradford, Banana Chan, Jeremy Crawford, Dan Dillon, Crystal Frasier, Ajit George, Amanda Hamon, Cassandra Khaw, Renee Knipe, Kira Magrann, Molly Ostertag, Ben Petrisor, Jessica Price, Taymoor Rehman, Jessica Ross, John Stavropoulos, Jabari Weathers, James Wyatt"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Rules Development",
+											"entries": [
+												"Ben Petrisor, Jeremy Crawford, Christopher Perkins, Taymoor Rehman"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Editing",
+											"entries": [
+												"Judy Bauer, Michele Carter, Scott Fitzgerald Gray"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Cultural Consultancy",
+											"entries": [
+												"Adam Lee, Tim Stone, Ivan Wong"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Graphic Design",
+											"entries": [
+												"Trystan Falcone, Emi Tanji, Trish Yochum"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Cover Illustrators",
+											"entries": [
+												"Scott M. Fischer, Anna Podedworna"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Interior Illustrators",
+											"entries": [
+												"Helder Almeida, Mark Behm, Eric Belisle, Zoltan Boros, Christopher Burdett, Dawn Carlos, Paul Scott Canavan, Kai Carpenter, Sidharth Chaturvedi, David René Christensen, CoupleOfKooks, Nikki Dawes, Olga Drebas, Wayne England, Caroline Gariba, Lake Hurwitz, Sam Keiser, Julian Kok, Katerina Ladon, Olly Lawson, Titus Lunter, Andrew Mar, Scott Murphy, Irina Nordsol, Stephen Oakley, Robin Olausson, Livia Prima, April Prime, David Sladek, Anna Steinbauer, Shawn Wood, Zuzanna Wužyk"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Cartographers",
+											"entries": [
+												"Francesca Baerald, Jared Blando, Dyson Logos, Mike Schley"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Concept Illustrators",
+											"entries": [
+												"Shawn Wood, Titus Lunter, Kieran Yanner, Richard Whitters"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Project Engineer",
+											"entries": [
+												"Cynda Callaway"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Imaging Technicians",
+											"entries": [
+												"Kevin Yee"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Prepress Specialist",
+											"entries": [
+												"Jefferson Dunlap"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Special Thanks",
+											"entries": [
+												"Heather Cenis, Laurie Marquess, Stephanie Nudelman, Stas R., Morrigan Robbins, T. Alexander Stangroom, and the hundreds of playtesters who made this book more terrifying!"
+											]
+										}
+									]
+								},
+								{
+									"type": "entries",
+									"name": "D&D Tabletop Team",
+									"entries": [
+										{
+											"type": "list",
+											"style": "list-hang-notitle",
+											"items": [
+												{
+													"type": "item",
+													"name": "Executive Producer",
+													"entries": [
+														"Ray Winninger"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Principal Designers",
+													"entries": [
+														"Jeremy Crawford, Christopher Perkins"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Design Department",
+													"entries": [
+														"Sydney Adams, Judy Bauer, Makenzie De Armas, Dan Dillon, Amanda Hamon, Adam Lee, Ari Levitch, Ben Petrisor, Taymoor Rehman, F. Wesley Schneider, James Wyatt"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Art Team Manager",
+													"entries": [
+														"Richard Whitters"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Art Department",
+													"entries": [
+														"Trystan Falcone, Kate Irwin, Emi Tanji, Shawn Wood, Trish Yochum"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Senior Producer",
+													"entries": [
+														"Dan Tovar"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Producers",
+													"entries": [
+														"Bill Benham, Robert Hawkey, Lea Heleotis"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Director of Product Management",
+													"entries": [
+														"Liz Schuh"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Product Managers",
+													"entries": [
+														"Natalie Egan, Chris Lindsay, Hilary Ross, Chris Tulach"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Marketing Director of Global Brand Marketing",
+													"entries": [
+														"Brian Perry"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Global Brand Manager",
+													"entries": [
+														"Shelly Mazzanoble"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Senior Marketing Communications Manager",
+													"entries": [
+														"Greg Tito"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Community Manager",
+													"entries": [
+														"Brandy Camel"
+													]
+												},
+												{
+													"type": "item",
+													"name": "The following D&D books provided material and inspiration:",
+													"entries": [
+														"Connors, William W. and Steve Miller. Domains of Dread. 1997.",
+														"Golden, Christie. Vampire of the Mists. 1991.",
+														"Hickman, Tracy and Laura. Ravenloft. 1983.",
+														"Hickman, Tracy and Laura. Ravenloft II: The House on Gryphon Hill. 1986.",
+														"Mangrum, John W. and Steve Miller. Carnival. 1999.",
+														"McComb, Colin and Scott Bennie. Islands of Terror. 1992.",
+														"Nesmith, Bruce and Andria Hayday. Ravenloft: Realm of Terror. 1990.",
+														"Perkins, Christopher. {@adventure Curse of Strahd|CoS}. 2016."
+													]
+												}
+											]
+										}
+									],
+									"id": "04e"
+								}
+							]
+						}
+					],
+					"id": "04d"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "book/VRGR/credits.webp"
+					},
+					"maxWidth": 250,
+					"width": 850,
+					"height": 1063
+				},
+				{
+					"type": "gallery",
+					"images": [
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VRGR/credits2.webp"
+							},
+							"title": "On the Cover: In the shadow of Castle Ravenloft, Doctor Rudolph van Richten and Ez d'Avenir confront the vampire Strahd von Zarovich, in this painting by Anna Podedworna.",
+							"width": 850,
+							"height": 607
+						},
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VRGR/credits3.webp"
+							},
+							"title": "On the Alt-Cover: Monster hunter Ez d'Avenir stands against the assembled nightmares of the Demiplanes of Dread, a phantasmagoria revealed by Scott M. Fischer.",
+							"width": 850,
+							"height": 607
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						"{@note Disclaimer: By the sole act of opening this book, you acknowledge your complicity in the domains-spanning conspiracy that denied me, Azalin Rex, Wizard-King of Darkon, my rightful place as both author of and cover model for what could have been so much more than this doubtful collection of lies and slanders. Fortunately, as I've recently found my immortality unburdened by the trivialities of rule, I have endless opportunity to pursue thorough vengeances for even the pettiest affronts. Please prepare for my coming. I expect to be quartered in the utmost comfort while we personalize your redefinition of the word \"horror.\"}"
+					],
+					"id": "001"
+				}
+			],
+			"id": "04c"
 		}
 	]
 }

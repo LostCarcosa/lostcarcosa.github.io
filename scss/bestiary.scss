@@ -1,116 +1,119 @@
-@import "includes/vars";
+@use "vars/vars";
+@use "vars/vars-night";
 
-// region Proficiency dice rollers
-[data-proficiency-dice-mode="dice"] {
-	.rd__dc--rollable {
-		color: $rgb-link-blue;
-		cursor: pointer;
+@layer vetools {
+	// region Custom statblock styling
+	#pagecontent .stats__th-name .source {
+		position: relative;
+		margin-right: 0.2em;
 	}
 
-	.rd__dc--rollable-text,
-	.rd__roller--roll-prof-bonus {
-		display: none;
+	#pagecontent {
+		background:
+			url("../img/bestiary/stat-block-top-texture.webp") no-repeat,
+			repeat top center,
+			vars.$rgb-bg-orange;
 	}
 
-	.rd__dc--rollable-dice,
-	.rd__roller--roll-prof-dice {
-		display: inline;
+	.ve-night-mode {
+		#pagecontent {
+			background: vars-night.$rgb-bg--night !important;
+		}
 	}
-}
+	// endregion
 
-[data-proficiency-dice-mode="bonus"] {
-	.rd__dc--rollable-text,
-	.rd__roller--roll-prof-bonus {
-		display: inline;
-	}
+	// region Proficiency dice rollers
+	[data-proficiency-dice-mode="dice"] {
+		.rd__dc--rollable {
+			color: vars.$rgb-link-blue;
+			cursor: pointer;
+		}
 
-	.rd__dc--rollable-dice,
-	.rd__roller--roll-prof-dice {
-		display: none;
-	}
-}
-
-.night-mode [data-proficiency-dice-mode="dice"] .rd__dc--rollable {
-	color: $rgb-link-blue--night;
-}
-// endregion
-
-// region Encounter builder
-.ecgen_active .lst__row--bestiary-sublist {
-	cursor: default;
-}
-
-.ecgen_active .lst__row--bestiary-sublist:hover {
-	background: initial;
-}
-
-.ecgen {
-	&__ {
-		&visible,
-		&visible--flex,
-		&visible--flex-col {
+		.rd__dc--rollable-text,
+		.rd__roller--roll-prof-bonus {
 			display: none;
 		}
 
-		&btn_list {
-			padding: 0 2px;
-			line-height: 12px;
-			font-size: 9px;
-			border-radius: 3px;
-		}
-
-		&wrp_add_players_btn_wrp {
-			width: calc(140px + 0.5rem);
+		.rd__dc--rollable-dice,
+		.rd__roller--roll-prof-dice {
+			display: inline;
 		}
 	}
 
-	&-player__ {
-		&wrp-row {
-			&:only-child {
-				.ecgen-player__btn-inline {
-					display: none !important;
-				}
+	[data-proficiency-dice-mode="bonus"] {
+		.rd__dc--rollable-text,
+		.rd__roller--roll-prof-bonus {
+			display: inline;
+		}
+
+		.rd__dc--rollable-dice,
+		.rd__roller--roll-prof-dice {
+			display: none;
+		}
+	}
+
+	.ve-night-mode [data-proficiency-dice-mode="dice"] .rd__dc--rollable {
+		color: vars-night.$rgb-link-blue--night;
+	}
+	// endregion
+
+	// region Encounter builder
+	.best__ {
+		&ecgen-active {
+			.lst__row--bestiary-sublist {
+				cursor: default;
+			}
+
+			.lst__row--bestiary-sublist:hover {
+				background: initial;
 			}
 		}
+	}
 
-		&btn-inline {
-			font-size: 10px;
+	.best-ecgen {
+		&__ {
+			&visible,
+			&visible--flex,
+			&visible--flex-col {
+				display: none;
+			}
+
+			&btn-list {
+				padding: 0 2px;
+				line-height: 12px;
+				font-size: 9px;
+				border-radius: 3px;
+			}
 		}
 	}
-}
 
-.night-mode .ecgen__ {
-	&wrp {
-		background: $rgb-bg--night;
-	}
-}
+	.best__ecgen-active {
+		.best-ecgen {
+			&__visible {
+				display: block;
+			}
 
-.ecgen_active {
-	.ecgen {
-		&__visible {
-			display: block;
-		}
+			&__visible--flex {
+				display: flex;
+			}
 
-		&__visible--flex {
-			display: flex;
-		}
+			&__visible--flex-col {
+				display: flex;
+				flex-direction: column;
+			}
 
-		&__visible--flex-col {
-			display: flex;
-			flex-direction: column;
-		}
+			&__hidden {
+				display: none !important;
+			}
 
-		&__hidden {
-			display: none !important;
-		}
+			&__name {
+				width: 26.6667%;
+			}
 
-		&__name {
-			width: 26.66666666%;
-		}
-
-		&__name--sub {
-			width: 29.16666667%;
+			&__name--sub {
+				width: 29.1667%;
+			}
 		}
 	}
+	// endregion
 }
-// endregion

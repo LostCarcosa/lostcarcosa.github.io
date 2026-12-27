@@ -5,14 +5,14 @@
 				"MM"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "DoSI"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -88,6 +88,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Death Burst",
 				"Unusual Nature"
@@ -109,6 +110,10 @@
 			"miscTags": [
 				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -158,7 +163,7 @@
 				{
 					"name": "Inquiring Mind (1/Day)",
 					"entries": [
-						"The kobold can cast {@spell detect magic}, requiring no spell components and using Intelligence as the spellcasting ability."
+						"The kobold can cast {@spell detect magic|MOD}, requiring no spell components and using Intelligence as the spellcasting ability."
 					]
 				},
 				{
@@ -170,7 +175,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -187,6 +192,10 @@
 						"The kobold unleashes fire in a 15-foot cone. Each creature in that area must make a {@dc 12} Dexterity saving throw, taking 10 ({@damage 3d6}) fire damage on a failed saving throw, or half as much damage on a successful one."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"traitTags": [
 				"Pack Tactics",
@@ -205,18 +214,117 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
+		},
+		{
+			"name": "Merrow Extortionist",
+			"source": "DoSI",
+			"page": 0,
+			"size": [
+				"L"
+			],
+			"type": "monstrosity",
+			"alignment": [
+				"C",
+				"E"
+			],
+			"alignmentPrefix": "typically ",
+			"ac": [
+				{
+					"ac": 13,
+					"from": [
+						"natural armor"
+					]
+				}
+			],
+			"hp": {
+				"average": 30,
+				"formula": "4d10 + 8"
+			},
+			"speed": {
+				"walk": 10,
+				"swim": 40
+			},
+			"str": 16,
+			"dex": 10,
+			"con": 15,
+			"int": 8,
+			"wis": 10,
+			"cha": 9,
+			"senses": [
+				"darkvision 60 ft."
+			],
+			"passive": 10,
+			"languages": [
+				"Abyssal",
+				"Aquan",
+				"Common"
+			],
+			"cr": {
+				"cr": "1",
+				"xp": 100
+			},
+			"trait": [
+				{
+					"name": "Amphibious",
+					"entries": [
+						"The merrow can breathe air and water."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"The merrow makes two Rend attacks."
+					]
+				},
+				{
+					"name": "Rend",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 10 ft., one target. {@h}8 ({@damage 2d4 + 3}) piercing damage."
+					]
+				}
+			],
+			"traitTags": [
+				"Amphibious"
+			],
+			"senseTags": [
+				"D"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"AB",
+				"AQ",
+				"C"
+			],
+			"damageTags": [
+				"P"
+			],
+			"miscTags": [
+				"MW",
+				"RCH"
+			],
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Myla",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "DoSI",
+			"page": 9,
 			"_copy": {
 				"name": "Kobold Tinkerer",
 				"source": "DoSI",
@@ -325,6 +433,7 @@
 					]
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -476,9 +585,13 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"Tarak takes the Dash, Disengage, or Hide action."
+						"Tarak takes the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -492,6 +605,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -559,6 +673,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -569,6 +687,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -577,6 +696,15 @@
 		{
 			"name": "Violet Fungus",
 			"source": "DoSI",
+			"page": 48,
+			"otherSources": [
+				{
+					"source": "PaBTSO"
+				},
+				{
+					"source": "BMT"
+				}
+			],
 			"_copy": {
 				"name": "Violet Fungus",
 				"source": "MM",
@@ -589,7 +717,7 @@
 								"name": "False Appearance",
 								"type": "entries",
 								"entries": [
-									"If the violet fungus is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the fungus move or act, that creature must succeed on a DC 18 Intelligence ({@skill Investigation}) check to discern that the violet fungus isn't ordinary fungus."
+									"If the violet fungus is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the fungus move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the violet fungus isn't ordinary fungus."
 								]
 							}
 						}

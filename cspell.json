@@ -1,6 +1,7 @@
 {
 	"$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
 	"version": "0.2",
+	"language": "en,en-GB",
 	"dictionaryDefinitions": [
 		{
 			"name": "dnd-words",
@@ -11,17 +12,47 @@
 			"name": "javascript-words",
 			"path": "./spellcheck/javascript-words.txt",
 			"addWords": true
+		},
+		{
+			"name": "artist-names",
+			"path": "./spellcheck/artist-names.txt",
+			"addWords": true
+		},
+		{
+			"name": "credits-names",
+			"path": "./spellcheck/credits-names.txt",
+			"addWords": true
 		}
 	],
 	"dictionaries": [
 		"dnd-words",
-		"javascript-words"
+		"javascript-words",
+		"artist-names",
+		"credits-names"
 	],
 	"ignorePaths": [
-		"./spellcheck/dnd-words.txt",
-		"./spellcheck/javascript-words.txt",
-		"node_modules",
+		"./spellcheck/*.txt",
+		"css/",
+		"data/generated/",
+		"js/sw-files.js",
 		"lib/",
-		"js/sw-files.js"
+		"node_modules",
+		"search/"
+	],
+	"languageSettings": [
+		{
+			"languageId": "json",
+			"ignoreRegExpList": [
+				"/\"path\": \".+\"/",
+				"/\"url\": \".+\"/",
+				"/\"replace\": \".+\"/",
+				"/\"foundryId\": \".+\"/",
+				"/\"race\": \".+\"/",
+				"/\"background\": \".+\"/",
+				"/\"enchantmentRiderParent\": \".+\"/",
+				"/\"source\": \".+\"/",
+				"/\"condition\": \".+\"/"
+			]
+		}
 	]
 }

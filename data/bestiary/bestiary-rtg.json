@@ -1,4 +1,11 @@
 {
+	"_meta": {
+		"otherSources": {
+			"monster": {
+				"MM": "RtG"
+			}
+		}
+	},
 	"monster": [
 		{
 			"name": "Dirt-Under-Nails",
@@ -71,13 +78,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The warlock's innate spellcasting ability is Charisma. It can innately cast the following spells (spell save {@dc 15}), requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self}",
 						"{@spell false life}",
-						"{@spell levitate} (self only)",
+						"{@spell levitate|MOD} (self only)",
 						"{@spell mage armor} (self only)",
 						"{@spell silent image}"
 					],
@@ -85,21 +93,22 @@
 						"1e": [
 							"{@spell feeblemind}",
 							"{@spell finger of death}",
-							"{@spell plane shift}"
+							"{@spell plane shift|MOD}"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Dirt-Under-Nails is a 17th level spellcaster. His spellcasting ability is Charisma (spell save {@dc 17}, {@hit 9} to hit with spell attacks). He regains his expended spell slots when he finishes a short or long rest. He knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell eldritch blast}",
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell friends}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
@@ -116,11 +125,11 @@
 								"{@spell burning hands}",
 								"{@spell cloudkill}",
 								"{@spell flame strike}",
-								"{@spell magic circle}",
+								"{@spell magic circle|MOD}",
 								"{@spell scorching ray}",
-								"{@spell scrying}",
+								"{@spell scrying|MOD}",
 								"{@spell stinking cloud}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						}
 					},
@@ -167,6 +176,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"mace|phb"
+			],
 			"traitTags": [
 				"Regeneration",
 				"Tree Stride"
@@ -199,10 +212,18 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"incapacitated"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -278,7 +299,7 @@
 				{
 					"name": "Plant Camouflage",
 					"entries": [
-						"The rotter has advantage on Dexterity (Stealth) checks it makes in terrain with ample obscuring plant life."
+						"The rotter has advantage on Dexterity ({@skill Stealth}) checks it makes in terrain with ample obscuring plant life."
 					]
 				},
 				{
@@ -314,7 +335,12 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"club|phb"
+			],
 			"traitTags": [
+				"Camouflage",
 				"Regeneration",
 				"Tree Stride"
 			],
@@ -331,6 +357,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true

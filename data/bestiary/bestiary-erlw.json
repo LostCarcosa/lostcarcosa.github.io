@@ -1,16 +1,16 @@
 {
 	"_meta": {
+		"dependencies": {
+			"monster": [
+				"MM"
+			]
+		},
 		"otherSources": {
 			"monster": {
 				"MM": "ERLW",
 				"VGM": "ERLW",
 				"TCE": "ERLW"
 			}
-		},
-		"dependencies": {
-			"monster": [
-				"MM"
-			]
 		}
 	},
 	"monster": [
@@ -146,28 +146,24 @@
 							"style": "list-hang-notitle",
 							"items": [
 								{
-									"type": "item",
+									"type": "itemSub",
 									"name": "1. Psyche-Reconstruction Ray",
-									"style": "italic",
-									"entry": "The target must make a {@dc 22} Wisdom saving throw, taking 49 ({@damage 9d10}) psychic damage on a failed save, or half as much damage on a successful one. If this damage reduces a creature to 0 hit points, it dies and transforms into a spectator under Belashyrra's control and acts immediately after Belashyrra in the initiative order. The target can't be returned to its original form by any means short of a {@spell wish} spell."
+									"entry": "The target must make a {@dc 22} Wisdom saving throw, taking 49 ({@damage 9d10}) psychic damage on a failed save, or half as much damage on a successful one. If this damage reduces a creature to 0 hit points, it dies and transforms into a spectator under Belashyrra's control and acts immediately after Belashyrra in the initiative order. The target can't be returned to its original form by any means short of a {@spell wish|MOD} spell."
 								},
 								{
-									"type": "item",
+									"type": "itemSub",
 									"name": "2. Domination Ray",
-									"style": "italic",
 									"entry": "The target must succeed on a {@dc 22} Wisdom saving throw or be {@condition charmed} by Belashyrra for 1 minute or until the target takes damage. Belashyrra can issue telepathic commands to the {@condition charmed} creature (no action required), which it does its best to obey."
 								},
 								{
-									"type": "item",
+									"type": "itemSub",
 									"name": "3. Mind-Weakening Ray",
-									"style": "italic",
 									"entry": "The target must succeed on a {@dc 22} Intelligence saving throw or take 36 ({@damage 8d8}) psychic damage and be unable to cast spells or activate magic items for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 								},
 								{
-									"type": "item",
+									"type": "itemSub",
 									"name": "4. Blinding Ray",
-									"style": "italic",
-									"entry": "The target and each creature within 10 feet of it must succeed on a {@dc 22} Constitution saving throw or take 19 ({@damage 3d12}) radiant damage and be {@condition blinded} for 1 minute. Until this blindness ends, Belyshyrra can see through the {@condition blinded} creature's eyes. The {@condition blinded} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+									"entry": "The target and each creature within 10 feet of it must succeed on a {@dc 22} Constitution saving throw or take 19 ({@damage 3d12}) radiant damage and be {@condition blinded} for 1 minute. Until this blindness ends, Belashyrra can see through the {@condition blinded} creature's eyes. The {@condition blinded} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 								}
 							]
 						}
@@ -220,6 +216,7 @@
 				"Y"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
@@ -231,6 +228,14 @@
 			"conditionInflictLegendary": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -239,6 +244,11 @@
 			"name": "Bone Knight",
 			"source": "ERLW",
 			"page": 316,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -297,6 +307,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The knight is an 8th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It has the following paladin spells prepared:"
 					],
@@ -305,7 +316,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell command}",
-								"{@spell compelled duel}",
+								"{@spell compelled duel|MOD}",
 								"{@spell hellish rebuke}",
 								"{@spell wrathful smite}"
 							]
@@ -358,6 +369,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"longbow|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -378,9 +393,17 @@
 				"CP"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -468,6 +491,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -482,12 +508,17 @@
 				"P"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -499,12 +530,6 @@
 			],
 			"source": "ERLW",
 			"page": 289,
-			"otherSources": [
-				{
-					"source": "UAWGE",
-					"page": 81
-				}
-			],
 			"size": [
 				"M"
 			],
@@ -591,6 +616,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -598,15 +626,18 @@
 		{
 			"name": "Corrin Delmaco",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "ERLW",
 			"page": 271,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Stout Halfling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Stout Halfling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -624,6 +655,7 @@
 				"average": 21,
 				"formula": "6d6"
 			},
+			"tokenCustom": true,
 			"languageTags": [
 				"H",
 				"X"
@@ -742,6 +774,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -823,6 +858,11 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"morningstar|phb",
+				"spear|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -837,6 +877,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW",
@@ -906,11 +947,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The hag's spellcasting ability is Charisma (spell save {@dc 15}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell disguise self}"
 					],
 					"daily": {
@@ -920,8 +962,8 @@
 							"{@spell sleep} ({@dice 9d8})"
 						],
 						"1e": [
-							"{@spell legend lore}",
-							"{@spell scrying}"
+							"{@spell legend lore|MOD}",
+							"{@spell scrying|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -988,12 +1030,20 @@
 				"I"
 			],
 			"miscTags": [
+				"CUR",
+				"HPR",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"charmed",
 				"incapacitated",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1179,6 +1229,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -1188,6 +1239,14 @@
 			],
 			"conditionInflictLegendary": [
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"intelligence"
+			],
+			"savingThrowForcedLegendary": [
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1265,6 +1324,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Flyby"
 			],
@@ -1316,7 +1376,7 @@
 				{
 					"name": "Quickness {@recharge 5}",
 					"entries": [
-						"The fastieth can take the Dodge action as a bonus action."
+						"The fastieth can take the {@action Dodge} action as a bonus action."
 					]
 				}
 			],
@@ -1341,6 +1401,7 @@
 		{
 			"name": "Garra",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "ERLW",
 			"page": 272,
 			"_copy": {
@@ -1352,6 +1413,7 @@
 				"E"
 			],
 			"int": 14,
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1419,21 +1481,22 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The quori's spellcasting ability is Intelligence (spell save {@dc 16}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell charm person}"
+						"{@spell charm person|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell dominate person}",
+							"{@spell dominate person|MOD}",
 							"{@spell dream}"
 						],
 						"3e": [
 							"{@spell detect thoughts}",
 							"{@spell disguise self}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "int"
@@ -1500,6 +1563,14 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1568,16 +1639,17 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Inspired's spellcasting ability is Intelligence (spell save {@dc 13}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell mage hand}",
-						"{@spell vicious mockery} (see \"Actions\" below)"
+						"{@spell vicious mockery|MOD} (see \"Actions\" below)"
 					],
 					"daily": {
 						"1e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell dissonant whispers}",
 							"{@spell hex}",
 							"{@spell hold person}",
@@ -1629,7 +1701,7 @@
 									"type": "entries",
 									"name": "Suggestion (3/Day)",
 									"entries": [
-										"The Inspired can cast the {@spell suggestion} spell (spell save {@dc 13}), requiring no material components."
+										"The Inspired can cast the {@spell suggestion|MOD} spell (spell save {@dc 13}), requiring no material components."
 									]
 								}
 							]
@@ -1642,7 +1714,7 @@
 									"type": "entries",
 									"name": "All Around Vision",
 									"entries": [
-										"The Inspired can't be {@quickref Surprise|PHB|3|0|surprised}."
+										"The Inspired can't be {@status surprised}."
 									]
 								},
 								{
@@ -1690,7 +1762,14 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1704,7 +1783,7 @@
 							"mode": "addSpells",
 							"daily": {
 								"3e": [
-									"{@spell suggestion}"
+									"{@spell suggestion|MOD}"
 								]
 							}
 						}
@@ -1728,7 +1807,7 @@
 							"items": {
 								"name": "All Around Vision",
 								"entries": [
-									"The Inspired can't be {@quickref Surprise|PHB|3|0|surprised}."
+									"The Inspired can't be {@status surprised}."
 								]
 							}
 						}
@@ -1810,7 +1889,7 @@
 				{
 					"name": "Keen Senses",
 					"entries": [
-						"The defender has advantage on Wisdom (Perception) checks."
+						"The defender has advantage on Wisdom ({@skill Perception}) checks."
 					]
 				},
 				{
@@ -1846,12 +1925,18 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Kalaraq Quori",
+			"alias": [
+				"Eyebinder"
+			],
 			"group": [
 				"Quori"
 			],
@@ -1939,6 +2024,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The quori's spellcasting ability is Charisma (spell save {@dc 21}, {@hit 13} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -1947,7 +2033,7 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell clairvoyance}",
+							"{@spell clairvoyance|MOD}",
 							"{@spell confusion}",
 							"{@spell dream}",
 							"{@spell eyebite}"
@@ -1960,7 +2046,7 @@
 				{
 					"name": "All-Around Vision",
 					"entries": [
-						"The quori can't be {@quickref Surprise|PHB|3|0|surprised} while it isn't {@condition incapacitated}."
+						"The quori can't be {@status surprised} while it isn't {@condition incapacitated}."
 					]
 				},
 				{
@@ -1992,14 +2078,14 @@
 				{
 					"name": "Soul Binding",
 					"entries": [
-						"{@atk ms} {@hit 13} to hit, reach 5 ft., one target. {@h}29 ({@damage 4d10 + 7}) necrotic damage. A creature reduced to 0 hit points from this attack dies and has its soul imprisoned in one of the quori's eyes. The target can't be revived by any means short of a {@spell wish} spell until the quori is destroyed."
+						"{@atk ms} {@hit 13} to hit, reach 5 ft., one target. {@h}29 ({@damage 4d10 + 7}) necrotic damage. A creature reduced to 0 hit points from this attack dies and has its soul imprisoned in one of the quori's eyes. The target can't be revived by any means short of a {@spell wish|MOD} spell until the quori is destroyed."
 					]
 				},
 				{
 					"name": "Mind Seed (1/Day)",
 					"entries": [
-						"The quori touches one humanoid, which must succeed on a {@dc 21} Intelligence saving throw or be cursed. The curse lasts until it's removed by a remove curse or {@spell greater restoration} spell.",
-						"The cursed target suffers 1 level of {@condition exhaustion} every 24 hours, and finishing a long rest doesn't reduce its {@condition exhaustion}. If the cursed target reaches {@condition exhaustion} level 6, it doesn't die; it instead becomes a thrall under the quori's control, and all its {@condition exhaustion} is removed. Only the {@spell wish} spell can free the thrall from this control."
+						"The quori touches one humanoid, which must succeed on a {@dc 21} Intelligence saving throw or be cursed. The curse lasts until it's removed by a remove curse or {@spell greater restoration|MOD} spell.",
+						"The cursed target suffers 1 level of {@condition exhaustion} every 24 hours, and finishing a long rest doesn't reduce its {@condition exhaustion}. If the cursed target reaches {@condition exhaustion} level 6, it doesn't die; it instead becomes a thrall under the quori's control, and all its {@condition exhaustion} is removed. Only the {@spell wish|MOD} spell can free the thrall from this control."
 					]
 				},
 				{
@@ -2043,7 +2129,8 @@
 				"P"
 			],
 			"miscTags": [
-				"AOE"
+				"AOE",
+				"CUR"
 			],
 			"conditionInflict": [
 				"blinded",
@@ -2052,6 +2139,14 @@
 			"conditionInflictSpell": [
 				"frightened",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2125,6 +2220,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"TP"
@@ -2134,9 +2232,13 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2146,6 +2248,11 @@
 			"name": "Karrnathi Undead Soldier",
 			"source": "ERLW",
 			"page": 295,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -2238,6 +2345,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Undead Fortitude"
@@ -2257,6 +2368,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -2270,6 +2382,11 @@
 			"isNamedCreature": true,
 			"source": "ERLW",
 			"page": 296,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -2352,14 +2469,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Illmarrow is a 20th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 23}, {@hit 15} to hit with spell attacks). Illmarrow has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch} (see \"Actions\" below)",
-								"{@spell fire bolt}",
+								"{@spell grave assault|MOD} (see \"Actions\" below)",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}"
@@ -2368,7 +2486,7 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
 								"{@spell sleep}"
 							]
@@ -2385,8 +2503,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}",
 								"{@spell lightning bolt}"
 							]
@@ -2396,7 +2514,7 @@
 							"spells": [
 								"{@spell blight}",
 								"{@spell confusion}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
@@ -2405,15 +2523,15 @@
 								"{@spell cloudkill}",
 								"{@spell cone of cold}",
 								"{@spell hold monster}",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
 							"slots": 2,
 							"spells": [
 								"{@spell chain lightning}",
-								"{@spell circle of death}",
-								"{@spell create undead}"
+								"{@spell circle of death|MOD}",
+								"{@spell create undead|MOD}"
 							]
 						},
 						"7": {
@@ -2428,14 +2546,14 @@
 							"slots": 1,
 							"spells": [
 								"{@spell incendiary cloud}",
-								"{@spell maze}"
+								"{@spell maze|MOD}"
 							]
 						},
 						"9": {
 							"slots": 1,
 							"spells": [
 								"{@spell power word kill}",
-								"{@spell time stop}"
+								"{@spell time stop|MOD}"
 							]
 						}
 					},
@@ -2559,6 +2677,16 @@
 				"restrained",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2666,6 +2794,9 @@
 			"miscTags": [
 				"AOE"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2763,7 +2894,7 @@
 					"name": "Spell Mimicry {@recharge 5}",
 					"entries": [
 						"The living spell creates a 40-foot-diameter sphere of fog within 60 feet of it (the fog spreads around corners). When a creature enters the fog for the first time on a turn or starts its turn there, it must make a {@dc 16} Constitution saving throw, taking 22 ({@damage 5d8}) poison damage on a failed save, or half as much damage on a successful one.",
-						"The fog moves 10 feet away from the living spell at the start of each of its turns, rolling along the ground and through openings. The fog lasts for 10 minutes or until the living spell's concentration ends (as if concentrating on a spell)."
+						"The fog moves 10 feet away from the living spell at the start of each of its turns, rolling along the ground and through openings. The fog lasts for 10 minutes or until the living spell's {@status concentration} ends (as if {@status concentration||concentrating} on a spell)."
 					]
 				}
 			],
@@ -2782,6 +2913,9 @@
 			],
 			"miscTags": [
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2899,6 +3033,9 @@
 			"miscTags": [
 				"RCH"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2946,6 +3083,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The magewright's spellcasting ability is Intelligence (spell save {@dc 12}). To cast one of its rituals, the magewright must provide additional material components whose value in gold pieces is 20 times the spell's level. These components are consumed when the ritual is finished. The magewright knows the following spells:"
 					],
@@ -2954,7 +3092,7 @@
 						"{@spell prestidigitation}"
 					],
 					"ritual": [
-						"{@spell knock}"
+						"{@spell knock|MOD}"
 					],
 					"ability": "int"
 				}
@@ -2967,6 +3105,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -2978,6 +3119,7 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3064,11 +3206,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Mordakhesh's spellcasting ability is Charisma (spell save {@dc 18}, {@hit 10} to hit with spell attacks). Mordakhesh can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell chromatic orb} (see \"Actions\" below)",
+						"{@spell chromatic orb|MOD} (see \"Actions\" below)",
 						"{@spell detect thoughts}",
 						"{@spell disguise self}"
 					],
@@ -3077,10 +3220,10 @@
 							"{@spell banishing smite}",
 							"{@spell destructive wave}",
 							"{@spell fly}",
-							"{@spell mass suggestion}",
+							"{@spell mass suggestion|MOD}",
 							"{@spell staggering smite}",
-							"{@spell suggestion}",
-							"{@spell true seeing}"
+							"{@spell suggestion|MOD}",
+							"{@spell true seeing|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -3118,7 +3261,7 @@
 				{
 					"name": "Attack",
 					"entries": [
-						"Mordakhesh makes one weapon attack or casts {@spell chromatic orb}."
+						"Mordakhesh makes one weapon attack or casts {@spell chromatic orb|MOD}."
 					]
 				},
 				{
@@ -3133,6 +3276,9 @@
 						"Mordakhesh targets up to two allies that he can see within 30 feet of him. If a target can see and hear him, the target can make one weapon attack as a reaction and gains advantage on the attack roll."
 					]
 				}
+			],
+			"attachedItems": [
+				"greatsword|phb"
 			],
 			"senseTags": [
 				"D"
@@ -3164,7 +3310,12 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3242,11 +3393,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The radiant idol's spellcasting ability is Charisma (spell save {@dc 17}). The radiant idol can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell cure wounds}",
 						"{@spell disguise self}",
 						"{@spell thaumaturgy}"
@@ -3254,10 +3406,10 @@
 					"daily": {
 						"1e": [
 							"{@spell commune}",
-							"{@spell dominate person}",
+							"{@spell dominate person|MOD}",
 							"{@spell insect plague}",
-							"{@spell mass suggestion}",
-							"{@spell raise dead}"
+							"{@spell mass suggestion|MOD}",
+							"{@spell raise dead|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -3297,6 +3449,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"flail|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -3322,6 +3477,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -3329,6 +3485,14 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3340,6 +3504,11 @@
 			"isNamedCreature": true,
 			"source": "ERLW",
 			"page": 303,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"H"
 			],
@@ -3424,12 +3593,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rak Tulkhesh's spellcasting ability is Charisma (spell save {@dc 24}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell detect thoughts}",
-						"{@spell dispel magic}",
+						"{@spell dispel magic|MOD}",
 						"{@spell spirit guardians}"
 					],
 					"daily": {
@@ -3505,7 +3675,7 @@
 				{
 					"name": "End Magic (Costs 2 Actions)",
 					"entries": [
-						"Rak Tulkhesh casts {@spell dispel magic}."
+						"Rak Tulkhesh casts {@spell dispel magic|MOD}."
 					]
 				},
 				{
@@ -3543,9 +3713,17 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH",
 				"RW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3559,6 +3737,7 @@
 				"name": "Guard",
 				"source": "MM"
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -3634,6 +3813,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -3644,6 +3826,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -3656,6 +3839,11 @@
 			"isNamedCreature": true,
 			"source": "ERLW",
 			"page": 304,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"L"
 			],
@@ -3739,31 +3927,32 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Sul Khatesh's spellcasting ability is Intelligence (spell save {@dc 26}, {@hit 18} to hit with spell attacks). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell counterspell}",
-						"{@spell detect magic}",
+						"{@spell counterspell|MOD}",
+						"{@spell detect magic|MOD}",
 						"{@spell detect thoughts}",
-						"{@spell dispel magic}",
+						"{@spell dispel magic|MOD}",
 						"{@spell eyebite}",
-						"{@spell fireball}",
+						"{@spell fireball|MOD}",
 						"{@spell lightning bolt}",
 						"{@spell shield}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell chain lightning}",
-							"{@spell create undead}",
+							"{@spell create undead|MOD}",
 							"{@spell dream}",
 							"{@spell hold monster}",
-							"{@spell mass suggestion}",
-							"{@spell scrying}"
+							"{@spell mass suggestion|MOD}",
+							"{@spell scrying|MOD}"
 						],
 						"1e": [
 							"{@spell foresight}",
-							"{@spell gate}",
+							"{@spell gate|MOD}",
 							"{@spell power word kill}",
 							"{@spell teleport}"
 						]
@@ -3787,7 +3976,7 @@
 				{
 					"name": "Master of Magic",
 					"entries": [
-						"Sul Khatesh has advantage on Constitution saving throws to maintain concentration."
+						"Sul Khatesh has advantage on Constitution saving throws to maintain {@status concentration}."
 					]
 				}
 			],
@@ -3834,7 +4023,7 @@
 				{
 					"name": "Consume Magic (Costs 2 Actions)",
 					"entries": [
-						"Sul Khatesh targets a creature within 120 feet of her who is concentrating on a spell. The target must succeed on a {@dc 26} Constitution saving throw or its concentration is broken on the spell, and Sul Khatesh gains 5 temporary hit points per level of that spell."
+						"Sul Khatesh targets a creature within 120 feet of her who is {@status concentration||concentrating} on a spell. The target must succeed on a {@dc 26} Constitution saving throw or its {@status concentration} is broken on the spell, and Sul Khatesh gains 5 temporary hit points per level of that spell."
 					]
 				},
 				{
@@ -3880,6 +4069,15 @@
 				"paralyzed",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3888,6 +4086,11 @@
 			"name": "Tarkanan Assassin",
 			"source": "ERLW",
 			"page": 320,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -3944,15 +4147,16 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The assassin's spellcasting ability is Constitution ({@hit 4} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell fire bolt}"
+						"{@spell fire bolt|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell chromatic orb}"
+							"{@spell chromatic orb|MOD}"
 						]
 					},
 					"ability": "con"
@@ -3992,6 +4196,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -4020,7 +4227,12 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4086,7 +4298,8 @@
 			"conditionImmune": [
 				"charmed",
 				"exhaustion",
-				"frightened"
+				"frightened",
+				"disease"
 			],
 			"languages": [
 				"Common",
@@ -4098,13 +4311,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Lord of Blades is a 20th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 18}, {@hit 10} to hit with spell attacks). He has the following artificer spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt} (see \"Actions\" below)",
+								"{@spell fire bolt|MOD} (see \"Actions\" below)",
 								"{@spell mage hand}",
 								"{@spell mending}",
 								"{@spell prestidigitation}"
@@ -4115,7 +4329,7 @@
 							"spells": [
 								"{@spell expeditious retreat}",
 								"{@spell sanctuary}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -4130,7 +4344,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell fly}",
 								"{@spell haste}"
 							]
@@ -4145,7 +4359,7 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell animate objects}",
+								"{@spell animate objects|MOD}",
 								"{@spell wall of force}"
 							]
 						}
@@ -4266,6 +4480,13 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4333,11 +4554,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The quori's spellcasting ability is Charisma (spell save {@dc 14}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell charm person}"
+						"{@spell charm person|MOD}"
 					],
 					"daily": {
 						"1": [
@@ -4411,6 +4633,13 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"frightened"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4487,16 +4716,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The councilor is a 13th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 17}, {@hit 9} to hit with spell attacks). It has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell mending}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}",
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -4511,7 +4741,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell augury}",
+								"{@spell augury|MOD}",
 								"{@spell calm emotions}",
 								"{@spell hold person}"
 							]
@@ -4519,8 +4749,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell daylight}",
-								"{@spell dispel magic}",
+								"{@spell illuminate|MOD}",
+								"{@spell dispel magic|MOD}",
 								"{@spell spirit guardians}"
 							]
 						},
@@ -4528,7 +4758,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell banishment}",
-								"{@spell divination}",
+								"{@spell divination|MOD}",
 								"{@spell guardian of faith}"
 							]
 						},
@@ -4537,20 +4767,20 @@
 							"spells": [
 								"{@spell dispel evil and good}",
 								"{@spell flame strike} (see \"Actions\" below)",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell forbiddance}",
+								"{@spell forbiddance|MOD}",
 								"{@spell planar ally}"
 							]
 						},
 						"7": {
 							"slots": 1,
 							"spells": [
-								"{@spell plane shift}"
+								"{@spell plane shift|MOD}"
 							]
 						}
 					},
@@ -4612,6 +4842,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -4647,6 +4878,15 @@
 				"incapacitated",
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4750,6 +4990,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Illumination",
 				"Turn Resistance"
@@ -4770,6 +5013,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -4826,7 +5070,7 @@
 				{
 					"name": "Keen Sight",
 					"entries": [
-						"The hawk has advantage on Wisdom (Perception) checks that rely on sight."
+						"The hawk has advantage on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -4838,6 +5082,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -4908,7 +5153,7 @@
 				{
 					"name": "Keen Hearing and Smell",
 					"entries": [
-						"The hound has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+						"The hound has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or smell."
 					]
 				}
 			],
@@ -4937,6 +5182,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5175,8 +5423,13 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Warforged Soldier",
@@ -5225,6 +5478,9 @@
 			"resist": [
 				"poison"
 			],
+			"conditionImmune": [
+				"disease"
+			],
 			"languages": [
 				"Common"
 			],
@@ -5265,6 +5521,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -5276,6 +5535,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5288,6 +5548,11 @@
 			"name": "Warforged Titan",
 			"source": "ERLW",
 			"page": 315,
+			"otherSources": [
+				{
+					"source": "EFA"
+				}
+			],
 			"size": [
 				"H"
 			],
@@ -5394,11 +5659,16 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5474,6 +5744,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The rakshasa's innate spellcasting ability is Charisma (spell save {@dc 11}). The rakshasa can innately cast the following spells, requiring no material components:"
 					],
@@ -5529,6 +5800,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Magic Weapons"
 			],
@@ -5550,12 +5825,19 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

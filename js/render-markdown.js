@@ -2,15 +2,7 @@
 
 // TODO implement remaining methods
 class RendererMarkdown {
-	static async pInit () {
-		const settings = await StorageUtil.pGet("bookViewSettingsMarkdown") || Object.entries(RendererMarkdown._CONFIG).mergeMap(([k, v]) => ({[k]: v.default}));
-		Object.assign(RendererMarkdown, settings);
-		RendererMarkdown._isInit = true;
-	}
-
-	static checkInit () {
-		if (!RendererMarkdown._isInit) throw new Error(`RendererMarkdown has not been initialised!`);
-	}
+	static CHARS_PER_PAGE = 5500;
 
 	getLineBreak () { return "\n"; }
 
@@ -34,14 +26,13 @@ class RendererMarkdown {
 	set isSkipStylingItemLinks (val) { this._isSkipStylingItemLinks = val; }
 
 	static get () {
-		RendererMarkdown.checkInit();
-
 		return new RendererMarkdown().setFnPostProcess(RendererMarkdown._fnPostProcess);
 	}
 
 	static _fnPostProcess (str) {
 		return str
-			.trim()
+			.replace(/^\s+/, "")
+			.replace(/\n+$/, "\n")
 			.replace(/\n\n+/g, "\n\n")
 			.replace(/(>\n>\n)+/g, ">\n");
 	}
@@ -107,7 +98,7 @@ class RendererMarkdown {
 
 		const listDepth = Math.max(meta._typeStack.filter(it => it === "list").length - 1, 0);
 
-		if (entry.name) textStack[0] += `##### ${entry.name}`;
+		if (entry.name) textStack[0] += `##### ${Renderer.stripTags(entry.name)}`;
 		const indentSpaces = "  ".repeat(listDepth);
 		const len = entry.items.length;
 
@@ -127,7 +118,8 @@ class RendererMarkdown {
 				textStack[0] += `${RendererMarkdown._getNextPrefix(options)}${indentSpaces}${item.type === "list" ? "" : `- `}`;
 
 				const cacheDepth = this._adjustDepth(meta, 1);
-				this._recursiveRender(entry.items[i], textStack, meta, {suffix: "\n"});
+				if (item?.rendered?.length) textStack[0] += item.rendered;
+				else this._recursiveRender(item, textStack, meta, {suffix: "\n"});
 				if (textStack[0].slice(-2) === "\n\n") textStack[0] = textStack[0].slice(0, -1);
 				meta.depth = cacheDepth;
 			}
@@ -143,7 +135,9 @@ class RendererMarkdown {
 
 		if (entry.caption) textStack[0] += `##### ${entry.caption}\n`;
 
-		const hasLabels = entry.colLabels && entry.colLabels.length;
+		const headerRowMetas = Renderer.table.getHeaderRowMetas(entry);
+
+		const hasLabels = headerRowMetas != null;
 		// If there's no data, render a stub table.
 		if (!hasLabels && (!entry.rows || !entry.rows.length)) {
 			textStack[0] += `|   |\n`;
@@ -153,15 +147,23 @@ class RendererMarkdown {
 		}
 
 		// Labels are required for Markdown tables
-		let labels = [...(entry.colLabels || [])];
+		let labelRows = MiscUtil.copyFast(headerRowMetas || []);
 		if (!hasLabels) {
 			const numCells = Math.max(...entry.rows.map(r => r.length));
-			labels = [...new Array(numCells)].map(() => "");
+			labelRows = [
+				[...new Array(numCells)].map(() => ""),
+			];
 		}
 
 		// Pad labels to style width
-		if (entry.colStyles && labels.length < entry.colStyles.length) {
-			labels = labels.concat([...new Array(entry.colStyles.length - labels.length)].map(() => ""));
+		if (entry.colStyles) {
+			labelRows
+				.filter(labelRow => Renderer.table.getHeaderRowSpanWidth(labelRow) < entry.colStyles.length)
+				.forEach(labelRow => {
+					labelRow.push(
+						...[...new Array(entry.colStyles.length - Renderer.table.getHeaderRowSpanWidth(labelRow))].map(() => ""),
+					);
+				});
 		}
 
 		// region Prepare styles
@@ -169,15 +171,44 @@ class RendererMarkdown {
 		if (entry.colStyles) {
 			styles = [...entry.colStyles];
 			// Pad styles to label width
-			if (labels.length > styles.length) {
-				styles = styles.concat([...new Array(labels.length - styles.length)].map(() => ""));
-			}
+			labelRows
+				.forEach(labelRow => {
+					if (Renderer.table.getHeaderRowSpanWidth(labelRow) > styles.length) {
+						styles = styles.concat([...new Array(Renderer.table.getHeaderRowSpanWidth(labelRow) - styles.length)].map(() => ""));
+					}
+				});
 		}
 		// endregion
 
-		const mdHeaders = labels.map(label => ` ${Renderer.stripTags(label)} `);
+		const mdHeaderRows = labelRows
+			.map(labelRow => {
+				return labelRow
+					.flatMap(entCellHeader => {
+						const entryNxt = entCellHeader?.type === "cellHeader"
+							? entCellHeader.entry
+							: entCellHeader;
+						const ptCellPrimary = ` ${Renderer.stripTags(entryNxt)} `;
 
-		const widths = mdHeaders.map(str => str.length);
+						// No "colspan" equivalent, so add empty cells
+						const cntPadCells = (entCellHeader?.type === "cellHeader" ? entCellHeader?.width || 1 : 1) - 1;
+						if (!cntPadCells) return [ptCellPrimary];
+
+						return [ptCellPrimary, " ".repeat(cntPadCells)];
+					});
+			});
+
+		// Get per-cell max width
+		const widths = [
+			...new Array(
+				Math.max(...mdHeaderRows.map(mdHeaderRow => mdHeaderRow.length)),
+			),
+		]
+			.map((_, i) => {
+				return Math.max(
+					...mdHeaderRows.map(mdHeaderRow => (mdHeaderRow[i] || "").length),
+					RendererMarkdown._md_getPaddedStyleText({style: (styles || [])[i] || ""}).length,
+				);
+			});
 
 		// region Build 2d array of table cells
 		const mdTable = [];
@@ -226,23 +257,25 @@ class RendererMarkdown {
 		}
 		// endregion
 
-		const mdHeadersPadded = mdHeaders.map((header, ixCell) => RendererMarkdown._md_getPaddedTableText({text: header, width: widths[ixCell], ixCell, styles}));
+		const mdHeaderRowsPadded = mdHeaderRows
+			.map(mdHeaderRow => {
+				return mdHeaderRow
+					.map((header, ixCell) => RendererMarkdown._md_getPaddedTableText({text: header, width: widths[ixCell], ixCell, styles}));
+			});
 
 		// region Build style headers
 		const mdStyles = [];
 		if (styles) {
 			styles.forEach((style, i) => {
-				const w = widths[i];
-
-				if (style.includes("text-center")) mdStyles.push(`:${"-".repeat(Math.max(w - 2, 3))}:`);
-				else if (style.includes("text-right")) mdStyles.push(`${"-".repeat(Math.max(w - 1, 3))}:`);
-				else mdStyles.push("-".repeat(Math.max(w, 3)));
+				mdStyles.push(RendererMarkdown._md_getPaddedStyleText({style, width: widths[i]}));
 			});
 		}
 		// endregion
 
 		// region Assemble the table
-		textStack[0] += `|${mdHeadersPadded.join("|")}|\n`;
+		for (const mdHeaderRowPadded of mdHeaderRowsPadded) {
+			textStack[0] += `|${mdHeaderRowPadded.join("|")}|\n`;
+		}
 		if (mdStyles.length) textStack[0] += `|${mdStyles.join("|")}|\n`;
 		for (const mdRow of mdTable) {
 			textStack[0] += "|";
@@ -277,9 +310,17 @@ class RendererMarkdown {
 	static _md_getPaddedTableText ({text, width, ixCell, styles}) {
 		if (text.length >= width) return text;
 
-		if (styles?.[ixCell]?.includes("text-center")) return text.padStart(Math.floor((width - text.length) / 2) + text.length, " ").padEnd(width, " ");
+		if (styles?.[ixCell]?.includes("text-center")) return text.padStart(Math.ceil((width - text.length) / 2) + text.length, " ").padEnd(width, " ");
 		if (styles?.[ixCell]?.includes("text-right")) return text.padStart(width, " ");
 		return text.padEnd(width, " ");
+	}
+
+	static _md_getPaddedStyleText ({style, width = null}) {
+		width = width ?? 0; // If there is no specific width requirement, minimize style widths
+
+		if (style.includes("text-center")) return `:${"-".repeat(Math.max(width - 2, 3))}:`;
+		if (style.includes("text-right")) return `${"-".repeat(Math.max(width - 1, 3))}:`;
+		return "-".repeat(Math.max(width, 3));
 	}
 
 	/*
@@ -290,7 +331,7 @@ class RendererMarkdown {
 
 	_renderInset (entry, textStack, meta, options) {
 		textStack[0] += "\n";
-		if (entry.name != null) textStack[0] += `> ##### ${entry.name}\n>\n`;
+		if (entry.name != null) textStack[0] += `> ##### ${Renderer.stripTags(entry.name)}\n>\n`;
 		if (entry.entries) {
 			const len = entry.entries.length;
 			for (let i = 0; i < len; ++i) {
@@ -305,7 +346,7 @@ class RendererMarkdown {
 
 	_renderInsetReadaloud (entry, textStack, meta, options) {
 		textStack[0] += "\n";
-		if (entry.name != null) textStack[0] += `>> ##### ${entry.name}\n>>\n`;
+		if (entry.name != null) textStack[0] += `>> ##### ${Renderer.stripTags(entry.name)}\n>>\n`;
 		if (entry.entries) {
 			const len = entry.entries.length;
 			for (let i = 0; i < len; ++i) {
@@ -320,7 +361,7 @@ class RendererMarkdown {
 
 	_renderVariant (entry, textStack, meta, options) {
 		textStack[0] += "\n";
-		if (entry.name != null) textStack[0] += `> ##### Variant: ${entry.name}\n>\n`;
+		if (entry.name != null) textStack[0] += `> ##### Variant: ${Renderer.stripTags(entry.name)}\n>\n`;
 		if (entry.entries) {
 			const len = entry.entries.length;
 			for (let i = 0; i < len; ++i) {
@@ -335,7 +376,7 @@ class RendererMarkdown {
 	}
 
 	_renderVariantSub (entry, textStack, meta, options) {
-		if (entry.name) textStack[0] += `*${entry.name}.* `;
+		if (entry.name) textStack[0] += `*${Renderer.stripTags(entry.name)}.* `;
 
 		if (entry.entries) {
 			const len = entry.entries.length;
@@ -347,6 +388,7 @@ class RendererMarkdown {
 
 	_renderSpellcasting (entry, textStack, meta, options) {
 		const toRender = this._renderSpellcasting_getEntries(entry);
+		if (!toRender?.[0].entries?.length) return;
 		this._recursiveRender({type: "entries", entries: toRender}, textStack, meta, {prefix: RendererMarkdown._getNextPrefix(options), suffix: "\n"});
 	}
 
@@ -356,10 +398,15 @@ class RendererMarkdown {
 			this._recursiveRender(entry.entries[i], textStack, meta, {prefix: RendererMarkdown._getNextPrefix(options, "*"), suffix: "*"});
 			if (i !== entry.entries.length - 1) textStack[0] += `\n\n`;
 		}
-		if (entry.by) {
+		const byArr = this._renderQuote_getBy(entry);
+		if (byArr) {
 			const tempStack = [""];
-			this._recursiveRender(entry.by, tempStack, meta);
-			textStack[0] += `\u2014 ${tempStack.join("")}${entry.from ? `, *${entry.from}*` : ""}`;
+			for (let i = 0, len = byArr.length; i < len; ++i) {
+				const by = byArr[i];
+				this._recursiveRender(by, tempStack, meta);
+				if (i < len - 1) tempStack[0] += "\n";
+			}
+			textStack[0] += `\u2014 ${tempStack.join("")}${entry.from ? `, *${this.render(entry.from)}*` : ""}`;
 		}
 	}
 
@@ -422,15 +469,33 @@ class RendererMarkdown {
 		textStack[0] += `[${href}](${this.render(entry.text)})`;
 	}
 
-	/*
 	_renderActions (entry, textStack, meta, options) {
-		// TODO
+		const cachedDepth = meta.depth;
+		meta.depth = 2;
+		this._renderEntriesSubtypes(
+			{
+				...entry,
+				type: "entries",
+			},
+			textStack,
+			meta,
+			options,
+		);
+		meta.depth = cachedDepth;
 	}
 
 	_renderAttack (entry, textStack, meta, options) {
-		// TODO
+		this._renderPrefix(entry, textStack, meta, options);
+		textStack[0] += `*${Parser.attackTypeToFull(entry.attackType)}:* `;
+		const len = entry.attackEntries.length;
+		for (let i = 0; i < len; ++i) this._recursiveRender(entry.attackEntries[i], textStack, meta);
+		textStack[0] += ` *Hit:* `;
+		const len2 = entry.hitEntries.length;
+		for (let i = 0; i < len2; ++i) this._recursiveRender(entry.hitEntries[i], textStack, meta);
+		this._renderSuffix(entry, textStack, meta, options);
 	}
 
+	/*
 	_renderIngredient (entry, textStack, meta, options) {
 		// (Use base implementation)
 	}
@@ -440,7 +505,7 @@ class RendererMarkdown {
 	// region list items
 	_renderItem (entry, textStack, meta, options) {
 		this._renderPrefix(entry, textStack, meta, options);
-		textStack[0] += `**${this.render(entry.name)}** `;
+		textStack[0] += `**${this.render(entry.name)}${this._renderItemSubtypes_isAddPeriod(entry) ? "." : ""}** `;
 		let addedNewline = false;
 		if (entry.entry) this._recursiveRender(entry.entry, textStack, meta);
 		else if (entry.entries) {
@@ -506,6 +571,7 @@ class RendererMarkdown {
 	}
 
 	_renderGallery (entry, textStack, meta, options) {
+		if (entry.name) textStack[0] += `##### ${entry.name}\n`;
 		const len = entry.images.length;
 		for (let i = 0; i < len; ++i) {
 			const img = MiscUtil.copyFast(entry.images[i]);
@@ -580,26 +646,23 @@ class RendererMarkdown {
 
 	// region primitives
 	_renderString (entry, textStack, meta, options) {
-		switch (RendererMarkdown._tagRenderMode || 0) {
-			// render tags where possible
-			case 0: {
-				this._renderString_renderMode0(entry, textStack, meta, options);
+		switch (VetoolsConfig.get("markdown", "tagRenderMode") || "convertMarkdown") {
+			case "convertMarkdown": {
+				this._renderString_renderModeConvertMarkdown(entry, textStack, meta, options);
 				break;
 			}
-			// leave tags as-is
-			case 1: {
+			case "ignore": {
 				textStack[0] += entry;
 				break;
 			}
-			// strip tags
-			case 2: {
+			case "convertText": {
 				textStack[0] += Renderer.stripTags(entry);
 				break;
 			}
 		}
 	}
 
-	_renderString_renderMode0 (entry, textStack, meta, options) {
+	_renderString_renderModeConvertMarkdown (entry, textStack, meta, options) {
 		const tagSplit = Renderer.splitByTags(entry);
 		const len = tagSplit.length;
 		for (let i = 0; i < len; ++i) {
@@ -633,8 +696,40 @@ class RendererMarkdown {
 				this._recursiveRender(text, textStack, meta);
 				textStack[0] += `~~`;
 				break;
-			case "@atk": textStack[0] += `*${Renderer.attackTagToFull(text)}*`; break;
+			case "@s2":
+			case "@strikeDouble":
+				textStack[0] += `~~`;
+				this._recursiveRender(text, textStack, meta);
+				textStack[0] += `~~`;
+				break;
+			case "@note":
+				textStack[0] += "*";
+				this._recursiveRender(text, textStack, meta);
+				textStack[0] += "*";
+				break;
+			case "@atk":
+			case "@atkr":
+				textStack[0] += `*${Renderer.attackTagToFull(text, {isRoll: tag === "@atkr"})}* `;
+				break;
+			case "@actSave": textStack[0] += `*${Parser.attAbvToFull(text)} Saving Throw:*`; break;
+			case "@actSaveSuccess": textStack[0] += `*Success:*`; break;
+			case "@actSaveFail": {
+				const [ordinal] = Renderer.splitTagByPipe(text);
+				if (ordinal) textStack[0] += `*${Parser.numberToText(ordinal, {isOrdinalForm: true}).toTitleCase()} Failure:*`;
+				else textStack[0] += `*Failure:*`;
+				break;
+			}
+			case "@actSaveFailBy": {
+				const [amount] = Renderer.splitTagByPipe(text);
+				textStack[0] += `*Failure by ${amount} or More:*`;
+				break;
+			}
+			case "@actSaveSuccessOrFail": textStack[0] += `*Failure or Success:*`; break;
+			case "@actTrigger": textStack[0] += `*Trigger:*`; break;
+			case "@actResponse": textStack[0] += `*Response${text.includes("d") ? "\u2014" : ":"}*`; break;
 			case "@h": textStack[0] += `*Hit:* `; break;
+			case "@m": textStack[0] += `*Miss:* `; break;
+			case "@hom": textStack[0] += `*Hit or Miss:* `; break;
 
 			// DCs /////////////////////////////////////////////////////////////////////////////////////////////
 			case "@dc": {
@@ -672,6 +767,7 @@ class RendererMarkdown {
 			case "@skill":
 			case "@sense":
 			case "@area":
+			case "@cite":
 				textStack[0] += Renderer.stripTags(`{${tag} ${text}}`); break;
 
 			// HOMEBREW LOADING ////////////////////////////////////////////////////////////////////////////////
@@ -715,64 +811,10 @@ class RendererMarkdown {
 
 	// region Static options
 	static async pShowSettingsModal () {
-		RendererMarkdown.checkInit();
-
-		const {$modalInner} = UiUtil.getShowModal({
-			title: "Markdown Settings",
-			cbClose: () => RendererMarkdown.__$wrpSettings.detach(),
-		});
-		if (!RendererMarkdown.__$wrpSettings) {
-			const _compMarkdownSettings = BaseComponent.fromObject({
-				_tagRenderMode: RendererMarkdown._tagRenderMode,
-				_isAddColumnBreaks: RendererMarkdown._isAddColumnBreaks,
-			});
-			const compMarkdownSettings = _compMarkdownSettings.getPod();
-			const saveMarkdownSettingsDebounced = MiscUtil.debounce(() => StorageUtil.pSet("bookViewSettingsMarkdown", _compMarkdownSettings.toObject()), 100);
-			compMarkdownSettings.addHookAll(() => {
-				Object.assign(RendererMarkdown, compMarkdownSettings.getState());
-				saveMarkdownSettingsDebounced();
-			});
-
-			const $rows = Object.entries(RendererMarkdown._CONFIG)
-				.map(([k, v]) => {
-					let $ipt;
-					switch (v.type) {
-						case "boolean": {
-							$ipt = ComponentUiUtil.$getCbBool(_compMarkdownSettings, k).addClass("mr-1");
-							break;
-						}
-						case "enum": {
-							$ipt = ComponentUiUtil.$getSelEnum(_compMarkdownSettings, k, {values: v.values, fnDisplay: v.fnDisplay});
-							break;
-						}
-						default: throw new Error(`Unhandled input type!`);
-					}
-
-					return $$`<div class="m-1 stripe-even"><label class="split-v-center">
-						<div class="w-100 mr-2">${v.name}</div>
-						${$ipt.addClass("max-w-33")}
-					</label></div>`;
-				});
-
-			RendererMarkdown.__$wrpSettings = $$`<div class="ve-flex-v-col w-100 h-100">${$rows}</div>`;
-		}
-		RendererMarkdown.__$wrpSettings.appendTo($modalInner);
+		ConfigUi.show({settingsGroupIds: ["markdown"]});
 	}
 	// endregion
-
-	static getSetting (key) { return this[`_${key}`]; }
 }
-RendererMarkdown._isInit = false;
-RendererMarkdown.CHARS_PER_PAGE = 5500;
-RendererMarkdown.__$wrpSettings = null;
-RendererMarkdown._TAG_RENDER_MODES = ["Convert to Markdown", "Leave As-Is", "Convert to Text"];
-RendererMarkdown._CONFIG = {
-	_tagRenderMode: {default: 0, name: "Tag Handling (<code>@tag</code>)", fnDisplay: ix => RendererMarkdown._TAG_RENDER_MODES[ix], type: "enum", values: [0, 1, 2]},
-	_isAddColumnBreaks: {default: false, name: "Add GM Binder Column Breaks (<code>\\columnbreak</code>)", type: "boolean"},
-	_isAddPageBreaks: {default: false, name: "Add GM Binder Page Breaks (<code>\\pagebreak</code>)", type: "boolean"},
-};
-
-if (typeof window !== "undefined") window.addEventListener("load", () => RendererMarkdown.pInit());
 
 RendererMarkdown.utils = class {
 	static getPageText (it) {
@@ -793,11 +835,48 @@ RendererMarkdown.utils = class {
 			else return `*${Parser.sourceJsonToAbv(as.source)}*${Renderer.utils.isDisplayPage(as.page) ? `, page ${as.page}` : ""}`;
 		}).join("; ")}`;
 	}
+
+	/* -------------------------------------------- */
+
+	static compact = class {
+		// TODO(Future) nicely pad widths (render as table?)
+		static getRenderedAbilityScores (ent, {prefix = ""} = "") {
+			return `${prefix}|${Parser.ABIL_ABVS.map(it => `${it.toUpperCase()}|`).join("")}
+${prefix}|:---:|:---:|:---:|:---:|:---:|:---:|
+${prefix}|${Parser.ABIL_ABVS.map(ab => ent[ab] == null ? `\u2014|` : `${ent[ab]} (${Parser.getAbilityModifier(ent[ab])})|`).join("")}`;
+		}
+	};
+
+	/* -------------------------------------------- */
+
+	static withMetaDepth (depth, opts, fn) {
+		opts.meta ||= {};
+		const depthCached = opts.meta.depth;
+		opts.meta.depth = depth;
+		const out = fn();
+		opts.meta.depth = depthCached;
+		return out;
+	}
+
+	static getNormalizedNewlines (str) {
+		return str.replace(/\n\n+/g, "\n\n");
+	}
 };
 
-RendererMarkdown.monster = class {
-	static getCompactRenderedString (mon, opts = {}) {
-		const legendaryGroup = opts.legendaryGroup;
+/** @abstract */
+class _RenderCompactMarkdownBestiaryImplBase {
+	_style;
+
+	/**
+	 * @param {object} mon
+	 * @param [opts]
+	 * @param [opts.meta]
+	 * @param [opts.isHideSenses]
+	 * @param [opts.isHideLanguages]
+	 *
+	 * @return {string}
+	 */
+	getCompactRenderedString (mon, opts) {
 		const meta = opts.meta || {};
 
 		let addedStatblockInline;
@@ -806,70 +885,16 @@ RendererMarkdown.monster = class {
 			addedStatblockInline = true;
 		}
 
-		const monTypes = Parser.monTypeToFullObj(mon.type);
-		RendererMarkdown.get().isSkipStylingItemLinks = true;
-		const acPart = Parser.acToFull(mon.ac, RendererMarkdown.get());
-		RendererMarkdown.get().isSkipStylingItemLinks = false;
-		const savePart = mon.save ? `\n>- **Saving Throws** ${Object.keys(mon.save).sort(SortUtil.ascSortAtts).map(it => RendererMarkdown.monster.getSave(it, mon.save[it])).join(", ")}` : "";
-		const skillPart = mon.skill ? `\n>- **Skills** ${RendererMarkdown.monster.getSkillsString(mon)}` : "";
-		const damVulnPart = mon.vulnerable ? `\n>- **Damage Vulnerabilities** ${Parser.getFullImmRes(mon.vulnerable)}` : "";
-		const damResPart = mon.resist ? `\n>- **Damage Resistances** ${Parser.getFullImmRes(mon.resist)}` : "";
-		const damImmPart = mon.immune ? `\n>- **Damage Immunities** ${Parser.getFullImmRes(mon.immune)}` : "";
-		const condImmPart = mon.conditionImmune ? `\n>- **Condition Immunities** ${Parser.getFullCondImm(mon.conditionImmune, true)}` : "";
+		let {ptUnbreakable, ptBreakable} = this._getCompactRenderedString({mon, opts, meta, renderer: RendererMarkdown.get()});
 
-		const fnGetSpellTraits = RendererMarkdown.monster.getSpellcastingRenderedTraits.bind(RendererMarkdown.monster, meta);
-		const traitArray = Renderer.monster.getOrderedTraits(mon, {fnGetSpellTraits});
-		const actionArray = Renderer.monster.getOrderedActions(mon, {fnGetSpellTraits});
+		ptBreakable = ptBreakable
+			.replace(/\n>\n/g, "\n\n")
+			.replace(/\n\n+/g, "\n\n");
 
-		const traitsPart = traitArray?.length
-			? `\n${RendererMarkdown.monster._getRenderedSection({prop: "trait", entries: traitArray, depth: 1, meta})}`
-			: "";
+		if (VetoolsConfig.get("markdown", "isAddColumnBreaks")) {
+			let charAllowanceFirstCol = 2200 - ptUnbreakable.length;
 
-		const actionsPart = actionArray?.length
-			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Actions", prop: "action"})}${RendererMarkdown.monster._getRenderedSection({mon, prop: "action", entries: actionArray, depth: 1, meta})}`
-			: "";
-		const bonusActionsPart = mon.bonus
-			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Bonus Actions", prop: "bonus"})}${RendererMarkdown.monster._getRenderedSection({mon, prop: "bonus", entries: mon.bonus, depth: 1, meta})}`
-			: "";
-		const reactionsPart = mon.reaction
-			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Reactions", prop: "reaction"})}${RendererMarkdown.monster._getRenderedSection({mon, prop: "reaction", entries: mon.reaction, depth: 1, meta})}`
-			: "";
-		const legendaryActionsPart = mon.legendary
-			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Legendary Actions", prop: "legendary"})}>${Renderer.monster.getLegendaryActionIntro(mon, {renderer: RendererMarkdown.get()})}\n>\n${RendererMarkdown.monster._getRenderedLegendarySection(mon.legendary, 1, meta)}`
-			: "";
-		const mythicActionsPart = mon.mythic
-			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Mythic Actions", prop: "mythic"})}>${Renderer.monster.getSectionIntro(mon, {renderer: RendererMarkdown.get(), prop: "mythic"})}\n>\n${RendererMarkdown.monster._getRenderedLegendarySection(mon.mythic, 1, meta)}`
-			: "";
-
-		const legendaryGroupLairPart = legendaryGroup?.lairActions ? `\n>### Lair Actions\n${RendererMarkdown.monster._getRenderedSection({prop: "lairaction", entries: legendaryGroup.lairActions, depth: -1, meta})}` : "";
-		const legendaryGroupRegionalPart = legendaryGroup?.regionalEffects ? `\n>### Regional Effects\n${RendererMarkdown.monster._getRenderedSection({prop: "regionaleffect", entries: legendaryGroup.regionalEffects, depth: -1, meta})}` : "";
-
-		const footerPart = mon.footer ? `\n${RendererMarkdown.monster._getRenderedSectionEntries(mon.footer, 0, meta)}` : "";
-
-		const unbreakablePart = `___
->## ${mon._displayName || mon.name}
->*${mon.level ? `${Parser.getOrdinalForm(mon.level)}-level ` : ""}${Renderer.utils.getRenderedSize(mon.size)} ${monTypes.asText}${mon.alignment ? `, ${mon.alignmentPrefix ? RendererMarkdown.get().render(mon.alignmentPrefix) : ""}${Parser.alignmentListToFull(mon.alignment)}` : ""}*
->___
->- **Armor Class** ${acPart}
->- **Hit Points** ${Renderer.monster.getRenderedHp(mon.hp, true)}
->- **Speed** ${Parser.getSpeedString(mon)}
->___
->|${Parser.ABIL_ABVS.map(it => `${it.toUpperCase()}|`).join("")}
->|:---:|:---:|:---:|:---:|:---:|:---:|
->|${Parser.ABIL_ABVS.map(ab => `${mon[ab]} (${Parser.getAbilityModifier(mon[ab])})|`).join("")}
->___${savePart}${skillPart}${damVulnPart}${damResPart}${damImmPart}${condImmPart}
->- **Senses** ${mon.senses ? `${Renderer.monster.getRenderedSenses(mon.senses, true)}, ` : ""}passive Perception ${mon.passive || "\u2014"}
->- **Languages** ${Renderer.monster.getRenderedLanguages(mon.languages)}
->- **Challenge** ${mon.cr ? Parser.monCrToFull(mon.cr, {isMythic: !!mon.mythic}) : "\u2014"}
-${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency Bonus** ${mon.pbNote ?? UiUtil.intToBonus(Parser.crToPb(mon.cr), {isPretty: true})}` : ""}
->___`;
-
-		let breakablePart = `${traitsPart}${actionsPart}${bonusActionsPart}${reactionsPart}${legendaryActionsPart}${mythicActionsPart}${legendaryGroupLairPart}${legendaryGroupRegionalPart}${footerPart}`;
-
-		if (RendererMarkdown.getSetting("isAddColumnBreaks")) {
-			let charAllowanceFirstCol = 2200 - unbreakablePart.length;
-
-			const breakableLines = breakablePart.split("\n");
+			const breakableLines = ptBreakable.split("\n");
 			for (let i = 0; i < breakableLines.length; ++i) {
 				const l = breakableLines[i];
 				if ((charAllowanceFirstCol -= l.length) < 0) {
@@ -877,17 +902,357 @@ ${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency B
 					break;
 				}
 			}
-			breakablePart = breakableLines.join("\n");
+			ptBreakable = breakableLines.join("\n");
 		}
 
-		const str = `${unbreakablePart}${breakablePart}`;
-
-		const monRender = str.trim().split("\n").map(it => it.trim() ? it : `>`).join("\n");
+		const monRender = `${ptUnbreakable}${ptBreakable}`
+			.trim()
+			.split("\n")
+			.map(it => it.trim() ? it : `>`)
+			.join("\n");
 		const out = `\n${monRender}\n\n`;
 
 		if (addedStatblockInline) delete meta.isStatblockInlineMonster;
 
 		return out;
+	}
+
+	/**
+	 * @return {{ptBreakable: string, ptUnbreakable: string}}
+	 */
+	_getCompactRenderedString ({mon, renderer, opts}) {
+		throw new Error("Unimplemented!");
+	}
+
+	/* -------------------------------------------- */
+
+	_getCommonMdParts (
+		{
+			mon,
+			renderer,
+			opts,
+		},
+	) {
+		return {
+			mdPtName: this._getCommonMdParts_name({mon, renderer, opts}),
+
+			mdPtSizeTypeAlignment: this._getCommonMdParts_sizeTypeAlignment({mon, renderer, opts}),
+
+			mdPtAc: this._getCommonMdParts_ac({mon, renderer, opts}),
+
+			mdPtHpResource: this._getCommonMdParts_hpResource({mon, renderer, opts}),
+
+			mdPtSpeedInitiative: this._getCommonMdParts_speedInitiative({mon, renderer, opts}),
+
+			mdPtAbilityScores: this._getCommonMdParts_abilityScores({mon, renderer, opts}),
+
+			mdPtSave: this._getCommonMdParts_save({mon, renderer, opts}),
+			mdPtSkill: this._getCommonMdParts_skill({mon, renderer, opts}),
+			mdPtTool: this._getCommonMdParts_tool({mon, renderer, opts}),
+			mdPtDamVuln: this._getCommonMdParts_damVuln({mon, renderer, opts}),
+			mdPtDamRes: this._getCommonMdParts_damRes({mon, renderer, opts}),
+			mdPtSense: this._getCommonMdParts_sense({mon, renderer, opts}),
+			mdPtLanguage: this._getCommonMdParts_language({mon, renderer, opts}),
+
+			mdPtCr: this._getCommonMdParts_cr({mon, renderer, opts}),
+			mdPtPb: this._getCommonMdParts_pb({mon, renderer, opts}),
+
+			mdPtBreakable: this._getCommonMdParts_breakable({mon, renderer, opts}),
+		};
+	}
+
+	/* ----- */
+
+	_getCommonMdParts_name ({mon}) { return `>## ${mon._displayName || mon.name}`; }
+
+	_getCommonMdParts_sizeTypeAlignment ({mon, renderer, opts}) {
+		const monTypes = Parser.monTypeToFullObj(mon.type);
+		return `>*${mon.level ? `${Parser.getOrdinalForm(mon.level)}-level ` : ""}${Renderer.utils.getRenderedSize(mon.size)} ${monTypes.asText}${mon.alignment ? `, ${mon.alignmentPrefix ? RendererMarkdown.get().render(mon.alignmentPrefix) : ""}${Parser.alignmentListToFull(mon.alignment).toTitleCase()}` : ""}*`;
+	}
+
+	_getCommonMdParts_ac ({mon, renderer, opts}) {
+		RendererMarkdown.get().isSkipStylingItemLinks = true;
+		const acPart = mon.ac == null ? "\u2014" : Parser.acToFull(mon.ac, {renderer});
+		RendererMarkdown.get().isSkipStylingItemLinks = false;
+		return `>- **Armor Class** ${acPart}`;
+	}
+
+	_getCommonMdParts_hpResource ({mon, renderer, opts}) {
+		const resourcePart = mon.resource?.length
+			? mon.resource
+				.map(res => `\n>- **${res.name}** ${Renderer.monster.getRenderedResource(res, true)}`)
+				.join("")
+			: "";
+		return `>- **Hit Points** ${mon.hp == null ? "\u2014" : Renderer.monster.getRenderedHp(mon.hp, {isPlainText: true})}${resourcePart}`;
+	}
+
+	_getCommonMdParts_speedInitiative ({mon, renderer, opts}) {
+		const initiativePart = this._style === "classic" ? "" : `\n>- **Initiative** ${Renderer.monster.getInitiativePart(mon, {isPlainText: true})}`;
+		return `>- **Speed** ${Parser.getSpeedString(mon)}${initiativePart}`;
+	}
+
+	_getCommonMdParts_abilityScores ({mon, renderer, opts}) {
+		return RendererMarkdown.utils.compact.getRenderedAbilityScores(mon, {prefix: ">"});
+	}
+
+	_getCommonMdParts_save ({mon, renderer, opts}) {
+		return mon.save ? `\n>- **Saving Throws** ${Object.keys(mon.save).sort(SortUtil.ascSortAtts).map(it => RendererMarkdown.monster.getSave(it, mon.save[it])).join(", ")}` : "";
+	}
+
+	_getCommonMdParts_skill ({mon, renderer, opts}) {
+		return mon.skill ? `\n>- **Skills** ${RendererMarkdown.monster.getSkillsString(mon)}` : "";
+	}
+
+	_getCommonMdParts_tool ({mon, renderer, opts}) {
+		return mon.tool ? `\n>- **Tools** ${RendererMarkdown.monster.getToolsString(mon)}` : "";
+	}
+
+	_getCommonMdParts_damVuln ({mon, renderer, opts}) {
+		return mon.vulnerable ? `\n>- **Damage Vulnerabilities** ${Parser.getFullImmRes(mon.vulnerable, {isPlainText: true, isTitleCase: this._style !== "classic"})}` : "";
+	}
+
+	_getCommonMdParts_damRes ({mon, renderer, opts}) {
+		return mon.resist ? `\n>- **Damage Resistances** ${Parser.getFullImmRes(mon.resist, {isPlainText: true, isTitleCase: this._style !== "classic"})}` : "";
+	}
+
+	_getCommonMdParts_sense ({mon, renderer, opts}) {
+		const ptLblPassive = this._style !== "classic" ? "Passive Perception" : "passive Perception";
+		return !opts.isHideSenses ? `\n>- **Senses** ${mon.senses ? `${Renderer.utils.getRenderedSenses(mon.senses, {isPlainText: true, isTitleCase: this._style !== "classic"})}, ` : ""}${ptLblPassive} ${mon.passive || "\u2014"}` : "";
+	}
+
+	_getCommonMdParts_language ({mon, renderer, opts}) {
+		return !opts.isHideLanguages ? `\n>- **Languages** ${Renderer.monster.getRenderedLanguages(mon.languages, {styleHint: this._style})}` : "";
+	}
+
+	_getCommonMdParts_cr ({mon, renderer, opts}) {
+		return `>- **Challenge** ${Renderer.monster.getChallengeRatingPart(mon, {styleHint: this._style, isPlainText: true})}`;
+	}
+
+	_getCommonMdParts_pb ({mon, renderer, opts}) {
+		const pbPart = Renderer.monster.getPbPart(mon, {isPlainText: true});
+		return pbPart ? `>- **Proficiency Bonus** ${pbPart}` : "";
+	}
+
+	_getCommonMdParts_breakable ({mon, renderer, opts}) {
+		const {meta} = opts;
+
+		const fnGetSpellTraits = RendererMarkdown.monster.getSpellcastingRenderedTraits.bind(RendererMarkdown.monster, meta);
+
+		const {
+			entsTrait,
+			entsAction,
+			entsBonusAction,
+			entsReaction,
+			entsLegendaryAction,
+			entsMythicAction,
+		} = Renderer.monster.getSubEntries(mon, {renderer: RendererMarkdown.get(), fnGetSpellTraits});
+
+		const traitsPart = entsTrait?.length
+			? `\n${RendererMarkdown.monster._getRenderedSection({prop: "trait", entries: entsTrait, depth: 1, meta, prefix: ">"})}`
+			: "";
+
+		const actionsPart = RendererMarkdown.monster.getRenderedSection({arr: entsAction, ent: mon, prop: "action", title: "Actions", meta, prefix: ">"});
+		const bonusActionsPart = RendererMarkdown.monster.getRenderedSection({arr: entsBonusAction, ent: mon, prop: "bonus", title: "Bonus Actions", meta, prefix: ">"});
+		const reactionsPart = RendererMarkdown.monster.getRenderedSection({arr: entsReaction, ent: mon, prop: "reaction", title: "Reactions", meta, prefix: ">"});
+
+		const legendaryActionsPart = entsLegendaryAction?.length
+			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Legendary Actions", prop: "legendary", prefix: ">"})}>${Renderer.monster.getLegendaryActionIntro(mon, {renderer: RendererMarkdown.get(), styleHint: this._style})}\n>\n${RendererMarkdown.monster._getRenderedLegendarySection(entsLegendaryAction, 1, meta)}`
+			: "";
+		const mythicActionsPart = entsMythicAction?.length
+			? `${RendererMarkdown.monster._getRenderedSectionHeader({mon, title: "Mythic Actions", prop: "mythic", prefix: ">"})}>${Renderer.monster.getSectionIntro(mon, {renderer: RendererMarkdown.get(), prop: "mythic"})}\n>\n${RendererMarkdown.monster._getRenderedLegendarySection(entsMythicAction, 1, meta)}`
+			: "";
+
+		const legendaryGroup = DataUtil.monster.getLegendaryGroup(mon);
+		const legendaryGroupLairPart = legendaryGroup?.lairActions ? `\n>### Lair Actions\n${RendererMarkdown.monster._getRenderedSection({prop: "lairaction", entries: legendaryGroup.lairActions, depth: -1, meta, prefix: ">"})}` : "";
+		const legendaryGroupRegionalPart = legendaryGroup?.regionalEffects ? `\n>### Regional Effects\n${RendererMarkdown.monster._getRenderedSection({prop: "regionaleffect", entries: legendaryGroup.regionalEffects, depth: -1, meta, prefix: ">"})}` : "";
+		const variantsPart = Renderer.monster.getRenderedVariants(mon, {renderer: RendererMarkdown.get()});
+
+		const footerPart = mon.footer ? `\n${RendererMarkdown.monster._getRenderedSectionEntries({sectionEntries: mon.footer, sectionDepth: 0, meta, prefix: ">"})}` : "";
+
+		return `${traitsPart}${actionsPart}${bonusActionsPart}${reactionsPart}${legendaryActionsPart}${mythicActionsPart}${legendaryGroupLairPart}${legendaryGroupRegionalPart}${variantsPart}${footerPart}`;
+	}
+}
+
+class _RenderCompactMarkdownBestiaryImplClassic extends _RenderCompactMarkdownBestiaryImplBase {
+	_style = "classic";
+
+	/* -------------------------------------------- */
+
+	_getMdParts (
+		{
+			mon,
+			renderer,
+			opts,
+		},
+	) {
+		return {
+			mdPtDamageImmunities: this._getMdParts_damageImmunities({mon, renderer, opts}),
+			mdPtConditionImmunities: this._getMdParts_ConditionImmunities({mon, renderer, opts}),
+		};
+	}
+
+	/* ----- */
+	_getMdParts_damageImmunities ({mon, renderer, opts}) {
+		return mon.immune ? `\n>- **Damage Immunities** ${Parser.getFullImmRes(mon.immune, {isPlainText: true})}` : "";
+	}
+
+	_getMdParts_ConditionImmunities ({mon, renderer, opts}) {
+		return mon.conditionImmune ? `\n>- **Condition Immunities** ${Parser.getFullCondImm(mon.conditionImmune, {isPlainText: true})}` : "";
+	}
+
+	/* -------------------------------------------- */
+
+	_getCompactRenderedString ({mon, renderer, opts}) {
+		const {
+			mdPtName,
+			mdPtSizeTypeAlignment,
+			mdPtAc,
+			mdPtHpResource,
+			mdPtSpeedInitiative,
+			mdPtAbilityScores,
+			mdPtSave,
+			mdPtSkill,
+			mdPtTool,
+			mdPtDamVuln,
+			mdPtDamRes,
+			mdPtSense,
+			mdPtLanguage,
+			mdPtCr,
+			mdPtPb,
+			mdPtBreakable,
+		} = this._getCommonMdParts({
+			mon,
+			renderer,
+			opts,
+		});
+
+		const {
+			mdPtDamageImmunities,
+			mdPtConditionImmunities,
+		} = this._getMdParts({
+			mon,
+			renderer,
+			opts,
+		});
+		const ptUnbreakable = `___
+${mdPtName}
+${mdPtSizeTypeAlignment}
+>___
+${mdPtAc}
+${mdPtHpResource}
+${mdPtSpeedInitiative}
+>___
+${mdPtAbilityScores}
+>___${mdPtSave}${mdPtSkill}${mdPtTool}${mdPtDamVuln}${mdPtDamRes}${mdPtDamageImmunities}${mdPtConditionImmunities}${mdPtSense}${mdPtLanguage}
+${mdPtCr}
+${mdPtPb}
+>___`;
+
+		return {
+			ptUnbreakable,
+			ptBreakable: mdPtBreakable,
+		};
+	}
+}
+
+class _RenderCompactMarkdownBestiaryImplOne extends _RenderCompactMarkdownBestiaryImplBase {
+	_style = "one";
+
+	/* -------------------------------------------- */
+
+	_getMdParts (
+		{
+			mon,
+			renderer,
+			opts,
+		},
+	) {
+		return {
+			mdPtImmunities: this._getMdParts_immunities({mon, renderer, opts}),
+			mdPtGear: this._getMdParts_gear({mon, renderer, opts}),
+		};
+	}
+
+	/* ----- */
+
+	_getMdParts_immunities ({mon, renderer, opts}) {
+		const pt = Renderer.monster.getImmunitiesCombinedPart(mon, {isPlainText: true});
+		if (!pt) return "";
+		return `\n>- **Immunities** ${pt}`;
+	}
+
+	_getMdParts_gear ({mon, renderer, opts}) {
+		const pt = Renderer.monster.getGearPart(mon, {renderer});
+		if (!pt) return "";
+		return `\n>- **Gear** ${pt}`;
+	}
+
+	/* -------------------------------------------- */
+
+	_getCompactRenderedString ({mon, renderer, opts}) {
+		const {
+			mdPtName,
+			mdPtSizeTypeAlignment,
+			mdPtAc,
+			mdPtHpResource,
+			mdPtSpeedInitiative,
+			mdPtAbilityScores,
+			mdPtSave,
+			mdPtSkill,
+			mdPtTool,
+			mdPtDamVuln,
+			mdPtDamRes,
+			mdPtSense,
+			mdPtLanguage,
+			mdPtCr,
+			mdPtPb,
+			mdPtBreakable,
+		} = this._getCommonMdParts({
+			mon,
+			renderer,
+			opts,
+		});
+
+		const {
+			mdPtImmunities,
+			mdPtGear,
+		} = this._getMdParts({
+			mon,
+			renderer,
+			opts,
+		});
+		const ptUnbreakable = `___
+${mdPtName}
+${mdPtSizeTypeAlignment}
+>___
+${mdPtAc}
+${mdPtHpResource}
+${mdPtSpeedInitiative}
+>___
+${mdPtAbilityScores}
+>___${mdPtSave}${mdPtSkill}${mdPtTool}${mdPtDamVuln}${mdPtDamRes}${mdPtImmunities}${mdPtGear}${mdPtSense}${mdPtLanguage}
+${mdPtCr}
+${mdPtPb}
+>___`;
+
+		return {
+			ptUnbreakable,
+			ptBreakable: mdPtBreakable,
+		};
+	}
+}
+
+RendererMarkdown.monster = class {
+	static _RENDER_CLASSIC = new _RenderCompactMarkdownBestiaryImplClassic();
+	static _RENDER_ONE = new _RenderCompactMarkdownBestiaryImplOne();
+
+	static getCompactRenderedString (mon, opts = {}) {
+		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+		switch (styleHint) {
+			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(mon, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(mon, opts);
+			default: throw new Error(`Unhandled style "${styleHint}"!`);
+		}
 	}
 
 	static getSave (attr, mod) {
@@ -915,30 +1280,46 @@ ${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency B
 		} else return skills;
 	}
 
-	static _getRenderedSectionHeader ({mon, title, prop}) {
+	static getToolsString (mon) {
+		if (!mon.tool) return "";
+		return Object.entries(mon.tool)
+			.map(([uid, bonus]) => {
+				const {name} = DataUtil.proxy.unpackUid("item", uid, "item");
+				return `${name.toTitleCase()} ${bonus}`;
+			})
+			.join(", ");
+	}
+
+	static getRenderedSection ({arr, ent, prop, title, meta, prefix = ""}) {
+		if (!arr?.length) return "";
+
+		return `${RendererMarkdown.monster._getRenderedSectionHeader({mon: ent, title, prop, prefix})}${RendererMarkdown.monster._getRenderedSection({mon: ent, prop, entries: arr, depth: 1, meta, prefix})}`;
+	}
+
+	static _getRenderedSectionHeader ({mon, title, prop, prefix}) {
 		const propNote = `${prop}Note`;
-		const ptTitle = `\n>### ${title}`;
+		const ptTitle = `\n${prefix}### ${title}`;
 		if (!mon[propNote]) return `${ptTitle}\n`;
 		return `${ptTitle} (${mon[propNote]})\n`;
 	}
 
-	static _getRenderedSection ({mon = null, prop, entries, depth = 1, meta}) {
+	static _getRenderedSection ({mon = null, prop, entries, depth = 1, meta, prefix}) {
 		const ptHeader = mon
 			? Renderer.monster.getSectionIntro(mon, {renderer: RendererMarkdown.get(), prop})
 			: "";
 
-		return `${ptHeader ? `>${ptHeader}\n>\n` : ""}${this._getRenderedSectionEntries(entries, depth, meta)}`;
+		return `${ptHeader ? `${prefix}${ptHeader}\n${prefix}\n` : ""}${this._getRenderedSectionEntries({sectionEntries: entries, sectionDepth: depth, meta, prefix})}`;
 	}
 
-	static _getRenderedSectionEntries (sectionEntries, sectionLevel, meta) {
+	static _getRenderedSectionEntries ({sectionEntries, sectionDepth, meta, prefix}) {
 		const renderer = RendererMarkdown.get();
 		const renderStack = [""];
-		sectionEntries.forEach(e => {
-			if (e.rendered) renderStack[0] += e.rendered;
+		sectionEntries.forEach(entry => {
+			if (entry.rendered) renderStack[0] += entry.rendered;
 			else {
 				const cacheDepth = meta.depth;
-				meta.depth = sectionLevel + 1;
-				renderer._recursiveRender(e, renderStack, meta, {prefix: ">"});
+				meta.depth = sectionDepth + 1;
+				renderer._recursiveRender(entry, renderStack, meta, {prefix});
 				meta.depth = cacheDepth;
 			}
 		});
@@ -954,6 +1335,10 @@ ${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency B
 				it.name = `${it.name}.`;
 				it.type = it.type || "item";
 			}
+
+			// Tweak spellcasting entries
+			if (it.rendered) it.rendered = it.rendered.replace(/^\*(\*\*[^*]+\*\*)\*/, "$1");
+
 			return it;
 		});
 
@@ -966,17 +1351,23 @@ ${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency B
 		return renderStack.join("");
 	}
 
-	static getSpellcastingRenderedTraits (meta, mon, displayAsProp = "trait") {
+	static getSpellcastingRenderedTraits (meta, mon, {displayAsProp = "trait"} = {}) {
 		const renderer = RendererMarkdown.get();
 		const out = [];
 		const cacheDepth = meta.depth;
 		meta.depth = 2;
-		(mon.spellcasting || []).filter(it => (it.displayAs || "trait") === displayAsProp).forEach(entry => {
-			entry.type = entry.type || "spellcasting";
-			const renderStack = [""];
-			renderer._recursiveRender(entry, renderStack, meta, {prefix: ">"});
-			out.push({name: entry.name, rendered: renderStack.join("")});
-		});
+		(mon.spellcasting || [])
+			.filter(it => (it.displayAs || "trait") === displayAsProp)
+			.forEach(entry => {
+				const isLegendaryMythic = ["legendary", "mythic"].includes(displayAsProp);
+				entry.type = entry.type || "spellcasting";
+				const renderStack = [""];
+				const prefix = isLegendaryMythic ? undefined : ">";
+				renderer._recursiveRender(entry, renderStack, meta, {prefix});
+				const rendered = renderStack.join("");
+				if (!rendered.length) return;
+				out.push({name: entry.name, rendered});
+			});
 		meta.depth = cacheDepth;
 		return out;
 	}
@@ -996,7 +1387,7 @@ ${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency B
 
 				const out = [monEntry];
 
-				const isAddPageBreaks = RendererMarkdown.getSetting("isAddPageBreaks");
+				const isAddPageBreaks = VetoolsConfig.get("markdown", "isAddPageBreaks");
 				if (fluffText) {
 					// Insert a page break before every fluff section
 					if (isAddPageBreaks) out.push("", "\\pagebreak", "");
@@ -1031,26 +1422,36 @@ ${mon.pbNote || Parser.crToNumber(mon.cr) < VeCt.CR_CUSTOM ? `>- **Proficiency B
 
 RendererMarkdown.spell = class {
 	static getCompactRenderedString (sp, opts = {}) {
+		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+
 		const meta = opts.meta || {};
+
+		const {entryTarget, entriesPlain} = Renderer.spell.getLayoutMeta(sp);
 
 		const subStack = [""];
 
 		subStack[0] += `#### ${sp._displayName || sp.name}
 *${Parser.spLevelSchoolMetaToFull(sp.level, sp.school, sp.meta, sp.subschools)}*
 ___
-- **Casting Time:** ${Parser.spTimeListToFull(sp.time)}
+- **Casting Time:** ${Parser.spTimeListToFull(sp.time, sp.meta)}
 - **Range:** ${Parser.spRangeToFull(sp.range)}
 - **Components:** ${Parser.spComponentsToFull(sp.components, sp.level, {isPlainText: true})}
-- **Duration:** ${Parser.spDurationToFull(sp.duration)}
+- **Duration:** ${Parser.spDurationToFull(sp.duration, {isPlainText: true, styleHint})}${entryTarget ? `\n- **Target:** ${RendererMarkdown.get().render(entryTarget).trim()}` : ""}
 ---\n`;
 
 		const cacheDepth = meta.depth;
 		meta.depth = 2;
-		RendererMarkdown.get().recursiveRender({entries: sp.entries}, subStack, meta, {suffix: "\n"});
+		RendererMarkdown.get().recursiveRender({entries: entriesPlain}, subStack, meta, {suffix: "\n"});
 		if (sp.entriesHigherLevel) {
 			RendererMarkdown.get().recursiveRender({entries: sp.entriesHigherLevel}, subStack, meta, {suffix: "\n"});
 		}
 		meta.depth = cacheDepth;
+
+		const fromClassList = Renderer.spell.getCombinedClasses(sp, "fromClassList");
+		if (fromClassList.length) {
+			const [current] = Parser.spClassesToCurrentAndLegacy(fromClassList);
+			subStack[0] = `${subStack[0].trimEnd()}\n\n**Classes:** ${Parser.spMainClassesToFull(current, {isTextOnly: true})}`;
+		}
 
 		const spellRender = subStack.join("").trim();
 		return `\n${spellRender}\n\n`;
@@ -1061,15 +1462,17 @@ RendererMarkdown.item = class {
 	static getCompactRenderedString (item, opts = {}) {
 		const meta = opts.meta || {};
 
+		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+
 		const subStack = [""];
 
-		const [damage, damageType, propertiesTxt] = Renderer.item.getDamageAndPropertiesText(item, {renderer: RendererMarkdown.get()});
-		const [typeRarityText, subTypeText, tierText] = RendererMarkdown.item.getTypeRarityAndAttunementText(item);
+		const [ptDamage, ptProperties] = Renderer.item.getRenderedDamageAndProperties(item, {renderer: RendererMarkdown.get()});
+		const ptMastery = Renderer.item.getRenderedMastery(item, {renderer: RendererMarkdown.get()});
+		const {typeRarityText, subTypeText, tierText} = RendererMarkdown.item.getTypeRarityAndAttunementTextParts(item, {styleHint});
 
-		const typeRarityTierValueWeight = [typeRarityText, subTypeText, tierText, Parser.itemValueToFullMultiCurrency(item), Parser.itemWeightToFull(item)].filter(Boolean).join(", ").uppercaseFirst();
-		const damageProperties = [damage, damageType, propertiesTxt].filter(Boolean).join(" ").uppercaseFirst();
+		const typeRarityTierValueWeight = [typeRarityText, subTypeText, tierText, Parser.itemValueToFullMultiCurrency(item, {styleHint}), Parser.itemWeightToFull(item)].filter(Boolean).join(", ").uppercaseFirst();
 
-		const ptSubtitle = [typeRarityTierValueWeight, damageProperties].filter(Boolean).join("\n\n");
+		const ptSubtitle = [typeRarityTierValueWeight, ptDamage, ptProperties, ptMastery].filter(Boolean).join("\n\n");
 
 		subStack[0] += `#### ${item._displayName || item.name}${ptSubtitle ? `\n\n${ptSubtitle}` : ""}\n\n${ptSubtitle ? `---\n\n` : ""}`;
 
@@ -1095,18 +1498,33 @@ RendererMarkdown.item = class {
 		return `\n${itemRender}\n\n`;
 	}
 
-	static getTypeRarityAndAttunementText (item) {
-		const typeRarity = [
-			item._typeHtml === "other" ? "" : $(`<div></div>`).html(item._typeHtml).text(),
-			(item.rarity && Renderer.item.doRenderRarity(item.rarity) ? item.rarity : ""),
-		].filter(Boolean).join(", ");
+	static getTypeRarityAndAttunementTextParts (item, {styleHint = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		return [
-			item.reqAttune ? `${typeRarity} ${item._attunement}` : typeRarity,
-			item._subTypeHtml || "",
-			item.tier ? `${item.tier} tier` : "",
-		];
+		const {
+			entryTypeRarity,
+			entrySubtype,
+			entryTier,
+		} = Renderer.item.getTransformedTypeEntriesMeta({item, styleHint});
+
+		return {
+			typeRarityText: RendererMarkdown.get().render(entryTypeRarity),
+			subTypeText: RendererMarkdown.get().render(entrySubtype),
+			tierText: RendererMarkdown.get().render(entryTier),
+		};
 	}
+};
+
+RendererMarkdown.baseitem = class {
+	static getCompactRenderedString (...args) { return RendererMarkdown.item.getCompactRenderedString(...args); }
+};
+
+RendererMarkdown.magicvariant = class {
+	static getCompactRenderedString (...args) { return RendererMarkdown.item.getCompactRenderedString(...args); }
+};
+
+RendererMarkdown.itemGroup = class {
+	static getCompactRenderedString (...args) { return RendererMarkdown.item.getCompactRenderedString(...args); }
 };
 
 RendererMarkdown.legendaryGroup = class {
@@ -1126,9 +1544,702 @@ RendererMarkdown.legendaryGroup = class {
 	}
 };
 
+RendererMarkdown.table = class {
+	static getCompactRenderedString (tbl, opts = {}) {
+		const meta = opts.meta || {};
+
+		const subStack = [""];
+		RendererMarkdown.get().recursiveRender({type: "table", ...tbl}, subStack, meta, {suffix: "\n"});
+		return `\n${subStack.join("").trim()}\n\n`;
+	}
+};
+
+RendererMarkdown.tableGroup = class {
+	static getCompactRenderedString (tbl, opts = {}) {
+		return RendererMarkdown.table.getCompactRenderedString({type: "table", ...tbl}, opts);
+	}
+};
+
+RendererMarkdown.cult = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entries = [
+			Renderer.cultboon.getCultRenderableEntriesMeta(ent)?.listGoalsCultistsSpells,
+			...ent.entries,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(2, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.boon = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entries = [
+			Renderer.cultboon.getBoonRenderableEntriesMeta(ent)?.listBenefits,
+			...ent.entries,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(1, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.charoption = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entries = [
+			RendererMarkdown.generic.getRenderedPrerequisite(ent),
+			Renderer.charoption.getCharoptionRenderableEntriesMeta(ent)?.entryOptionType,
+			...ent.entries,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+	}
+};
+
+RendererMarkdown.action = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.generic.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.condition = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.generic.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.disease = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.generic.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.status = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.generic.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.race = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.race.getRaceRenderableEntriesMeta(ent);
+
+		const entries = [
+			entriesMeta.entryAttributes,
+			entriesMeta.entryMain,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		const ptHeightAndWeight = this._getHeightAndWeightPart(ent);
+
+		return [
+			RendererMarkdown.utils.withMetaDepth(1, opts, () => {
+				return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+			}),
+			ptHeightAndWeight ? `---\n\n${ptHeightAndWeight}` : null,
+		]
+			.filter(Boolean)
+			.join("");
+	}
+
+	static _getHeightAndWeightPart (race) {
+		if (!race.heightAndWeight) return null;
+		if (race._isBaseRace) return null;
+		return RendererMarkdown.get().render({entries: Renderer.race.getHeightAndWeightEntries(race, {isStatic: true})});
+	}
+};
+
+RendererMarkdown.feat = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entries = [
+			Renderer.feat.getJoinedCategoryPrerequisites(
+				ent.category,
+				RendererMarkdown.generic.getRenderedPrerequisite(ent),
+			),
+			Renderer.utils.getRepeatableEntry(ent),
+			Renderer.feat.getFeatRendereableEntriesMeta(ent)?.entryMain,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(2, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.optionalfeature = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entries = [
+			RendererMarkdown.generic.getRenderedPrerequisite(ent),
+			Renderer.optionalfeature.getCostEntry(ent),
+			{entries: ent.entries},
+			Renderer.optionalfeature.getPreviouslyPrintedEntry(ent),
+			Renderer.optionalfeature.getTypeEntry(ent),
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(1, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.background = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.generic.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.object = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.object.getObjectRenderableEntriesMeta(ent);
+
+		const entries = [
+			entriesMeta.entrySize,
+			...Renderer.object.RENDERABLE_ENTRIES_PROP_ORDER__ATTRIBUTES
+				.filter(prop => entriesMeta[prop])
+				.map(prop => entriesMeta[prop]),
+			ent.entries ? {entries: ent.entries} : null,
+			ent.actionEntries ? {entries: ent.actionEntries} : null,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(2, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.trap = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.traphazard.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.hazard = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.traphazard.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.traphazard = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+
+		return RendererMarkdown.utils.withMetaDepth(2, opts, () => {
+			const subtitle = Renderer.traphazard.getSubtitle(ent, {styleHint});
+
+			const entriesMetaTrap = Renderer.trap.getTrapRenderableEntriesMeta(ent, {styleHint});
+
+			const entries = [
+				subtitle ? `{@i ${subtitle}}` : null,
+				...(entriesMetaTrap.entriesHeader || []),
+				{entries: ent.entries},
+				...(entriesMetaTrap.entriesAttributes || []),
+			]
+				.filter(Boolean);
+
+			const entFull = {
+				...ent,
+				entries,
+			};
+
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.deity = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.deity.getDeityRenderableEntriesMeta(ent);
+
+		const entries = [
+			...entriesMeta.entriesAttributes,
+			ent.entries ? {entries: ent.entries} : null,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			name: ent.title
+				? [ent.name, ent.title.toTitleCase()].join(", ")
+				: ent.name,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(1, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.language = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.language.getLanguageRenderableEntriesMeta(ent);
+
+		const entries = [
+			entriesMeta.entryType,
+			entriesMeta.entryTypicalSpeakers,
+			entriesMeta.entryScript,
+			entriesMeta.entriesContent ? {entries: entriesMeta.entriesContent} : null,
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+	}
+};
+
+RendererMarkdown.reward = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.reward.getRewardRenderableEntriesMeta(ent);
+
+		const entries = [
+			{entries: entriesMeta.entriesContent},
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(1, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.psionic = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.psionic.getPsionicRenderableEntriesMeta(ent);
+
+		const entries = [
+			entriesMeta.entryTypeOrder,
+			entriesMeta.entryContent,
+			entriesMeta.entryFocus,
+			...(entriesMeta.entriesModes || []),
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(2, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+};
+
+RendererMarkdown.vehicle = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		if (ent.upgradeType) return RendererMarkdown.vehicleUpgrade.getCompactRenderedString(ent, opts);
+
+		ent.vehicleType ||= "SHIP";
+		switch (ent.vehicleType) {
+			case "SHIP": return RendererMarkdown.vehicle._getRenderedString_ship(ent, opts);
+			case "SPELLJAMMER": return RendererMarkdown.vehicle._getRenderedString_spelljammer(ent, opts);
+			case "ELEMENTAL_AIRSHIP": return RendererMarkdown.vehicle._getRenderedString_elementalAirship(ent, opts);
+			case "INFWAR": return RendererMarkdown.vehicle._getRenderedString_infwar(ent, opts);
+			case "CREATURE": return RendererMarkdown.monster.getCompactRenderedString(ent, {...opts, isHideLanguages: true, isHideSenses: true, page: UrlUtil.PG_VEHICLES});
+			case "OBJECT": return RendererMarkdown.object.getCompactRenderedString(ent, {...opts, page: UrlUtil.PG_VEHICLES});
+			default: throw new Error(`Unhandled vehicle type "${ent.vehicleType}"`);
+		}
+	}
+
+	static _getLinesRendered_traits ({ent, renderer}) {
+		const traitArray = Renderer.monster.getOrderedTraits(ent);
+
+		return [
+			ent.trait ? `### Traits` : null,
+			...(traitArray || [])
+				.map(entry => renderer.render(entry, 2)),
+		];
+	}
+
+	static ship = class {
+		static getCrewCargoPaceSection_ (ent, {entriesMetaShip = null} = {}) {
+			entriesMetaShip ||= Renderer.vehicle.ship.getVehicleShipRenderableEntriesMeta(ent);
+
+			return Renderer.vehicle.ship.PROPS_RENDERABLE_ENTRIES_ATTRIBUTES
+				.map(prop => RendererMarkdown.get().render(entriesMetaShip[prop]).trim())
+				.join("\n\n");
+		}
+
+		static getControlSection_ ({entry}) {
+			const renderer = RendererMarkdown.get();
+			const entriesMetaSection = Renderer.vehicle.ship.getSectionHpEntriesMeta_({entry});
+
+			return [
+				`### Control: ${entry.name}`,
+				entriesMetaSection.entryArmorClass ? renderer.render(entriesMetaSection.entryArmorClass) : null,
+				entriesMetaSection.entryHitPoints ? renderer.render(entriesMetaSection.entryHitPoints) : null,
+				RendererMarkdown.get().render({entries: entry.entries}),
+			]
+				.map(it => it != null ? it.trim() : it)
+				.filter(Boolean)
+				.join("\n\n");
+		}
+
+		static getMovementSection_ ({entry}) {
+			const renderer = RendererMarkdown.get();
+			const entriesMetaSection = Renderer.vehicle.ship.getSectionHpEntriesMeta_({entry});
+
+			return [
+				`### ${entry.isControl ? `Control and ` : ""}Movement: ${entry.name}`,
+				entriesMetaSection.entryArmorClass ? renderer.render(entriesMetaSection.entryArmorClass) : null,
+				entriesMetaSection.entryHitPoints ? renderer.render(entriesMetaSection.entryHitPoints) : null,
+				...(entry.locomotion || [])
+					.map(entry => RendererMarkdown.get().render(Renderer.vehicle.ship.getLocomotionEntries(entry))),
+				...(entry.speed || [])
+					.map(entry => RendererMarkdown.get().render(Renderer.vehicle.ship.getSpeedEntries(entry))),
+			]
+				.map(it => it != null ? it.trim() : it)
+				.filter(Boolean)
+				.join("\n\n");
+		}
+
+		static getWeaponSection_ ({entry}) {
+			const renderer = RendererMarkdown.get();
+			const entriesMetaSection = Renderer.vehicle.ship.getSectionHpEntriesMeta_({entry, isEach: !!entry.count});
+
+			return [
+				`### Weapons: ${entry.name}${entry.count ? ` (${entry.count})` : ""}`,
+				entriesMetaSection.entryArmorClass ? renderer.render(entriesMetaSection.entryArmorClass) : null,
+				entriesMetaSection.entryHitPoints ? renderer.render(entriesMetaSection.entryHitPoints) : null,
+				RendererMarkdown.get().render({entries: entry.entries}),
+			]
+				.map(it => it != null ? it.trim() : it)
+				.filter(Boolean)
+				.join("\n\n");
+		}
+
+		static getOtherSection_ ({entry}) {
+			const renderer = RendererMarkdown.get();
+			const entriesMetaSection = Renderer.vehicle.ship.getSectionHpEntriesMeta_({entry});
+
+			return [
+				`### ${entry.name}`,
+				entriesMetaSection.entryArmorClass ? renderer.render(entriesMetaSection.entryArmorClass) : null,
+				entriesMetaSection.entryHitPoints ? renderer.render(entriesMetaSection.entryHitPoints) : null,
+				RendererMarkdown.get().render({entries: entry.entries}),
+			]
+				.map(it => it != null ? it.trim() : it)
+				.filter(Boolean)
+				.join("\n\n");
+		}
+	};
+
+	static _getRenderedString_ship (ent, opts) {
+		const renderer = RendererMarkdown.get();
+		const entriesMeta = Renderer.vehicle.getVehicleRenderableEntriesMeta(ent);
+		const entriesMetaShip = Renderer.vehicle.ship.getVehicleShipRenderableEntriesMeta(ent);
+
+		const entriesMetaSectionHull = ent.hull ? Renderer.vehicle.ship.getSectionHpEntriesMeta_({entry: ent.hull}) : null;
+
+		const ptsJoined = [
+			`## ${ent.name}`,
+			renderer.render(entriesMetaShip.entrySizeDimensions),
+			RendererMarkdown.vehicle.ship.getCrewCargoPaceSection_(ent, {entriesMetaShip}),
+			RendererMarkdown.utils.compact.getRenderedAbilityScores(ent),
+			entriesMeta.entryDamageVulnerabilities ? renderer.render(entriesMeta.entryDamageVulnerabilities) : null,
+			entriesMeta.entryDamageResistances ? renderer.render(entriesMeta.entryDamageResistances) : null,
+			entriesMeta.entryDamageImmunities ? renderer.render(entriesMeta.entryDamageImmunities) : null,
+			entriesMeta.entryConditionImmunities ? renderer.render(entriesMeta.entryConditionImmunities) : null,
+			ent.action ? "### Actions" : null,
+			ent.action ? renderer.render({entries: ent.action}) : null,
+			...(entriesMetaShip.entriesOtherActions || [])
+				.map(entry => RendererMarkdown.vehicle.ship.getOtherSection_({entry})),
+			ent.hull ? "### Hull" : null,
+			entriesMetaSectionHull?.entryArmorClass ? renderer.render(entriesMetaSectionHull.entryArmorClass) : null,
+			entriesMetaSectionHull?.entryHitPoints ? renderer.render(entriesMetaSectionHull.entryHitPoints) : null,
+			...this._getLinesRendered_traits({ent, renderer}),
+			...(ent.control || [])
+				.map(entry => RendererMarkdown.vehicle.ship.getControlSection_({entry})),
+			...(ent.movement || [])
+				.map(entry => RendererMarkdown.vehicle.ship.getMovementSection_({entry})),
+			...(ent.weapon || [])
+				.map(entry => RendererMarkdown.vehicle.ship.getWeaponSection_({entry})),
+			...(entriesMetaShip.entriesOtherOthers || [])
+				.map(entry => RendererMarkdown.vehicle.ship.getOtherSection_({entry})),
+		]
+			.map(it => it != null ? it.trim() : it)
+			.filter(Boolean)
+			.join("\n\n");
+
+		return ptsJoined
+			.trim();
+	}
+
+	static spelljammerElementalAirship = class {
+		static getStationSection_ ({entriesMetaParent, entry, isDisplayEmptyCost = false}) {
+			const renderer = RendererMarkdown.get();
+			const entriesMeta = Renderer.vehicle.spelljammerElementalAirship.getStationEntriesMeta(entry);
+
+			return [
+				`### ${entriesMetaParent.entryName}`,
+				entriesMeta.entryArmorClass ? renderer.render(entriesMeta.entryArmorClass) : null,
+				entriesMeta.entryHitPoints ? renderer.render(entriesMeta.entryHitPoints) : null,
+				(isDisplayEmptyCost || entry.costs?.length) && entriesMeta.entryCost ? renderer.render(entriesMeta.entryCost) : null,
+				RendererMarkdown.get().render({entries: entry.entries}),
+				...(entry.action || []).map(act => renderer.render(act, 2)),
+			]
+				.map(it => it != null ? it.trim() : it)
+				.filter(Boolean)
+				.join("\n\n");
+		}
+	};
+
+	static spelljammer = class {
+		static getStationSection_ ({entry}) {
+			const entriesMeta = Renderer.vehicle.spelljammer.getStationEntriesMeta(entry);
+			return RendererMarkdown.vehicle.spelljammerElementalAirship.getStationSection_({entriesMetaParent: entriesMeta, entry, isDisplayEmptyCost: true});
+		}
+	};
+
+	static _getRenderedString_spelljammer (ent, opts) {
+		const renderer = RendererMarkdown.get();
+		const entriesMeta = Renderer.vehicle.spelljammer.getRenderableEntriesMeta(ent);
+
+		const ptsJoined = [
+			`## ${ent.name}`,
+			renderer.render(entriesMeta.entryTableSummary),
+			...(ent.weapon || [])
+				.map(entry => RendererMarkdown.vehicle.spelljammer.getStationSection_({entry})),
+		]
+			.map(it => it != null ? it.trim() : it)
+			.filter(Boolean)
+			.join("\n\n");
+
+		return ptsJoined
+			.trim();
+	}
+
+	static elementalAirship = class {
+		static getStationSection_ ({entry}) {
+			const entriesMeta = Renderer.vehicle.elementalAirship.getStationEntriesMeta(entry);
+			return RendererMarkdown.vehicle.spelljammerElementalAirship.getStationSection_({entriesMetaParent: entriesMeta, entry});
+		}
+	};
+
+	static _getRenderedString_elementalAirship (ent, opts) {
+		const renderer = RendererMarkdown.get();
+		const entriesMeta = Renderer.vehicle.elementalAirship.getRenderableEntriesMeta(ent);
+
+		const ptsJoined = [
+			`## ${ent.name}`,
+			renderer.render(entriesMeta.entryTableSummary),
+			...(ent.weapon || [])
+				.map(entry => RendererMarkdown.vehicle.elementalAirship.getStationSection_({entry})),
+			...(ent.station || [])
+				.map(entry => RendererMarkdown.vehicle.elementalAirship.getStationSection_({entry})),
+		]
+			.map(it => it != null ? it.trim() : it)
+			.filter(Boolean)
+			.join("\n\n");
+
+		return ptsJoined
+			.trim();
+	}
+
+	static _getRenderedString_infwar (ent, opts) {
+		opts.meta ||= {};
+
+		const renderer = RendererMarkdown.get();
+		const entriesMeta = Renderer.vehicle.getVehicleRenderableEntriesMeta(ent);
+		const entriesMetaInfwar = Renderer.vehicle.infwar.getVehicleInfwarRenderableEntriesMeta(ent);
+
+		const reactionArray = Renderer.monster.getOrderedReactions(ent);
+
+		const ptsJoined = [
+			`## ${ent.name}`,
+			renderer.render(entriesMetaInfwar.entrySizeWeight),
+			...Renderer.vehicle.infwar.PROPS_RENDERABLE_ENTRIES_ATTRIBUTES
+				.map(prop => renderer.render(entriesMetaInfwar[prop])),
+			renderer.render(entriesMetaInfwar.entrySpeedNote),
+			RendererMarkdown.utils.compact.getRenderedAbilityScores(ent),
+			entriesMeta.entryDamageVulnerabilities ? renderer.render(entriesMeta.entryDamageVulnerabilities) : null,
+			entriesMeta.entryDamageResistances ? renderer.render(entriesMeta.entryDamageResistances) : null,
+			entriesMeta.entryDamageImmunities ? renderer.render(entriesMeta.entryDamageImmunities) : null,
+			entriesMeta.entryConditionImmunities ? renderer.render(entriesMeta.entryConditionImmunities) : null,
+			...this._getLinesRendered_traits({ent, renderer}),
+			RendererMarkdown.monster.getRenderedSection({arr: ent.actionStation, ent, prop: "actionStation", title: "Action Stations", meta: opts.meta}),
+			RendererMarkdown.monster.getRenderedSection({arr: reactionArray, ent, prop: "reaction", title: "Reactions", meta: opts.meta}),
+		]
+			.map(it => it != null ? it.trim() : it)
+			.filter(Boolean)
+			.join("\n\n");
+
+		return ptsJoined
+			.trim();
+	}
+};
+
+RendererMarkdown.vehicleUpgrade = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entries = [
+			RendererMarkdown.vehicleUpgrade.getUpgradeSummary(ent),
+			{entries: ent.entries},
+		]
+			.filter(Boolean);
+
+		const entFull = {
+			...ent,
+			entries,
+		};
+
+		return RendererMarkdown.utils.withMetaDepth(1, opts, () => {
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+	}
+
+	static getUpgradeSummary (ent) {
+		const out = [
+			ent.upgradeType ? ent.upgradeType.map(t => Parser.vehicleTypeToFull(t)) : null,
+			ent.prerequisite ? Renderer.utils.prerequisite.getHtml(ent.prerequisite, {isTextOnly: true}) : null,
+		]
+			.filter(Boolean)
+			.join(", ");
+
+		return out ? `{@i ${out}}` : null;
+	}
+};
+
+RendererMarkdown.recipe = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.recipe.getRecipeRenderableEntriesMeta(ent);
+
+		const ptHead = RendererMarkdown.utils.withMetaDepth(0, opts, () => {
+			const entries = [
+				...(entriesMeta.entryMetasTime || [])
+					.map(({entryName, entryContent}) => `${entryName} ${entryContent}`),
+				entriesMeta.entryMakes,
+				entriesMeta.entryServes,
+				entriesMeta.entryIngredients,
+			]
+				.filter(Boolean);
+
+			const entFull = {
+				...ent,
+				entries,
+			};
+
+			return RendererMarkdown.generic.getCompactRenderedString(entFull, opts);
+		});
+
+		const ptInstructions = RendererMarkdown.utils.withMetaDepth(2, opts, () => {
+			return RendererMarkdown.generic.getRenderedSubEntry(entriesMeta.entryInstructions, opts);
+		});
+
+		const out = [
+			ptHead,
+			entriesMeta.entryEquipment ? RendererMarkdown.get().render(entriesMeta.entryEquipment) : null,
+			entriesMeta.entryCooksNotes ? RendererMarkdown.get().render(entriesMeta.entryCooksNotes) : null,
+			ptInstructions,
+		]
+			.filter(Boolean)
+			.join("\n\n");
+		return RendererMarkdown.utils.getNormalizedNewlines(out);
+	}
+};
+
+RendererMarkdown.variantrule = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		return RendererMarkdown.generic.getCompactRenderedString(ent, opts);
+	}
+};
+
+RendererMarkdown.facility = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.facility.getFacilityRenderableEntriesMeta(ent);
+
+		const out = [
+			`## ${ent.name}`,
+			entriesMeta.entryLevel ? RendererMarkdown.get().render(entriesMeta.entryLevel) : null,
+			...entriesMeta.entriesDescription
+				.map(entry => RendererMarkdown.get().render(entry)),
+		]
+			.filter(Boolean)
+			.join("\n\n");
+
+		return RendererMarkdown.utils.getNormalizedNewlines(out);
+	}
+};
+
+RendererMarkdown.generic = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const subStack = [""];
+		subStack[0] += `## ${ent._displayName || ent.name}\n\n`;
+		ent.entries.forEach(entry => {
+			RendererMarkdown.generic.getRenderedSubEntry(entry, opts, {subStack});
+			subStack[0] += "\n\n";
+		});
+		return `\n${RendererMarkdown.utils.getNormalizedNewlines(subStack.join("").trim())}\n\n`;
+	}
+
+	static getRenderedSubEntry (entry, opts = {}, {subStack = null} = {}) {
+		const meta = opts.meta || {};
+		subStack ||= [""];
+		RendererMarkdown.get()
+			.recursiveRender(entry, subStack, meta, {suffix: "\n"});
+		return subStack.join("");
+	}
+
+	static getRenderedPrerequisite (ent) {
+		const out = Renderer.utils.prerequisite.getHtml(ent.prerequisite, {isTextOnly: true, isSkipPrefix: true});
+		return out ? `Prerequisite: ${out}` : "";
+	}
+};
+
 RendererMarkdown.hover = class {
 	static getFnRenderCompact (prop) {
-		return RendererMarkdown[prop]?.getCompactRenderedString;
+		return RendererMarkdown[prop]?.getCompactRenderedString?.bind(RendererMarkdown[prop]);
 	}
 };
 
@@ -1781,13 +2892,22 @@ class MarkdownConverter {
 			});
 		})();
 
+		(function normalizeRanges () {
+			tbl.rows.forEach(row => {
+				if (!row[0] || typeof row[0] !== "string") return;
+
+				// Collapse "1 - 2" to "1-2"
+				row[0] = row[0].replace(/^(\d+)\s+([-\u2012-\u2014\u2212])\s+(\d+)$/, "$1$2$3");
+			});
+		})();
+
 		let isDiceCol0 = true;
 		(function doCheckDiceOrNumericCol0 () {
 			// check if first column is all strictly number-like
 			tbl.rows.forEach(r => {
 				const r0Clean = Renderer.stripTags((r[0] || "").trim());
-				// u2012 = figure dash; u2013 = en-dash
-				if (!/^[-+*/×÷x^.,0-9\u2012\u2013]+(?:st|nd|rd|th)?$/i.exec(r0Clean)) return isDiceCol0 = false;
+				// u2012 = figure dash; u2013 = en-dash; u2014 = em-dash; u2212 = minus sign
+				if (!/^[-+*/×÷x^.,0-9\u2012-\u2014\u2212]+(?:st|nd|rd|th)?$/i.exec(r0Clean)) return isDiceCol0 = false;
 			});
 		})();
 

@@ -21,6 +21,7 @@
 		{
 			"name": "Aerisi Kalinoth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 192,
 			"size": [
@@ -78,6 +79,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Aerisi is a 12th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). Aerisi has the following wizard spells prepared:"
 					],
@@ -86,7 +88,7 @@
 							"spells": [
 								"{@spell gust|xge}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}",
 								"{@spell shocking grasp}"
@@ -95,10 +97,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell feather fall}",
 								"{@spell mage armor}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -173,6 +175,9 @@
 				"name": "Aerisi Kalinoth",
 				"source": "PotA"
 			},
+			"attachedItems": [
+				"windvane|pota"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Legendary Resistances"
@@ -207,6 +212,13 @@
 				"charmed",
 				"invisible"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -228,6 +240,7 @@
 		{
 			"name": "Bastian Thermandar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 201,
 			"size": [
@@ -286,6 +299,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Bastian's innate spellcasting ability is Constitution (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He can innately cast the following spells:"
 					],
@@ -301,15 +315,16 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Bastian is a 9th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). Bastian knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}",
 								"{@spell shocking grasp}"
 							]
@@ -318,7 +333,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -332,8 +347,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
@@ -361,6 +376,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -381,9 +399,14 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -457,6 +480,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -467,6 +493,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -525,13 +552,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The priest is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell blade ward}",
 								"{@spell light}",
 								"{@spell mending}",
@@ -541,7 +569,7 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell earth tremor|xge}",
+								"{@spell earth tremor|MOD}",
 								"{@spell expeditious retreat}",
 								"{@spell shield}"
 							]
@@ -550,13 +578,13 @@
 							"slots": 3,
 							"spells": [
 								"{@spell shatter}",
-								"{@spell spider climb}"
+								"{@spell spider climb|MOD}"
 							]
 						},
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell slow}"
+								"{@spell slow|MOD}"
 							]
 						}
 					},
@@ -585,6 +613,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"glaive|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -604,11 +635,17 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -617,6 +654,7 @@
 		{
 			"name": "Braelen Hatherhand",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 156,
 			"_copy": {
@@ -634,12 +672,14 @@
 				"formula": "1d8"
 			},
 			"action": null,
+			"tokenCustom": true,
 			"miscTags": [],
 			"hasToken": true
 		},
 		{
 			"name": "Bronzefume",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 92,
 			"_copy": {
@@ -732,6 +772,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -742,6 +785,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -753,6 +797,7 @@
 		{
 			"name": "Cavil Zaltobar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 182,
 			"_copy": {
@@ -773,6 +818,7 @@
 					"human"
 				]
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -827,13 +873,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The priest is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}",
@@ -844,8 +891,8 @@
 							"slots": 4,
 							"spells": [
 								"{@spell expeditious retreat}",
-								"{@spell ice knife|xge}",
-								"{@spell magic missile}",
+								"{@spell ice knife|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -859,7 +906,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell sleet storm}"
+								"{@spell sleet storm|MOD}"
 							]
 						}
 					},
@@ -873,6 +920,9 @@
 						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d8 + 2}) bludgeoning damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"quarterstaff|phb"
 			],
 			"languageTags": [
 				"AQ",
@@ -891,7 +941,13 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -958,6 +1014,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -966,6 +1025,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -977,6 +1037,7 @@
 		{
 			"name": "Darathra Shendrel",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 37,
 			"_copy": {
@@ -1056,7 +1117,7 @@
 				{
 					"name": "Sneak Attack",
 					"entries": [
-						"The knight deals an extra 7 ({@dice 2d6}) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the knight that isn't {@condition incapacitated} and the knight doesn't have disadvantage on the attack roll."
+						"The knight deals an extra 7 ({@damage 2d6}) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the knight that isn't {@condition incapacitated} and the knight doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -1088,6 +1149,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"lance|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Sneak Attack"
 			],
@@ -1101,6 +1166,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -1111,6 +1177,7 @@
 		{
 			"name": "Deseyna Majarra",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 126,
 			"_copy": {
@@ -1132,12 +1199,14 @@
 				]
 			},
 			"action": null,
+			"tokenCustom": true,
 			"miscTags": [],
 			"hasToken": true
 		},
 		{
 			"name": "Drannin Splithelm",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 210,
 			"size": [
@@ -1246,6 +1315,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Brute"
 			],
@@ -1263,6 +1335,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -1271,6 +1344,7 @@
 		{
 			"name": "Elizar Dryflagon",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 202,
 			"size": [
@@ -1320,6 +1394,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Elizar is a 7th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 15}, {@hit 7} to hit with spell attacks). Elizar has the following druid spells prepared:"
 					],
@@ -1327,7 +1402,7 @@
 						"0": {
 							"spells": [
 								"{@spell druidcraft}",
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell poison spray}",
 								"{@spell produce flame}"
 							]
@@ -1339,7 +1414,7 @@
 								"{@spell faerie fire}",
 								"{@spell healing word}",
 								"{@spell jump}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -1352,7 +1427,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell stinking cloud}"
 							]
 						},
@@ -1383,6 +1458,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 dagger|dmg"
+			],
 			"languageTags": [
 				"C",
 				"DU"
@@ -1401,9 +1479,15 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1422,7 +1506,7 @@
 						"items": {
 							"name": "Burning Breath {@recharge 5}",
 							"entries": [
-								"The minotaur exhales a cloud of burning embers in a 15-foot cone. Each creature in that area must succeed on a DC 14 Dexterity saving throw, taking 21 ({@damage 6d6}) fire damage on a failed save, or half as much damage on a successful one."
+								"The minotaur exhales a cloud of burning embers in a 15-foot cone. Each creature in that area must succeed on a {@dc 14} Dexterity saving throw, taking 21 ({@damage 6d6}) fire damage on a failed save, or half as much damage on a successful one."
 							]
 						}
 					}
@@ -1528,6 +1612,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -1540,12 +1628,14 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
 			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Eternal Flame Priest",
@@ -1602,6 +1692,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The priest is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
@@ -1610,7 +1701,7 @@
 							"spells": [
 								"{@spell control flames|xge}",
 								"{@spell create bonfire|xge}",
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell minor illusion}"
 							]
@@ -1633,7 +1724,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell fireball}"
+								"{@spell fireball|MOD}"
 							]
 						}
 					},
@@ -1647,6 +1738,9 @@
 						"{@atk mw,rw} {@hit 4} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"languageTags": [
 				"C",
@@ -1662,9 +1756,13 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1727,14 +1825,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Human Form Only)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The fathomer is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It has two 3rd-level spell slots, which it regains after finishing a short or long rest, and knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell eldritch blast}",
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell mage hand}"
 							]
 						},
@@ -1782,6 +1881,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"traitTags": [
 				"Shapechanger"
 			],
@@ -1803,6 +1905,7 @@
 				"F"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1869,6 +1972,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The knight is a 1st-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It knows the following sorcerer spell:"
 					],
@@ -1877,7 +1981,7 @@
 							"spells": [
 								"{@spell gust|xge}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell ray of frost}"
 							]
 						},
@@ -1912,6 +2016,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb",
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -1930,9 +2038,14 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1941,6 +2054,7 @@
 		{
 			"name": "Fennor",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 170,
 			"_copy": {
@@ -1984,8 +2098,15 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
+			],
+			"miscTags": [
+				"MLW"
 			],
 			"hasToken": true
 		},
@@ -2043,6 +2164,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The flamewrath is a 7th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
@@ -2050,7 +2172,7 @@
 						"0": {
 							"spells": [
 								"{@spell control flames|xge}",
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell friends}",
 								"{@spell light}",
 								"{@spell minor illusion}"
@@ -2068,13 +2190,13 @@
 							"slots": 3,
 							"spells": [
 								"{@spell scorching ray}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell fireball}",
+								"{@spell fireball|MOD}",
 								"{@spell hypnotic pattern}"
 							]
 						},
@@ -2104,6 +2226,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"IG"
@@ -2119,9 +2244,14 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2130,6 +2260,7 @@
 		{
 			"name": "Gar Shatterkeel",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 208,
 			"size": [
@@ -2183,6 +2314,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Gar is a 9th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). He has the following druid spells prepared:"
 					],
@@ -2190,7 +2322,7 @@
 						"0": {
 							"spells": [
 								"{@spell mending}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell shape water|xge}"
 							]
 						},
@@ -2200,13 +2332,13 @@
 								"{@spell create or destroy water}",
 								"{@spell cure wounds}",
 								"{@spell fog cloud}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell darkvision}",
+								"{@spell darkvision|MOD}",
 								"{@spell hold person}",
 								"{@spell protection from poison}"
 							]
@@ -2215,8 +2347,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell call lightning}",
-								"{@spell sleet storm}",
-								"{@spell tidal wave|xge}"
+								"{@spell sleet storm|MOD}",
+								"{@spell tidal wave|MOD}"
 							]
 						},
 						"4": {
@@ -2229,7 +2361,7 @@
 						"5": {
 							"slots": 1,
 							"spells": [
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						}
 					},
@@ -2286,6 +2418,9 @@
 				"name": "Gar Shatterkeel",
 				"source": "PotA"
 			},
+			"attachedItems": [
+				"drown|pota"
+			],
 			"traitTags": [
 				"Amphibious",
 				"Legendary Resistances"
@@ -2326,6 +2461,15 @@
 				"paralyzed",
 				"prone"
 			],
+			"savingThrowForcedLegendary": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2333,6 +2477,7 @@
 		{
 			"name": "Ghald",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 210,
 			"size": [
@@ -2393,7 +2538,7 @@
 				{
 					"name": "Assassinate",
 					"entries": [
-						"During its first turn, Ghald has advantage on attack rolls against any creature that hasn't taken a turn. Any hit Ghald scores against a {@quickref Surprise|PHB|3|0|surprised} creature is a critical hit."
+						"During its first turn, Ghald has advantage on attack rolls against any creature that hasn't taken a turn. Any hit Ghald scores against a {@status surprised} creature is a critical hit."
 					]
 				},
 				{
@@ -2411,7 +2556,7 @@
 				{
 					"name": "Sneak Attack",
 					"entries": [
-						"Ghald deals an extra 14 ({@dice 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Ghald's that isn't {@condition incapacitated} and Ghald doesn't have disadvantage on the attack roll."
+						"Ghald deals an extra 14 ({@damage 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Ghald's that isn't {@condition incapacitated} and Ghald doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -2441,6 +2586,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Sneak Attack"
 			],
@@ -2459,6 +2607,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -2471,6 +2620,7 @@
 		{
 			"name": "Grumink the Renegade",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 210,
 			"_copy": {
@@ -2507,6 +2657,7 @@
 		{
 			"name": "Hellenrae",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 198,
 			"size": [
@@ -2627,6 +2778,9 @@
 			"conditionInflict": [
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -2700,6 +2854,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -2710,6 +2867,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2769,6 +2927,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The priest is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
@@ -2787,7 +2946,7 @@
 							"spells": [
 								"{@spell feather fall}",
 								"{@spell shield}",
-								"{@spell witch bolt}"
+								"{@spell witch bolt|MOD}"
 							]
 						},
 						"2": {
@@ -2835,6 +2994,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -2857,9 +3020,14 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2910,6 +3078,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The hurricane is a 3rd-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 11}, {@hit 3} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
@@ -2927,7 +3096,7 @@
 							"spells": [
 								"{@spell feather fall}",
 								"{@spell jump}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -2994,6 +3163,11 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3070,16 +3244,17 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Imix's innate spellcasting ability is Charisma (spell save {@dc 20}, {@hit 12} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell fireball}",
+						"{@spell fireball|MOD}",
 						"{@spell wall of fire}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell fire storm}",
+							"{@spell fire storm|MOD}",
 							"{@spell haste}",
 							"{@spell teleport}"
 						]
@@ -3215,6 +3390,17 @@
 			"conditionInflictLegendary": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3222,6 +3408,7 @@
 		{
 			"name": "Lyzandra \"Lyzzie\" Calderos",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 110,
 			"_copy": {
@@ -3245,13 +3432,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Lyzandra is a 9th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). Lyzandra has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -3260,9 +3448,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -3270,14 +3458,14 @@
 							"slots": 3,
 							"spells": [
 								"{@spell misty step}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
@@ -3298,15 +3486,21 @@
 					"ability": "int"
 				}
 			],
+			"tokenCustom": true,
 			"damageTagsSpell": [
 				"F",
 				"O"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Maegla Tarnlar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 25,
 			"_copy": {
@@ -3319,11 +3513,13 @@
 					"human"
 				]
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Marlos Urnrayle",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 199,
 			"size": [
@@ -3395,8 +3591,8 @@
 				{
 					"name": "Petrifying Gaze",
 					"entries": [
-						"When a creature that can see Marlos's eyes starts its turn within 30 feet of him, Marlos can force it to make a {@dc 14} Constitution saving throw if Marlos isn't {@condition incapacitated} and can see the creature. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to stone and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the {@spell greater restoration} spell or other magic.",
-						"Unless {@quickref Surprise|PHB|3|0|surprised}, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see Marlos until the start of its next turn, when it can decide to avert its eyes again. If the creature looks at Marlos in the meantime, it must immediately make the save.",
+						"When a creature that can see Marlos's eyes starts its turn within 30 feet of him, Marlos can force it to make a {@dc 14} Constitution saving throw if Marlos isn't {@condition incapacitated} and can see the creature. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to stone and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the {@spell greater restoration|MOD} spell or other magic.",
+						"Unless {@status surprised}, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see Marlos until the start of its next turn, when it can decide to avert its eyes again. If the creature looks at Marlos in the meantime, it must immediately make the save.",
 						"If Marlos sees himself reflected on a polished surface within 30 feet of him and in an area of bright light, Marlos is, due to his curse, affected by his own gaze."
 					]
 				}
@@ -3425,6 +3621,9 @@
 				"name": "Marlos Urnrayle",
 				"source": "PotA"
 			},
+			"attachedItems": [
+				"ironfang|pota"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -3454,6 +3653,13 @@
 				"petrified",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3461,6 +3667,7 @@
 		{
 			"name": "Miraj Vizann",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 198,
 			"size": [
@@ -3513,38 +3720,40 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Miraj's innate spellcasting ability is Constitution (spell save {@dc 14}). He can innately cast the following spell, requiring no material components:"
 					],
 					"daily": {
 						"1": [
-							"{@spell pass without trace}"
+							"{@spell pass without trace|MOD}"
 						]
 					},
 					"ability": "con"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Miraj is an 11th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). He knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell blade ward}",
 								"{@spell friends}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell mold earth|xge}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -3552,21 +3761,21 @@
 							"spells": [
 								"{@spell Maximilian's earthen grasp|xge}",
 								"{@spell shatter}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell erupting earth|xge}"
+								"{@spell counterspell|MOD}",
+								"{@spell erupting earth|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell polymorph}",
-								"{@spell stoneskin}"
+								"{@spell polymorph|MOD}",
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
@@ -3625,6 +3834,12 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -3643,7 +3858,7 @@
 							"items": {
 								"name": "Tendril",
 								"entries": [
-									"{@atk mw} {@hit 7} to hit, reach 50 ft., one creature. {@h}4 ({@damage 1d8}) fire damage and the target is {@condition grappled} (escape DC 15). Until the grapple ends, the target is {@condition restrained} and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target. A creature takes 4 ({@damage 1d8}) fire damage each time it ends its turn grappled by the roper."
+									"{@atk mw} {@hit 7} to hit, reach 50 ft., one creature. {@h}4 ({@damage 1d8}) fire damage and the target is {@condition grappled} (escape {@dc 15}). Until the grapple ends, the target is {@condition restrained} and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target. A creature takes 4 ({@damage 1d8}) fire damage each time it ends its turn grappled by the roper."
 								]
 							}
 						},
@@ -3680,10 +3895,12 @@
 			"_copy": {
 				"name": "Adult Black Dragon",
 				"source": "MM",
-				"_trait": {
-					"name": "Legendary Shadow Dragon",
-					"source": "MM"
-				},
+				"_templates": [
+					{
+						"name": "Legendary Shadow Dragon",
+						"source": "MM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3784,6 +4001,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ogrémoch's innate spellcasting ability is Charisma (spell save {@dc 20}, {@hit 12} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
@@ -3911,6 +4129,16 @@
 			"conditionInflictSpell": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3993,15 +4221,16 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Olhydra's innate spellcasting ability is Charisma (spell save {@dc 20}, {@hit 12} to hit with spell attacks). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell wall of ice}"
+						"{@spell wall of ice|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell storm of vengeance}"
+							"{@spell storm of vengeance|MOD}"
 						],
 						"3": [
 							"{@spell ice storm}"
@@ -4072,7 +4301,7 @@
 				{
 					"name": "Fling (Costs 2 Actions)",
 					"entries": [
-						"Olhydra releases one creature she is grappling by flinging the creature up to 60 feet away from her, in a direction of her choice. If the flung creature comes into contact with a solid surface, such as a wall or floor, the creature takes {@dice 1d6} bludgeoning damage for every 10 feet it was flung."
+						"Olhydra releases one creature she is grappling by flinging the creature up to 60 feet away from her, in a direction of her choice. If the flung creature comes into contact with a solid surface, such as a wall or floor, the creature takes {@damage 1d6} bludgeoning damage for every 10 feet it was flung."
 					]
 				},
 				{
@@ -4132,6 +4361,17 @@
 			"conditionInflictSpell": [
 				"deafened"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4190,13 +4430,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The one-eyed shiver is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}"
 							]
 						},
@@ -4205,7 +4446,7 @@
 							"spells": [
 								"{@spell fog cloud}",
 								"{@spell mage armor}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -4247,6 +4488,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -4262,6 +4506,7 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -4270,6 +4515,10 @@
 			"conditionInflictSpell": [
 				"frightened"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4277,6 +4526,7 @@
 		{
 			"name": "Oreioth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 212,
 			"size": [
@@ -4330,13 +4580,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Oreioth is a 6th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}",
 								"{@spell shocking grasp}"
@@ -4347,7 +4598,7 @@
 							"spells": [
 								"{@spell false life}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell ray of sickness}"
 							]
 						},
@@ -4391,6 +4642,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"AB",
 				"C"
@@ -4408,7 +4662,12 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4417,6 +4676,7 @@
 		{
 			"name": "Padraich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 170,
 			"_copy": {
@@ -4445,8 +4705,15 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"maul|phb"
+			],
 			"damageTags": [
 				"B"
+			],
+			"miscTags": [
+				"MLW"
 			],
 			"hasToken": true
 		},
@@ -4529,6 +4796,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4541,9 +4811,13 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4570,6 +4844,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Renwick is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). Renwick has the following wizard spells prepared:"
 					],
@@ -4584,10 +4859,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -4603,9 +4878,9 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
@@ -4619,7 +4894,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell cloudkill}",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
@@ -4633,32 +4908,40 @@
 							"slots": 1,
 							"spells": [
 								"{@spell finger of death}",
-								"{@spell plane shift}"
+								"{@spell plane shift|MOD}"
 							]
 						},
 						"8": {
 							"slots": 1,
 							"spells": [
-								"{@spell dominate monster}",
+								"{@spell dominate monster|MOD}",
 								"{@spell power word stun}"
 							]
 						},
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell time stop}"
+								"{@spell time stop|MOD}"
 							]
 						}
 					},
 					"ability": "int"
 				}
 			],
+			"tokenCustom": true,
 			"damageTagsLegendary": [],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Rhundorth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 140,
 			"_copy": {
@@ -4685,10 +4968,15 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"warhammer|phb"
+			],
 			"damageTags": [
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -4798,6 +5086,7 @@
 		{
 			"name": "Shoalar Quanderil",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 208,
 			"size": [
@@ -4856,6 +5145,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Shoalar's innate spellcasting ability is Constitution (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He can innately cast the following spells:"
 					],
@@ -4871,14 +5161,15 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Shoalar is a 5th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
-								"{@spell chill touch}",
+								"{@spell acid splash|MOD}",
+								"{@spell grave assault|MOD}",
 								"{@spell friends}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}"
@@ -4889,7 +5180,7 @@
 							"spells": [
 								"{@spell disguise self}",
 								"{@spell mage armor}",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -4902,7 +5193,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell tidal wave|xge}"
+								"{@spell tidal wave|MOD}"
 							]
 						}
 					},
@@ -4924,6 +5215,9 @@
 						"{@atk mw,rw} {@hit 3} to hit, reach 5 ft. or ranged 20/60 ft., one target. {@h}3 ({@damage 1d4 + 1}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"traitTags": [
 				"Amphibious"
@@ -4947,9 +5241,14 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5005,6 +5304,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Skyweaver is a 6th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
@@ -5013,7 +5313,7 @@
 							"spells": [
 								"{@spell blade ward}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell ray of frost}",
 								"{@spell shocking grasp}"
 							]
@@ -5023,7 +5323,7 @@
 							"spells": [
 								"{@spell feather fall}",
 								"{@spell mage armor}",
-								"{@spell witch bolt}"
+								"{@spell witch bolt|MOD}"
 							]
 						},
 						"2": {
@@ -5052,6 +5352,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"AU",
 				"C"
@@ -5067,9 +5370,14 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5150,13 +5458,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Stonemelder is a 7th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell blade ward}",
 								"{@spell light}",
 								"{@spell mending}",
@@ -5181,14 +5490,14 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell erupting earth|xge}",
+								"{@spell erupting earth|MOD}",
 								"{@spell meld into stone}"
 							]
 						},
 						"4": {
 							"slots": 1,
 							"spells": [
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						}
 					},
@@ -5207,7 +5516,7 @@
 				{
 					"name": "Black Earth Rod",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) bludgeoning damage. The Stonemelder can also expend a spell slot to deal extra damage, dealing {@dice 2d8} bludgeoning damage for a 1st level slot, plus an additional {@dice 1d8} for each level of the slot above 1st."
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) bludgeoning damage. The Stonemelder can also expend a spell slot to deal extra damage, dealing {@damage 2d8} bludgeoning damage for a 1st level slot, plus an additional {@dice 1d8} for each level of the slot above 1st."
 					]
 				}
 			],
@@ -5233,7 +5542,16 @@
 				"CS"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5241,6 +5559,7 @@
 		{
 			"name": "Thurl Merosska",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 192,
 			"size": [
@@ -5292,6 +5611,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Thurl is a 5th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). Thurl knows the following sorcerer spells:"
 					],
@@ -5301,7 +5621,7 @@
 								"{@spell friends}",
 								"{@spell gust|xge}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell ray of frost}"
 							]
 						},
@@ -5316,7 +5636,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell levitate}",
+								"{@spell levitate|MOD}",
 								"{@spell misty step}"
 							]
 						},
@@ -5358,6 +5678,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"lance|phb"
+			],
 			"actionTags": [
 				"Multiattack",
 				"Parry"
@@ -5377,8 +5701,14 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5386,6 +5716,7 @@
 		{
 			"name": "Tornscale",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 90,
 			"_copy": {
@@ -5409,6 +5740,7 @@
 		{
 			"name": "Vanifer",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 203,
 			"size": [
@@ -5466,17 +5798,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Vanifer is a 10th-level spellcaster. Her spellcasting ability is Charisma (spell save {@dc 16}, {@hit 8} to hit with spell attacks). Vanifer knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell fire bolt}",
+								"{@spell grave assault|MOD}",
+								"{@spell fire bolt|MOD}",
 								"{@spell friends}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell produce flame}",
 								"{@spell thaumaturgy}"
 							]
@@ -5485,7 +5818,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell burning hands}",
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell hellish rebuke}",
 								"{@spell shield}"
 							]
@@ -5502,8 +5835,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell hypnotic pattern}"
 							]
 						},
@@ -5516,7 +5849,7 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell dominate person}"
+								"{@spell dominate person|MOD}"
 							]
 						}
 					},
@@ -5555,6 +5888,9 @@
 				"name": "Vanifer",
 				"source": "PotA"
 			},
+			"attachedItems": [
+				"tinderstrike|pota"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -5592,6 +5928,14 @@
 				"MW",
 				"RW"
 			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5599,6 +5943,7 @@
 		{
 			"name": "Wiggan Nettlebee",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 212,
 			"size": [
@@ -5618,7 +5963,7 @@
 				11,
 				{
 					"ac": 16,
-					"condition": "with {@spell barkskin}",
+					"condition": "with {@spell barkskin|MOD}",
 					"braces": true
 				}
 			],
@@ -5648,13 +5993,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Wiggan is a 4th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
 								"{@spell mending}",
 								"{@spell shillelagh}",
@@ -5674,7 +6020,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell barkskin}",
+								"{@spell barkskin|MOD}",
 								"{@spell spike growth}",
 								"{@spell spiritual weapon}"
 							]
@@ -5729,6 +6075,10 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5736,6 +6086,7 @@
 		{
 			"name": "Windharrow",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 192,
 			"size": [
@@ -5792,6 +6143,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Windharrow is an 8th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Windharrow knows the following bard spells:"
 					],
@@ -5800,7 +6152,7 @@
 							"spells": [
 								"{@spell friends}",
 								"{@spell prestidigitation}",
-								"{@spell vicious mockery}"
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"1": {
@@ -5808,7 +6160,7 @@
 							"spells": [
 								"{@spell disguise self}",
 								"{@spell dissonant whispers}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -5822,8 +6174,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell nondetection}",
-								"{@spell sending}",
+								"{@spell nondetection|MOD}",
+								"{@spell sending|MOD}",
 								"{@spell tongues}"
 							]
 						},
@@ -5860,6 +6212,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -5886,11 +6241,16 @@
 				"CB"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"deafened",
 				"invisible"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5974,6 +6334,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Yan-C-Bin's innate spellcasting ability is Charisma (spell save {@dc 20}, {@hit 12} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
@@ -6118,6 +6479,19 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6173,6 +6547,7 @@
 		{
 			"name": "Zegdar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "PotA",
 			"page": 120,
 			"_copy": {

@@ -183,7 +183,8 @@
 			},
 			"traitTags": [
 				"Keen Senses",
-				"Pack Tactics"
+				"Pack Tactics",
+				"Tunneler"
 			],
 			"senseTags": [
 				"D",
@@ -278,12 +279,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The oblex's innate spellcasting ability is Intelligence (spell save {@dc 15}). It can innately cast the following spells, requiring no components:"
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person} (as 5th-level spell)",
+							"{@spell charm person|MOD} (as 5th-level spell)",
 							"{@spell color spray}",
 							"{@spell detect thoughts}",
 							"{@spell hold person} (as 3rd-level spell)"
@@ -328,7 +330,7 @@
 				{
 					"name": "Eat Memories",
 					"entries": [
-						"The oblex targets one creature it can see within 5 feet of it. The target must succeed on a {@dc 15} Wisdom saving throw or take 18 ({@damage 4d8}) psychic damage and become memory drained until it finishes a short or long rest or until it benefits from the {@spell greater restoration} or {@spell heal} spell. Constructs, oozes, plants, and undead succeed on the save automatically.",
+						"The oblex targets one creature it can see within 5 feet of it. The target must succeed on a {@dc 15} Wisdom saving throw or take 18 ({@damage 4d8}) psychic damage and become memory drained until it finishes a short or long rest or until it benefits from the {@spell greater restoration|MOD} or {@spell heal} spell. Constructs, oozes, plants, and undead succeed on the save automatically.",
 						"While memory drained, the target must roll a {@dice d4} and subtract the number rolled from any ability check or attack roll it makes. Each time the target is memory drained beyond the first, the die size increases by one: the {@dice d4} becomes a {@dice d6}, the {@dice d6} becomes a {@dice d8}, and so on until the die becomes a {@dice d20}, at which point the target becomes {@condition unconscious} for 1 hour. The effect then ends.",
 						"When an oblex causes a target to become memory drained, the oblex learns all the languages the target knows and gains all its proficiencies, except for any saving throw proficiencies."
 					]
@@ -373,6 +375,12 @@
 				"blinded",
 				"charmed",
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -496,6 +504,9 @@
 				"type": "internal",
 				"path": "bestiary/air-elemental-myrmidon.mp3"
 			},
+			"attachedItems": [
+				"flail|phb"
+			],
 			"traitTags": [
 				"Magic Weapons"
 			],
@@ -513,10 +524,14 @@
 				"L"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -626,7 +641,7 @@
 					"name": "Foment Madness",
 					"entries": [
 						"Any creature that isn't a demon that starts its turn within 30 feet of the alkilith must succeed on a {@dc 18} Wisdom saving throw, or it hears a faint buzzing in its head for a moment and has disadvantage on its next attack roll, saving throw, or ability check.",
-						"If the saving throw against Foment Madness fails by 5 or more, the creature is instead subjected to the {@spell confusion} spell for 1 minute (no concentration required by the alkilith). While under the effect of that confusion, the creature is immune to Foment Madness."
+						"If the saving throw against Foment Madness fails by 5 or more, the creature is instead subjected to the {@spell confusion} spell for 1 minute (no {@status concentration} required by the alkilith). While under the effect of that confusion, the creature is immune to Foment Madness."
 					]
 				},
 				{
@@ -680,6 +695,9 @@
 			"miscTags": [
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -825,8 +843,14 @@
 				"O",
 				"Y"
 			],
+			"miscTags": [
+				"AOE"
+			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -921,20 +945,21 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The amnizu's innate spellcasting ability is Intelligence (spell save {@dc 19}, {@hit 11} to hit with spell attacks). The amnizu can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell command}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell dominate person}",
-							"{@spell fireball}"
+							"{@spell dominate person|MOD}",
+							"{@spell fireball|MOD}"
 						],
 						"1e": [
-							"{@spell dominate monster}",
+							"{@spell dominate monster|MOD}",
 							"{@spell feeblemind}"
 						]
 					},
@@ -1047,6 +1072,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -1057,6 +1083,15 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1196,8 +1231,12 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1297,7 +1336,7 @@
 				{
 					"name": "Demiplanar Donjon",
 					"entries": [
-						"Any creature or object that the astral dreadnought swallows is transported to a demiplane that can be entered by no other means except a {@spell wish} spell or this creature's Donjon Visit ability. A creature can leave the demiplane only by using magic that enables planar travel, such as the {@spell plane shift} spell. The demiplane resembles a stone cave roughly 1,000 feet in diameter with a ceiling 100 feet high. Like a stomach, it contains the remains of the dreadnought's past meals.",
+						"Any creature or object that the astral dreadnought swallows is transported to a demiplane that can be entered by no other means except a {@spell wish|MOD} spell or this creature's Donjon Visit ability. A creature can leave the demiplane only by using magic that enables planar travel, such as the {@spell plane shift|MOD} spell. The demiplane resembles a stone cave roughly 1,000 feet in diameter with a ceiling 100 feet high. Like a stomach, it contains the remains of the dreadnought's past meals.",
 						"The dreadnought can't be harmed from within the demiplane. If the dreadnought dies, the demiplane disappears, and everything inside it appears around the corpse. The demiplane is otherwise indestructible."
 					]
 				},
@@ -1388,6 +1427,10 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1461,6 +1504,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The eladrin's innate spellcasting ability is Charisma (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -1474,9 +1518,9 @@
 							"{@spell lesser restoration}"
 						],
 						"1e": [
-							"{@spell greater restoration}",
+							"{@spell greater restoration|MOD}",
 							"{@spell heal}",
-							"{@spell raise dead}"
+							"{@spell raise dead|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -1532,6 +1576,10 @@
 				"type": "internal",
 				"path": "bestiary/autumn-eladrin.mp3"
 			},
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -1552,6 +1600,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1561,6 +1610,12 @@
 			],
 			"conditionInflictSpell": [
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1653,29 +1708,30 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Bael's innate spellcasting ability is Charisma (spell save {@dc 21}, {@hit 13} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self} (can become Medium when changing his appearance)",
 						"{@spell animate dead}",
-						"{@spell charm person}",
-						"{@spell detect magic}",
+						"{@spell charm person|MOD}",
+						"{@spell detect magic|MOD}",
 						"{@spell inflict wounds} (as an 8th-level spell)",
 						"{@spell invisibility} (self only)",
 						"{@spell major image}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell counterspell}",
-							"{@spell dispel magic}",
+							"{@spell counterspell|MOD}",
+							"{@spell dispel magic|MOD}",
 							"{@spell fly}",
-							"{@spell suggestion}",
+							"{@spell suggestion|MOD}",
 							"{@spell wall of fire}"
 						],
 						"1e": [
-							"{@spell dominate monster}",
-							"{@spell symbol} (stunning only)"
+							"{@spell dominate monster|MOD}",
+							"{@spell symbol|MOD} (stunning only)"
 						]
 					},
 					"ability": "cha"
@@ -1749,7 +1805,7 @@
 				{
 					"name": "Awaken Greed",
 					"entries": [
-						"Bael casts {@spell charm person} or major image."
+						"Bael casts {@spell charm person|MOD} or major image."
 					]
 				},
 				{
@@ -1801,6 +1857,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -1812,6 +1869,16 @@
 				"stunned",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1820,6 +1887,11 @@
 			"name": "Balhannoth",
 			"source": "MTF",
 			"page": 119,
+			"otherSources": [
+				{
+					"source": "RtG"
+				}
+			],
 			"reprintedAs": [
 				"Balhannoth|MPMM"
 			],
@@ -1962,6 +2034,9 @@
 			"conditionInflictLegendary": [
 				"invisible"
 			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2061,21 +2136,22 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Baphomet's spellcasting ability is Charisma (spell save {@dc 18}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"1": [
 							"{@spell teleport}"
 						],
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell dominate beast}",
 							"{@spell hunter's mark}",
-							"{@spell maze}",
+							"{@spell maze|MOD}",
 							"{@spell wall of stone}"
 						]
 					},
@@ -2092,7 +2168,7 @@
 				{
 					"name": "Labyrinthine Recall",
 					"entries": [
-						"Baphomet can perfectly recall any path he has traveled, and he is immune to the {@spell maze} spell."
+						"Baphomet can perfectly recall any path he has traveled, and he is immune to the {@spell maze|MOD} spell."
 					]
 				},
 				{
@@ -2207,6 +2283,17 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2270,6 +2357,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The berbalang's innate spellcasting ability is Intelligence (spell save {@dc 13}). The berbalang can innately cast the following spells, requiring no material components:"
 					],
@@ -2278,7 +2366,7 @@
 					],
 					"daily": {
 						"1": [
-							"{@spell plane shift} (self only)"
+							"{@spell plane shift|MOD} (self only)"
 						]
 					},
 					"ability": "int"
@@ -2338,6 +2426,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2445,7 +2536,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the abishai can take the Hide action as a bonus action."
+						"While in dim light or darkness, the abishai can take the {@action Hide} action as a bonus action."
 					]
 				}
 			],
@@ -2482,6 +2573,9 @@
 				"type": "internal",
 				"path": "bestiary/black-abishai.mp3"
 			},
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Magic Resistance",
@@ -2504,6 +2598,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2592,6 +2687,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The abishai is a 13th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). The abishai has the following wizard spells prepared:"
 					],
@@ -2600,7 +2696,7 @@
 							"spells": [
 								"{@spell friends}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell minor illusion}",
 								"{@spell shocking grasp}"
 							]
@@ -2608,12 +2704,12 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell disguise self}",
 								"{@spell expeditious retreat}",
-								"{@spell magic missile}",
-								"{@spell charm person}",
-								"{@spell thunderwave}"
+								"{@spell magic missile|MOD}",
+								"{@spell charm person|MOD}",
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -2627,7 +2723,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell fear}",
 								"{@spell lightning bolt}"
 							]
@@ -2711,6 +2807,9 @@
 				"type": "internal",
 				"path": "bestiary/blue-abishai.mp3"
 			},
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Magic Resistance",
@@ -2746,7 +2845,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2843,7 +2948,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the boneclaw can take the Hide action as a bonus action."
+						"While in dim light or darkness, the boneclaw can take the {@action Hide} action as a bonus action."
 					]
 				}
 			],
@@ -2908,6 +3013,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2916,6 +3024,11 @@
 			"name": "Bronze Scout",
 			"source": "MTF",
 			"page": 125,
+			"otherSources": [
+				{
+					"source": "RtG"
+				}
+			],
 			"reprintedAs": [
 				"Clockwork Bronze Scout|MPMM"
 			],
@@ -3028,6 +3141,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3145,11 +3261,15 @@
 				"P"
 			],
 			"miscTags": [
+				"DIS",
 				"HPR",
 				"MW"
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3287,6 +3407,9 @@
 			"conditionInflict": [
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3390,7 +3513,7 @@
 				{
 					"name": "Uncanny Senses",
 					"entries": [
-						"The canoloth can't be {@quickref Surprise|PHB|3|0|surprised} while it isn't {@condition incapacitated}."
+						"The canoloth can't be {@status surprised} while it isn't {@condition incapacitated}."
 					]
 				}
 			],
@@ -3637,7 +3760,7 @@
 				{
 					"name": "Corpses",
 					"entries": [
-						"When first encountered, a corpse flower contains the corpses of {@dice 1d6 + 3} humanoids. A corpse flower can hold the remains of up to nine dead humanoids. These remains have total cover against attacks and other effects outside the corpse flower. If the corpse flower dies, the corpses within it can be pulled free.",
+						"When first encountered, a corpse flower contains the corpses of {@dice 1d6 + 3} humanoids. A corpse flower can hold the remains of up to nine dead humanoids. These remains have {@quickref Cover||3||total cover} against attacks and other effects outside the corpse flower. If the corpse flower dies, the corpses within it can be pulled free.",
 						"While it has at least one humanoid corpse in its body, the corpse flower can use a bonus action to do one of the following:",
 						{
 							"type": "list",
@@ -3710,6 +3833,9 @@
 			],
 			"conditionInflict": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3789,11 +3915,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The deathlock's innate spellcasting ability is Charisma (spell save {@dc 13}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell disguise self}",
 						"{@spell mage armor}"
 					],
@@ -3801,14 +3928,15 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The deathlock is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It regains its expended spell slots when it finishes a short or long rest. It knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell eldritch blast}",
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell mage hand}"
 							]
 						},
@@ -3816,12 +3944,12 @@
 							"lower": 1,
 							"slots": 2,
 							"spells": [
-								"{@spell arms of Hadar}",
-								"{@spell dispel magic}",
+								"{@spell arms of Hadar|MOD}",
+								"{@spell dispel magic|MOD}",
 								"{@spell hold person}",
 								"{@spell hunger of Hadar}",
 								"{@spell invisibility}",
-								"{@spell spider climb}"
+								"{@spell spider climb|MOD}"
 							]
 						}
 					},
@@ -3855,7 +3983,7 @@
 							"style": "list-hang-notitle",
 							"items": [
 								"Archfey patron: {@spell blink}, {@spell faerie fire}, {@spell hunger of Hadar}, {@spell hypnotic pattern}, {@spell phantasmal force}, {@spell sleep}",
-								"Fiend patron: {@spell blindness/deafness}, {@spell burning hands}, {@spell command}, {@spell fireball}, {@spell hellish rebuke}, {@spell scorching ray}",
+								"Fiend patron: {@spell blindness/deafness}, {@spell burning hands}, {@spell command}, {@spell fireball|MOD}, {@spell hellish rebuke}, {@spell scorching ray}",
 								"Great Old One patron: {@spell armor of Agathys}, {@spell detect thoughts}, {@spell dissonant whispers}, {@spell hunger of Hadar}, {@spell Tasha's hideous laughter}, {@spell phantasmal force}"
 							]
 						}
@@ -3894,6 +4022,11 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true,
@@ -3913,8 +4046,8 @@
 								"spells": {
 									"0": {
 										"spells": [
-											"{@spell chill touch}",
-											"{@spell eldritch blast}",
+											"{@spell grave assault|MOD}",
+											"{@spell eldritch blast|MOD}",
 											"{@spell mage hand}"
 										]
 									},
@@ -3952,8 +4085,8 @@
 								"spells": {
 									"0": {
 										"spells": [
-											"{@spell chill touch}",
-											"{@spell eldritch blast}",
+											"{@spell grave assault|MOD}",
+											"{@spell eldritch blast|MOD}",
 											"{@spell mage hand}"
 										]
 									},
@@ -3964,7 +4097,7 @@
 											"{@spell blindness/deafness}",
 											"{@spell burning hands}",
 											"{@spell command}",
-											"{@spell fireball}",
+											"{@spell fireball|MOD}",
 											"{@spell hellish rebuke}",
 											"{@spell scorching ray}"
 										]
@@ -3991,8 +4124,8 @@
 								"spells": {
 									"0": {
 										"spells": [
-											"{@spell chill touch}",
-											"{@spell eldritch blast}",
+											"{@spell grave assault|MOD}",
+											"{@spell eldritch blast|MOD}",
 											"{@spell mage hand}"
 										]
 									},
@@ -4097,11 +4230,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The deathlock's innate spellcasting ability is Charisma (spell save {@dc 14}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell disguise self}",
 						"{@spell mage armor}"
 					],
@@ -4109,13 +4243,14 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The deathlock is a 10th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It regains its expended spell slots when it finishes a short or long rest. It knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
 								"{@spell poison spray}"
@@ -4125,13 +4260,13 @@
 							"lower": 1,
 							"slots": 2,
 							"spells": [
-								"{@spell arms of Hadar}",
+								"{@spell arms of Hadar|MOD}",
 								"{@spell blight}",
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell crown of madness}",
 								"{@spell darkness}",
 								"{@spell dimension door}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell fly}",
 								"{@spell hold monster}",
 								"{@spell invisibility}"
@@ -4173,9 +4308,9 @@
 							"type": "list",
 							"style": "list-hang-notitle",
 							"items": [
-								"Archfey patron: {@spell blink}, {@spell dominate beast}, {@spell dominate person}, {@spell faerie fire}, {@spell greater invisibility}, {@spell hunger of Hadar}, {@spell hypnotic pattern}, {@spell phantasmal force}, {@spell seeming}, {@spell sleep}",
-								"Fiend patron: {@spell blindness/deafness}, {@spell burning hands}, {@spell command}, {@spell fire shield}, {@spell fireball}, {@spell flame strike}, {@spell hellish rebuke}, {@spell scorching ray}, {@spell stinking cloud}, {@spell wall of fire}",
-								"Great Old One patron: {@spell clairvoyance}, {@spell detect thoughts}, {@spell dissonant whispers}, {@spell dominate person}, {@spell Evard's black tentacles}, {@spell hunger of Hadar}, {@spell phantasmal force}, {@spell sending}, {@spell Tasha's hideous laughter}, {@spell telekinesis}"
+								"Archfey patron: {@spell blink}, {@spell dominate beast}, {@spell dominate person|MOD}, {@spell faerie fire}, {@spell greater invisibility}, {@spell hunger of Hadar}, {@spell hypnotic pattern}, {@spell phantasmal force}, {@spell seeming}, {@spell sleep}",
+								"Fiend patron: {@spell blindness/deafness}, {@spell burning hands}, {@spell command}, {@spell fire shield}, {@spell fireball|MOD}, {@spell flame strike}, {@spell hellish rebuke}, {@spell scorching ray}, {@spell stinking cloud}, {@spell wall of fire}",
+								"Great Old One patron: {@spell clairvoyance|MOD}, {@spell detect thoughts}, {@spell dissonant whispers}, {@spell dominate person|MOD}, {@spell Black Tentacles|MOD}, {@spell hunger of Hadar}, {@spell phantasmal force}, {@spell sending|MOD}, {@spell Tasha's hideous laughter}, {@spell telekinesis}"
 							]
 						}
 					]
@@ -4220,6 +4355,14 @@
 				"invisible",
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true,
@@ -4239,7 +4382,7 @@
 								"spells": {
 									"0": {
 										"spells": [
-											"{@spell chill touch}",
+											"{@spell grave assault|MOD}",
 											"{@spell mage hand}",
 											"{@spell minor illusion}",
 											"{@spell poison spray}"
@@ -4251,7 +4394,7 @@
 										"spells": [
 											"{@spell blink}",
 											"{@spell dominate beast}",
-											"{@spell dominate person}",
+											"{@spell dominate person|MOD}",
 											"{@spell faerie fire}",
 											"{@spell greater invisibility}",
 											"{@spell hunger of Hadar}",
@@ -4283,7 +4426,7 @@
 								"spells": {
 									"0": {
 										"spells": [
-											"{@spell chill touch}",
+											"{@spell grave assault|MOD}",
 											"{@spell mage hand}",
 											"{@spell minor illusion}",
 											"{@spell poison spray}"
@@ -4297,7 +4440,7 @@
 											"{@spell burning hands}",
 											"{@spell command}",
 											"{@spell fire shield}",
-											"{@spell fireball}",
+											"{@spell fireball|MOD}",
 											"{@spell flame strike}",
 											"{@spell hellish rebuke}",
 											"{@spell scorching ray}",
@@ -4327,7 +4470,7 @@
 								"spells": {
 									"0": {
 										"spells": [
-											"{@spell chill touch}",
+											"{@spell grave assault|MOD}",
 											"{@spell mage hand}",
 											"{@spell minor illusion}",
 											"{@spell poison spray}"
@@ -4337,14 +4480,14 @@
 										"lower": 1,
 										"slots": 2,
 										"spells": [
-											"{@spell clairvoyance}",
+											"{@spell clairvoyance|MOD}",
 											"{@spell detect thoughts}",
 											"{@spell dissonant whispers}",
-											"{@spell dominate person}",
-											"{@spell Evard's black tentacles}",
+											"{@spell dominate person|MOD}",
+											"{@spell Black Tentacles|MOD}",
 											"{@spell hunger of Hadar}",
 											"{@spell phantasmal force}",
-											"{@spell sending}",
+											"{@spell sending|MOD}",
 											"{@spell Tasha's hideous laughter}",
 											"{@spell telekinesis}"
 										]
@@ -4437,11 +4580,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The wight's innate spellcasting ability is Charisma (spell save {@dc 13}). It can innately cast the following spells, requiring no verbal or material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell disguise self}",
 						"{@spell mage armor}"
 					],
@@ -4515,6 +4659,12 @@
 			"miscTags": [
 				"HPR",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4614,22 +4764,23 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Demogorgon's spellcasting ability is Charisma (spell save {@dc 23}). Demogorgon can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell major image}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell fear}",
 							"{@spell telekinesis}"
 						],
 						"1e": [
 							"{@spell feeblemind}",
-							"{@spell project image}"
+							"{@spell project image|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -4745,6 +4896,17 @@
 				"frightened",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4838,6 +5000,9 @@
 				"type": "internal",
 				"path": "bestiary/derro.mp3"
 			},
+			"attachedItems": [
+				"light crossbow|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Sunlight Sensitivity"
@@ -4853,6 +5018,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -4920,15 +5086,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The derro savant is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The derro knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}"
 							]
@@ -4937,7 +5104,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell burning hands}",
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell sleep}"
 							]
 						},
@@ -4945,7 +5112,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell invisibility}",
-								"{@spell spider climb}"
+								"{@spell spider climb|MOD}"
 							]
 						},
 						"3": {
@@ -4987,6 +5154,9 @@
 				"type": "internal",
 				"path": "bestiary/derro-savant.mp3"
 			},
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Sunlight Sensitivity"
@@ -5013,7 +5183,11 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5098,6 +5272,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dhergoloth's innate spellcasting ability is Charisma (spell save {@dc 10}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -5184,7 +5359,14 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5326,8 +5508,12 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5346,7 +5532,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -5403,6 +5593,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's innate spellcasting ability is Charisma (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -5413,13 +5604,14 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow is a 16th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It regains its expended spell slots when it finishes a short or long rest. It knows the following warlock spells:"
 					],
@@ -5427,14 +5619,14 @@
 						"1": [
 							"{@spell eyebite}",
 							"{@spell etherealness}",
-							"{@spell dominate monster}"
+							"{@spell dominate monster|MOD}"
 						]
 					},
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell eldritch blast}",
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell mage hand}",
 								"{@spell poison spray}"
 							]
@@ -5446,16 +5638,16 @@
 								"{@spell conjure animals} (spiders only)",
 								"{@spell crown of madness}",
 								"{@spell dimension door}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell fear}",
 								"{@spell fly}",
-								"{@spell giant insect}",
+								"{@spell giant insect|MOD}",
 								"{@spell hold monster}",
 								"{@spell insect plague}",
 								"{@spell invisibility}",
 								"{@spell vampiric touch}",
-								"{@spell web}",
-								"{@spell witch bolt}"
+								"{@spell web|MOD}",
+								"{@spell witch bolt|MOD}"
 							]
 						}
 					},
@@ -5577,6 +5769,14 @@
 				"restrained",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5594,7 +5794,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -5645,6 +5849,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's innate spellcasting ability is Charisma (spell save {@dc 18}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -5655,13 +5860,14 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow is a 11th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 18}, {@hit 10} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
@@ -5669,7 +5875,7 @@
 						"0": {
 							"spells": [
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell poison spray}",
 								"{@spell shocking grasp}",
 								"{@spell ray of frost}"
@@ -5680,7 +5886,7 @@
 							"spells": [
 								"{@spell burning hands}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -5696,8 +5902,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell haste}"
 							]
 						},
@@ -5705,7 +5911,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell dimension door}",
-								"{@spell Otiluke's resilient sphere}"
+								"{@spell Resilient Sphere|MOD}"
 							]
 						},
 						"5": {
@@ -5771,6 +5977,10 @@
 				"type": "internal",
 				"path": "bestiary/drow-favored-consort.mp3"
 			},
+			"attachedItems": [
+				"hand crossbow|phb",
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -5803,6 +6013,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -5814,6 +6025,14 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5822,6 +6041,11 @@
 			"name": "Drow House Captain",
 			"source": "MTF",
 			"page": 184,
+			"otherSources": [
+				{
+					"source": "WDMM"
+				}
+			],
 			"reprintedAs": [
 				"Drow House Captain|MPMM"
 			],
@@ -5831,7 +6055,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -5880,6 +6108,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's innate spellcasting ability is Charisma (spell save {@dc 13}). He can innately cast the following spells, requiring no material components:"
 					],
@@ -5890,7 +6119,7 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
@@ -5900,7 +6129,7 @@
 				{
 					"name": "Battle Command",
 					"entries": [
-						"As a bonus action, the drow targets one ally he can see within 30 feet of him. If the target can see or hear the drow, the target can use its reaction to make one melee attack or to take the Dodge or Hide action."
+						"As a bonus action, the drow targets one ally he can see within 30 feet of him. If the target can see or hear the drow, the target can use its reaction to make one melee attack or to take the {@action Dodge} or {@action Hide} action."
 					]
 				},
 				{
@@ -5957,6 +6186,11 @@
 				"type": "internal",
 				"path": "bestiary/drow-house-captain.mp3"
 			},
+			"attachedItems": [
+				"hand crossbow|phb",
+				"scimitar|phb",
+				"whip|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -5981,6 +6215,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RNG",
@@ -5989,6 +6224,13 @@
 			"conditionInflict": [
 				"poisoned",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6006,7 +6248,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -6060,38 +6306,40 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's innate spellcasting ability is Charisma (spell save {@dc 18}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell clairvoyance}",
+							"{@spell clairvoyance|MOD}",
 							"{@spell darkness}",
 							"{@spell detect thoughts}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)",
-							"{@spell suggestion}"
+							"{@spell levitate|MOD} (self only)",
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow is a 12th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 18}, {@hit 10} to hit with spell attacks). She has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
-								"{@spell message}",
+								"{@spell guidance|MOD}",
+								"{@spell message|MOD}",
 								"{@spell poison spray}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -6115,22 +6363,22 @@
 							"slots": 3,
 							"spells": [
 								"{@spell bestow curse}",
-								"{@spell dispel magic}",
-								"{@spell magic circle}"
+								"{@spell dispel magic|MOD}",
+								"{@spell magic circle|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell banishment}",
-								"{@spell divination}",
+								"{@spell divination|MOD}",
 								"{@spell freedom of movement}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell contagion}",
+								"{@spell contagion|MOD}",
 								"{@spell dispel evil and good}",
 								"{@spell insect plague}"
 							]
@@ -6139,7 +6387,7 @@
 							"slots": 1,
 							"spells": [
 								"{@spell harm}",
-								"{@spell true seeing}"
+								"{@spell true seeing|MOD}"
 							]
 						}
 					},
@@ -6196,7 +6444,7 @@
 							"name": "Summon Demon (1/Day)",
 							"type": "entries",
 							"entries": [
-								"The drow attempts to magically summon a yochlol, with a {@chance 50|50 percent} chance of success. If the attempt fails, the drow takes 5 ({@damage 1d10}) psychic damage. Otherwise, the summoned demon appears in an unoccupied space within 60 feet of its summoner, acts as an ally of its summoner, and can't summon other demons. It remains for 10 minutes, until it or its summoner dies, or until its summoner dismisses it as an action. (see notes for link)"
+								"The drow attempts to magically summon a yochlol, with a {@chance 50} chance of success. If the attempt fails, the drow takes 5 ({@damage 1d10}) psychic damage. Otherwise, the summoned demon appears in an unoccupied space within 60 feet of its summoner, acts as an ally of its summoner, and can't summon other demons. It remains for 10 minutes, until it or its summoner dies, or until its summoner dismisses it as an action. (see notes for link)"
 							]
 						}
 					],
@@ -6245,6 +6493,7 @@
 			],
 			"miscTags": [
 				"HPR",
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -6253,6 +6502,12 @@
 				"incapacitated",
 				"poisoned",
 				"stunned"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6270,7 +6525,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -6326,38 +6585,40 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's innate spellcasting ability is Charisma (spell save {@dc 20}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell clairvoyance}",
+							"{@spell clairvoyance|MOD}",
 							"{@spell darkness}",
 							"{@spell detect thoughts}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)",
-							"{@spell suggestion}"
+							"{@spell levitate|MOD} (self only)",
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow is a 20th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 19}, {@hit 11} to hit with spell attacks). The drow has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell mending}",
-								"{@spell resistance}",
-								"{@spell sacred flame}",
+								"{@spell resistance|MOD}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -6382,8 +6643,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell bestow curse}",
-								"{@spell clairvoyance}",
-								"{@spell dispel magic}",
+								"{@spell clairvoyance|MOD}",
+								"{@spell dispel magic|MOD}",
 								"{@spell spirit guardians}"
 							]
 						},
@@ -6391,7 +6652,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell banishment}",
-								"{@spell death ward}",
+								"{@spell death ward|MOD}",
 								"{@spell freedom of movement}",
 								"{@spell guardian of faith}"
 							]
@@ -6399,9 +6660,9 @@
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell contagion}",
+								"{@spell contagion|MOD}",
 								"{@spell flame strike}",
-								"{@spell geas}",
+								"{@spell geas|MOD}",
 								"{@spell mass cure wounds}"
 							]
 						},
@@ -6416,19 +6677,19 @@
 							"slots": 2,
 							"spells": [
 								"{@spell divine word}",
-								"{@spell plane shift}"
+								"{@spell plane shift|MOD}"
 							]
 						},
 						"8": {
 							"slots": 1,
 							"spells": [
-								"{@spell holy aura}"
+								"{@spell holy aura|MOD}"
 							]
 						},
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell gate}"
+								"{@spell gate|MOD}"
 							]
 						}
 					},
@@ -6562,6 +6823,15 @@
 				"prone",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6579,7 +6849,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -6628,6 +6902,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's innate spellcasting ability is Charisma (spell save {@dc 13}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -6638,7 +6913,7 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
@@ -6694,7 +6969,7 @@
 							"name": "Summon Shadow Demon (1/Day)",
 							"type": "entries",
 							"entries": [
-								"The drow attempts to magically summon a shadow demon with a {@chance 50|50 percent} chance of success. If the attempt fails, the drow takes 5 ({@damage 1d10}) psychic damage. Otherwise, the summoned demon appears in an unoccupied space within 60 feet of its summoner, acts as an ally of its summoner, and can't summon other demons. It remains for 10 minutes, until it or its summoner dies, or until its summoner dismisses it as an action."
+								"The drow attempts to magically summon a shadow demon with a {@chance 50} chance of success. If the attempt fails, the drow takes 5 ({@damage 1d10}) psychic damage. Otherwise, the summoned demon appears in an unoccupied space within 60 feet of its summoner, acts as an ally of its summoner, and can't summon other demons. It remains for 10 minutes, until it or its summoner dies, or until its summoner dismisses it as an action."
 							]
 						}
 					],
@@ -6711,6 +6986,9 @@
 				"type": "internal",
 				"path": "bestiary/drow-shadowblade.mp3"
 			},
+			"attachedItems": [
+				"hand crossbow|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -6743,6 +7021,13 @@
 			"conditionInflict": [
 				"poisoned",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6814,6 +7099,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The duergar despot's innate spellcasting ability is Intelligence (spell save {@dc 12}). It can cast the following spells, requiring no components:"
 					],
@@ -6823,7 +7109,7 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell counterspell}",
+							"{@spell counterspell|MOD}",
 							"{@spell misty step}",
 							"{@spell stinking cloud}"
 						]
@@ -6909,10 +7195,18 @@
 				"P"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6981,7 +7275,7 @@
 				{
 					"name": "Engine of Pain",
 					"entries": [
-						"Once per turn, a creature that attacks the hammerer can target the duergar trapped in it. The attacker has disadvantage on the attack roll. On a hit, the attack deals an extra 5 ({@dice 1d10}) damage to the hammerer, and the hammerer can respond by using its Multiattack with its reaction."
+						"Once per turn, a creature that attacks the hammerer can target the duergar trapped in it. The attacker has disadvantage on the attack roll. On a hit, the attack deals an extra 5 ({@damage 1d10}) damage to the hammerer, and the hammerer can respond by using its Multiattack with its reaction."
 					]
 				},
 				{
@@ -7143,7 +7437,7 @@
 				{
 					"name": "Shared Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, or its concentration is broken (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it. While the {@condition invisible} duergar is mounted on a female steeder, the steeder is {@condition invisible} as well. The invisibility ends early on the steeder immediately after it attacks."
+						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it. While the {@condition invisible} duergar is mounted on a female steeder, the steeder is {@condition invisible} as well. The invisibility ends early on the steeder immediately after it attacks."
 					]
 				}
 			],
@@ -7155,6 +7449,10 @@
 				"type": "internal",
 				"path": "bestiary/duergar-kavalrachni.mp3"
 			},
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"war pick|phb"
+			],
 			"traitTags": [
 				"Sunlight Sensitivity"
 			],
@@ -7173,6 +7471,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -7283,7 +7582,7 @@
 				{
 					"name": "Invisibility {@recharge 4}",
 					"entries": [
-						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Reduce, or its concentration is broken (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Reduce, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				},
 				{
@@ -7295,7 +7594,7 @@
 				{
 					"name": "Reduce (Recharges after a Short or Long Rest)",
 					"entries": [
-						"For 1 minute, the duergar magically decreases in size, along with anything it is wearing or carrying. While reduced, the duergar is Tiny, reduces its weapon damage to 1, and makes attacks, checks, and saving throws with disadvantage if they use Strength. It gains a +5 bonus to all Dexterity ({@skill Stealth}) checks and a +5 bonus to its AC. It can also take a bonus action on each of its turns to take the Hide action."
+						"For 1 minute, the duergar magically decreases in size, along with anything it is wearing or carrying. While reduced, the duergar is Tiny, reduces its weapon damage to 1, and makes attacks, checks, and saving throws with disadvantage if they use Strength. It gains a +5 bonus to all Dexterity ({@skill Stealth}) checks and a +5 bonus to its AC. It can also take a bonus action on each of its turns to take the {@action Hide} action."
 					]
 				}
 			],
@@ -7326,10 +7625,14 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"intelligence"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7394,7 +7697,7 @@
 				{
 					"name": "Engine of Pain",
 					"entries": [
-						"Once per turn, a creature that attacks the screamer can target the duergar trapped in it. The attacker has disadvantage on the attack roll. On a hit, the attack deals an extra 11 ({@dice 2d10}) damage to the screamer, and the screamer can respond by using its Multiattack with its reaction."
+						"Once per turn, a creature that attacks the screamer can target the duergar trapped in it. The attacker has disadvantage on the attack roll. On a hit, the attack deals an extra 11 ({@damage 2d10}) damage to the screamer, and the screamer can respond by using its Multiattack with its reaction."
 					]
 				}
 			],
@@ -7445,6 +7748,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -7511,6 +7817,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The duergar's innate spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -7563,7 +7870,7 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its concentration is broken (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
 			],
@@ -7703,7 +8010,7 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its concentration is broken (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
 			],
@@ -7715,6 +8022,9 @@
 				"type": "internal",
 				"path": "bestiary/duergar-stone-guard.mp3"
 			},
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Sunlight Sensitivity"
 			],
@@ -7729,6 +8039,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -7842,7 +8153,7 @@
 				{
 					"name": "Invisibility {@recharge 4}",
 					"entries": [
-						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its concentration is broken (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
 			],
@@ -7862,6 +8173,9 @@
 				"type": "internal",
 				"path": "bestiary/duergar-warlord.mp3"
 			},
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Sunlight Sensitivity"
 			],
@@ -7881,6 +8195,7 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -7986,7 +8301,7 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its concentration is broken (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
 			],
@@ -8014,11 +8329,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8112,6 +8431,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dybbuk's innate spellcasting ability is Charisma (spell save {@dc 12}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -8202,6 +8522,13 @@
 			],
 			"conditionInflictSpell": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8309,6 +8636,9 @@
 				"type": "internal",
 				"path": "bestiary/earth-elemental-myrmidon.mp3"
 			},
+			"attachedItems": [
+				"maul|phb"
+			],
 			"traitTags": [
 				"Magic Weapons"
 			],
@@ -8326,10 +8656,14 @@
 				"T"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8450,7 +8784,7 @@
 				{
 					"name": "Divine Dread",
 					"entries": [
-						"Each creature within 60 feet of the eidolon that can see it must succeed on a {@dc 15} Wisdom saving throw or be {@condition frightened} for 1 minute. While {@condition frightened} in this way, the creature must take the Dash action and move away from the eidolon by the safest available route at the start of each of its turns, unless there is nowhere for it to move, in which case the creature also becomes {@condition stunned} until it can move again. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to any eidolon's Divine Dread for the next 24 hours."
+						"Each creature within 60 feet of the eidolon that can see it must succeed on a {@dc 15} Wisdom saving throw or be {@condition frightened} for 1 minute. While {@condition frightened} in this way, the creature must take the {@action Dash} action and move away from the eidolon by the safest available route at the start of each of its turns, unless there is nowhere for it to move, in which case the creature also becomes {@condition stunned} until it can move again. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to any eidolon's Divine Dread for the next 24 hours."
 					]
 				}
 			],
@@ -8479,9 +8813,15 @@
 			"damageTags": [
 				"O"
 			],
+			"miscTags": [
+				"AOE"
+			],
 			"conditionInflict": [
 				"frightened",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8547,11 +8887,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The oblex's innate spellcasting ability is Intelligence (spell save {@dc 18}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person} (as 5th-level spell)",
+						"{@spell charm person|MOD} (as 5th-level spell)",
 						"{@spell detect thoughts}",
 						"{@spell hold person}"
 					],
@@ -8559,7 +8900,7 @@
 						"3e": [
 							"{@spell confusion}",
 							"{@spell dimension door}",
-							"{@spell dominate person}",
+							"{@spell dominate person|MOD}",
 							"{@spell fear}",
 							"{@spell hallucinatory terrain}",
 							"{@spell hold monster}",
@@ -8606,7 +8947,7 @@
 				{
 					"name": "Eat Memories",
 					"entries": [
-						"The oblex targets one creature it can see within 5 feet of it. The target must succeed on a {@dc 18} Wisdom saving throw or take 44 ({@damage 8d10}) psychic damage and become memory drained until it finishes a short or long rest or until it benefits from the {@spell greater restoration} or {@spell heal} spell. Constructs, oozes, plants, and undead succeed on the save automatically.",
+						"The oblex targets one creature it can see within 5 feet of it. The target must succeed on a {@dc 18} Wisdom saving throw or take 44 ({@damage 8d10}) psychic damage and become memory drained until it finishes a short or long rest or until it benefits from the {@spell greater restoration|MOD} or {@spell heal} spell. Constructs, oozes, plants, and undead succeed on the save automatically.",
 						"While memory drained, the target must roll a {@dice d4} and subtract the number rolled from any ability check or attack roll it makes. Each time the target is memory drained beyond the first, the die size increases by one: the {@dice d4} becomes a {@dice d6}, the {@dice d6} becomes a {@dice d8}, and so on until the die becomes a {@dice d20}, at which point the target becomes {@condition unconscious} for 1 hour. The effect then ends.",
 						"When an oblex causes a target to become memory drained, the oblex learns all the languages the target knows and gains all its proficiencies, except any saving throw proficiencies."
 					]
@@ -8657,6 +8998,12 @@
 				"incapacitated",
 				"paralyzed",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8833,12 +9180,16 @@
 				"T"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"prone",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8850,8 +9201,7 @@
 			"page": 238,
 			"otherSources": [
 				{
-					"source": "OotA",
-					"page": 231
+					"source": "OotA"
 				}
 			],
 			"reprintedAs": [
@@ -9065,6 +9415,9 @@
 				"type": "internal",
 				"path": "bestiary/fire-elemental-myrmidon.mp3"
 			},
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Illumination",
 				"Magic Weapons"
@@ -9085,6 +9438,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -9189,27 +9543,28 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Fraz-Urb'luu's spellcasting ability is Charisma (spell save {@dc 23}). Fraz-Urb'luu can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self} (can become Medium when changing his appearance)",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell phantasmal force}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell confusion}",
 							"{@spell dream}",
-							"{@spell mislead}",
-							"{@spell programmed illusion}",
+							"{@spell mislead|MOD}",
+							"{@spell programmed illusion|MOD}",
 							"{@spell seeming}"
 						],
 						"1e": [
 							"{@spell mirage arcane}",
 							"{@spell modify memory}",
-							"{@spell project image}"
+							"{@spell project image|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -9271,7 +9626,7 @@
 				{
 					"name": "Phantasmal Killer (Costs 2 Actions)",
 					"entries": [
-						"Fraz-Urb'luu casts {@spell phantasmal killer}, no concentration required."
+						"Fraz-Urb'luu casts {@spell phantasmal killer}, no {@status concentration} required."
 					]
 				}
 			],
@@ -9324,6 +9679,14 @@
 				"deafened",
 				"incapacitated",
 				"invisible"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9449,6 +9812,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -9541,23 +9907,24 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Geryon's innate spellcasting ability is Charisma (spell save {@dc 21}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self} (can become Medium when changing his appearance)",
-						"{@spell detect magic}",
-						"{@spell geas}",
+						"{@spell detect magic|MOD}",
+						"{@spell geas|MOD}",
 						"{@spell ice storm}",
 						"{@spell invisibility} (self only)",
 						"{@spell locate object}",
-						"{@spell suggestion}",
-						"{@spell wall of ice}"
+						"{@spell suggestion|MOD}",
+						"{@spell wall of ice|MOD}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell divine word}",
-							"{@spell symbol} (pain only)"
+							"{@spell symbol|MOD} (pain only)"
 						]
 					},
 					"ability": "cha"
@@ -9723,6 +10090,22 @@
 				"stunned",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"charisma",
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -9821,6 +10204,11 @@
 				"type": "internal",
 				"path": "bestiary/giff.mp3"
 			},
+			"attachedItems": [
+				"longsword|phb",
+				"musket|dmg",
+				"pistol|dmg"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -9833,11 +10221,17 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9907,6 +10301,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki's innate spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 7} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -9917,10 +10312,10 @@
 						"3e": [
 							"{@spell jump}",
 							"{@spell misty step}",
-							"{@spell nondetection} (self only)"
+							"{@spell nondetection|MOD} (self only)"
 						],
 						"1e": [
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell telekinesis}"
 						]
 					},
@@ -9928,6 +10323,7 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki is an 8th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 7} to hit with spell attacks). The githyanki has the following wizard spells prepared:"
 					],
@@ -9936,7 +10332,7 @@
 							"spells": [
 								"{@spell blade ward}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell true strike}"
 							]
 						},
@@ -9944,9 +10340,9 @@
 							"slots": 4,
 							"spells": [
 								"{@spell expeditious retreat}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell sleep}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -9954,14 +10350,14 @@
 							"spells": [
 								"{@spell blur}",
 								"{@spell invisibility}",
-								"{@spell levitate}"
+								"{@spell levitate|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell haste}"
 							]
 						},
@@ -10006,6 +10402,9 @@
 				"type": "internal",
 				"path": "bestiary/githyanki-gish.mp3"
 			},
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -10027,7 +10426,13 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10091,6 +10496,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki's innate spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 7} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -10102,10 +10508,10 @@
 							"{@spell blur}",
 							"{@spell jump}",
 							"{@spell misty step}",
-							"{@spell nondetection} (self only)"
+							"{@spell nondetection|MOD} (self only)"
 						],
 						"1e": [
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell telekinesis}"
 						]
 					},
@@ -10151,6 +10557,9 @@
 				"type": "internal",
 				"path": "bestiary/githyanki-kith_rak.mp3"
 			},
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"actionTags": [
 				"Multiattack",
 				"Parry"
@@ -10167,10 +10576,14 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10235,6 +10648,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki's innate spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -10244,14 +10658,14 @@
 					"daily": {
 						"3e": [
 							"{@spell jump}",
-							"{@spell levitate} (self only)",
+							"{@spell levitate|MOD} (self only)",
 							"{@spell misty step}",
-							"{@spell nondetection} (self only)"
+							"{@spell nondetection|MOD} (self only)"
 						],
 						"1e": [
-							"{@spell Bigby's hand}",
-							"{@spell mass suggestion}",
-							"{@spell plane shift}",
+							"{@spell Arcane Hand|MOD}",
+							"{@spell mass suggestion|MOD}",
+							"{@spell plane shift|MOD}",
 							"{@spell telekinesis}"
 						]
 					},
@@ -10330,7 +10744,13 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10396,6 +10816,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The anarch's innate spellcasting ability is Wisdom (spell save {@dc 18}, {@hit 10} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -10412,8 +10833,8 @@
 						],
 						"1e": [
 							"{@spell globe of invulnerability}",
-							"{@spell plane shift}",
-							"{@spell teleportation circle}",
+							"{@spell plane shift|MOD}",
+							"{@spell teleportation circle|MOD}",
 							"{@spell wall of force}"
 						]
 					},
@@ -10490,6 +10911,12 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedLegendary": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -10549,6 +10976,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githzerai's innate spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
@@ -10566,7 +10994,7 @@
 						],
 						"1e": [
 							"{@spell haste}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell teleport}"
 						]
 					},
@@ -10626,6 +11054,12 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10694,6 +11128,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The gloom weaver's innate spellcasting ability is Charisma (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
@@ -10706,15 +11141,16 @@
 						"1e": [
 							"{@spell arcane gate}",
 							"{@spell bane}",
-							"{@spell compulsion}",
+							"{@spell compulsion|MOD}",
 							"{@spell confusion}",
-							"{@spell true seeing}"
+							"{@spell true seeing|MOD}"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The gloom weaver is a 12th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It regains its expended spell slots when it finishes a short or long rest. It knows the following warlock spells:"
 					],
@@ -10723,8 +11159,8 @@
 							"spells": [
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}",
-								"{@spell chill touch}",
-								"{@spell eldritch blast}*"
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}*"
 							]
 						},
 						"5": {
@@ -10741,7 +11177,7 @@
 								"{@spell major image}",
 								"{@spell contact other plane}",
 								"{@spell vampiric touch}",
-								"{@spell witch bolt}"
+								"{@spell witch bolt|MOD}"
 							]
 						}
 					},
@@ -10824,6 +11260,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -10831,6 +11268,12 @@
 				"frightened",
 				"incapacitated",
 				"invisible"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10938,6 +11381,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -11037,27 +11483,28 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Graz'zt's spellcasting ability is Charisma (spell save {@dc 23}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell crown of madness}",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell dissonant whispers}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell counterspell}",
+							"{@spell counterspell|MOD}",
 							"{@spell darkness}",
-							"{@spell dominate person}",
+							"{@spell dominate person|MOD}",
 							"{@spell sanctuary}",
 							"{@spell telekinesis}",
 							"{@spell teleport}"
 						],
 						"1e": [
-							"{@spell dominate monster}",
+							"{@spell dominate monster|MOD}",
 							"{@spell greater invisibility}"
 						]
 					},
@@ -11168,6 +11615,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -11175,6 +11623,12 @@
 				"charmed",
 				"invisible",
 				"restrained"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -11264,6 +11718,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The abishai's innate spellcasting ability is Charisma (spell save {@dc 17}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -11273,14 +11728,14 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell detect thoughts}",
 							"{@spell fear}"
 						],
 						"1e": [
 							"{@spell confusion}",
-							"{@spell dominate person}",
-							"{@spell mass suggestion}"
+							"{@spell dominate person|MOD}",
+							"{@spell mass suggestion|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -11333,6 +11788,9 @@
 				"type": "internal",
 				"path": "bestiary/green-abishai.mp3"
 			},
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Magic Resistance",
@@ -11363,6 +11821,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -11371,6 +11830,12 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"frightened"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -11497,7 +11962,7 @@
 								}
 							]
 						},
-						"If the chosen option kills a creature, the creature's soul rises from the River Styx as a lemure in Avernus in {@dice 1d4} hours. If the creature isn't revived before then, only a {@spell wish} spell or killing the lemure and casting true resurrection on the creature's original body can restore it to life. Constructs and devils are immune to this effect."
+						"If the chosen option kills a creature, the creature's soul rises from the River Styx as a lemure in Avernus in {@dice 1d4} hours. If the creature isn't revived before then, only a {@spell wish|MOD} spell or killing the lemure and casting true resurrection on the creature's original body can restore it to life. Constructs and devils are immune to this effect."
 					]
 				}
 			],
@@ -11531,6 +11996,9 @@
 			"conditionInflict": [
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -11662,6 +12130,9 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -11752,26 +12223,27 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Hutijin's innate spellcasting ability is Charisma (spell save {@dc 22}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self} (can become Medium when changing his appearance)",
 						"{@spell animate dead}",
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell hold monster}",
 						"{@spell invisibility} (self only)",
 						"{@spell lightning bolt}",
-						"{@spell suggestion}",
+						"{@spell suggestion|MOD}",
 						"{@spell wall of fire}"
 					],
 					"daily": {
 						"3": [
-							"{@spell dispel magic}"
+							"{@spell dispel magic|MOD}"
 						],
 						"1e": [
 							"{@spell heal}",
-							"{@spell symbol} (hopelessness only)"
+							"{@spell symbol|MOD} (hopelessness only)"
 						]
 					},
 					"ability": "cha"
@@ -11879,6 +12351,9 @@
 				"type": "internal",
 				"path": "bestiary/hutijin.mp3"
 			},
+			"attachedItems": [
+				"mace|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances",
 				"Magic Resistance",
@@ -11916,6 +12391,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -11930,6 +12406,18 @@
 				"paralyzed",
 				"stunned",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -12013,13 +12501,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The hydroloth's innate spellcasting ability is Intelligence (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell darkness}",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell invisibility} (self only)",
 						"{@spell water walk}"
 					],
@@ -12029,7 +12518,7 @@
 							"{@spell crown of madness}",
 							"{@spell fear}",
 							"{@spell phantasmal killer}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "int"
@@ -12089,7 +12578,7 @@
 				{
 					"name": "Steal Memory (1/Day)",
 					"entries": [
-						"The hydroloth targets one creature it can see within 60 feet of it. The target takes {@dice 4d6} psychic damage, and it must make a {@dc 16} Intelligence saving throw. On a successful save, the target becomes immune to this hydroloth's Steal Memory for 24 hours. On a failed save, the target loses all proficiencies, it can't cast spells, it can't understand language, and if its Intelligence and Charisma scores are higher than 5, they become 5. Each time the target finishes a long rest, it can repeat the saving throw, ending the effect on itself on a success. A {@spell greater restoration} or {@spell remove curse} spell cast on the target ends this effect early."
+						"The hydroloth targets one creature it can see within 60 feet of it. The target takes {@damage 4d6} psychic damage, and it must make a {@dc 16} Intelligence saving throw. On a successful save, the target becomes immune to this hydroloth's Steal Memory for 24 hours. On a failed save, the target loses all proficiencies, it can't cast spells, it can't understand language, and if its Intelligence and Charisma scores are higher than 5, they become 5. Each time the target finishes a long rest, it can repeat the saving throw, ending the effect on itself on a success. A {@spell greater restoration|MOD} or {@spell remove curse} spell cast on the target ends this effect early."
 					]
 				},
 				{
@@ -12134,7 +12623,15 @@
 				"I"
 			],
 			"miscTags": [
+				"CUR",
 				"MW"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -12147,6 +12644,10 @@
 			"otherSources": [
 				{
 					"source": "GoS"
+				},
+				{
+					"source": "RtG",
+					"page": 33
 				}
 			],
 			"reprintedAs": [
@@ -12220,7 +12721,7 @@
 					"entries": [
 						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage. If the target is a creature, it must succeed on a {@dc 13} Constitution saving throw or suffer one random poison effect:",
 						"1. Poison Damage: The target takes 13 ({@damage 3d8}) poison damage.",
-						"2. Confusion: On its next turn, the target must use its action to make one weapon attack against a random creature it can see within 30 feet of it, using whatever weapon it has in hand and moving beforehand if necessary to get in range. If it's holding no weapon, it makes an unarmed strike. If no creature is visible within 30 feet, it takes the Dash action, moving toward the nearest creature.",
+						"2. Confusion: On its next turn, the target must use its action to make one weapon attack against a random creature it can see within 30 feet of it, using whatever weapon it has in hand and moving beforehand if necessary to get in range. If it's holding no weapon, it makes an unarmed strike. If no creature is visible within 30 feet, it takes the {@action Dash} action, moving toward the nearest creature.",
 						"3. Paralysis: The target is {@condition paralyzed} until the end of its next turn."
 					]
 				}
@@ -12253,6 +12754,9 @@
 			],
 			"conditionInflict": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -12358,17 +12862,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Juiblex's spellcasting ability is Charisma (spell save {@dc 18}, {@hit 10} to hit with spell attacks). Juiblex can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell acid splash} (17th level)",
-						"{@spell detect magic}"
+						"{@spell acid splash|MOD} (17th level)",
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell blight}",
-							"{@spell contagion}",
+							"{@spell contagion|MOD}",
 							"{@spell gaseous form}"
 						]
 					},
@@ -12437,7 +12942,7 @@
 				{
 					"name": "Acid Splash",
 					"entries": [
-						"Juiblex casts {@spell acid splash}."
+						"Juiblex casts {@spell acid splash|MOD}."
 					]
 				},
 				{
@@ -12503,6 +13008,19 @@
 				"blinded",
 				"poisoned",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -12611,7 +13129,8 @@
 			},
 			"traitTags": [
 				"Keen Senses",
-				"Pack Tactics"
+				"Pack Tactics",
+				"Tunneler"
 			],
 			"senseTags": [
 				"D",
@@ -12632,6 +13151,9 @@
 				"MW",
 				"RCH",
 				"RW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -12752,7 +13274,7 @@
 					"entries": [
 						"While submerged, the leviathan magically creates a wall of water centered on itself. The wall is up 250 feet long, up to 250 feet high, and up to 50 feet thick. When the wall appears, all other creatures within its area must each make a {@dc 24} Strength saving throw. A creature takes 33 ({@damage 6d10}) bludgeoning damage on failed save, or half as much damage on a successful one.",
 						"At the start of each of the leviathan's turns after the wall appears, the wall, along with any other creatures in it, moves 50 feet away from the leviathan. Any Huge or smaller creature inside the wall or whose space the wall enters when it moves must succeed on a {@dc 24} Strength saving throw or take 27 ({@damage 5d10}) bludgeoning damage. A creature takes this damage no more than once on a turn. At the end of each turn the wall moves, the wall's height is reduced by 50 feet, and the damage creatures take from the wall on subsequent rounds is reduced by {@dice 1d10}. When the wall reaches 0 feet in height, the effect ends.",
-						"A creature caught in the wall can move by swimming. Because of the force of the wave, though, the creature must make a successful {@dc 24} Strength (Athletics) check to swim at all during that turn."
+						"A creature caught in the wall can move by swimming. Because of the force of the wave, though, the creature must make a successful {@dc 24} Strength ({@skill Athletics}) check to swim at all during that turn."
 					]
 				}
 			],
@@ -12797,6 +13319,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -12807,8 +13332,7 @@
 			"page": 238,
 			"otherSources": [
 				{
-					"source": "OotA",
-					"page": 231
+					"source": "OotA"
 				}
 			],
 			"reprintedAs": [
@@ -12996,11 +13520,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The marut's innate spellcasting ability is Intelligence (spell save {@dc 20}). The marut can innately cast the following spell, requiring no material components."
 					],
 					"will": [
-						"{@spell plane shift} (self only)"
+						"{@spell plane shift|MOD} (self only)"
 					],
 					"ability": "int"
 				}
@@ -13083,6 +13608,13 @@
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -13237,6 +13769,9 @@
 			"conditionInflict": [
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -13293,7 +13828,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the meazel can take the Hide action as a bonus action."
+						"While in dim light or darkness, the meazel can take the {@action Hide} action as a bonus action."
 					]
 				}
 			],
@@ -13332,6 +13867,9 @@
 				"type": "internal",
 				"path": "bestiary/meazel.mp3"
 			},
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"senseTags": [
 				"SD"
 			],
@@ -13344,6 +13882,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -13474,6 +14013,10 @@
 				"type": "internal",
 				"path": "bestiary/merregon.mp3"
 			},
+			"attachedItems": [
+				"halberd|phb",
+				"heavy crossbow|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Magic Resistance"
@@ -13494,6 +14037,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RNG",
@@ -13507,6 +14051,11 @@
 			"name": "Merrenoloth",
 			"source": "MTF",
 			"page": 250,
+			"otherSources": [
+				{
+					"source": "LLK"
+				}
+			],
 			"reprintedAs": [
 				"Merrenoloth|MPMM"
 			],
@@ -13585,14 +14134,15 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The merrenoloth's innate spellcasting ability is Intelligence (spell save {@dc 13}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell darkness}",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell gust of wind}"
 					],
 					"daily": {
@@ -13694,6 +14244,16 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -13785,6 +14345,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Moloch's innate spellcasting ability is Charisma (spell save {@dc 21}). He can innately cast the following spells, requiring no material components:"
 					],
@@ -13793,18 +14354,18 @@
 						"{@spell animate dead}",
 						"{@spell burning hands} (as a 7th-level spell)",
 						"{@spell confusion}",
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell fly}",
-						"{@spell geas}",
+						"{@spell geas|MOD}",
 						"{@spell major image}",
 						"{@spell stinking cloud}",
-						"{@spell suggestion}",
+						"{@spell suggestion|MOD}",
 						"{@spell wall of fire}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell flame strike}",
-							"{@spell symbol} (stunning only)"
+							"{@spell symbol|MOD} (stunning only)"
 						]
 					},
 					"ability": "cha"
@@ -13864,7 +14425,7 @@
 				{
 					"name": "Breath of Despair {@recharge 5}",
 					"entries": [
-						"Moloch exhales in a 30-foot cube. Each creature in that area must succeed on a {@dc 21} Wisdom saving throw or take 27 ({@damage 5d10}) psychic damage, drop whatever it is holding, and become {@condition frightened} for 1 minute. While {@condition frightened} in this way, a creature must take the Dash action and move away from Moloch by the safest available route on each of its turns, unless there is nowhere to move, in which case it needn't take the Dash action. If the creature ends its turn in a location where it doesn't have line of sight to Moloch, the creature can repeat the saving throw. On a success, the effect ends."
+						"Moloch exhales in a 30-foot cube. Each creature in that area must succeed on a {@dc 21} Wisdom saving throw or take 27 ({@damage 5d10}) psychic damage, drop whatever it is holding, and become {@condition frightened} for 1 minute. While {@condition frightened} in this way, a creature must take the {@action Dash} action and move away from Moloch by the safest available route on each of its turns, unless there is nowhere to move, in which case it needn't take the {@action Dash} action. If the creature ends its turn in a location where it doesn't have line of sight to Moloch, the creature can repeat the saving throw. On a success, the effect ends."
 					]
 				},
 				{
@@ -13936,6 +14497,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -13948,6 +14510,17 @@
 				"incapacitated",
 				"stunned",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14040,18 +14613,19 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"The molydeus's innate spellcasting ability is Charisma (spell save {@dc 22}). It can innately cast the following spells, requiring no material components:"
+						"The molydeus' innate spellcasting ability is Charisma (spell save {@dc 22}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell dispel magic}",
-						"{@spell polymorph}",
+						"{@spell dispel magic|MOD}",
+						"{@spell polymorph|MOD}",
 						"{@spell telekinesis}",
 						"{@spell teleport}"
 					],
 					"daily": {
 						"1": [
-							"{@spell imprisonment}"
+							"{@spell imprisonment|MOD}"
 						],
 						"3": [
 							"{@spell lightning bolt}"
@@ -14076,7 +14650,7 @@
 				{
 					"name": "Magic Weapons",
 					"entries": [
-						"The molydeus's weapon attacks are magical."
+						"The molydeus' weapon attacks are magical."
 					]
 				}
 			],
@@ -14090,7 +14664,7 @@
 				{
 					"name": "Demonic Weapon",
 					"entries": [
-						"{@atk mw} {@hit 16} to hit, reach 15 ft., one target. {@h}20 ({@damage 2d10 + 9}) slashing damage. If the target has at least one head and the molydeus rolled a 20 on the attack roll, the target is decapitated and dies if it can't survive without that head. A target is immune to this effect if it takes none of the damage, has legendary actions, or is Huge or larger. Such a creature takes an extra {@dice 6d8} slashing damage from the hit."
+						"{@atk mw} {@hit 16} to hit, reach 15 ft., one target. {@h}20 ({@damage 2d10 + 9}) slashing damage. If the target has at least one head and the molydeus rolled a 20 on the attack roll, the target is decapitated and dies if it can't survive without that head. A target is immune to this effect if it takes none of the damage, has legendary actions, or is Huge or larger. Such a creature takes an extra {@damage 6d8} slashing damage from the hit."
 					]
 				},
 				{
@@ -14102,7 +14676,7 @@
 				{
 					"name": "Snakebite",
 					"entries": [
-						"{@atk mw} {@hit 16} to hit, reach 15 ft., one creature. {@h}12 ({@damage 1d6 + 9}) piercing damage, and the target must succeed on a {@dc 22} Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target transforms into a {@creature manes} if this reduces its hit point maximum to 0. This transformation can be ended only by a {@spell wish} spell."
+						"{@atk mw} {@hit 16} to hit, reach 15 ft., one creature. {@h}12 ({@damage 1d6 + 9}) piercing damage, and the target must succeed on a {@dc 22} Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target transforms into a {@creature manes} if this reduces its hit point maximum to 0. This transformation can be ended only by a {@spell wish|MOD} spell."
 					]
 				}
 			],
@@ -14136,7 +14710,7 @@
 							"name": "Summon Demon (1/Day)",
 							"type": "entries",
 							"entries": [
-								"As an action, the molydeus has a {@chance 50|50 percent} chance of summoning its choice of {@dice 1d6} babaus, {@dice 1d4} {@creature chasme||chasmes}, or one {@creature marilith}. A summoned demon appears in an unoccupied space within 60 feet of the molydeus, acts as an ally of the molydeus, and can't summon other demons. It remains for 1 minute, until it or the molydeus dies, or until the molydeus dismisses it as an action."
+								"As an action, the molydeus has a {@chance 50} chance of summoning its choice of {@dice 1d6} babaus, {@dice 1d4} {@creature chasme||chasmes}, or one {@creature marilith}. A summoned demon appears in an unoccupied space within 60 feet of the molydeus, acts as an ally of the molydeus, and can't summon other demons. It remains for 1 minute, until it or the molydeus dies, or until the molydeus dismisses it as an action."
 							]
 						}
 					],
@@ -14179,6 +14753,13 @@
 				"HPR",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -14271,7 +14852,7 @@
 				{
 					"name": "Devour Soul",
 					"entries": [
-						"A nabassu can eat the soul of a creature it has killed within the last hour, provided that creature is neither a construct nor an undead. The devouring requires the nabassu to be within 5 feet of the corpse for at least 10 minutes, after which it gains a number of Hit Dice ({@dice d8}s) equal to half the creature's number of Hit Dice. Roll those dice, and increase the nabassu's hit points by the numbers rolled. For every 4 Hit Dice the nabassu gains in this way, its attacks deal an extra 3 ({@dice 1d6}) damage on a hit. The nabassu retains these benefits for 6 days. A creature devoured by a nabassu can be restored to life only by a {@spell wish} spell."
+						"A nabassu can eat the soul of a creature it has killed within the last hour, provided that creature is neither a construct nor an undead. The devouring requires the nabassu to be within 5 feet of the corpse for at least 10 minutes, after which it gains a number of Hit Dice ({@dice d8}s) equal to half the creature's number of Hit Dice. Roll those dice, and increase the nabassu's hit points by the numbers rolled. For every 4 Hit Dice the nabassu gains in this way, its attacks deal an extra 3 ({@damage 1d6}) damage on a hit. The nabassu retains these benefits for 6 days. A creature devoured by a nabassu can be restored to life only by a {@spell wish|MOD} spell."
 					]
 				},
 				{
@@ -14309,7 +14890,7 @@
 				{
 					"name": "Soul-Stealing Gaze",
 					"entries": [
-						"The nabassu targets one creature it can see within 30 feet of it. If the target can see the nabassu and isn't a construct or an undead, it must succeed on a {@dc 16} Charisma saving throw or reduce its hit point maximum by 13 ({@dice 2d12}) damage and give the nabassu an equal number of temporary hit points. This reduction lasts until the target finishes a short or long rest. The target dies if its hit point maximum is reduced to 0, and if the target is a humanoid, it immediately rises as a {@creature ghoul} under the nabassu's control."
+						"The nabassu targets one creature it can see within 30 feet of it. If the target can see the nabassu and isn't a construct or an undead, it must succeed on a {@dc 16} Charisma saving throw or reduce its hit point maximum by 13 ({@damage 2d12}) damage and give the nabassu an equal number of temporary hit points. This reduction lasts until the target finishes a short or long rest. The target dies if its hit point maximum is reduced to 0, and if the target is a humanoid, it immediately rises as a {@creature ghoul} under the nabassu's control."
 					]
 				}
 			],
@@ -14344,6 +14925,9 @@
 				"AOE",
 				"HPR",
 				"MW"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14413,26 +14997,27 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The nagpa is a 15th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). A nagpa has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell fire bolt}",
+								"{@spell grave assault|MOD}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell minor illusion}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
-								"{@spell detect magic}",
-								"{@spell protection from evil and good}",
-								"{@spell witch bolt}"
+								"{@spell charm person|MOD}",
+								"{@spell detect magic|MOD}",
+								"{@spell protection from extraplanar beings|MOD}",
+								"{@spell witch bolt|MOD}"
 							]
 						},
 						"2": {
@@ -14440,14 +15025,14 @@
 							"spells": [
 								"{@spell hold person}",
 								"{@spell ray of enfeeblement}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
@@ -14462,15 +15047,15 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell dominate person}",
+								"{@spell dominate person|MOD}",
 								"{@spell dream}",
-								"{@spell geas}"
+								"{@spell geas|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell circle of death}",
+								"{@spell circle of death|MOD}",
 								"{@spell disintegrate}"
 							]
 						},
@@ -14549,6 +15134,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
@@ -14561,6 +15147,16 @@
 				"paralyzed",
 				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14657,7 +15253,7 @@
 				{
 					"name": "Diabolical Sense",
 					"entries": [
-						"The narzugon has advantage on Wisdom (Perception) checks made to perceive good-aligned creatures."
+						"The narzugon has advantage on Wisdom ({@skill Perception}) checks made to perceive good-aligned creatures."
 					]
 				},
 				{
@@ -14684,7 +15280,7 @@
 					"name": "Hellfire Lance",
 					"entries": [
 						"{@atk mw} {@hit 10} to hit, reach 10 ft., one target. {@h}11 ({@damage 1d12 + 5}) piercing damage plus 16 ({@damage 3d10}) fire damage. If this damage kills a creature, the creature's soul rises from the River Styx as a lemure in Avernus in {@dice 1d4} hours.",
-						"If the creature isn't revived before then, only a {@spell wish} spell or killing the lemure and casting true resurrection on the creature's original body can restore it to life. Constructs and devils are immune to this effect."
+						"If the creature isn't revived before then, only a {@spell wish|MOD} spell or killing the lemure and casting true resurrection on the creature's original body can restore it to life. Constructs and devils are immune to this effect."
 					]
 				},
 				{
@@ -14730,11 +15326,15 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14820,7 +15420,7 @@
 				{
 					"name": "Life Eater",
 					"entries": [
-						"A creature reduced to 0 hit points from damage dealt by the nightwalker dies and can't be revived by any means short of a {@spell wish} spell."
+						"A creature reduced to 0 hit points from damage dealt by the nightwalker dies and can't be revived by any means short of a {@spell wish|MOD} spell."
 					]
 				}
 			],
@@ -14871,6 +15471,10 @@
 			"conditionInflict": [
 				"frightened",
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14995,6 +15599,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -15003,6 +15610,14 @@
 			"name": "Oaken Bolter",
 			"source": "MTF",
 			"page": 126,
+			"otherSources": [
+				{
+					"source": "LLK"
+				},
+				{
+					"source": "RtG"
+				}
+			],
 			"reprintedAs": [
 				"Clockwork Oaken Bolter|MPMM"
 			],
@@ -15124,11 +15739,15 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RW"
 			],
 			"conditionInflict": [
 				"grappled"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -15321,6 +15940,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -15503,6 +16125,10 @@
 				"prone",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -15555,7 +16181,7 @@
 				{
 					"name": "Howdah",
 					"entries": [
-						"The ogre carries a compact fort on its back. Up to four Small creatures can ride in the fort without squeezing. To make a melee attack against a target within 5 feet of the ogre, they must use spears or weapons with reach. Creatures in the fort have three-quarters cover against attacks and effects from outside it. If the ogre dies, creatures in the fort are placed in unoccupied spaces within 5 feet of the ogre."
+						"The ogre carries a compact fort on its back. Up to four Small creatures can ride in the fort without squeezing. To make a melee attack against a target within 5 feet of the ogre, they must use spears or weapons with reach. Creatures in the fort have {@quickref Cover||3||three-quarters cover} against attacks and effects from outside it. If the ogre dies, creatures in the fort are placed in unoccupied spaces within 5 feet of the ogre."
 					]
 				}
 			],
@@ -15575,6 +16201,9 @@
 				"type": "internal",
 				"path": "bestiary/ogre-howdah.mp3"
 			},
+			"attachedItems": [
+				"mace|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -15586,6 +16215,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -15677,13 +16307,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The oinoloth's innate spellcasting ability is Charisma (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell darkness}",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell invisibility} (self only)"
 					],
 					"daily": {
@@ -15691,7 +16322,7 @@
 							"{@spell feeblemind}",
 							"{@spell globe of invulnerability}",
 							"{@spell wall of fire}",
-							"{@spell wall of ice}"
+							"{@spell wall of ice|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -15735,7 +16366,7 @@
 				{
 					"name": "Corrupted Healing {@recharge}",
 					"entries": [
-						"The oinoloth touches one willing creature within 5 feet of it. The target regains all its hit points. In addition, the oinoloth can end one disease on the target or remove one of the following conditions from it: {@condition blinded}, {@condition deafened}, {@condition paralyzed}, or {@condition poisoned}. The target then gains 1 level of {@condition exhaustion}, and its hit point maximum is reduced by 7 ({@dice 2d6}). This reduction can be removed only by a {@spell wish} spell or by casting {@spell greater restoration} on the target three times within the same hour. The target dies if its hit point maximum is reduced to 0."
+						"The oinoloth touches one willing creature within 5 feet of it. The target regains all its hit points. In addition, the oinoloth can end one disease on the target or remove one of the following conditions from it: {@condition blinded}, {@condition deafened}, {@condition paralyzed}, or {@condition poisoned}. The target then gains 1 level of {@condition exhaustion}, and its hit point maximum is reduced by 7 ({@dice 2d6}). This reduction can be removed only by a {@spell wish|MOD} spell or by casting {@spell greater restoration|MOD} on the target three times within the same hour. The target dies if its hit point maximum is reduced to 0."
 					]
 				},
 				{
@@ -15800,6 +16431,15 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"intelligence"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -15903,20 +16543,21 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Orcus's spellcasting ability is Charisma (spell save {@dc 23}, {@hit 15} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell chill touch} (17th level)",
-						"{@spell detect magic}"
+						"{@spell grave assault|MOD} (17th level)",
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell time stop}"
+							"{@spell time stop|MOD}"
 						],
 						"3e": [
-							"{@spell create undead}",
-							"{@spell dispel magic}"
+							"{@spell create undead|MOD}",
+							"{@spell dispel magic|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -15926,7 +16567,7 @@
 				{
 					"name": "Wand of Orcus",
 					"entries": [
-						"The wand has 7 charges, and any of its properties that require a saving throw have a save DC of 18. While holding it, Orcus can use an action to cast {@spell animate dead}, {@spell blight}, or {@spell speak with dead}. Alternatively, he can expend 1 or more of the wand's charges to cast one of the following spells from it: {@spell circle of death} (1 charge), {@spell finger of death} (1 charge), or {@spell power word kill} (2 charges). The wand regains {@dice 1d4 + 3} charges daily at dawn.",
+						"The wand has 7 charges, and any of its properties that require a saving throw have a save DC of 18. While holding it, Orcus can use an action to cast {@spell animate dead}, {@spell blight}, or {@spell speak with dead}. Alternatively, he can expend 1 or more of the wand's charges to cast one of the following spells from it: {@spell circle of death|MOD} (1 charge), {@spell finger of death} (1 charge), or {@spell power word kill} (2 charges). The wand regains {@dice 1d4 + 3} charges daily at dawn.",
 						"While holding the wand, Orcus can use an action to conjure undead creatures whose combined average hit points don't exceed 500. These undead magically rise up from the ground or otherwise form in unoccupied spaces within 300 feet of Orcus and obey his commands until they are destroyed or until he dismisses them as an action. Once this property of the wand is used, the property can't be used again until the next dawn."
 					]
 				},
@@ -15951,7 +16592,7 @@
 				{
 					"name": "Master of Undeath",
 					"entries": [
-						"When Orcus casts {@spell animate dead} or {@spell create undead}, he chooses the level at which the spell is cast, and the creatures created by the spells remain under his control indefinitely. Additionally, he can cast {@spell create undead} even when it isn't night."
+						"When Orcus casts {@spell animate dead} or {@spell create undead|MOD}, he chooses the level at which the spell is cast, and the creatures created by the spells remain under his control indefinitely. Additionally, he can cast {@spell create undead|MOD} even when it isn't night."
 					]
 				}
 			],
@@ -15985,7 +16626,7 @@
 				{
 					"name": "A Taste of Undeath",
 					"entries": [
-						"Orcus casts {@spell chill touch} (17th level)."
+						"Orcus casts {@spell grave assault|MOD} (17th level)."
 					]
 				},
 				{
@@ -16030,6 +16671,10 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForcedLegendary": [
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -16228,6 +16873,8 @@
 				"T"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RW"
 			],
@@ -16236,6 +16883,10 @@
 				"paralyzed",
 				"poisoned",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -16418,6 +17069,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -16574,6 +17228,9 @@
 				"type": "internal",
 				"path": "bestiary/red-abishai.mp3"
 			},
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Magic Resistance",
@@ -16597,11 +17254,16 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"charmed",
 				"frightened"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -16688,13 +17350,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The retriever's innate spellcasting ability is Wisdom (spell save {@dc 13}). The retriever can innately cast the following spells, requiring no material components."
 					],
 					"daily": {
 						"3e": [
-							"{@spell plane shift} (only self and up to one incapacitated creature which is considered willing for the spell)",
-							"{@spell web}"
+							"{@spell plane shift|MOD} (only self and up to one incapacitated creature which is considered willing for the spell)",
+							"{@spell web|MOD}"
 						]
 					},
 					"ability": "wis"
@@ -16777,6 +17440,14 @@
 			"conditionInflictSpell": [
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -16791,6 +17462,10 @@
 				},
 				{
 					"source": "SLW"
+				},
+				{
+					"source": "RtG",
+					"page": 34
 				}
 			],
 			"reprintedAs": [
@@ -16892,6 +17567,7 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"hasToken": true,
@@ -16967,7 +17643,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}12 ({@damage 3d6 + 2}) piercing damage. If the target is a creature, it must succeed on a {@dc 13} Constitution saving throw against disease or become {@condition poisoned}. At the end of each long rest, the {@condition poisoned} target can repeat the saving throw, ending the effect on itself on a success. If the target is reduced to 0 hit points while {@condition poisoned} in this way, it dies and instantly transforms into a living {@creature abyssal wretch|mtf}. The transformation of the body can be undone only by a {@spell wish} spell. (See notes)"
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}12 ({@damage 3d6 + 2}) piercing damage. If the target is a creature, it must succeed on a {@dc 13} Constitution saving throw against disease or become {@condition poisoned}. At the end of each long rest, the {@condition poisoned} target can repeat the saving throw, ending the effect on itself on a success. If the target is reduced to 0 hit points while {@condition poisoned} in this way, it dies and instantly transforms into a living {@creature abyssal wretch|mtf}. The transformation of the body can be undone only by a {@spell wish|MOD} spell."
 					]
 				}
 			],
@@ -16986,12 +17662,17 @@
 				"P"
 			],
 			"miscTags": [
+				"DIS",
 				"MW"
 			],
 			"conditionInflict": [
 				"frightened",
 				"poisoned",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -17284,6 +17965,9 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -17380,13 +18064,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The sibriex's innate spellcasting ability is Charisma (spell save {@dc 21}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell command}",
-						"{@spell dispel magic}",
+						"{@spell dispel magic|MOD}",
 						"{@spell hold monster}"
 					],
 					"daily": {
@@ -17445,7 +18130,7 @@
 				{
 					"name": "Warp Creature",
 					"entries": [
-						"The sibriex targets up to three creatures it can see within 120 feet of it. Each target must make a {@dc 20} Constitution saving throw. On a successful save, a creature becomes immune to this sibriex's Warp Creature. On a failed save, the target is {@condition poisoned}, which causes it to also gain 1 level of {@condition exhaustion}. While {@condition poisoned} in this way, the target must repeat the saving throw at the start of each of its turns. Three successful saves against the poison end it, and ending the poison removes any levels of {@condition exhaustion} caused by it. Each failed save causes the target to suffer another level of {@condition exhaustion}. Once the target reaches 6 levels of {@condition exhaustion}, it dies and instantly transforms into a living {@creature abyssal wretch|mtf} under the sibriex's control. The transformation of the body can be undone only by a {@spell wish} spell."
+						"The sibriex targets up to three creatures it can see within 120 feet of it. Each target must make a {@dc 20} Constitution saving throw. On a successful save, a creature becomes immune to this sibriex's Warp Creature. On a failed save, the target is {@condition poisoned}, which causes it to also gain 1 level of {@condition exhaustion}. While {@condition poisoned} in this way, the target must repeat the saving throw at the start of each of its turns. Three successful saves against the poison end it, and ending the poison removes any levels of {@condition exhaustion} caused by it. Each failed save causes the target to suffer another level of {@condition exhaustion}. Once the target reaches 6 levels of {@condition exhaustion}, it dies and instantly transforms into a living {@creature abyssal wretch|mtf} under the sibriex's control. The transformation of the body can be undone only by a {@spell wish|MOD} spell."
 					]
 				}
 			],
@@ -17622,6 +18307,14 @@
 				"charmed",
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -17819,14 +18512,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The skull lord is a 13th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 18}, {@hit 10} to hit with spell attacks). The skull lord knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell fire bolt}",
+								"{@spell grave assault|MOD}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell poison spray}",
 								"{@spell ray of frost}",
@@ -17836,9 +18530,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell expeditious retreat}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -17986,6 +18680,11 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -18059,11 +18758,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The soul monger's innate spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell chill touch}",
+						"{@spell grave assault|MOD}",
 						"{@spell poison spray}"
 					],
 					"daily": {
@@ -18163,6 +18863,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -18170,6 +18871,15 @@
 			],
 			"conditionInflictSpell": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -18316,6 +19026,9 @@
 			"conditionInflict": [
 				"stunned"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -18389,22 +19102,23 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The eladrin's innate spellcasting ability is Charisma (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell Tasha's hideous laughter}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell confusion}",
-							"{@spell enthrall}",
-							"{@spell suggestion}"
+							"{@spell enthrall|MOD}",
+							"{@spell suggestion|MOD}"
 						],
 						"1e": [
 							"{@spell hallucinatory terrain}",
-							"{@spell Otto's irresistible dance}"
+							"{@spell Irresistible Dance|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -18459,6 +19173,10 @@
 				"type": "internal",
 				"path": "bestiary/spring-eladrin.mp3"
 			},
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -18482,6 +19200,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -18493,6 +19212,12 @@
 				"charmed",
 				"incapacitated",
 				"prone"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -18575,6 +19300,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -18691,12 +19419,17 @@
 				"Y"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"prone",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -18784,19 +19517,20 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The larva mage's innate spellcasting ability is Charisma (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell eldritch blast}*",
+						"{@spell eldritch blast|MOD}*",
 						"{@spell minor illusion}"
 					],
 					"daily": {
 						"1": [
-							"{@spell circle of death}"
+							"{@spell circle of death|MOD}"
 						],
 						"3": [
-							"{@spell dominate monster}"
+							"{@spell dominate monster|MOD}"
 						]
 					},
 					"footerEntries": [
@@ -18891,6 +19625,14 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -18974,7 +19716,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the mangler can take the Hide action as a bonus action."
+						"While in dim light or darkness, the mangler can take the {@action Hide} action as a bonus action."
 					]
 				}
 			],
@@ -19171,6 +19913,10 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -19255,13 +20001,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The steel predator's innate spellcasting ability is Wisdom. The steel predator can innately cast the following spells, requiring no components:"
 					],
 					"daily": {
 						"3e": [
 							"{@spell dimension door} (self only)",
-							"{@spell plane shift} (self only)"
+							"{@spell plane shift|MOD} (self only)"
 						]
 					},
 					"ability": "wis"
@@ -19346,6 +20093,12 @@
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -19452,6 +20205,9 @@
 				"petrified",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -19460,6 +20216,11 @@
 			"name": "Stone Defender",
 			"source": "MTF",
 			"page": 126,
+			"otherSources": [
+				{
+					"source": "RtG"
+				}
+			],
 			"reprintedAs": [
 				"Clockwork Stone Defender|MPMM"
 			],
@@ -19630,7 +20391,7 @@
 			"senses": [
 				"darkvision 60 ft."
 			],
-			"passive": 9,
+			"passive": 11,
 			"resist": [
 				{
 					"resist": [
@@ -19704,6 +20465,10 @@
 				"type": "internal",
 				"path": "bestiary/summer-eladrin.mp3"
 			},
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -19725,12 +20490,16 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -19864,6 +20633,10 @@
 				"type": "internal",
 				"path": "bestiary/sword-wraith-commander.mp3"
 			},
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Turn Resistance"
 			],
@@ -19882,6 +20655,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -19997,6 +20771,10 @@
 				"type": "internal",
 				"path": "bestiary/sword-wraith-warrior.mp3"
 			},
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -20008,6 +20786,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -20364,11 +21143,15 @@
 				"Y"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"grappled"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -20501,6 +21284,11 @@
 			"name": "The Wretched",
 			"source": "MTF",
 			"page": 233,
+			"otherSources": [
+				{
+					"source": "LLK"
+				}
+			],
 			"reprintedAs": [
 				"Wretched Sorrowsworn|MPMM"
 			],
@@ -20678,6 +21466,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Titivilus's innate spellcasting ability is Charisma (spell save {@dc 21}). He can innately cast the following spells, requiring no material components:"
 					],
@@ -20688,18 +21477,18 @@
 						"{@spell confusion}",
 						"{@spell major image}",
 						"{@spell modify memory}",
-						"{@spell nondetection}",
-						"{@spell sending}",
-						"{@spell suggestion}"
+						"{@spell nondetection|MOD}",
+						"{@spell sending|MOD}",
+						"{@spell suggestion|MOD}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell greater invisibility} (self only)",
-							"{@spell mislead}"
+							"{@spell mislead|MOD}"
 						],
 						"1e": [
 							"{@spell feeblemind}",
-							"{@spell symbol} (discord or sleep only)"
+							"{@spell symbol|MOD} (discord or sleep only)"
 						]
 					},
 					"ability": "cha"
@@ -20753,7 +21542,7 @@
 				{
 					"name": "Frightful Word",
 					"entries": [
-						"Titivilus targets one creature he can see within 10 feet of him. The target must succeed on a {@dc 21} Wisdom saving throw or become {@condition frightened} for 1 minute. While {@condition frightened} in this way, the target must take the Dash action and move away from Titivilus by the safest available route on each of its turns, unless there is nowhere to move, in which case it needn't take the Dash action. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+						"Titivilus targets one creature he can see within 10 feet of him. The target must succeed on a {@dc 21} Wisdom saving throw or become {@condition frightened} for 1 minute. While {@condition frightened} in this way, the target must take the {@action Dash} action and move away from Titivilus by the safest available route on each of its turns, unless there is nowhere to move, in which case it needn't take the {@action Dash} action. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 					]
 				},
 				{
@@ -20841,6 +21630,16 @@
 				"invisible",
 				"stunned",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -20944,6 +21743,10 @@
 				"type": "internal",
 				"path": "bestiary/tortle.mp3"
 			},
+			"attachedItems": [
+				"light crossbow|phb",
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -20957,6 +21760,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -21026,6 +21830,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The tortle is a 4th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It has the following druid spells prepared:"
 					],
@@ -21033,7 +21838,7 @@
 						"0": {
 							"spells": [
 								"{@spell druidcraft}",
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell produce flame}"
 							]
 						},
@@ -21043,13 +21848,13 @@
 								"{@spell animal friendship}",
 								"{@spell cure wounds}",
 								"{@spell speak with animals}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell darkvision}",
+								"{@spell darkvision|MOD}",
 								"{@spell hold person}"
 							]
 						}
@@ -21092,6 +21897,9 @@
 				"type": "internal",
 				"path": "bestiary/tortle-druid.mp3"
 			},
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -21111,11 +21919,16 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"charmed",
 				"paralyzed"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -21267,6 +22080,9 @@
 			"miscTags": [
 				"HPR"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -21403,6 +22219,9 @@
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -21574,6 +22393,10 @@
 			"conditionInflict": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -21685,6 +22508,9 @@
 				"type": "internal",
 				"path": "bestiary/water-elemental-myrmidon.mp3"
 			},
+			"attachedItems": [
+				"trident|phb"
+			],
 			"traitTags": [
 				"Magic Weapons"
 			],
@@ -21702,6 +22528,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -21857,6 +22684,9 @@
 				"type": "internal",
 				"path": "bestiary/white-abishai.mp3"
 			},
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Magic Resistance",
@@ -21880,6 +22710,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -21952,6 +22783,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The eladrin's innate spellcasting ability is Intelligence (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -22019,6 +22851,10 @@
 				"type": "internal",
 				"path": "bestiary/winter-eladrin.mp3"
 			},
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -22043,12 +22879,22 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
 			],
 			"conditionInflict": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -22142,15 +22988,16 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The yagnoloth's innate spellcasting ability is Charisma (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell darkness}",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell invisibility} (self only)",
-						"{@spell suggestion}"
+						"{@spell suggestion|MOD}"
 					],
 					"daily": {
 						"3": [
@@ -22258,6 +23105,13 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -22357,18 +23211,19 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Yeenoghu's spellcasting ability is Charisma (spell save {@dc 17}, {@hit 9} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"1": [
 							"{@spell teleport}"
 						],
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell fear}",
 							"{@spell invisibility}"
 						]
@@ -22449,6 +23304,9 @@
 				"name": "Yeenoghu",
 				"source": "MTF"
 			},
+			"attachedItems": [
+				"flail|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances",
 				"Magic Resistance",
@@ -22476,6 +23334,8 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -22489,6 +23349,18 @@
 			"conditionInflictSpell": [
 				"frightened",
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -22579,7 +23451,8 @@
 			},
 			"traitTags": [
 				"Keen Senses",
-				"Pack Tactics"
+				"Pack Tactics",
+				"Tunneler"
 			],
 			"senseTags": [
 				"D",
@@ -22675,8 +23548,8 @@
 				{
 					"name": "Earth-Shaking Movement",
 					"entries": [
-						"As a bonus action after moving at least 10 feet on the ground, the zaratan can send a shock wave through the ground in a 120-foot-radius circle centered on itself. That area becomes {@quickref difficult terrain||3} for 1 minute. Each creature on the ground that is concentrating must succeed on a {@dc 25} Constitution saving throw or the creature's concentration is broken.",
-						"The shock wave deals 100 thunder damage to all structures in contact with the ground in the area. If a creature is near a structure that collapses, the creature might be buried; a creature within half the distance of the structure's height must make a {@dc 25} Dexterity saving throw. On a failed save, the creature takes 17 ({@damage 5d6}) bludgeoning damage, is knocked {@condition prone}, and is trapped in the rubble. A trapped creature is {@condition restrained}, requiring a successful {@dc 20} Strength (Athletics) check as an action to escape. Another creature within 5 feet of the buried creature can use its action to clear rubble and grant advantage on the check. If three creatures use their actions in this way, the check is an automatic success. On a successful save, the creature takes half as much damage and doesn't fall {@condition prone} or become trapped."
+						"As a bonus action after moving at least 10 feet on the ground, the zaratan can send a shock wave through the ground in a 120-foot-radius circle centered on itself. That area becomes {@quickref difficult terrain||3} for 1 minute. Each creature on the ground that is {@status concentration||concentrating} must succeed on a {@dc 25} Constitution saving throw or the creature's {@status concentration} is broken.",
+						"The shock wave deals 100 thunder damage to all structures in contact with the ground in the area. If a creature is near a structure that collapses, the creature might be buried; a creature within half the distance of the structure's height must make a {@dc 25} Dexterity saving throw. On a failed save, the creature takes 17 ({@damage 5d6}) bludgeoning damage, is knocked {@condition prone}, and is trapped in the rubble. A trapped creature is {@condition restrained}, requiring a successful {@dc 20} Strength ({@skill Athletics}) check as an action to escape. Another creature within 5 feet of the buried creature can use its action to clear rubble and grant advantage on the check. If three creatures use their actions in this way, the check is an automatic success. On a successful save, the creature takes half as much damage and doesn't fall {@condition prone} or become trapped."
 					]
 				},
 				{
@@ -22807,6 +23680,10 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -22899,13 +23776,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Zariel's innate spellcasting ability is Charisma (spell save {@dc 26}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self} (can become Medium when changing her appearance)",
-						"{@spell detect evil and good}",
-						"{@spell fireball}",
+						"{@spell detect extraplanar beings|MOD}",
+						"{@spell fireball|MOD}",
 						"{@spell invisibility} (self only)",
 						"{@spell wall of fire}"
 					],
@@ -22973,7 +23851,7 @@
 				{
 					"name": "Horrid Touch {@recharge 5}",
 					"entries": [
-						"Zariel touches one creature within 10 feet of her. The target must succeed on a DC 26 Constitution saving throw or take 44 ({@damage 8d10}) necrotic damage and be {@condition poisoned} for 1 minute. While {@condition poisoned} in this way, the target is also {@condition blinded} and {@condition deafened}. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+						"Zariel touches one creature within 10 feet of her. The target must succeed on a {@dc 26} Constitution saving throw or take 44 ({@damage 8d10}) necrotic damage and be {@condition poisoned} for 1 minute. While {@condition poisoned} in this way, the target is also {@condition blinded} and {@condition deafened}. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 					]
 				},
 				{
@@ -23001,6 +23879,10 @@
 				"name": "Zariel",
 				"source": "MTF"
 			},
+			"attachedItems": [
+				"javelin|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Devil's Sight",
 				"Legendary Resistances",
@@ -23039,6 +23921,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW",
@@ -23054,6 +23937,19 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -23150,17 +24046,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Zuggtmoy's spellcasting ability is Charisma (spell save {@dc 22}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell locate animals or plants}",
 						"{@spell ray of sickness}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell ensnaring strike}",
 							"{@spell entangle}",
 							"{@spell plant growth}"
@@ -23274,6 +24171,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"DIS",
 				"MW",
 				"RCH"
 			],
@@ -23283,6 +24181,17 @@
 			"conditionInflictSpell": [
 				"poisoned",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,

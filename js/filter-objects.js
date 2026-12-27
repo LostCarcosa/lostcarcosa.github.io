@@ -1,23 +1,28 @@
 "use strict";
 
-class PageFilterObjects extends PageFilter {
+class PageFilterObjects extends PageFilterBase {
 	constructor () {
 		super();
 
-		this._miscFilter = new Filter({header: "Miscellaneous", items: ["SRD", "Has Images", "Has Info", "Has Token"], isMiscFilter: true});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Legacy", "Has Images", "Has Info", "Has Token"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
+		});
 	}
 
 	static mutateForFilters (obj) {
-		obj._fMisc = obj.srd ? ["SRD"] : [];
-		if (obj.tokenUrl || obj.hasToken) obj._fMisc.push("Has Token");
-		if (obj.hasFluff || obj.fluff?.entries) obj._fMisc.push("Has Info");
-		if (obj.hasFluffImages || obj.fluff?.images) obj._fMisc.push("Has Images");
+		this._mutateForFilters_commonSources(obj);
+		this._mutateForFilters_commonMisc(obj);
+		if (Renderer.object.hasToken(obj)) obj._fMisc.push("Has Token");
 	}
 
 	addToFilters (obj, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(obj.source);
+		this._sourceFilter.addItem(obj._fSources);
+		this._miscFilter.addItem(obj._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -30,7 +35,7 @@ class PageFilterObjects extends PageFilter {
 	toDisplay (values, obj) {
 		return this._filterBox.toDisplay(
 			values,
-			obj.source,
+			obj._fSources,
 			obj._fMisc,
 		);
 	}
@@ -39,13 +44,10 @@ class PageFilterObjects extends PageFilter {
 globalThis.PageFilterObjects = PageFilterObjects;
 
 class ListSyntaxObjects extends ListUiUtil.ListSyntax {
-	_getSearchCacheStats (entity) {
-		if (!entity.entries && !entity.actionEntries) return "";
-		const ptrOut = {_: ""};
-		this._getSearchCache_handleEntryProp(entity, "entries", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "actionEntries", ptrOut);
-		return ptrOut._;
-	}
+	static _INDEXABLE_PROPS_ENTRIES = [
+		"entries",
+		"actionEntries",
+	];
 }
 
 globalThis.ListSyntaxObjects = ListSyntaxObjects;

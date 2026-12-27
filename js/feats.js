@@ -1,34 +1,61 @@
-"use strict";
+import {RenderFeats} from "./render-feats.js";
 
 class FeatsSublistManager extends SublistManager {
-	constructor () {
-		super({
-			sublistClass: "subfeats",
-		});
+	static _getRowTemplate () {
+		return [
+			new SublistCellTemplate({
+				name: "Name",
+				css: "bold ve-col-4 pl-0 pr-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Category",
+				css: "ve-col-2 px-1 ve-text-center",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Ability",
+				css: "ve-col-2 px-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Prerequisite",
+				css: "ve-col-4 pl-1 pr-0",
+				colStyle: "",
+			}),
+		];
 	}
 
 	pGetSublistItem (it, hash) {
-		const $ele = $(`<div class="lst__row lst__row--sublist ve-flex-col">
-			<a href="#${hash}" class="lst--border lst__row-inner">
-				<span class="bold col-4 pl-0">${it.name}</span>
-				<span class="col-4 ${it._slAbility === VeCt.STR_NONE ? "list-entry-none" : ""}">${it._slAbility}</span>
-				<span class="col-4 ${it._slPrereq === VeCt.STR_NONE ? "list-entry-none" : ""} pr-0">${it._slPrereq}</span>
+		const cellsText = [
+			it.name,
+			new SublistCell({title: it.category ? Parser.featCategoryToFull(it.category) : null, text: it.category || "\u2014"}),
+			it._slAbility,
+			it._slPrereq,
+		];
+
+		const ele = ee`<div class="lst__row lst__row--sublist ve-flex-col">
+			<a href="#${hash}" class="lst__row-border lst__row-inner">
+				${this.constructor._getRowCellsHtml({values: cellsText})}
 			</a>
-		</div>`)
-			.contextmenu(evt => this._handleSublistItemContextMenu(evt, listItem))
-			.click(evt => this._listSub.doSelect(listItem, evt));
+		</div>`
+			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.onn("click", evt => this._listSub.doSelect(listItem, evt));
 
 		const listItem = new ListItem(
 			hash,
-			$ele,
+			ele,
 			it.name,
 			{
 				hash,
+				page: it.page,
+				category: it.category || "Other",
 				ability: it._slAbility,
 				prerequisite: it._slPrereq,
 			},
 			{
 				entity: it,
+				mdRow: [...cellsText],
 			},
 		);
 		return listItem;
@@ -40,15 +67,18 @@ class FeatsPage extends ListPage {
 		const pageFilter = new PageFilterFeats();
 		super({
 			dataSource: DataUtil.feat.loadJSON.bind(DataUtil.feat),
-			dataSourceFluff: DataUtil.featFluff.loadJSON.bind(DataUtil.featFluff),
 
 			pFnGetFluff: Renderer.feat.pGetFluff.bind(Renderer.feat),
 
 			pageFilter,
 
-			listClass: "feats",
-
 			dataProps: ["feat"],
+
+			bookViewOptions: {
+				nameSingular: "feat",
+				namePlural: "feats",
+				pageTitle: "Feats Book View",
+			},
 
 			isPreviewable: true,
 		});
@@ -63,16 +93,17 @@ class FeatsPage extends ListPage {
 		const source = Parser.sourceJsonToAbv(feat.source);
 		const hash = UrlUtil.autoEncodeHash(feat);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="lst--border lst__row-inner">
-			<span class="col-0-3 px-0 ve-flex-vh-center lst__btn-toggle-expand ve-self-flex-stretch">[+]</span>
-			<span class="bold col-3-5 px-1">${feat.name}</span>
-			<span class="col-3-5 ${feat._slAbility === VeCt.STR_NONE ? "list-entry-none " : ""}">${feat._slAbility}</span>
-			<span class="col-3 ${feat._slPrereq === VeCt.STR_NONE ? "list-entry-none " : ""}">${feat._slPrereq}</span>
-			<span class="source col-1-7 text-center ${Parser.sourceJsonToColor(feat.source)} pr-0" title="${Parser.sourceJsonToFull(feat.source)}" ${Parser.sourceJsonToStyle(feat.source)}>${source}</span>
+		eleLi.innerHTML = `<a href="#${hash}" class="lst__row-border lst__row-inner">
+			<span class="ve-col-0-3 px-0 ve-flex-vh-center lst__btn-toggle-expand ve-self-flex-stretch no-select">[+]</span>
+			<span class="bold ve-col-3-2 px-1">${feat.name}</span>
+			<span class="ve-col-1-3 px-1 ve-text-center ${feat.category == null ? "italic" : ""}" ${feat.category ? `title="${Parser.featCategoryToFull(feat.category).qq()}"` : ""}>${feat.category || "\u2014"}</span>
+			<span class="ve-col-2-5 px-1 ${feat._slAbility === VeCt.STR_NONE ? "italic " : ""}">${feat._slAbility}</span>
+			<span class="ve-col-3 px-1 ${feat._slPrereq === VeCt.STR_NONE ? "italic " : ""}">${feat._slPrereq}</span>
+			<span class="source ve-col-1-7 ve-text-center ${Parser.sourceJsonToSourceClassname(feat.source)} pl-1 pr-0" title="${Parser.sourceJsonToFull(feat.source)}">${source}</span>
 		</a>
-		<div class="ve-flex ve-hidden relative lst__wrp-preview">
-			<div class="vr-0 absolute lst__vr-preview"></div>
-			<div class="ve-flex-col py-3 ml-4 lst__wrp-preview-inner"></div>
+		<div class="ve-flex ve-hidden relative accordion__wrp-preview">
+			<div class="vr-0 absolute accordion__vr-preview"></div>
+			<div class="ve-flex-col py-3 ml-4 accordion__wrp-preview-inner"></div>
 		</div>`;
 
 		const listItem = new ListItem(
@@ -82,6 +113,8 @@ class FeatsPage extends ListPage {
 			{
 				hash,
 				source,
+				page: feat.page,
+				category: feat.category || "Other",
 				ability: feat._slAbility,
 				prerequisite: feat._slPrereq,
 			},
@@ -97,10 +130,12 @@ class FeatsPage extends ListPage {
 	}
 
 	_renderStats_doBuildStatsTab ({ent}) {
-		this._$pgContent.empty().append(RenderFeats.$getRenderedFeat(ent));
+		this._pgContent.empty().appends(RenderFeats.getRenderedFeat(ent));
 	}
 }
 
 const featsPage = new FeatsPage();
 featsPage.sublistManager = new FeatsSublistManager();
 window.addEventListener("load", () => featsPage.pOnLoad());
+
+globalThis.dbg_page = featsPage;

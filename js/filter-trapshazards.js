@@ -1,6 +1,6 @@
 "use strict";
 
-class PageFilterTrapsHazards extends PageFilter {
+class PageFilterTrapsHazards extends PageFilterBase {
 	// region static
 	static sortFilterType (a, b) {
 		return SortUtil.ascSortLower(Parser.trapHazTypeToFull(a.item), Parser.trapHazTypeToFull(b.item));
@@ -22,35 +22,49 @@ class PageFilterTrapsHazards extends PageFilter {
 				"ENV",
 				"WLD",
 				"GEN",
+				"TRP",
+				"HAUNT",
 			],
 			displayFn: Parser.trapHazTypeToFull,
 			itemSortFn: PageFilterTrapsHazards.sortFilterType.bind(PageFilterTrapsHazards),
+		});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Legacy", "Has Images", "Has Info"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});
 	}
 
 	static mutateForFilters (it) {
 		it.trapHazType = it.trapHazType || "HAZ";
+
+		this._mutateForFilters_commonSources(it);
+		this._mutateForFilters_commonMisc(it);
 	}
 
 	addToFilters (it, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(it.source);
+		this._sourceFilter.addItem(it._fSources);
 		this._typeFilter.addItem(it.trapHazType);
+		this._miscFilter.addItem(it._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
 		opts.filters = [
 			this._sourceFilter,
 			this._typeFilter,
+			this._miscFilter,
 		];
 	}
 
 	toDisplay (values, it) {
 		return this._filterBox.toDisplay(
 			values,
-			it.source,
+			it._fSources,
 			it.trapHazType,
+			it._fMisc,
 		);
 	}
 }
@@ -58,15 +72,12 @@ class PageFilterTrapsHazards extends PageFilter {
 globalThis.PageFilterTrapsHazards = PageFilterTrapsHazards;
 
 class ListSyntaxTrapsHazards extends ListUiUtil.ListSyntax {
-	_getSearchCacheStats (entity) {
-		if (!entity.effect && !entity.trigger && !entity.countermeasures && !entity.entries) return "";
-		const ptrOut = {_: ""};
-		this._getSearchCache_handleEntryProp(entity, "effect", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "trigger", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "countermeasures", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "entries", ptrOut);
-		return ptrOut._;
-	}
+	static _INDEXABLE_PROPS_ENTRIES = [
+		"effect",
+		"trigger",
+		"countermeasures",
+		"entries",
+	];
 }
 
 globalThis.ListSyntaxTrapsHazards = ListSyntaxTrapsHazards;

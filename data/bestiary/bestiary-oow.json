@@ -4,6 +4,11 @@
 			"monster": [
 				"MM"
 			]
+		},
+		"otherSources": {
+			"monster": {
+				"MM": "OoW"
+			}
 		}
 	},
 	"monster": [
@@ -40,10 +45,12 @@
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -62,6 +69,10 @@
 					}
 				}
 			},
+			"alignment": [
+				"N",
+				"G"
+			],
 			"ac": [
 				{
 					"ac": 15,
@@ -88,10 +99,12 @@
 			"_copy": {
 				"name": "Acolyte",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -105,6 +118,7 @@
 				"C",
 				"E"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"I",
@@ -115,8 +129,7 @@
 				"R"
 			],
 			"spellcastingTags": [
-				"CC",
-				"I"
+				"CC"
 			],
 			"hasToken": true
 		},
@@ -170,10 +183,12 @@
 			"_copy": {
 				"name": "Acolyte",
 				"source": "MM",
-				"_trait": {
-					"name": "Half-Orc",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Half-Orc",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -212,7 +227,7 @@
 						"items": {
 							"name": "Acid Spray Gun {@recharge 5}",
 							"entries": [
-								"The hobgoblin sprays acid in a 10-foot cone. Each creature in the area must make a DC 10 Dexterity saving throw, taking 7 ({@damage 2d6}) acid damage on a failed save, or half as much damage on a successful one.",
+								"The hobgoblin sprays acid in a 10-foot cone. Each creature in the area must make a {@dc 10} Dexterity saving throw, taking 7 ({@damage 2d6}) acid damage on a failed save, or half as much damage on a successful one.",
 								"The spray gun has a tank that can be filled with ten standard vials of acid mixed with water, allowing it to be used five times."
 							]
 						}
@@ -256,6 +271,7 @@
 			"languages": [
 				"Common"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C"
 			],
@@ -274,6 +290,7 @@
 				"poison",
 				"psychic"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -286,7 +303,7 @@
 				"name": "Cat",
 				"source": "MM",
 				"_mod": {
-					"action": {
+					"trait": {
 						"mode": "appendArr",
 						"items": [
 							{
@@ -351,6 +368,7 @@
 				"Modron",
 				"can understand Common but speaks only preprogrammed responses"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"OTH"
@@ -387,6 +405,7 @@
 				"Modron",
 				"can understand Common but speaks only preprogrammed responses"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"OTH"
@@ -420,6 +439,7 @@
 				"Modron",
 				"can understand Common but speaks only preprogrammed responses"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"OTH"
@@ -456,6 +476,7 @@
 				"Modron",
 				"can understand Common but speaks only preprogrammed responses"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"OTH"
@@ -489,6 +510,7 @@
 				"Modron",
 				"can understand Common but speaks only preprogrammed responses"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"OTH"
@@ -522,6 +544,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"damageTags": [
 				"B"
 			],
@@ -537,10 +560,12 @@
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Tabaxi",
-					"source": "VGM"
-				},
+				"_templates": [
+					{
+						"name": "Tabaxi",
+						"source": "VGM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",

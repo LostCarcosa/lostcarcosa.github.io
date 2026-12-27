@@ -20,11 +20,11 @@ class RenderDecks {
 		}),
 	};
 
-	static getCardTextHtml ({card}) {
+	static getCardTextHtml ({card, deck = null}) {
 		const ptText = Renderer.get()
 			.setFirstSection(true)
 			.setPartPageExpandCollapseDisabled(true)
-			.render({name: card.name, entries: card.entries}, 1);
+			.render({name: card.name, entries: Renderer.card.getFullEntries(card, {backCredit: deck?.back?.credit})}, 1);
 		Renderer.get().setPartPageExpandCollapseDisabled(false);
 		return ptText;
 	}
@@ -41,99 +41,109 @@ class RenderDecks {
 
 		const hashDeck = UrlUtil.autoEncodeHash(ent);
 
-		const $rowsCards = ent.cards
+		const rowsCards = ent.cards
 			.map((card, ixCard) => {
 				const ptText = this.getCardTextHtml({card});
 
-				const $btnReplace = $(`<button class="btn btn-default btn-xs" title="Return Card to Deck"><i class="fas fa-arrow-rotate-left"></i></button>`)
-					.click(async evt => {
+				const btnMarkDrawn = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="Mark Card as Drawn"><i class="fas fa-fw fa-cards"></i></button>`
+					.onn("click", async evt => {
+						evt.stopPropagation();
+						await cardStateManager.pDrawCard(ent, card);
+					});
+
+				const btnReplace = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="Return Card to Deck"><i class="fas fa-arrow-rotate-left"></i></button>`
+					.onn("click", async evt => {
 						evt.stopPropagation();
 						await cardStateManager.pReplaceCard(ent, card);
 					});
 
-				const $btnViewer = $(`<button class="btn btn-default btn-xs" title="Open Card Viewer"><span class="glyphicon glyphicon-eye-open"></span></button>`)
-					.click(async evt => {
+				const btnViewer = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="Open Card Viewer"><span class="glyphicon glyphicon-eye-open"></span></button>`
+					.onn("click", async evt => {
 						evt.stopPropagation();
 						try {
-							$btnViewer.prop("disabled", true);
+							btnViewer.prop("disabled", true);
 							await RenderDecks.pRenderStgCard({deck: ent, card});
 						} finally {
-							$btnViewer.prop("disabled", false);
+							btnViewer.prop("disabled", false);
 						}
 					});
 
-				const $wrpFace = $$`<div class="no-shrink px-1 decks__wrp-card-face relative">
+				const wrpFace = ee`<div class="no-shrink px-1 decks__wrp-card-face relative">
 					<div class="absolute pt-2 pr-2 decks__wrp-btn-show-card">
-						<div class="btn-group ve-flex-v-center">
-							${$btnReplace}
-							${$btnViewer}
+						<div class="ve-btn-group ve-flex-v-center">
+							${btnMarkDrawn}
+							${btnReplace}
+							${btnViewer}
 						</div>
 					</div>
 					${Renderer.get().setFirstSection(true).render({...card.face, title: card.name, altText: card.name})}
 				</div>`;
 
+				const imgFace = wrpFace.find("img");
+				const title = imgFace.closeste(`[title]`).tooltip();
 				const propCardDrawn = cardStateManager.getPropCardDrawn({hashDeck, ixCard});
 				const hkCardDrawn = cardStateManager.addHookBase(propCardDrawn, () => {
 					const isDrawn = !!cardStateManager.get(propCardDrawn);
-					$btnReplace.prop("disabled", !isDrawn);
-					$wrpFace.toggleClass("decks__wrp-card-face--drawn", isDrawn);
-					$wrpFace.find("img").title(isDrawn ? `${card.name} (Drawn)` : card.name);
+					btnMarkDrawn.prop("disabled", isDrawn);
+					btnReplace.prop("disabled", !isDrawn);
+					wrpFace.toggleClass("decks__wrp-card-face--drawn", isDrawn);
+					imgFace.tooltip(isDrawn ? `${title} (Drawn)` : title);
 				});
 				fnsCleanup.push(() => cardStateManager.removeHookBase(propCardDrawn, hkCardDrawn));
 				hkCardDrawn();
 
-				return $$`<div class="ve-flex-v-center decks__wrp-row">
-					${$wrpFace}
-					<div class="ml-2 decks__wrp-card-text">${ptText}</div>
+				return ee`<div class="ve-flex-v-center decks__wrp-row">
+					${wrpFace}
+					<div class="ml-2 decks__wrp-card-text w-100">${ptText}</div>
 				</div>`;
 			});
 
-		const $wrpCardRows = $$`<div class="decks__wrp-card-rows">
-			${$rowsCards}
+		const wrpCardRows = ee`<div class="decks__wrp-card-rows">
+			${rowsCards}
 		</div>`;
 
-		const $ptCards = $$`<div class="ve-flex-col">
+		const ptCards = ee`<div class="ve-flex-col">
 			<h3 class="dnd-font my-0 mb-1 decks__h-cards">Cards</h3>
-			${$wrpCardRows}
+			${wrpCardRows}
 		</div>`;
 
 		const hkCardLayout = settingsManager.addHookBase("cardLayout", () => {
 			const mode = settingsManager.get("cardLayout");
-			$wrpCardRows.toggleClass(`decks__wrp-card-rows--list`, false);
-			$wrpCardRows.toggleClass(`decks__wrp-card-rows--grid`, false);
-			$wrpCardRows.toggleClass(`decks__wrp-card-rows--${mode}`);
+			wrpCardRows.toggleClass(`decks__wrp-card-rows--list`, false);
+			wrpCardRows.toggleClass(`decks__wrp-card-rows--grid`, false);
+			wrpCardRows.toggleClass(`decks__wrp-card-rows--${mode}`);
 		});
 		fnsCleanup.push(() => settingsManager.removeHookBase("cardLayout", hkCardLayout));
 		hkCardLayout();
 
-		const $ele = $$`
+		const ele = ee`
 		${Renderer.utils.getBorderTr()}
 		${Renderer.utils.getExcludedTr({entity: ent, dataProp: "deck"})}
 		${Renderer.utils.getNameTr(ent, {page: UrlUtil.PG_DECKS})}
 
-		<tr class="text"><td colspan="6">
+		<tr><td colspan="6">
 			${Renderer.get().setFirstSection(true).render({entries: ent.entries}, 1)}
 			<hr class="hr-3">
-			${$ptCards}
+			${ptCards}
 		</td></tr>
 
 		${Renderer.utils.getPageTr(ent)}
 		${Renderer.utils.getBorderTr()}`;
 
-		return {$ele, fnsCleanup};
+		return {ele, fnsCleanup};
 	}
 
 	/* -------------------------------------------- */
 
 	static async pRenderStgCard ({deck, card}) {
-		const imgUrlBack = (card.back || deck.back) ? Renderer.utils.getMediaUrl(card.back || deck.back, "href", "img") : null;
-		const imgUrlCard = Renderer.utils.getMediaUrl(card.face, "href", "img");
+		const imgUrlBack = (card.back || deck.back) ? Renderer.utils.getEntryMediaUrl(card.back || deck.back, "href", "img") : null;
+		const imgUrlCard = Renderer.utils.getEntryMediaUrl(card.face, "href", "img");
 
 		const imgBack = imgUrlBack ? await AnimationUtil.pLoadImage(imgUrlBack) : null;
 		if (imgBack) {
 			e_({
 				ele: imgBack,
-				clazz: "decks-draw__img-card-back absolute w-100 h-100",
+				clazz: "decks-draw__img-card-back absolute",
 			});
 		}
 
@@ -166,14 +176,14 @@ class RenderDecks {
 			],
 		});
 
-		const $wrpCardSway = $$`<div class="decks-draw__wrp-card-sway ve-flex-col no-select relative">${wrpCardFlip}</div>`
-			.click(evt => evt.stopPropagation());
+		const wrpCardSway = ee`<div class="decks-draw__wrp-card-sway ve-flex-col no-select relative">${wrpCardFlip}</div>`
+			.onn("click", evt => evt.stopPropagation());
 
 		const metasSparkles = await [...new Array(8)]
 			.pSerialAwaitMap(async (_, i) => {
 				const imgSparkle = i % 2
-					? await AnimationUtil.pLoadImage(`${Renderer.get().baseUrl}img/decks/page/medium-2.webp`)
-					: await AnimationUtil.pLoadImage(`${Renderer.get().baseUrl}img/decks/page/medium-1.webp`);
+					? await AnimationUtil.pLoadImage(Renderer.get().getMediaUrl("img", "decks/page/medium-2.webp"))
+					: await AnimationUtil.pLoadImage(Renderer.get().getMediaUrl("img", "decks/page/medium-1.webp"));
 
 				e_({
 					ele: imgSparkle,
@@ -203,41 +213,70 @@ class RenderDecks {
 				return {wrpSparkleSway, imgSparkle};
 			});
 
-		const $wrpCardOuter = $$`<div class="ve-flex-col no-select relative">
+		const wrpCardOuter = ee`<div class="ve-flex-col no-select relative">
 			${metasSparkles.map(it => it.wrpSparkleSway)}
-			${$wrpCardSway}
-		</div>`;
+			${wrpCardSway}
+		</div>`
+			.onn("mouseup", evt => {
+				if (!EventUtil.isMiddleMouse(evt) || !imgBack) return;
+				wrpCardFlip.classList.toggle("decks-draw__wrp-card-flip--flipped");
+			});
 
-		const ptText = RenderDecks.getCardTextHtml({card});
+		const ptText = RenderDecks.getCardTextHtml({card, deck});
 
-		const $wrpInfo = $$`<div class="stats stats--book decks-draw__wrp-desc mobile__hidden px-2 text-center mb-4">${ptText}</div>`
-			.click(evt => evt.stopPropagation());
+		const wrpInfo = ee`<div class="stats stats--book decks-draw__wrp-desc mobile-sm__hidden px-2 ve-text-center mb-4 ve-overflow-y-auto">${ptText}</div>`
+			.onn("click", evt => evt.stopPropagation());
 
-		const $btnFlip = imgBack
-			? $(`<button class="btn btn-default btn-xs px-3" title="Flip Card"><i class="fas fa-rotate"></i> Flip</button>`)
-				.click(evt => {
+		Renderer.dice.bindOnclickListener(wrpInfo);
+
+		const btnFlip = imgBack
+			? ee`<button class="ve-btn ve-btn-default ve-btn-xs px-3" title="Flip Card"><i class="fas fa-rotate"></i> Flip</button>`
+				.onn("click", evt => {
 					evt.stopPropagation();
 					wrpCardFlip.classList.toggle("decks-draw__wrp-card-flip--flipped");
 				})
 			: null;
 
-		const $wrpRhs = $$`<div class="decks-draw__wrp-rhs ve-flex-col">
-			${$wrpInfo}
-			<div class="ve-flex-vh-center mobile__mt-5">${$btnFlip}</div>
+		const wrpRhs = ee`<div class="decks-draw__wrp-rhs ve-flex-col mobile-sm__ml-0">
+			${wrpInfo}
+			<div class="ve-flex-vh-center mobile-sm__mt-5">${btnFlip}</div>
 		</div>`
-			.click(evt => evt.stopPropagation());
+			.onn("click", evt => evt.stopPropagation());
 
-		const $wrpDrawn = $$`<div class="decks-draw__stg ve-flex-vh-center">
-			<div class="ve-flex-v-center mobile__ve-flex-col">
-				${$wrpCardOuter}
-				${$wrpRhs}
+		const onDeviceorientation = evt => {
+			// region Emulate mouse position by projecting orientation angle from a point `depth` behind the screen
+			const bcr = wrpCard.getBoundingClientRect();
+
+			const cCenterX = bcr.left + bcr.width / 2;
+			const cCenterY = bcr.top + bcr.height / 2;
+
+			const depth = (window.innerWidth + window.innerHeight) / 2;
+
+			const gammaRot = Math.max(Math.min(Math.abs(evt.gamma - 90), 135), 45);
+			const betaRot = Math.max(Math.min(Math.abs(evt.beta - 90), 135), 45);
+
+			const fromCenterX = depth / Math.tan(-gammaRot * Math.PI / 180);
+			const fromCenterY = depth / Math.tan(-betaRot * Math.PI / 180);
+
+			const mouseX = cCenterX + fromCenterX;
+			const mouseY = cCenterY + fromCenterY;
+			// endregion
+
+			this._pRenderStgCard_onMouseMove_mutElements({mouseX, mouseY, wrpCard, dispGlint});
+		};
+
+		const wrpDrawn = ee`<div class="decks-draw__stg ve-flex-vh-center">
+			<div class="ve-flex-v-center mobile-sm__ve-flex-col">
+				${wrpCardOuter}
+				${wrpRhs}
 			</div>
 		</div>`
-			.click(evt => {
+			.onn("click", evt => {
 				evt.stopPropagation();
-				$wrpDrawn.remove();
+				wrpDrawn.remove();
+				window.removeEventListener("deviceorientation", onDeviceorientation);
 			})
-			.mousemove(evt => {
+			.onn("mousemove", evt => {
 				const mouseX = EventUtil.getClientX(evt);
 				const mouseY = EventUtil.getClientY(evt);
 
@@ -246,16 +285,18 @@ class RenderDecks {
 				});
 			});
 
+		window.addEventListener("deviceorientation", onDeviceorientation);
+
 		const {x: mouseX, y: mouseY} = EventUtil.getMousePos();
 		this._pRenderStgCard_onMouseMove_mutElements({mouseX, mouseY, wrpCard, dispGlint});
 
-		$wrpDrawn.appendTo(document.body);
+		wrpDrawn.appendTo(document.body);
 
 		await AnimationUtil.pRecomputeStyles();
 
-		$wrpDrawn.addClass("decks-draw__stg--visible");
+		wrpDrawn.addClass("decks-draw__stg--visible");
 		wrpCard.classList.add("decks-draw__wrp-card--visible");
-		$wrpRhs.addClass("decks-draw__wrp-rhs--visible");
+		wrpRhs.addClass("decks-draw__wrp-rhs--visible");
 		metasSparkles.forEach(it => it.imgSparkle.classList.add("decks-draw__img-sparkle--visible"));
 	}
 

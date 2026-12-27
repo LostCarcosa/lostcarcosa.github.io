@@ -764,16 +764,16 @@
 				{
 					"prepared": {
 						"3": [
-							"protection from evil and good",
+							"protection from extraplanar beings|mod",
 							"sanctuary"
 						],
 						"5": [
 							"lesser restoration",
-							"zone of truth"
+							"zone of truth|mod"
 						],
 						"9": [
 							"beacon of hope",
-							"dispel magic"
+							"dispel magic|mod"
 						],
 						"13": [
 							"freedom of movement",
@@ -808,7 +808,7 @@
 							"speak with animals"
 						],
 						"5": [
-							"moonbeam",
+							"moonbeam|mod",
 							"misty step"
 						],
 						"9": [
@@ -817,7 +817,7 @@
 						],
 						"13": [
 							"ice storm",
-							"stoneskin"
+							"stoneskin|mod"
 						],
 						"17": [
 							"commune with nature",
@@ -852,7 +852,7 @@
 							"detect thoughts"
 						],
 						"9": [
-							"ashardalon's stride|ftd",
+							"blazing stride|mod",
 							"protection from energy"
 						],
 						"13": [
@@ -861,7 +861,7 @@
 						],
 						"17": [
 							"hold monster",
-							"scrying"
+							"scrying|mod"
 						]
 					}
 				}
@@ -885,14 +885,14 @@
 					"prepared": {
 						"3": [
 							"command",
-							"compelled duel"
+							"compelled duel|mod"
 						],
 						"5": [
-							"warding bond",
-							"zone of truth"
+							"warding bond|mod",
+							"zone of truth|mod"
 						],
 						"9": [
-							"aura of vitality",
+							"aura of vitality|mod",
 							"spirit guardians"
 						],
 						"13": [
@@ -901,7 +901,7 @@
 						],
 						"17": [
 							"circle of power",
-							"geas"
+							"geas|mod"
 						]
 					}
 				}
@@ -937,11 +937,11 @@
 						],
 						"13": [
 							"dominate beast",
-							"stoneskin"
+							"stoneskin|mod"
 						],
 						"17": [
 							"cloudkill",
-							"dominate person"
+							"dominate person|mod"
 						]
 					}
 				}
@@ -972,16 +972,16 @@
 							"hold person"
 						],
 						"9": [
-							"counterspell",
+							"counterspell|mod",
 							"hypnotic pattern"
 						],
 						"13": [
-							"Otiluke's resilient sphere",
-							"stoneskin"
+							"resilient sphere|mod",
+							"stoneskin|mod"
 						],
 						"17": [
 							"hold monster",
-							"wall of force"
+							"antilife shell"
 						]
 					}
 				}
@@ -1022,7 +1022,7 @@
 							"protection from energy"
 						],
 						"13": [
-							"compulsion",
+							"compulsion|mod",
 							"freedom of movement"
 						],
 						"17": [
@@ -1051,23 +1051,23 @@
 					"prepared": {
 						"3": [
 							"alarm",
-							"detect magic"
+							"detect magic|mod"
 						],
 						"5": [
-							"moonbeam",
+							"moonbeam|mod",
 							"see invisibility"
 						],
 						"9": [
-							"counterspell",
-							"nondetection"
+							"counterspell|mod",
+							"nondetection|mod"
 						],
 						"13": [
-							"aura of purity",
+							"aura of purity|mod",
 							"banishment"
 						],
 						"17": [
 							"hold monster",
-							"scrying"
+							"scrying|mod"
 						]
 					}
 				}
@@ -1090,7 +1090,7 @@
 			"classSource": "PHB",
 			"level": 1,
 			"entries": [
-				"The presence of strong evil registers on your senses like a noxious odor, and powerful good rings like heavenly music in your ears. As an action, you can open your awareness to detect such forces. Until the end of your next turn, you know the location of any celestial, fiend, or undead within 60 feet of you that is not behind total cover. You know the type (celestial, fiend, or undead) of any being whose presence you sense, but not its identity (the vampire Count Strahd von Zarovich, for instance). Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the {@spell hallow} spell.",
+				"The presence of strong evil registers on your senses like a noxious odor, and powerful good rings like heavenly music in your ears. As an action, you can open your awareness to detect such forces. Until the end of your next turn, you know the location of any celestial, fiend, or undead within 60 feet of you that is not behind total cover. You know the type (celestial, fiend, or undead) of any being whose presence you sense, but not its identity (the vampire Count Strahd von Zarovich, for instance). Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the {@spell hallow|MOD} spell.",
 				"You can use this feature a number of times equal to 1 + your Charisma modifier. When you finish a long rest, you regain all expended uses."
 			]
 		},
@@ -1575,7 +1575,7 @@
 						],
 						[
 							"17th",
-							"{@spell contagion}, {@spell dominate person}"
+							"{@spell contagion|MOD}, {@spell dominate person|MOD}"
 						]
 					]
 				}
@@ -1721,7 +1721,7 @@
 						],
 						[
 							"5th",
-							"{@spell moonbeam}, {@spell misty step}"
+							"{@spell moonbeam|MOD}, {@spell misty step}"
 						],
 						[
 							"9th",
@@ -1729,7 +1729,7 @@
 						],
 						[
 							"13th",
-							"{@spell ice storm}, {@spell stoneskin}"
+							"{@spell ice storm}, {@spell stoneskin|MOD}"
 						],
 						[
 							"17th",
@@ -1950,15 +1950,15 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell protection from evil and good}, {@spell sanctuary}"
+							"{@spell protection from extraplanar beings|MOD}, {@spell sanctuary}"
 						],
 						[
 							"5th",
-							"{@spell lesser restoration}, {@spell zone of truth}"
+							"{@spell lesser restoration}, {@spell zone of truth|MOD}"
 						],
 						[
 							"9th",
-							"{@spell beacon of hope}, {@spell dispel magic}"
+							"{@spell beacon of hope}, {@spell dispel magic|MOD}"
 						],
 						[
 							"13th",
@@ -2075,7 +2075,7 @@
 			"level": 15,
 			"header": 2,
 			"entries": [
-				"Beginning at 15th level, you are always under the effects of a {@spell protection from evil and good} spell."
+				"Beginning at 15th level, you are always under the effects of a {@spell protection from extraplanar beings|MOD} spell."
 			]
 		},
 		{
@@ -2195,7 +2195,7 @@
 						],
 						[
 							"9th",
-							"{@spell ashardalon's stride|ftd}, {@spell protection from energy}"
+							"{@spell blazing stride|MOD}, {@spell protection from energy}"
 						],
 						[
 							"13th",
@@ -2203,7 +2203,7 @@
 						],
 						[
 							"17th",
-							"{@spell hold monster}, {@spell scrying}"
+							"{@spell hold monster}, {@spell scrying|MOD}"
 						]
 					]
 				}
@@ -2410,15 +2410,15 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell command}, {@spell compelled duel}"
+							"{@spell command}, {@spell compelled duel|MOD}"
 						],
 						[
 							"5th",
-							"{@spell warding bond}, {@spell zone of truth}"
+							"{@spell warding bond|MOD}, {@spell zone of truth|MOD}"
 						],
 						[
 							"9th",
-							"{@spell aura of vitality}, {@spell spirit guardians}"
+							"{@spell aura of vitality|MOD}, {@spell spirit guardians}"
 						],
 						[
 							"13th",
@@ -2426,7 +2426,7 @@
 						],
 						[
 							"17th",
-							"{@spell circle of power}, {@spell geas}"
+							"{@spell circle of power}, {@spell geas|MOD}"
 						]
 					]
 				}
@@ -2654,7 +2654,7 @@
 						],
 						[
 							"13th",
-							"{@spell compulsion}, {@spell freedom of movement}"
+							"{@spell compulsion|MOD}, {@spell freedom of movement}"
 						],
 						[
 							"17th",
@@ -2915,23 +2915,23 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell alarm}, {@spell detect magic}"
+							"{@spell alarm}, {@spell detect magic|MOD}"
 						],
 						[
 							"5th",
-							"{@spell moonbeam}, {@spell see invisibility}"
+							"{@spell moonbeam|MOD}, {@spell see invisibility}"
 						],
 						[
 							"9th",
-							"{@spell counterspell}, {@spell nondetection}"
+							"{@spell counterspell|MOD}, {@spell nondetection|MOD}"
 						],
 						[
 							"13th",
-							"{@spell aura of purity}, {@spell banishment}"
+							"{@spell aura of purity|MOD}, {@spell banishment}"
 						],
 						[
 							"17th",
-							"{@spell hold monster}, {@spell scrying}"
+							"{@spell hold monster}, {@spell scrying|MOD}"
 						]
 					]
 				}
@@ -3129,11 +3129,11 @@
 						],
 						[
 							"13th",
-							"{@spell dominate beast}, {@spell stoneskin}"
+							"{@spell dominate beast}, {@spell stoneskin|MOD}"
 						],
 						[
 							"17th",
-							"{@spell cloudkill}, {@spell dominate person}"
+							"{@spell cloudkill}, {@spell dominate person|MOD}"
 						]
 					]
 				}
@@ -3330,15 +3330,15 @@
 						],
 						[
 							"9th",
-							"{@spell counterspell}, {@spell hypnotic pattern}"
+							"{@spell counterspell|MOD}, {@spell hypnotic pattern}"
 						],
 						[
 							"13th",
-							"{@spell Otiluke's resilient sphere}, {@spell stoneskin}"
+							"{@spell Resilient Sphere|MOD}, {@spell stoneskin|MOD}"
 						],
 						[
 							"17th",
-							"{@spell hold monster}, {@spell wall of force}"
+							"{@spell hold monster}, {@spell antilife shell}"
 						]
 					]
 				}

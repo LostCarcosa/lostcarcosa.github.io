@@ -3,13 +3,22 @@
 class BlocklistUtil {
 	static _IGNORED_CATEGORIES = new Set([
 		"_meta",
+		"_test",
 		"linkedLootTables",
+		"$schema",
 
 		// `items-base.json`
 		"itemProperty",
 		"itemType",
 		"itemEntry",
 		"itemTypeAdditionalEntries",
+
+		// `languages.json`
+		"languageScript",
+
+		// homebrew corpus
+		"adventureData",
+		"bookData",
 	]);
 
 	static _BASIC_FILES = [
@@ -33,9 +42,26 @@ class BlocklistUtil {
 		"trapshazards.json",
 		"variantrules.json",
 		"vehicles.json",
+		"decks.json",
+		"languages.json",
+		"bastions.json",
 	];
 
-	static async pLoadData () {
+	static async pLoadData (
+		{
+			isIncludePrerelease = false,
+			isIncludeBrew = false,
+		} = {},
+	) {
+		const out = await this._pLoadData_site();
+		if (isIncludePrerelease) await this._pLoadData_mutAddPrerelease({out});
+		if (isIncludeBrew) await this._pLoadData_mutAddBrew({out});
+		return out;
+	}
+
+	/* ----- */
+
+	static async _pLoadData_site () {
 		const out = {};
 
 		this._addData(out, {monster: MiscUtil.copy(await DataUtil.monster.pLoadAll())});
@@ -43,17 +69,30 @@ class BlocklistUtil {
 		this._addData(out, MiscUtil.copy(await DataUtil.class.loadRawJSON()));
 		this._addData(out, MiscUtil.copy(await DataUtil.race.loadJSON({isAddBaseRaces: true})));
 
-		const jsons = await Promise.all(this._BASIC_FILES.map(url => DataUtil.loadJSON(`${Renderer.get().baseUrl}data/${url}`)));
-		for (let json of jsons) {
-			if (json.magicvariant) {
-				json = MiscUtil.copy(json);
-				json.magicvariant.forEach(it => it.source = SourceUtil.getEntitySource(it));
-			}
-			this._addData(out, json);
-		}
+		(
+			await Promise.all(this._BASIC_FILES.map(url => DataUtil.loadJSON(`${Renderer.get().baseUrl}data/${url}`)))
+		)
+			.forEach(json => this._addData(out, MiscUtil.copyFast(json)));
 
 		return out;
 	}
+
+	/* ----- */
+
+	static async _pLoadData_mutAddPrereleaseBrew ({out, brewUtil}) {
+		const brew = await brewUtil.pGetBrewProcessed();
+		this._addData(out, MiscUtil.copyFast(brew));
+	}
+
+	static async _pLoadData_mutAddPrerelease ({out}) {
+		await this._pLoadData_mutAddPrereleaseBrew({out, brewUtil: PrereleaseUtil});
+	}
+
+	static async _pLoadData_mutAddBrew ({out}) {
+		await this._pLoadData_mutAddPrereleaseBrew({out, brewUtil: BrewUtil2});
+	}
+
+	/* ----- */
 
 	static _addData (out, json) {
 		Object.keys(json)
@@ -67,16 +106,17 @@ globalThis.BlocklistUtil = BlocklistUtil;
 class BlocklistUi {
 	constructor (
 		{
-			$wrpContent,
+			wrpContent,
 			data,
 			isCompactUi = false,
 			isAutoSave = true,
 		},
 	) {
-		this._$wrpContent = $wrpContent;
+		this._wrpContent = wrpContent;
 		this._data = data;
 		this._isCompactUi = !!isCompactUi;
 		this._isAutoSave = !!isAutoSave;
+		this._isRequireSave = false; // (For Foundry use)
 
 		this._excludes = ExcludeUtil.getList();
 
@@ -85,18 +125,26 @@ class BlocklistUi {
 		this._allSources = null;
 		this._allCategories = null;
 
-		this._$wrpControls = null;
+		this._wrpControls = null;
 
 		this._comp = null;
 
-		this._$wrpSelName = null;
+		this._wrpSelName = null;
 		this._metaSelName = null;
+	}
+
+	async _pDoPersist (nxtList) {
+		nxtList ||= MiscUtil.copy(this._excludes);
+
+		if (this._isAutoSave) return ExcludeUtil.pSetList(nxtList);
+
+		this._isRequireSave = true;
 	}
 
 	_addExclude (displayName, hash, category, source) {
 		if (!this._excludes.find(row => row.source === source && row.category === category && row.hash === hash)) {
 			this._excludes.push({displayName, hash, category, source});
-			if (this._isAutoSave) ExcludeUtil.pSetList(MiscUtil.copy(this._excludes)).then(null);
+			this._pDoPersist().then(null);
 			return true;
 		}
 		return false;
@@ -104,15 +152,17 @@ class BlocklistUi {
 
 	_removeExclude (hash, category, source) {
 		const ix = this._excludes.findIndex(row => row.source === source && row.category === category && row.hash === hash);
-		if (~ix) {
-			this._excludes.splice(ix, 1);
-			if (this._isAutoSave) ExcludeUtil.pSetList(MiscUtil.copy(this._excludes)).then(null);
-		}
+		if (!~ix) return;
+
+		if (this._excludes[ix].isAuto) return;
+
+		this._excludes.splice(ix, 1);
+		this._pDoPersist().then(null);
 	}
 
 	_resetExcludes () {
-		this._excludes = [];
-		if (this._isAutoSave) ExcludeUtil.pSetList(MiscUtil.copy(this._excludes)).then(null);
+		this._excludes = this._excludes.filter(excludeMeta => excludeMeta.isAuto);
+		this._pDoPersist().then(null);
 	}
 
 	async _pInitSubBlocklistEntries () {
@@ -192,7 +242,7 @@ class BlocklistUi {
 	_renderList () {
 		this._excludes
 			.sort((a, b) => SortUtil.ascSort(a.source, b.source) || SortUtil.ascSort(a.category, b.category) || SortUtil.ascSort(a.displayName, b.displayName))
-			.forEach(({displayName, hash, category, source}) => this._addListItem(displayName, hash, category, source));
+			.forEach(excludeMeta => this._addListItem(excludeMeta));
 		this._list.init();
 		this._list.update();
 	}
@@ -208,79 +258,88 @@ class BlocklistUi {
 	}
 
 	_pInit_initUi () {
-		this._$wrpControls = $(`<div ${this._isCompactUi ? "" : `class="bg-solid py-5 px-3 shadow-big b-1p"`}></div>`);
+		this._wrpControls = ee`<div ${this._isCompactUi ? "" : `class="bg-solid py-5 px-3 shadow-big b-1p"`}></div>`;
 
-		const $iptSearch = $(`<input type="search" class="search form-control lst__search lst__search--no-border-h h-100">`).disableSpellcheck();
+		const iptSearch = ee`<input type="search" class="search form-control lst__search lst__search--no-border-h h-100">`.disableSpellcheck();
 
-		const $btnReset = $(`<button class="btn btn-default">Reset Search</button>`)
-			.click(() => {
-				$iptSearch.val("");
+		const btnReset = ee`<button class="ve-btn ve-btn-default">Reset Search</button>`
+			.onn("click", () => {
+				iptSearch.val("");
 				this._list.reset();
 			});
 
-		const $wrpFilterTools = $$`<div class="input-group input-group--bottom ve-flex no-shrink">
-			<button class="col-4 sort btn btn-default btn-xs ve-grow" data-sort="source">Source</button>
-			<button class="col-2 sort btn btn-default btn-xs" data-sort="category">Category</button>
-			<button class="col-5 sort btn btn-default btn-xs" data-sort="name">Name</button>
-			<button class="col-1 sort btn btn-default btn-xs" disabled>&nbsp;</button>
+		const wrpFilterTools = ee`<div class="input-group input-group--bottom ve-flex no-shrink">
+			<button class="ve-col-4 sort ve-btn ve-btn-default ve-btn-xs ve-grow" data-sort="source">Source</button>
+			<button class="ve-col-2 sort ve-btn ve-btn-default ve-btn-xs" data-sort="category">Category</button>
+			<button class="ve-col-5 sort ve-btn ve-btn-default ve-btn-xs" data-sort="name">Name</button>
+			<button class="ve-col-1 sort ve-btn ve-btn-default ve-btn-xs" disabled>&nbsp;</button>
 		</div>`;
 
-		const $wrpList = $(`<div class="list-display-only smooth-scroll overflow-y-auto h-100 min-h-0"></div>`);
+		const wrpList = ee`<div class="list-display-only smooth-scroll ve-overflow-y-auto h-100 min-h-0"></div>`;
 
-		$$(this._$wrpContent.empty())`
-			${this._$wrpControls}
+		ee(this._wrpContent.empty())`
+			${this._wrpControls}
 
 			<hr class="${this._isCompactUi ? "hr-2" : "hr-5"}">
 
 			<h4 class="my-0">Blocklist</h4>
-			<div class="text-muted ${this._isCompactUi ? "mb-2" : "mb-3"}"><i>Rows marked with an asterisk (*) in a field match everything in that field.</i></div>
+			<div class="ve-muted ${this._isCompactUi ? "mb-2" : "mb-3"}"><i>Rows marked with an asterisk (*) in a field match everything in that field.</i></div>
 
 			<div class="ve-flex-col min-h-0">
 				<div class="ve-flex-v-stretch input-group input-group--top no-shrink">
 					<div class="w-100 relative">
-						${$iptSearch}
+						${iptSearch}
 						<div class="lst__wrp-search-glass no-events ve-flex-vh-center"><span class="glyphicon glyphicon-search"></span></div>
 						<div class="lst__wrp-search-visible no-events ve-flex-vh-center"></div>
 					</div>
-					${$btnReset}
+					${btnReset}
 				</div>
 
-				${$wrpFilterTools}
+				${wrpFilterTools}
 
-				${$wrpList}
+				${wrpList}
 			</div>`;
 
 		this._list = new List({
-			$iptSearch,
-			$wrpList,
-			isUseJquery: true,
+			iptSearch,
+			wrpList,
 		});
 		this._listId = 1;
 
-		SortUtil.initBtnSortHandlers($wrpFilterTools, this._list);
+		SortUtil.initBtnSortHandlers(wrpFilterTools, this._list);
 	}
 
 	_pInit_render () {
 		// region Helper controls
-		const $btnExcludeAllUa = $(this._getBtnHtml_addToBlocklist())
-			.click(() => this._addAllUa());
-		const $btnIncludeAllUa = $(this._getBtnHtml_removeFromBlocklist())
-			.click(() => this._removeAllUa());
+		const btnExcludeAllUa = this._getBtn_addToBlocklist()
+			.onn("click", () => this._addAllUa());
+		const btnIncludeAllUa = this._getBtn_removeFromBlocklist()
+			.onn("click", () => this._removeAllUa());
 
-		const $btnExcludeAllSources = $(this._getBtnHtml_addToBlocklist())
-			.click(() => this._addAllSources());
-		const $btnIncludeAllSources = $(this._getBtnHtml_removeFromBlocklist())
-			.click(() => this._removeAllSources());
+		const btnExcludeAllSources = this._getBtn_addToBlocklist()
+			.onn("click", () => this._addAllSources());
+		const btnIncludeAllSources = this._getBtn_removeFromBlocklist()
+			.onn("click", () => this._removeAllSources());
 
-		const $btnExcludeAllComedySources = $(this._getBtnHtml_addToBlocklist())
-			.click(() => this._addAllComedySources());
-		const $btnIncludeAllComedySources = $(this._getBtnHtml_removeFromBlocklist())
-			.click(() => this._removeAllComedySources());
+		const btnExcludeAllComedySources = this._getBtn_addToBlocklist()
+			.onn("click", () => this._addAllComedySources());
+		const btnIncludeAllComedySources = this._getBtn_removeFromBlocklist()
+			.onn("click", () => this._removeAllComedySources());
 
-		const $btnExcludeAllNonForgottenRealmsSources = $(this._getBtnHtml_addToBlocklist())
-			.click(() => this._addAllNonForgottenRealms());
-		const $btnIncludeAllNonForgottenRealmsSources = $(this._getBtnHtml_removeFromBlocklist())
-			.click(() => this._removeAllNonForgottenRealms());
+		const btnExcludeAllNonForgottenRealmsSources = this._getBtn_addToBlocklist()
+			.onn("click", () => this._addAllNonForgottenRealms());
+		const btnIncludeAllNonForgottenRealmsSources = this._getBtn_removeFromBlocklist()
+			.onn("click", () => this._removeAllNonForgottenRealms());
+
+		const btnExcludeClassicSources = this._getBtn_addToBlocklist()
+			.onn("click", () => this._addAllNonClassicSources());
+		const btnIncludeClassicSources = this._getBtn_removeFromBlocklist()
+			.onn("click", () => this._removeAllClassicSources());
+
+		const btnExcludeModernSources = this._getBtn_addToBlocklist()
+			.onn("click", () => this._addAllNonModernSources());
+		const btnIncludeModernSources = this._getBtn_removeFromBlocklist()
+			.onn("click", () => this._removeAllModernSources());
 		// endregion
 
 		// region Primary controls
@@ -289,7 +348,8 @@ class BlocklistUi {
 		Object.keys(this._data).forEach(prop => {
 			propSet.add(prop);
 			const arr = this._data[prop];
-			arr.forEach(it => sourceSet.has(it.source) || sourceSet.add(it.source));
+			if (!(arr instanceof Array)) return;
+			arr.forEach(it => sourceSet.add(SourceUtil.getEntitySource(it)));
 		});
 
 		this._allSources = [...sourceSet]
@@ -300,7 +360,7 @@ class BlocklistUi {
 
 		this._comp = new BlocklistUi.Component();
 
-		const $selSource = ComponentUiUtil.$getSelSearchable(
+		const selSource = ComponentUiUtil.getSelSearchable(
 			this._comp,
 			"source",
 			{
@@ -310,7 +370,7 @@ class BlocklistUi {
 		);
 		this._comp.addHook("source", () => this._doHandleSourceCategorySelChange());
 
-		const $selCategory = ComponentUiUtil.$getSelSearchable(
+		const selCategory = ComponentUiUtil.getSelSearchable(
 			this._comp,
 			"category",
 			{
@@ -320,111 +380,127 @@ class BlocklistUi {
 		);
 		this._comp.addHook("category", () => this._doHandleSourceCategorySelChange());
 
-		this._$wrpSelName = $(`<div class="w-100 ve-flex"></div>`);
+		this._wrpSelName = ee`<div class="w-100 ve-flex"></div>`;
 		this._doHandleSourceCategorySelChange();
 
-		const $btnAddExclusion = $(`<button class="btn btn-default btn-xs">Add to Blocklist</button>`)
-			.click(() => this._pAdd());
+		const btnAddExclusion = ee`<button class="ve-btn ve-btn-default ve-btn-xs">Add to Blocklist</button>`
+			.onn("click", () => this._pAdd());
 		// endregion
 
 		// Utility controls
-		const $btnSendToFoundry = !IS_VTT && ExtensionUtil.ACTIVE
-			? $(`<button title="Send to Foundry" class="btn btn-xs btn-default mr-2"><span class="glyphicon glyphicon-send"></span></button>`)
-				.click(evt => this._pDoSendToFoundry({isTemp: !!evt.shiftKey}))
+		const btnSendToFoundry = !globalThis.IS_VTT && ExtensionUtil.ACTIVE
+			? ee`<button title="Send to Foundry" class="ve-btn ve-btn-xs ve-btn-default mr-2"><span class="glyphicon glyphicon-send"></span></button>`
+				.onn("click", evt => this._pDoSendToFoundry({isTemp: !!evt.shiftKey}))
 			: null;
-		const $btnExport = $(`<button class="btn btn-default btn-xs">Export List</button>`)
-			.click(() => this._export());
-		const $btnImport = $(`<button class="btn btn-default btn-xs" title="SHIFT for Add Only">Import List</button>`)
-			.click(evt => this._pImport(evt));
-		const $btnReset = $(`<button class="btn btn-danger btn-xs">Reset List</button>`)
-			.click(async () => {
+		const btnExport = ee`<button class="ve-btn ve-btn-default ve-btn-xs">Export List</button>`
+			.onn("click", () => this._export());
+		const btnImport = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="SHIFT for Add Only">Import List</button>`
+			.onn("click", evt => this._pImport(evt));
+		const btnReset = ee`<button class="ve-btn ve-btn-danger ve-btn-xs">Reset List</button>`
+			.onn("click", async () => {
 				if (!await InputUiUtil.pGetUserBoolean({title: "Reset Blocklist", htmlDescription: "Are you sure?", textYes: "Yes", textNo: "Cancel"})) return;
 				this._reset();
 			});
 		// endregion
 
-		$$`<div class="${this._isCompactUi ? "mb-2" : "mb-5"} ve-flex-v-center">
-			<div class="ve-flex-vh-center mr-4">
+		ee(this._wrpControls.empty())`<div class="${this._isCompactUi ? "mb-2" : "mb-5"} ve-flex-v-center mobile-md__ve-flex-col mobile-md__ve-flex-ai-start">
+			<div class="ve-flex-vh-center mr-4 mobile-md__mr-0 mobile-md__mb-2">
 				<div class="mr-2">UA/Etc. Sources</div>
-				<div class="ve-flex-v-center btn-group">
-					${$btnExcludeAllUa}
-					${$btnIncludeAllUa}
+				<div class="ve-flex-v-center ve-btn-group">
+					${btnExcludeAllUa}
+					${btnIncludeAllUa}
 				</div>
 			</div>
 
-			<div class="ve-flex-vh-center mr-3">
+			<div class="ve-flex-vh-center mr-3 mobile-md__mr-0 mobile-md__mb-2">
 				<div class="mr-2">Comedy Sources</div>
-				<div class="ve-flex-v-center btn-group">
-					${$btnExcludeAllComedySources}
-					${$btnIncludeAllComedySources}
+				<div class="ve-flex-v-center ve-btn-group">
+					${btnExcludeAllComedySources}
+					${btnIncludeAllComedySources}
 				</div>
 			</div>
 
-			<div class="ve-flex-vh-center mr-3">
+			<div class="ve-flex-vh-center mr-3 mobile-md__mr-0 mobile-md__mb-2">
 				<div class="mr-2">Non-<i>Forgotten Realms</i></div>
-				<div class="ve-flex-v-center btn-group">
-					${$btnExcludeAllNonForgottenRealmsSources}
-					${$btnIncludeAllNonForgottenRealmsSources}
+				<div class="ve-flex-v-center ve-btn-group">
+					${btnExcludeAllNonForgottenRealmsSources}
+					${btnIncludeAllNonForgottenRealmsSources}
 				</div>
 			</div>
 
-			<div class="ve-flex-vh-center mr-3">
+			<div class="ve-flex-vh-center mr-3 mobile-md__mr-0 mobile-md__mb-2">
+				<div class="mr-2">&apos;14 Sources</div>
+				<div class="ve-flex-v-center ve-btn-group">
+					${btnExcludeClassicSources}
+					${btnIncludeClassicSources}
+				</div>
+			</div>
+
+			<div class="ve-flex-vh-center mr-3 mobile-md__mr-0 mobile-md__mb-2">
+				<div class="mr-2">&apos;24 Sources</div>
+				<div class="ve-flex-v-center ve-btn-group">
+					${btnExcludeModernSources}
+					${btnIncludeModernSources}
+				</div>
+			</div>
+
+			<div class="ve-flex-vh-center mr-3 mobile-md__mr-0 mobile-md__mb-2">
 				<div class="mr-2">All Sources</div>
-				<div class="ve-flex-v-center btn-group">
-					${$btnExcludeAllSources}
-					${$btnIncludeAllSources}
+				<div class="ve-flex-v-center ve-btn-group">
+					${btnExcludeAllSources}
+					${btnIncludeAllSources}
 				</div>
 			</div>
 		</div>
 
-		<div class="ve-flex-v-end ${this._isCompactUi ? "mb-2" : "mb-5"}">
-			<div class="ve-flex-col w-25 pr-2">
+		<div class="ve-flex-v-end ${this._isCompactUi ? "mb-2" : "mb-5"} mobile-sm__ve-flex-col mobile-sm__ve-flex-ai-start">
+			<div class="ve-flex-col w-25 pr-2 mobile-sm__w-100 mobile-sm__mb-2 mobile-sm__p-0">
 				<label class="mb-1">Source</label>
-				${$selSource}
+				${selSource}
 			</div>
 
-			<div class="ve-flex-col w-25 px-2">
+			<div class="ve-flex-col w-25 px-2 mobile-sm__w-100 mobile-sm__mb-2 mobile-sm__p-0">
 				<label class="mb-1">Category</label>
-				${$selCategory}
+				${selCategory}
 			</div>
 
-			<div class="ve-flex-col w-25 px-2">
+			<div class="ve-flex-col w-25 px-2 mobile-sm__w-100 mobile-sm__mb-2 mobile-sm__p-0">
 				<label class="mb-1">Name</label>
-				${this._$wrpSelName}
+				${this._wrpSelName}
 			</div>
 
-			<div class="ve-flex-col w-25 pl-2">
+			<div class="ve-flex-col w-25 pl-2 mobile-sm__w-100 mobile-sm__mb-2 mobile-sm__p-0">
 				<div class="mt-auto">
-					${$btnAddExclusion}
+					${btnAddExclusion}
 				</div>
 			</div>
 		</div>
 
 		<div class="w-100 ve-flex-v-center">
-			${$btnSendToFoundry}
-			<div class="ve-flex-v-center btn-group mr-2">
-				${$btnExport}
-				${$btnImport}
+			${btnSendToFoundry}
+			<div class="ve-flex-v-center ve-btn-group mr-2">
+				${btnExport}
+				${btnImport}
 			</div>
-			${$btnReset}
-		</div>`.appendTo(this._$wrpControls.empty());
+			${btnReset}
+		</div>`;
 	}
 
-	_getBtnHtml_addToBlocklist () {
-		return `<button class="btn btn-danger btn-xs w-20p h-21p ve-flex-vh-center" title="Add to Blocklist"><span class="glyphicon glyphicon-trash"></span></button>`;
+	_getBtn_addToBlocklist () {
+		return ee`<button class="ve-btn ve-btn-danger ve-btn-xs w-20p h-21p ve-flex-vh-center" title="Add to Blocklist"><span class="glyphicon glyphicon-trash"></span></button>`;
 	}
 
-	_getBtnHtml_removeFromBlocklist () {
-		return `<button class="btn btn-success btn-xs w-20p h-21p ve-flex-vh-center" title="Remove from Blocklist"><span class="glyphicon glyphicon-thumbs-up"></span></button>`;
+	_getBtn_removeFromBlocklist () {
+		return ee`<button class="ve-btn ve-btn-success ve-btn-xs w-20p h-21p ve-flex-vh-center" title="Remove from Blocklist"><span class="glyphicon glyphicon-thumbs-up"></span></button>`;
 	}
 
 	_doHandleSourceCategorySelChange () {
 		if (this._metaSelName) this._metaSelName.unhook();
-		this._$wrpSelName.empty();
+		this._wrpSelName.empty();
 
 		const filteredData = this._doHandleSourceCategorySelChange_getFilteredData();
 
-		const $selName = ComponentUiUtil.$getSelSearchable(
+		const selName = ComponentUiUtil.getSelSearchable(
 			this._comp,
 			"name",
 			{
@@ -436,7 +512,7 @@ class BlocklistUi {
 			},
 		);
 
-		this._$wrpSelName.append($selName);
+		this._wrpSelName.append(selName);
 	}
 
 	_doHandleSourceCategorySelChange_getFilteredData () {
@@ -451,7 +527,9 @@ class BlocklistUi {
 			return Object.entries(this._data).map(([cat, arr]) => arr.filter(it => it.source === this._comp.source).map(it => ({...it, category: cat}))).flat();
 		}
 
-		return this._data[this._comp.category].filter(it => it.source === this._comp.source).map(it => ({...it, category: this._comp.category}));
+		return this._data[this._comp.category]
+			.filter(it => SourceUtil.getEntitySource(it) === this._comp.source)
+			.map(it => ({...it, category: this._comp.category}));
 	}
 
 	_getDataUids (arr) {
@@ -459,47 +537,52 @@ class BlocklistUi {
 			.map(it => {
 				switch (it.category) {
 					case "subclass": {
-						return {...it, name: it.name, source: it.source, className: it.className, classSource: it.classSource, shortName: it.shortName};
+						return {...it, name: it.name, source: SourceUtil.getEntitySource(it), className: it.className, classSource: it.classSource, shortName: it.shortName};
 					}
 					case "classFeature": {
-						return {...it, name: it.name, source: it.source, className: it.className, classSource: it.classSource, level: it.level};
+						return {...it, name: it.name, source: SourceUtil.getEntitySource(it), className: it.className, classSource: it.classSource, level: it.level};
 					}
 					case "subclassFeature": {
-						return {...it, name: it.name, source: it.source, className: it.className, classSource: it.classSource, level: it.level, subclassShortName: it.subclassShortName, subclassSource: it.subclassSource};
+						return {...it, name: it.name, source: SourceUtil.getEntitySource(it), className: it.className, classSource: it.classSource, level: it.level, subclassShortName: it.subclassShortName, subclassSource: it.subclassSource};
 					}
 					case "adventure":
 					case "book": {
-						return {...it, name: it.name, source: it.source, id: it.id};
+						return {...it, name: it.name, source: SourceUtil.getEntitySource(it), id: it.id};
 					}
 					default: {
-						return it;
+						return {...it, name: it.name, source: SourceUtil.getEntitySource(it)};
 					}
 				}
 			})
 			.sort(this.constructor._fnSortDataUids.bind(this.constructor));
 
 		const dupes = new Set();
-		return copy.map((it, i) => {
-			let prefix = "";
-			let hash;
-			if (UrlUtil.URL_TO_HASH_BUILDER[it.category]) {
-				hash = UrlUtil.URL_TO_HASH_BUILDER[it.category](it);
-			}
-			switch (it.category) {
-				case "subclass": prefix = `${it.className}: `; break;
-				case "classFeature": prefix = this._getDisplayNamePrefix_classFeature(it); break;
-				case "subclassFeature": prefix = this._getDisplayNamePrefix_subclassFeature(it); break;
-			}
-			if (!hash) hash = UrlUtil.encodeForHash([it.name, it.source]);
-			const displayName = `${prefix}${it.name}${(dupes.has(it.name) || (copy[i + 1] && copy[i + 1].name === it.name)) ? ` (${Parser.sourceJsonToAbv(it.source)})` : ""}`;
+		return copy
+			.map((it, i) => {
+				let prefix = "";
+				let hash;
 
-			dupes.add(it.name);
-			return {
-				hash,
-				name: displayName,
-				category: it.category,
-			};
-		});
+				if (UrlUtil.URL_TO_HASH_BUILDER[it.category]) {
+					hash = UrlUtil.URL_TO_HASH_BUILDER[it.category](it);
+				} else {
+					hash = UrlUtil.encodeForHash([it.name, SourceUtil.getEntitySource(it)]);
+				}
+
+				switch (it.category) {
+					case "subclass": prefix = `${it.className}: `; break;
+					case "classFeature": prefix = this._getDisplayNamePrefix_classFeature(it); break;
+					case "subclassFeature": prefix = this._getDisplayNamePrefix_subclassFeature(it); break;
+				}
+
+				const displayName = `${prefix}${it.name}${(dupes.has(it.name) || (copy[i + 1] && copy[i + 1].name === it.name)) ? ` [${Parser.sourceJsonToAbv(SourceUtil.getEntitySource(it))}]` : ""}`;
+
+				dupes.add(it.name);
+				return {
+					hash,
+					name: displayName,
+					category: it.category,
+				};
+			});
 	}
 
 	static _fnSortDataUids (a, b) {
@@ -515,32 +598,34 @@ class BlocklistUi {
 				return SortUtil.ascSortLower(a.className, b.className) || SortUtil.ascSortLower(a.subclassShortName, b.subclassShortName) || SortUtil.ascSort(a.level, b.level) || SortUtil.ascSortLower(a.name, b.name) || SortUtil.ascSortLower(a.source, b.source);
 			}
 			default: {
-				return SortUtil.ascSortLower(a.name, b.name) || SortUtil.ascSortLower(a.source, b.source);
+				return SortUtil.ascSortLower(a.name, b.name) || SortUtil.ascSortLower(SourceUtil.getEntitySource(a), SourceUtil.getEntitySource(b));
 			}
 		}
 	}
 
-	_addListItem (displayName, hash, category, source) {
+	_addListItem ({displayName, hash, category, source, isAuto = false}) {
 		const display = this._getDisplayValues(category, source);
 
 		const id = this._listId++;
 		const sourceFull = Parser.sourceJsonToFull(source);
 
-		const $btnRemove = $(`<button class="btn btn-xxs btn-danger">Remove</button>`)
-			.click(() => {
-				this._remove(id, hash, category, source);
-			});
+		const btnRemove = isAuto
+			? ee`<button class="ve-btn ve-btn-xxs ve-btn-danger" disabled title="This blocklist entry is automatically managed, and cannot be manually removed.">Remove</button>`
+			: ee`<button class="ve-btn ve-btn-xxs ve-btn-danger">Remove</button>`
+				.onn("click", () => {
+					this._remove(id, hash, category, source);
+				});
 
-		const $ele = $$`<div class="${this._addListItem_getItemStyles()}">
-			<span class="col-4 text-center">${sourceFull}</span>
-			<span class="col-2 text-center">${display.displayCategory}</span>
-			<span class="col-5 text-center">${displayName}</span>
-			<span class="col-1 text-center">${$btnRemove}</span>
+		const ele = ee`<div class="${this._addListItem_getItemStyles()}">
+			<span class="ve-col-4 ve-text-center">${sourceFull}</span>
+			<span class="ve-col-2 ve-text-center">${display.displayCategory}</span>
+			<span class="ve-col-5 ve-text-center">${displayName}</span>
+			<span class="ve-col-1 ve-text-center">${btnRemove}</span>
 		</div>`;
 
 		const listItem = new ListItem(
 			id,
-			$ele,
+			ele,
 			displayName,
 			{
 				category: display.displayCategory,
@@ -557,7 +642,7 @@ class BlocklistUi {
 		this._list.addItem(listItem);
 	}
 
-	_addListItem_getItemStyles () { return `no-click ve-flex-v-center lst__row lst--border veapp__list-row lst__row-inner no-shrink`; }
+	_addListItem_getItemStyles () { return `no-click ve-flex-v-center lst__row lst__row-border veapp__list-row lst__row-inner no-shrink`; }
 
 	async _pAdd () {
 		const {hash, name: displayName, category: categoryName} = this._comp.name;
@@ -571,14 +656,14 @@ class BlocklistUi {
 		) return;
 
 		if (this._addExclude(displayName, hash, category, this._comp.source)) {
-			this._addListItem(displayName, hash, category, this._comp.source);
+			this._addListItem({displayName, hash, category, source: this._comp.source, isAuto: false});
 
 			const subBlocklist = MiscUtil.get(this._subBlocklistEntries, category, hash);
 			if (subBlocklist) {
 				subBlocklist.forEach(it => {
 					const {displayName, hash, category, source} = it;
 					this._addExclude(displayName, hash, category, source);
-					this._addListItem(displayName, hash, category, source);
+					this._addListItem({displayName, hash, category, source, isAuto: false});
 				});
 			}
 
@@ -586,19 +671,24 @@ class BlocklistUi {
 		}
 	}
 
+	/**
+	 * @param {?Function} fnFilter
+	 */
 	_addMassSources ({fnFilter = null} = {}) {
 		const sources = fnFilter
 			? this._allSources.filter(source => fnFilter(source))
 			: this._allSources;
 		sources
 			.forEach(source => {
-				if (this._addExclude("*", "*", "*", source)) {
-					this._addListItem("*", "*", "*", source);
-				}
+				if (!this._addExclude("*", "*", "*", source)) return;
+				this._addListItem({displayName: "*", hash: "*", category: "*", source, isAuto: false});
 			});
 		this._list.update();
 	}
 
+	/**
+	 * @param {?Function} fnFilter
+	 */
 	_removeMassSources ({fnFilter = null} = {}) {
 		const sources = fnFilter
 			? this._allSources.filter(source => fnFilter(source))
@@ -606,9 +696,8 @@ class BlocklistUi {
 		sources
 			.forEach(source => {
 				const item = this._list.items.find(it => it.data.hash === "*" && it.data.category === "*" && it.data.source === source);
-				if (item) {
-					this._remove(item.ix, "*", "*", source, {isSkipListUpdate: true});
-				}
+				if (!item) return;
+				this._remove(item.ix, "*", "*", source, {isSkipListUpdate: true});
 			});
 		this._list.update();
 	}
@@ -625,6 +714,12 @@ class BlocklistUi {
 	_addAllNonForgottenRealms () { this._addMassSources({fnFilter: source => Parser.SOURCES_NON_FR.has(source)}); }
 	_removeAllNonForgottenRealms () { this._removeMassSources({fnFilter: source => Parser.SOURCES_NON_FR.has(source)}); }
 
+	_addAllNonClassicSources () { this._addMassSources({fnFilter: source => SourceUtil.isClassicSource(source)}); }
+	_removeAllClassicSources () { this._removeMassSources({fnFilter: source => SourceUtil.isClassicSource(source)}); }
+
+	_addAllNonModernSources () { this._addMassSources({fnFilter: source => !SourceUtil.isClassicSource(source)}); }
+	_removeAllModernSources () { this._removeMassSources({fnFilter: source => !SourceUtil.isClassicSource(source)}); }
+
 	_remove (ix, hash, category, source, {isSkipListUpdate = false} = {}) {
 		this._removeExclude(hash, category, source);
 		this._list.removeItemByIndex(ix);
@@ -632,15 +727,15 @@ class BlocklistUi {
 	}
 
 	async _pDoSendToFoundry () {
-		await ExtensionUtil.pDoSend({type: "5etools.blocklist.excludes", data: this._excludes});
+		await ExtensionUtil.pDoSend({type: "5etools.blocklist.excludes", data: this._excludes.filter(excludeMeta => !excludeMeta.isAuto)});
 	}
 
 	_export () {
-		DataUtil.userDownload(`content-blocklist`, {fileType: "content-blocklist", blocklist: this._excludes});
+		DataUtil.userDownload(`content-blocklist`, {fileType: "content-blocklist", blocklist: this._excludes.filter(excludeMeta => !excludeMeta.isAuto)});
 	}
 
 	async _pImport_getUserUpload () {
-		return DataUtil.pUserUpload({expectedFileTypes: ["content-blocklist", "content-blacklist"]}); // Supports old fileType "content-blacklist"
+		return InputUiUtil.pGetUserUploadJson({expectedFileTypes: ["content-blocklist", "content-blacklist"]}); // Supports old fileType "content-blacklist"
 	}
 
 	async _pImport (evt) {
@@ -657,12 +752,19 @@ class BlocklistUi {
 		const json = jsons[0];
 
 		// update storage
-		const nxtList = evt.shiftKey
-			// Supports old key "blacklist"
-			? MiscUtil.copy(this._excludes).concat(json.blocklist || json.blacklist || [])
-			: json.blocklist || json.blacklist || [];
+		// Supports old key "blacklist"
+		const importList = json.blocklist || json.blacklist || [];
+		const nxtList = [
+			...(
+				evt.shiftKey
+				// Supports old key "blacklist"
+					? MiscUtil.copy(this._excludes).concat(importList)
+					: importList
+			),
+			...this._excludes.filter(excludeMeta => excludeMeta.isAuto),
+		];
 		this._excludes = nxtList;
-		if (this._isAutoSave) await ExcludeUtil.pSetList(nxtList);
+		this._pDoPersist(nxtList).then(null);
 
 		// render list display
 		this._renderList();
@@ -671,13 +773,23 @@ class BlocklistUi {
 	_reset () {
 		this._resetExcludes();
 		this._list.removeAllItems();
-		this._list.update();
+		this._renderList();
 	}
 }
 
 globalThis.BlocklistUi = BlocklistUi;
 
 BlocklistUi.Component = class extends BaseComponent {
+	constructor () {
+		super();
+
+		const hkNonNameChange = () => {
+			this._state.name = {hash: "*", name: "*", category: this._state.category};
+		};
+		this._addHookBase("source", hkNonNameChange);
+		this._addHookBase("category", hkNonNameChange);
+	}
+
 	get source () { return this._state.source; }
 	get category () { return this._state.category; }
 	get name () { return this._state.name; }

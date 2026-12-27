@@ -5,14 +5,14 @@
 				"MM"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "JttRC"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -20,13 +20,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 162,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -44,13 +47,15 @@
 				"Fey Ancestry",
 				"Magic Resistance"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Amanisha Manivarshi",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 127,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
@@ -73,13 +78,15 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ameyali",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 108,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
@@ -102,11 +109,13 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ashen Heir Anarchist",
 			"source": "JttRC",
+			"page": 150,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
@@ -118,11 +127,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ashen Heir Assassin",
 			"source": "JttRC",
+			"page": 158,
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM"
@@ -132,15 +143,18 @@
 		{
 			"name": "Ashen Heir Mage",
 			"source": "JttRC",
+			"page": 158,
 			"_copy": {
 				"name": "Mage",
 				"source": "MM"
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ashen Heir Veteran",
 			"source": "JttRC",
+			"page": 158,
 			"_copy": {
 				"name": "Veteran",
 				"source": "MM"
@@ -152,6 +166,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 166,
 			"_copy": {
 				"name": "Solar",
 				"source": "MM",
@@ -168,13 +183,15 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Atiba-Pa",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 171,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
@@ -197,13 +214,15 @@
 				"L",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Aunt Dellie",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 36,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
@@ -216,12 +235,18 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Aurumvorax",
 			"source": "JttRC",
 			"page": 105,
+			"otherSources": [
+				{
+					"source": "QftIS"
+				}
+			],
 			"size": [
 				"S"
 			],
@@ -295,6 +320,9 @@
 					]
 				}
 			],
+			"traitTags": [
+				"Tunneler"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -318,6 +346,11 @@
 			"name": "Aurumvorax Den Leader",
 			"source": "JttRC",
 			"page": 105,
+			"otherSources": [
+				{
+					"source": "QftIS"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -409,6 +442,9 @@
 					]
 				}
 			],
+			"traitTags": [
+				"Tunneler"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -434,6 +470,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 95,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
@@ -446,13 +483,15 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Azra Nir",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 74,
 			"_copy": {
 				"name": "Acolyte",
 				"source": "MM",
@@ -465,7 +504,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Bakunawa",
@@ -546,7 +586,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 10 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage plus 7 ({@damage 2d6}) lightning damage. If the target is a Large or smaller creature, it must succeed on a {@dc 17} Strength saving throw or be swallowed by the bakunawa. A swallowed creature is {@condition blinded} and {@condition restrained}, and it has total cover against attacks and other effects outside the bakunawa. At the start of each of the bakunawa's turns, each swallowed creature takes 10 ({@damage 3d6}) lightning damage.",
+						"{@atk mw} {@hit 9} to hit, reach 10 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage plus 7 ({@damage 2d6}) lightning damage. If the target is a Large or smaller creature, it must succeed on a {@dc 17} Strength saving throw or be swallowed by the bakunawa. A swallowed creature is {@condition blinded} and {@condition restrained}, and it has {@quickref Cover||3||total cover} against attacks and other effects outside the bakunawa. At the start of each of the bakunawa's turns, each swallowed creature takes 10 ({@damage 3d6}) lightning damage.",
 						"The bakunawa's gullet can hold up to two creatures at a time. If the bakunawa takes 30 damage or more on a single turn from a swallowed creature, the bakunawa must succeed on a {@dc 16} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 15 feet of the bakunawa. If the bakunawa dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 15 feet of movement, exiting {@condition prone}."
 					]
 				},
@@ -608,6 +648,11 @@
 				"blinded",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -617,13 +662,14 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 178,
 			"_copy": {
-				"name": "Nightsea chil-liren",
+				"name": "Nightsea Chil-liren",
 				"source": "JttRC",
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
-						"replace": "Nightsea chil-liren",
+						"replace": "Nightsea Chil-liren",
 						"with": "Brother Broumane",
 						"flags": "i"
 					}
@@ -633,7 +679,8 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Dinosaur Skeleton",
@@ -664,12 +711,14 @@
 				"exhaustion",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Diva",
 			"source": "JttRC",
+			"page": 72,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
@@ -695,13 +744,15 @@
 					]
 				}
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Diva Luma",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 71,
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
@@ -728,13 +779,15 @@
 					]
 				}
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Djeneba",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 173,
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
@@ -757,7 +810,8 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Dragon Hunter",
@@ -792,6 +846,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -801,6 +856,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 124,
 			"_copy": {
 				"name": "Weretiger",
 				"source": "MM",
@@ -816,12 +872,14 @@
 			"alignment": [
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Farmer",
 			"isNpc": true,
 			"source": "JttRC",
+			"page": 36,
 			"_copy": {
 				"name": "Cultist",
 				"source": "MM",
@@ -833,20 +891,24 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Gammon Xungoon",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 20,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Kobold",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Kobold",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -864,7 +926,8 @@
 				"Pack Tactics",
 				"Sunlight Sensitivity"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Haint",
@@ -1005,6 +1068,9 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1014,6 +1080,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 195,
 			"_copy": {
 				"name": "Stone Golem",
 				"source": "MM",
@@ -1025,7 +1092,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Jijibisha Manivarshi",
@@ -1051,8 +1119,8 @@
 								"{@spell fear}"
 							],
 							"1e": [
-								"{@spell fire storm}",
-								"{@spell mass suggestion}"
+								"{@spell fire storm|MOD}",
+								"{@spell mass suggestion|MOD}"
 							]
 						}
 					}
@@ -1066,6 +1134,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 70,
 			"_copy": {
 				"name": "Druid",
 				"source": "MM",
@@ -1088,13 +1157,15 @@
 				"N",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kasem Aroon",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 21,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
@@ -1117,13 +1188,15 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kedjou Kamal",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 96,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
@@ -1146,13 +1219,15 @@
 				"N",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kianna",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 42,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
@@ -1175,11 +1250,13 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Koi Prawn",
 			"source": "JttRC",
+			"page": 26,
 			"_copy": {
 				"name": "Giant Sea Horse",
 				"source": "MM",
@@ -1191,13 +1268,15 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kun Ahn-Jun",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 81,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
@@ -1220,20 +1299,24 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kusa Xungoon",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 20,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Kobold",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Kobold",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1251,13 +1334,15 @@
 				"Pack Tactics",
 				"Sunlight Sensitivity"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lady Dre",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 37,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
@@ -1280,20 +1365,24 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Laleh Ghorbani",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 156,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1311,20 +1400,24 @@
 				"Fey Ancestry",
 				"Keen Senses"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lamai Tyenmo",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 20,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Rock Gnome",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Rock Gnome",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1338,13 +1431,15 @@
 				"L",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lu Zhong Yin",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 189,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
@@ -1367,13 +1462,15 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lungtian",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 136,
 			"_copy": {
 				"name": "Dryad",
 				"source": "MM",
@@ -1390,20 +1487,24 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Madam Kulp",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 27,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Rock Gnome",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Rock Gnome",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1416,20 +1517,24 @@
 			"alignment": [
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Myx Nargis Ruba",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 71,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Orc",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Orc",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1446,13 +1551,15 @@
 			"traitTags": [
 				"Aggressive"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Navid",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 159,
 			"_copy": {
 				"name": "Efreeti",
 				"source": "MM",
@@ -1466,18 +1573,20 @@
 					"_": {
 						"mode": "addSpells",
 						"will": [
-							"{@spell polymorph} (self only)"
+							"{@spell polymorph|MOD} (self only)"
 						]
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Nene",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 205,
 			"_copy": {
 				"name": "Hawk",
 				"source": "MM",
@@ -1495,10 +1604,11 @@
 			"languages": [
 				"Understands simple phrases and concepts in Common"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
-			"name": "Nightsea chil-liren",
+			"name": "Nightsea Chil-liren",
 			"source": "JttRC",
 			"page": 177,
 			"_copy": {
@@ -1508,7 +1618,7 @@
 					"*": {
 						"mode": "replaceTxt",
 						"replace": "merfolk",
-						"with": "nightsea chil-liren"
+						"with": "Nightsea Chil-liren"
 					},
 					"trait": {
 						"mode": "replaceArr",
@@ -1516,7 +1626,7 @@
 						"items": {
 							"name": "Water Breathing",
 							"entries": [
-								"Nightsea chil-liren can breathe only underwater."
+								"Nightsea Chil-liren can breathe only underwater."
 							]
 						}
 					}
@@ -1525,6 +1635,7 @@
 			"senses": [
 				"darkvision 60 ft."
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Water Breathing"
 			],
@@ -1536,6 +1647,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 136,
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
@@ -1558,20 +1670,24 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ollin",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 109,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1596,23 +1712,26 @@
 				"Tletlahtolli"
 			],
 			"spellcastingTags": [
-				"CC",
-				"I"
+				"CC"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Paloma",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 52,
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
-				"_trait": {
-					"name": "Rock Gnome",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Rock Gnome",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1626,13 +1745,15 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Paolo Maykapal",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 138,
 			"_copy": {
 				"name": "Dragon Hunter",
 				"source": "JttRC",
@@ -1645,7 +1766,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Pari",
@@ -1721,11 +1843,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The pari casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 19}):"
 					],
 					"will": [
-						"{@spell detect evil and good}"
+						"{@spell detect extraplanar beings|MOD}"
 					],
 					"daily": {
 						"2e": [
@@ -1775,6 +1898,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"mace|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Unusual Nature"
@@ -1798,7 +1924,14 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1825,7 +1958,7 @@
 						"items": {
 							"name": "Royal Blood",
 							"entries": [
-								"If Kirina is reduced to half of his hit points or fewer, he uses the {@action dodge||Dodge} action to avoid taking further damage."
+								"If Kirina is reduced to half of his hit points or fewer, he uses the {@action Dodge} action to avoid taking further damage."
 							]
 						}
 					},
@@ -1841,7 +1974,8 @@
 			"ac": [
 				11
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Prince Simbon",
@@ -1864,7 +1998,7 @@
 						"items": {
 							"name": "Royal Blood",
 							"entries": [
-								"If Simbon is reduced to half of his hit points or fewer, he uses the {@action dodge||Dodge} action to avoid taking further damage."
+								"If Simbon is reduced to half of his hit points or fewer, he uses the {@action Dodge} action to avoid taking further damage."
 							]
 						}
 					},
@@ -1880,7 +2014,8 @@
 			"ac": [
 				11
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Riverine",
@@ -1937,12 +2072,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"The riverine casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 17}): At-will: control water, fog cloud"
+						"The riverine casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 17}):"
+					],
+					"will": [
+						"{@spell control water}",
+						"{@spell fog cloud}"
 					],
 					"daily": {
 						"1": [
-							"{@spell greater restoration}"
+							"{@spell greater restoration|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -2033,6 +2173,15 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2040,6 +2189,7 @@
 		{
 			"name": "Rooster",
 			"source": "JttRC",
+			"page": 206,
 			"_copy": {
 				"name": "Hawk",
 				"source": "MM",
@@ -2061,13 +2211,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 68,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2084,13 +2237,15 @@
 				"Fey Ancestry",
 				"Sneak Attack"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Serapio",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 61,
 			"_copy": {
 				"name": "Tlacatecolo",
 				"source": "JttRC",
@@ -2103,13 +2258,15 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Sholeh",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 14,
 			"_copy": {
 				"name": "Ancient Brass Dragon",
 				"source": "MM",
@@ -2126,7 +2283,9 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"conditionInflictLegendary": [],
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Soul Shaker",
@@ -2191,7 +2350,7 @@
 				{
 					"name": "Enthralled Lure (1/Day)",
 					"entries": [
-						"The soul shaker can cast the {@spell geas} spell, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 12})."
+						"The soul shaker can cast the {@spell geas|MOD} spell, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 12})."
 					]
 				},
 				{
@@ -2242,6 +2401,9 @@
 			],
 			"conditionInflict": [
 				"grappled"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2363,11 +2525,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"DIS",
 				"MW"
 			],
 			"conditionInflict": [
 				"exhaustion",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2497,6 +2663,10 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2506,13 +2676,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 110,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2526,13 +2699,15 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Tungsten Ward",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 38,
 			"_copy": {
 				"name": "Acolyte",
 				"source": "MM",
@@ -2555,20 +2730,24 @@
 				"L",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Uzoma Baten",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 94,
 			"_copy": {
 				"name": "Guard",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2582,13 +2761,15 @@
 				"L",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Vi Aroon",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 28,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
@@ -2611,13 +2792,15 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Wei Feng Ying",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 188,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
@@ -2640,7 +2823,8 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Whistler",
@@ -2764,6 +2948,9 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2773,13 +2960,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 197,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Hill Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2792,7 +2982,8 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Wynling",
@@ -2882,6 +3073,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 112,
 			"_copy": {
 				"name": "Fire Giant",
 				"source": "MM",
@@ -2919,13 +3111,15 @@
 			"alignment": [
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Yarana",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 204,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
@@ -2948,20 +3142,24 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Young-Gi",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 85,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Dragonborn (Red)",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Dragonborn (Red)",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2974,20 +3172,22 @@
 			"alignment": [
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Zisatta",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "JttRC",
+			"page": 177,
 			"_copy": {
-				"name": "Nightsea chil-liren",
+				"name": "Nightsea Chil-liren",
 				"source": "JttRC",
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
-						"replace": "Nightsea chil-liren",
+						"replace": "Nightsea Chil-liren",
 						"with": "Zisatta",
 						"flags": "i"
 					}
@@ -2997,7 +3197,8 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		}
 	]
 }

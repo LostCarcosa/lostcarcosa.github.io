@@ -1,7 +1,18 @@
 "use strict";
 
-class PageFilterTables extends PageFilter {
+class PageFilterTables extends PageFilterBase {
 	// region static
+	static sortTables (a, b, opts) {
+		opts = opts || {sortBy: "sortName"};
+		if (opts.sortBy === "sortName") return SortUtil._listSort_compareBy(a, b, opts.sortBy);
+		if (opts.sortBy === "source") return SortUtil._listSort_compareBy(a, b, opts.sortBy) || SortUtil._listSort_compareBy(a, b, "page") || SortUtil._listSort_compareBy(a, b, "sortName");
+		return SortUtil._listSort_compareBy(a, b, opts.sortBy) || SortUtil._listSort_compareBy(a, b, "sortName");
+	}
+
+	static getSortName (name) {
+		return name.replace(/^\s*([\d,.]+)\s*gp/i, (...m) => m[1].replace(Parser._numberCleanRegexp, "").padStart(9, "0"));
+	}
+
 	static _sourceSelFn (val) {
 		return !SourceUtil.isNonstandardSource(val) && !SourceUtil.isAdventure(val);
 	}
@@ -10,18 +21,26 @@ class PageFilterTables extends PageFilter {
 	constructor () {
 		super({sourceFilterOpts: {selFn: PageFilterTables._sourceSelFn}});
 
-		this._miscFilter = new Filter({header: "Miscellaneous", items: ["SRD", "Basic Rules"], isMiscFilter: true});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Legacy"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
+		});
 	}
 
 	static mutateForFilters (it) {
-		it._fMisc = it.srd ? ["SRD"] : [];
-		if (it.basicRules) it._fMisc.push("Basic Rules");
+		this._mutateForFilters_commonSources(it);
+		this._mutateForFilters_commonMisc(it);
+
+		if (it.isNameGenerator) it._fMisc.push("Name Generator");
 	}
 
 	addToFilters (it, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(it.source);
+		this._sourceFilter.addItem(it._fSources);
+		this._miscFilter.addItem(it._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -34,7 +53,7 @@ class PageFilterTables extends PageFilter {
 	toDisplay (values, it) {
 		return this._filterBox.toDisplay(
 			values,
-			it.source,
+			it._fSources,
 			it._fMisc,
 		);
 	}
@@ -43,13 +62,10 @@ class PageFilterTables extends PageFilter {
 globalThis.PageFilterTables = PageFilterTables;
 
 class ListSyntaxTables extends ListUiUtil.ListSyntax {
-	_getSearchCacheStats (entity) {
-		if (!entity.rows && !entity.tables) return "";
-		const ptrOut = {_: ""};
-		this._getSearchCache_handleEntryProp(entity, "rows", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "tables", ptrOut);
-		return ptrOut._;
-	}
+	static _INDEXABLE_PROPS_ENTRIES = [
+		"rows",
+		"tables",
+	];
 }
 
 globalThis.ListSyntaxTables = ListSyntaxTables;

@@ -1896,8 +1896,8 @@
 							"spike growth"
 						],
 						"5": [
-							"sleet storm",
-							"slow"
+							"sleet storm|mod",
+							"slow|mod"
 						],
 						"7": [
 							"freedom of movement",
@@ -1934,8 +1934,8 @@
 							"freedom of movement"
 						],
 						"9": [
-							"conjure elemental",
-							"scrying"
+							"maelstrom|xge",
+							"scrying|mod"
 						]
 					}
 				},
@@ -1982,15 +1982,15 @@
 					},
 					"prepared": {
 						"3": [
-							"barkskin",
-							"spider climb"
+							"barkskin|mod",
+							"spider climb|mod"
 						],
 						"5": [
 							"call lightning",
 							"plant growth"
 						],
 						"7": [
-							"divination",
+							"divination|mod",
 							"freedom of movement"
 						],
 						"9": [
@@ -2013,14 +2013,14 @@
 					"prepared": {
 						"3": [
 							"invisibility",
-							"pass without trace"
+							"pass without trace|mod"
 						],
 						"5": [
-							"daylight",
+							"illuminate|mod",
 							"haste"
 						],
 						"7": [
-							"divination",
+							"divination|mod",
 							"freedom of movement"
 						],
 						"9": [
@@ -2042,7 +2042,7 @@
 					},
 					"prepared": {
 						"3": [
-							"spider climb",
+							"spider climb|mod",
 							"spike growth"
 						],
 						"5": [
@@ -2051,7 +2051,7 @@
 						],
 						"7": [
 							"stone shape",
-							"stoneskin"
+							"stoneskin|mod"
 						],
 						"9": [
 							"passwall",
@@ -2081,11 +2081,11 @@
 						],
 						"7": [
 							"freedom of movement",
-							"locate creature"
+							"locate creature|mod"
 						],
 						"9": [
 							"insect plague",
-							"scrying"
+							"scrying|mod"
 						]
 					}
 				},
@@ -2102,8 +2102,8 @@
 					},
 					"prepared": {
 						"3": [
-							"spider climb",
-							"web"
+							"spider climb|mod",
+							"web|mod"
 						],
 						"5": [
 							"gaseous form",
@@ -2195,13 +2195,13 @@
 				{
 					"known": {
 						"2": [
-							"chill touch#c"
+							"grave assault|mod#c"
 						]
 					},
 					"prepared": {
 						"3": [
 							"blindness/deafness",
-							"gentle repose"
+							"gentle repose|mod"
 						],
 						"5": [
 							"animate dead",
@@ -2213,7 +2213,7 @@
 						],
 						"9": [
 							"cloudkill",
-							"contagion"
+							"contagion|mod"
 						]
 					}
 				}
@@ -2237,7 +2237,7 @@
 				{
 					"known": {
 						"2": [
-							"guidance#c"
+							"guidance|mod#c"
 						]
 					},
 					"prepared": {
@@ -2274,10 +2274,10 @@
 						],
 						"5": [
 							"plant growth",
-							"revivify"
+							"revivify|mod"
 						],
 						"7": [
-							"aura of life",
+							"aura of life|mod",
 							"fire shield"
 						],
 						"9": [
@@ -2396,7 +2396,7 @@
 				"name": "Wild Shape"
 			},
 			"entries": [
-				"You gain the ability to summon a spirit that assumes an animal form: as an action, you can expend a use of your Wild Shape feature to cast the {@spell find familiar} spell, without material components.",
+				"You gain the ability to summon a spirit that assumes an animal form: as an action, you can expend a use of your Wild Shape feature to cast the {@spell find familiar|MOD} spell, without material components.",
 				"When you cast the spell in this way, the familiar is a fey instead of a beast, and the familiar disappears after a number of hours equal to half your druid level."
 			]
 		},
@@ -2711,7 +2711,7 @@
 						],
 						[
 							"5th",
-							"{@spell sleet storm}, {@spell slow}"
+							"{@spell sleet storm|MOD}, {@spell slow|MOD}"
 						],
 						[
 							"7th",
@@ -2749,7 +2749,7 @@
 						],
 						[
 							"9th",
-							"{@spell conjure elemental}, {@spell scrying}"
+							"{@spell maelstrom|XGE}, {@spell scrying|MOD}"
 						]
 					]
 				},
@@ -2797,7 +2797,7 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell barkskin}, {@spell spider climb}"
+							"{@spell barkskin|MOD}, {@spell spider climb|MOD}"
 						],
 						[
 							"5th",
@@ -2805,7 +2805,7 @@
 						],
 						[
 							"7th",
-							"{@spell divination}, {@spell freedom of movement}"
+							"{@spell divination|MOD}, {@spell freedom of movement}"
 						],
 						[
 							"9th",
@@ -2827,15 +2827,15 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell invisibility}, {@spell pass without trace}"
+							"{@spell invisibility}, {@spell pass without trace|MOD}"
 						],
 						[
 							"5th",
-							"{@spell daylight}, {@spell haste}"
+							"{@spell illuminate|MOD}, {@spell haste}"
 						],
 						[
 							"7th",
-							"{@spell divination}, {@spell freedom of movement}"
+							"{@spell divination|MOD}, {@spell freedom of movement}"
 						],
 						[
 							"9th",
@@ -2857,7 +2857,7 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell spider climb}, {@spell spike growth}"
+							"{@spell spider climb|MOD}, {@spell spike growth}"
 						],
 						[
 							"5th",
@@ -2865,7 +2865,7 @@
 						],
 						[
 							"7th",
-							"{@spell stone shape}, {@spell stoneskin}"
+							"{@spell stone shape}, {@spell stoneskin|MOD}"
 						],
 						[
 							"9th",
@@ -2895,11 +2895,11 @@
 						],
 						[
 							"7th",
-							"{@spell freedom of movement}, {@spell locate creature}"
+							"{@spell freedom of movement}, {@spell locate creature|MOD}"
 						],
 						[
 							"9th",
-							"{@spell insect plague}, {@spell scrying}"
+							"{@spell insect plague}, {@spell scrying|MOD}"
 						]
 					]
 				},
@@ -2917,7 +2917,7 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell spider climb}, {@spell web}"
+							"{@spell spider climb|MOD}, {@spell web|MOD}"
 						],
 						[
 							"5th",
@@ -3202,7 +3202,7 @@
 			"level": 2,
 			"header": 1,
 			"entries": [
-				"Your symbiotic link to fungus and your ability to tap into the cycle of life and death grants you access to certain spells. At 2nd level, you learn the {@spell chill touch} cantrip. At 3rd, 5th, 7th, and 9th level you gain access to the spells listed for that level in the Circle of Spores Spells table.",
+				"Your symbiotic link to fungus and your ability to tap into the cycle of life and death grants you access to certain spells. At 2nd level, you learn the {@spell grave assault|MOD} cantrip. At 3rd, 5th, 7th, and 9th level you gain access to the spells listed for that level in the Circle of Spores Spells table.",
 				"Once you gain access to one of these spells, you always have it prepared, and it doesn't count against the number of spells you can prepare each day. If you gain access to a spell that doesn't appear on the druid spell list, the spell is nonetheless a druid spell for you.",
 				{
 					"type": "table",
@@ -3218,7 +3218,7 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell blindness/deafness}, {@spell gentle repose}"
+							"{@spell blindness/deafness}, {@spell gentle repose|MOD}"
 						],
 						[
 							"5th",
@@ -3230,7 +3230,7 @@
 						],
 						[
 							"9th",
-							"{@spell cloudkill}, {@spell contagion}"
+							"{@spell cloudkill}, {@spell contagion|MOD}"
 						]
 					]
 				}
@@ -3440,7 +3440,7 @@
 				{
 					"type": "list",
 					"items": [
-						"You know the {@spell guidance} cantrip.",
+						"You know the {@spell guidance|MOD} cantrip.",
 						"You have the {@spell guiding bolt} spell prepared. It counts as a druid spell for you, and it doesn't count against the number of spells you can have prepared.",
 						"You can cast {@spell guiding bolt} without expending a spell slot. You can do so a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
 					]
@@ -3609,11 +3609,11 @@
 						],
 						[
 							"5th",
-							"{@spell plant growth}, {@spell revivify}"
+							"{@spell plant growth}, {@spell revivify|MOD}"
 						],
 						[
 							"7th",
-							"{@spell aura of life}, {@spell fire shield}"
+							"{@spell aura of life|MOD}, {@spell fire shield}"
 						],
 						[
 							"9th",
@@ -3753,8 +3753,8 @@
 			"header": 2,
 			"entries": [
 				"At 10th level, the magic of the Feywild grants you the ability to travel mentally or physically through dreamlands.",
-				"When you finish a short rest, you can cast one of the following spells, without expending a spell slot or requiring material components: {@spell dream} (with you as the messenger), {@spell scrying}, or {@spell teleportation circle}.",
-				"This use of {@spell teleportation circle} is special. Rather than opening a portal to a permanent {@spell teleportation circle}, it opens a portal to the last location where you finished a long rest on your current plane of existence. If you haven't taken a long rest on your current plane, the spell fails but isn't wasted.",
+				"When you finish a short rest, you can cast one of the following spells, without expending a spell slot or requiring material components: {@spell dream} (with you as the messenger), {@spell scrying|MOD}, or {@spell teleportation circle|MOD}.",
+				"This use of {@spell teleportation circle|MOD} is special. Rather than opening a portal to a permanent {@spell teleportation circle|MOD}, it opens a portal to the last location where you finished a long rest on your current plane of existence. If you haven't taken a long rest on your current plane, the spell fails but isn't wasted.",
 				"Once you use this feature, you can't use it again until you finish a long rest."
 			]
 		},

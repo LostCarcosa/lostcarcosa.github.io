@@ -1,12 +1,26 @@
 "use strict";
 
-class PageFilterClassesBase extends PageFilter {
+class PageFilterClassesBase extends PageFilterBase {
 	constructor () {
 		super();
 
+		this._primaryAbilityFilter = new Filter({
+			header: "Primary Ability",
+			items: [
+				"str",
+				"dex",
+				"con",
+				"int",
+				"wis",
+				"cha",
+			],
+			displayFn: Parser.attAbvToFull,
+			itemSortFn: null,
+		});
+
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
-			items: ["Reprinted", "Sidekick", "SRD", "Basic Rules"],
+			items: ["Reprinted", "Sidekick", "Legacy"],
 			deselFn: (it) => { return it === "Reprinted" || it === "Sidekick"; },
 			displayFnMini: it => it === "Reprinted" ? "Repr." : it,
 			displayFnTitle: it => it === "Reprinted" ? it : "",
@@ -38,34 +52,38 @@ class PageFilterClassesBase extends PageFilter {
 
 	get optionsFilter () { return this._optionsFilter; }
 
+	static _mutateForFilters_getFilterPrimaryAbility (cls) {
+		if (!cls.primaryAbility?.length) return null;
+		const out = {};
+		cls.primaryAbility.forEach(obj => Object.assign(out, obj));
+		return Object.keys(out);
+	}
+
 	static mutateForFilters (cls) {
 		cls.source = cls.source || Parser.SRC_PHB;
 		cls.subclasses = cls.subclasses || [];
-
-		cls._fSources = SourceFilter.getCompleteFilterSources(cls);
-
-		cls._fSourceSubclass = [
-			...new Set([
-				cls.source,
-				...cls.subclasses.map(it => [it.source, ...(it.otherSources || []).map(it => it.source)]).flat(),
-			]),
-		];
-
-		cls._fMisc = [];
-		if (cls.isReprinted) cls._fMisc.push("Reprinted");
-		if (cls.srd) cls._fMisc.push("SRD");
-		if (cls.basicRules) cls._fMisc.push("Basic Rules");
-		if (cls.isSidekick) cls._fMisc.push("Sidekick");
 
 		cls.subclasses.forEach(sc => {
 			sc.source = sc.source || cls.source; // default subclasses to same source as parent
 			sc.shortName = sc.shortName || sc.name; // ensure shortName
 
-			sc._fMisc = [];
-			if (sc.srd) sc._fMisc.push("SRD");
-			if (sc.basicRules) sc._fMisc.push("Basic Rules");
-			if (sc.isReprinted) sc._fMisc.push("Reprinted");
+			this._mutateForFilters_commonMisc(sc);
+			this._mutateForFilters_commonSources(sc);
 		});
+
+		this._mutateForFilters_commonMisc(cls);
+		this._mutateForFilters_commonSources(cls);
+
+		cls._fSourceSubclass = [
+			...new Set([
+				cls.source,
+				...cls.subclasses.map(it => it._fSources).flat(),
+			]),
+		];
+
+		cls._fPrimaryAbility = this._mutateForFilters_getFilterPrimaryAbility(cls);
+
+		if (cls.isSidekick) cls._fMisc.push("Sidekick");
 	}
 
 	_addEntrySourcesToFilter (entry) { this._addEntrySourcesToFilter_walk(entry); }
@@ -91,23 +109,29 @@ class PageFilterClassesBase extends PageFilter {
 		opts = opts || {};
 		const subclassExclusions = opts.subclassExclusions || {};
 
-		this._sourceFilter.addItem(cls.source);
+		// region Sources
+		// Note that we assume that, for fluff from a given source, a class/subclass will exist from that source.
+		//   This allows us to skip loading the class/subclass fluff in order to track the fluff's sources.
+		this._sourceFilter.addItem(cls._fSources);
+		this._miscFilter.addItem(cls._fMisc);
 
-		if (cls.fluff) cls.fluff.forEach(it => this._addEntrySourcesToFilter(it));
 		cls.classFeatures.forEach(lvlFeatures => lvlFeatures.forEach(feature => this._addEntrySourcesToFilter(feature)));
 
 		cls.subclasses.forEach(sc => {
 			const isScExcluded = (subclassExclusions[sc.source] || {})[sc.name] || false;
 			if (!isScExcluded) {
-				this._sourceFilter.addItem(sc.source);
+				this._sourceFilter.addItem(sc._fSources);
+				this._miscFilter.addItem(sc._fMisc);
 				sc.subclassFeatures.forEach(lvlFeatures => lvlFeatures.forEach(feature => this._addEntrySourcesToFilter(feature)));
 			}
 		});
+		// endregion
 	}
 
 	async _pPopulateBoxOptions (opts) {
 		opts.filters = [
 			this._sourceFilter,
+			this._primaryAbilityFilter,
 			this._miscFilter,
 			this._optionsFilter,
 		];
@@ -123,49 +147,24 @@ class PageFilterClassesBase extends PageFilter {
 
 	static _getIsClassNaturallyDisplayedToDisplayParams (cls) { return [cls._fSources, cls._fMisc]; }
 
-	isAnySubclassDisplayed (values, cls) {
-		return values[this._optionsFilter.header].isDisplayClassIfSubclassActive && (cls.subclasses || [])
-			.some(sc => {
-				if (this._filterBox.toDisplay(
-					values,
-					...this.constructor._getIsSubclassDisplayedToDisplayParams(cls, sc),
-				)) return true;
-
-				return sc.otherSources?.length && sc.otherSources.some(src => this._filterBox.toDisplay(
-					values,
-					...this.constructor._getIsSubclassDisplayedToDisplayParams(cls, sc, src),
-				));
-			});
-	}
-
-	static _getIsSubclassDisplayedToDisplayParams (cls, sc, otherSourcesSource) {
-		return [
-			otherSourcesSource || sc.source,
-			sc._fMisc,
-			null,
-		];
+	isAnySubclassDisplayed (f, cls) {
+		if (!f[this._optionsFilter.header].isDisplayClassIfSubclassActive) return false;
+		return (cls.subclasses || [])
+			.some(sc => this.isSubclassVisible(f, cls, sc));
 	}
 
 	isSubclassVisible (f, cls, sc) {
-		if (this.filterBox.toDisplay(
+		return this._filterBox.toDisplayByFilters(
 			f,
-			...this.constructor._getIsSubclassVisibleToDisplayParams(cls, sc),
-		)) return true;
-
-		if (!sc.otherSources?.length) return false;
-
-		return sc.otherSources.some(src => this.filterBox.toDisplay(
-			f,
-			...this.constructor._getIsSubclassVisibleToDisplayParams(cls, sc, src.source),
-		));
-	}
-
-	static _getIsSubclassVisibleToDisplayParams (cls, sc, otherSourcesSource) {
-		return [
-			otherSourcesSource || sc.source,
-			sc._fMisc,
-			null,
-		];
+			{
+				filter: this._sourceFilter,
+				value: sc._fSources,
+			},
+			{
+				filter: this._miscFilter,
+				value: sc._fMisc,
+			},
+		);
 	}
 
 	/** Return the first active source we find; use this as a fake source for things we want to force-display. */
@@ -186,9 +185,10 @@ class PageFilterClassesBase extends PageFilter {
 		return [
 			this.isAnySubclassDisplayed(values, cls)
 				? cls._fSourceSubclass
-				: (cls._fSources ?? cls.source),
+				: cls._fSources,
+			cls._fPrimaryAbility,
 			cls._fMisc,
-			null,
+			null, // Options filter
 		];
 	}
 }
@@ -237,6 +237,7 @@ class PageFilterClasses extends PageFilterClassesBase {
 
 		opts.filters = [
 			this._sourceFilter,
+			this._primaryAbilityFilter,
 			this._miscFilter,
 			this._levelFilter,
 			this._optionsFilter,
@@ -247,21 +248,15 @@ class PageFilterClasses extends PageFilterClassesBase {
 		return [cls._fSources, cls._fMisc, cls._fLevelRange];
 	}
 
-	static _getIsSubclassDisplayedToDisplayParams (cls, sc, otherSourcesSource) {
-		return [otherSourcesSource || sc.source, sc._fMisc, cls._fLevelRange];
-	}
-
-	static _getIsSubclassVisibleToDisplayParams (cls, sc, otherSourcesSource) {
-		return [otherSourcesSource || sc.source, sc._fMisc, cls._fLevelRange, null];
-	}
-
 	_getToDisplayParams (values, cls) {
 		return [
 			this.isAnySubclassDisplayed(values, cls)
 				? cls._fSourceSubclass
-				: (cls._fSources ?? cls.source),
+				: cls._fSources,
+			cls._fPrimaryAbility,
 			cls._fMisc,
 			cls._fLevelRange,
+			null, // Options filter
 		];
 	}
 }

@@ -85,6 +85,15 @@
 									"id": "005"
 								},
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/c1-1.webp"
+									},
+									"width": 995,
+									"height": 1000
+								},
+								{
 									"type": "entries",
 									"name": "Eye Tyrants",
 									"page": 7,
@@ -803,6 +812,15 @@
 							"entries": [
 								"A beholder analyzes its opponents, makes note of armor, weapons, and tactics, and adjusts its strategy to eliminate the most dangerous threats as quickly as possible. Although a beholder's specific actions will vary with each encounter, the creature's behavior is largely governed by the tactics discussed below.",
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-02.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
+								{
 									"type": "entries",
 									"name": "Stay out of Range and Sight",
 									"page": 9,
@@ -968,6 +986,15 @@
 							"id": "013"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/c1-2.webp"
+							},
+							"width": 1000,
+							"height": 710
+						},
+						{
 							"type": "entries",
 							"name": "Variant Abilities",
 							"page": 12,
@@ -992,7 +1019,7 @@
 										{
 											"type": "item",
 											"name": "Death Ray:",
-											"entry": "{@spell circle of death} (10-foot-radius sphere; {@dice 4d6} necrotic damage to all creatures in the area), {@spell feeblemind}"
+											"entry": "{@spell circle of death|MOD} (10-foot-radius sphere; {@dice 4d6} necrotic damage to all creatures in the area), {@spell feeblemind}"
 										},
 										{
 											"type": "item",
@@ -1002,12 +1029,12 @@
 										{
 											"type": "item",
 											"name": "Enervation Ray:",
-											"entry": "{@spell create undead} (usable regardless of the time of day), {@spell polymorph} (1 minute)"
+											"entry": "{@spell create undead|MOD} (usable regardless of the time of day), {@spell polymorph|MOD} (1 minute)"
 										},
 										{
 											"type": "item",
 											"name": "Fear Ray:",
-											"entry": "{@spell gaseous form} (self or willing creature only), {@spell moonbeam}"
+											"entry": "{@spell gaseous form} (self or willing creature only), {@spell moonbeam|MOD}"
 										},
 										{
 											"type": "item",
@@ -1017,7 +1044,7 @@
 										{
 											"type": "item",
 											"name": "Petrification Ray:",
-											"entry": "{@spell Otto's irresistible dance} (1 minute), {@spell wall of ice} (1 minute; one 10-foot-square panel)"
+											"entry": "{@spell Irresistible Dance|MOD} (1 minute), {@spell wall of ice|MOD} (1 minute; one 10-foot-square panel)"
 										},
 										{
 											"type": "item",
@@ -1027,12 +1054,12 @@
 										{
 											"type": "item",
 											"name": "Slowing Ray:",
-											"entry": "{@spell bestow curse} (1 minute), {@spell sleet storm} (one 10-foot-cube)"
+											"entry": "{@spell bestow curse} (1 minute), {@spell sleet storm|MOD} (one 10-foot-cube)"
 										},
 										{
 											"type": "item",
 											"name": "Telekinesis Ray:",
-											"entry": "{@spell geas} (1 hour), {@spell wall of force} (1 minute; one 10-foot-square panel)"
+											"entry": "{@spell geas|MOD} (1 hour), {@spell wall of force} (1 minute; one 10-foot-square panel)"
 										}
 									]
 								}
@@ -1052,35 +1079,38 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Beholder-Lair-DM.jpg"
+										"path": "book/VGM/Beholder-Lair-DM.webp"
 									},
 									"title": "Beholder Lair (DM)",
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"offsetX": 5,
-										"offsetY": -15,
-										"scale": 2,
-										"distance": 10
+										"offsetX": 10,
+										"offsetY": -30,
+										"scale": 4
 									},
 									"width": 800,
 									"height": 1100,
-									"imageType": "map"
+									"imageType": "map",
+									"id": "199"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Beholder-Lair-Players.jpg"
+										"path": "book/VGM/Beholder-Lair-Players.webp"
 									},
 									"title": "Beholder Lair (Players)",
 									"width": 3200,
 									"height": 4500,
 									"grid": {
 										"type": "square",
-										"distance": 10
+										"scale": 2
 									},
-									"imageType": "mapPlayer"
+									"imageType": "mapPlayer",
+									"mapParent": {
+										"id": "199"
+									}
 								},
 								"Common rooms found in a beholder's lair are described in the sections that follow.",
 								{
@@ -1106,7 +1136,7 @@
 									"name": "Eyes in the Sky",
 									"page": 13,
 									"entries": [
-										"Because a beholder's paranoia knows no limits, it often designs its lair to include secret passageways that are used for reconnaissance or surprise attacks. (These features aren't shown on the accompanying map, but can be located anywhere you see fit.) A typical arrangement is a network of tunnels running above the main chambers of the lair, each wide enough for the beholder to fly through. Fist-sized holes in the floors of these tunnels open into the rooms below, allowing the beholder to spy on creatures in its lair and perhaps target them with eye rays. (Opponents can shoot back, but the holes function like arrow slits and provide three-quarters cover to the beholder.)"
+										"Because a beholder's paranoia knows no limits, it often designs its lair to include secret passageways that are used for reconnaissance or surprise attacks. (These features aren't shown on the accompanying map, but can be located anywhere you see fit.) A typical arrangement is a network of tunnels running above the main chambers of the lair, each wide enough for the beholder to fly through. Fist-sized holes in the floors of these tunnels open into the rooms below, allowing the beholder to spy on creatures in its lair and perhaps target them with eye rays. (Opponents can shoot back, but the holes function like arrow slits and provide {@quickref Cover||3||three-quarters cover} to the beholder.)"
 									],
 									"id": "023"
 								},
@@ -1734,6 +1764,15 @@
 							"id": "046"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-04.webp"
+							},
+							"width": 376,
+							"height": 1000
+						},
+						{
 							"type": "entries",
 							"name": "A Giant's Bag",
 							"page": 21,
@@ -1767,6 +1806,15 @@
 							"entries": [
 								"Giants have a well-deserved reputation as living siege engines-all of them can hurl boulders with accuracy across great distances. Rock throwing-for battle, hunting, and sport-is a tradition that goes back to the ancient times of the giants. Other races developed the sling, the spear-thrower, or the bow to artificially improve the strength and accuracy of their ranged attacks, but giants never perceived a need for mechanical assistance. Even in places where giants have adapted bows or javelins for use in combat, they've never neglected the straightforward strategy of picking up a rock and letting it fly. Few activities, in fact, seem to give them as much satisfaction as the simple act of tossing boulders.",
 								"Most of the games that giants play involve throwing rocks in ways that hone their skills for hunting and war. One of the most popular contests, especially among fire giants, involves nothing more than taking turns trying to knock each other down with boulders. Frost giants build targets out of snow and ice and compete to see who can knock down the most with a single toss. A popular one-on-one game begins with the challenger throwing a stone as far as it can. The giant who was challenged then goes to where the stone landed and hurls it back at the challenger. A challenger who is stronger wins, because the return throw will fall short, but a giant who took on a better thrower will stumble away, nursing its injuries, as a lesson that arrogance has a price.",
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-05.webp"
+									},
+									"width": 916,
+									"height": 1000
+								},
 								"In battle against puny creatures, giants use boulders that fit in one hand. When giants fight enormous foes (such as dragons) or enormous targets (such as castles), they prefer to hurl stones so large that even a giant must use both arms to lift and throw one. Giants throw just as accurately with both arms as with one, a feat most humans would find impossible. These attacks are effective only at shorter ranges, however, for obvious reasons.",
 								"When they hunt by rock throwing, giants use smaller stones, about the size of a human head, that can kill an elk or a bear without smashing it into pulp."
 							],
@@ -2010,6 +2058,15 @@
 								"Cloud giants are aptly named, or at least were at one time. Few of them live literally on clouds anymore, but most do reside atop high mountains, inside or even above a near-perpetual cloud layer. A select few-those at the apex of the clan's ordning-claim the last of the ancient cloud castles that still drift across the sky.",
 								"No one can build those majestic structures any longer. The methods of their construction were lost (along with much other knowledge) when Ostoria fell. Some cloud giants believe the information might yet be buried in some long-forgotten, ruined library. Rumors of its existence crop up from time to time, stirring debate and dreams of resurgent glory among the cloud giants, but definite information has proven impossible to obtain. Many cloud giants think that someday, a hero will unearth this ancient secret. Until then, they must be satisfied with watching clouds drift past their mountaintop  homes instead of living atop those clouds as in days of yore.",
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-06.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
+								{
 									"type": "entries",
 									"name": "Family First",
 									"page": 23,
@@ -2071,6 +2128,15 @@
 							"name": "Fire Giants",
 							"page": 25,
 							"entries": [
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-07.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
 								"The fire giants were the officers, engineers, and crafters of ancient Ostoria. Their position and unparalleled skill, along with their domineering outlook, make them haughty and arrogant.",
 								{
 									"type": "entries",
@@ -2125,6 +2191,15 @@
 							"name": "Frost Giants",
 							"page": 26,
 							"entries": [
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-08.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
 								"Frost giants dwell in the remote, frozen places of the world. Anything warmer than the flesh of a recently killed elk is as flame to them. As a sailor fears the howl of the wind heralding a storm, the denizens of ice-capped mountains and northern steppes shudder at the war horns that presage the arrival of Thrym's blue-skinned, icy children.",
 								{
 									"type": "entries",
@@ -2190,6 +2265,15 @@
 										"Since eating is the only thing hill giants care about, a tribe is always led by its fattest, heaviest member-the most successful and thus the most admired one in the group. The qualities that other creatures expect or demand of their leaders-such as intellect, decision-making ability, and personal magnetism-have no importance to hill giants. They are neither recognized nor rewarded, except to the extent that a hill giant with slightly above average smarts might use trickery or intimidation to grab more food than its neighbors."
 									],
 									"id": "05e"
+								},
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/c1-3.webp"
+									},
+									"width": 699,
+									"height": 1000
 								},
 								{
 									"type": "entries",
@@ -2311,6 +2395,15 @@
 							"name": "Storm Giants",
 							"page": 31,
 							"entries": [
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-09.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
 								"Storm giants, the most powerful and majestic of giant-kind, are also the most aloof and the least understood. Uvarjotens aren't just forces of nature; they are bound to nature, and are extensions of it, in mystical ways that humans find hard to comprehend.",
 								{
 									"type": "entries",
@@ -2371,6 +2464,15 @@
 					"entries": [
 						"Gnolls remind the world of the horrors posed by the hordes of the Abyss, and the damage that even the briefest demonic incursion can inflict on the world.",
 						"Whenever the demon lord Yeenoghu enters the Material Plane and goes on a rampage, he leaves a great trail of corpses in his wake. As the Lord of Savagery despoils the land, packs of hyenas trail him and feast on the victims until the dead flesh of Yeenoghu's prey leave them bloated and unable to move. Then, in a shower of blood and gristle, the hyenas transform into gnolls, which take up Yeenoghu's awful mission to kill and destroy anything in their path.",
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-10.webp"
+							},
+							"width": 1000,
+							"height": 627
+						},
 						{
 							"type": "entries",
 							"name": "Yeenoghu",
@@ -2908,6 +3010,15 @@
 							"id": "07f"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-11.webp"
+							},
+							"width": 1000,
+							"height": 627
+						},
+						{
 							"type": "entries",
 							"name": "Gnoll Allies",
 							"page": 38,
@@ -2965,6 +3076,15 @@
 									"id": "08c"
 								},
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/c1-4.webp"
+									},
+									"width": 1000,
+									"height": 484
+								},
+								{
 									"type": "entries",
 									"name": "Leucrottas",
 									"page": 38,
@@ -2998,6 +3118,7 @@
 								{
 									"type": "table",
 									"caption": "Gnoll War Band Name",
+									"isNameGenerator": true,
 									"colLabels": [
 										"d6",
 										"Name Part 1",
@@ -3331,6 +3452,15 @@
 							"entries": [
 								"Goblins occupy an uneasy place in a dangerous world, and they react by lashing out at any creatures they believe they can bully. Cunning in battle and cruel in victory, goblins are fawning and servile in defeat, just as in their own society lower castes must scrape before those of greater status and as goblin tribes bow before other goblinoids.",
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-12.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
+								{
 									"type": "entries",
 									"name": "Beast Masters and Slave Drivers",
 									"page": 40,
@@ -3443,7 +3573,7 @@
 												],
 												[
 													"7",
-													"Fragile helmets made from axebeak eggs"
+													"Fragile helmets made from axe beak eggs"
 												],
 												[
 													"8",
@@ -3586,6 +3716,15 @@
 										"Tribes of goblins take up residence in shrouded valleys, shadowy forests, and caves and tunnels beneath the surface of the world. Capable miners and crafters, they seek to settle in places where they can get the raw materials to make weapons and armor. Their need for iron and other metals sometimes puts them in conflict with other races, but just as often, goblins get what they need by claiming mines abandoned by other races and scratching away at veins thought to be played out.",
 										"When goblins expand a mine, the tunnels they dig are narrow and warren-like. Goblins live both within these tunnels and on the surface around the outside of the area. They guard the territory around the mine for miles, sending out patrols of hunters equipped with war horns and using wolves as watchdogs to alert them to intruders.",
 										{
+											"type": "image",
+											"href": {
+												"type": "internal",
+												"path": "book/VGM/c1-5.webp"
+											},
+											"width": 360,
+											"height": 1000
+										},
+										{
 											"type": "entries",
 											"name": "Outskirts",
 											"page": 43,
@@ -3672,7 +3811,16 @@
 									"entries": [
 										"Bugbears have no use for priests or shamans. No one needs to tell them what their gods want. If the brother gods are angry with them, they let the bugbears know with bolts of lightning (Hruggek) or by striking them blind or dead (Grankhul). Bugbears worship their gods simply by preying on other creatures, using no other sort of ceremony to show obeisance-with one exception.",
 										"In an act of worship that also sometimes attracts favorable attention from their gods, bugbears sever the heads of defeated foes, cut away or stitch open the eyelids, and leave the mouths hanging open. The heads are then placed on spikes or hung from cords around a bugbear den. The heads themselves are trophies that honor Hruggek, and their ever-staring eyes are an homage to sleepless Grankhul.",
-										"The heads of leaders and mighty opponents are particularly sacred, and offering up such a trophy can provide a bugbear gang with a special boon. A gang that gains the favor of Hruggek and Grankhul in this way might find that the head will emit a shout when an enemy gets too close (in the fashion of an alarm spell). Sometimes the heads of people who have information the bugbears need speak their secrets amid blubbered pleas for mercy (as with the {@spell speak with dead} spell)."
+										"The heads of leaders and mighty opponents are particularly sacred, and offering up such a trophy can provide a bugbear gang with a special boon. A gang that gains the favor of Hruggek and Grankhul in this way might find that the head will emit a shout when an enemy gets too close (in the fashion of an alarm spell). Sometimes the heads of people who have information the bugbears need speak their secrets amid blubbered pleas for mercy (as with the {@spell speak with dead} spell).",
+										{
+											"type": "image",
+											"href": {
+												"type": "internal",
+												"path": "book/VGM/volo01-13.webp"
+											},
+											"width": 1000,
+											"height": 424
+										}
 									],
 									"id": "0aa"
 								}
@@ -3869,6 +4017,15 @@
 							"id": "0ab"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-14.webp"
+							},
+							"width": 1000,
+							"height": 686
+						},
+						{
 							"type": "entries",
 							"name": "Maglubiyet's Will Be Done",
 							"page": 48,
@@ -3947,7 +4104,7 @@
 											"entries": [
 												"A goblinoid host that is prepared for war doesn't wait for the enemy to approach its doorstep. In pursuit of ever greater glory for Maglubiyet, the host's leaders keep the army on the move, occasionally breaking off small garrisons (often of one type of goblinoid) to guard territory that needs to be held.",
 												"A host usually marches at night, with outriders, who carry messenger ravens, traveling ahead, behind, and on both sides of the main group. The ravens can distinguish between individuals from a great height and navigate over long distances. Thus, a raven can fly back to the main body when it is released by someone remote from the group, and it can be sent out again to look for the individual that released it in order to deliver a response.",
-												"Most of the army travels on foot, and wolf-riding goblins and worg-riding hobgoblins also make up a significant portion of the force. Hobgoblins might ride horses or other mounts they could obtain, such as hippogriffs, axe beaks, or giant vultures. Bugbears don 't ride mounts, but they aren't above hitching a ride in the howdah of an enormous battle beast such as an elephant or a hydra.",
+												"Most of the army travels on foot, and wolf-riding goblins and worg-riding hobgoblins also make up a significant portion of the force. Hobgoblins might ride horses or other mounts they could obtain, such as hippogriffs, axe beaks, or giant vultures. Bugbears don't ride mounts, but they aren't above hitching a ride in the howdah of an enormous battle beast such as an elephant or a hydra.",
 												"If the host has slaves, they pull wagons or sledges in the center of the army, dragging along the equipment of war while surrounded by its users. If slaves have yet to be acquired, goblins and beasts of burden perform this function."
 											],
 											"id": "0c2"
@@ -4045,7 +4202,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Goblin-War-Camp-DM.jpg"
+										"path": "book/VGM/Goblin-War-Camp-DM.webp"
 									},
 									"title": "Goblin War Camp (DM)",
 									"width": 1164,
@@ -4057,13 +4214,14 @@
 										"offsetY": 7,
 										"scale": 4
 									},
-									"imageType": "map"
+									"imageType": "map",
+									"id": "1a7"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Goblin-War-Camp-Players.jpg"
+										"path": "book/VGM/Goblin-War-Camp-Players.webp"
 									},
 									"title": "Goblin War Camp (Players)",
 									"width": 5900,
@@ -4071,7 +4229,10 @@
 									"grid": {
 										"type": "square"
 									},
-									"imageType": "mapPlayer"
+									"imageType": "mapPlayer",
+									"mapParent": {
+										"id": "1a7"
+									}
 								},
 								"Inside the surrounding bulwark, the goblinoids all have their separate quarters, organized according to their wonts. Typical of any camp are the wide paths that crisscross it, running from each gate through the center of the camp and out the other side. This configuration enables all the goblinoids to swiftly rally and exit the camp en masse to meet an approaching threat.",
 								{
@@ -4179,6 +4340,15 @@
 					"page": 52,
 					"entries": [
 						"Hags are crones who represent corruption of ideals and goals, and they delight in seeing the innocent and good brought low. They are inhuman monsters, their forms twisted by evil. Shapechangers and blasphemers, they ally with other hags to form magical covens with extra powers. They collect and remember secret knowledge that is better lost and forgotten. Desperate mortals come to them looking for advice, only to have their requests fulfilled in ways that bring great suffering to themselves and their loved ones.",
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-16.webp"
+							},
+							"width": 1000,
+							"height": 627
+						},
 						{
 							"type": "entries",
 							"name": "Ugly, Unpredictable, and Old",
@@ -4539,6 +4709,15 @@
 							"id": "0de"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/c1-6.webp"
+							},
+							"width": 1000,
+							"height": 634
+						},
+						{
 							"type": "entries",
 							"name": "Types of Hags",
 							"page": 56,
@@ -4642,11 +4821,11 @@
 													"style": "list-no-bullets",
 													"items": [
 														"1st level (4 slots): {@spell false life}, {@spell inflict wounds}",
-														"2nd level (3 slots): {@spell gentle repose}, {@spell ray of enfeeblement}",
-														"3rd level (3 slots): {@spell animate dead} {@spell revivify}, {@spell speak with dead}",
-														"4th level (3 slots): {@spell blight}, {@spell death ward}",
-														"5th level (2 slots): {@spell contagion}, {@spell raise dead}",
-														"6th level (1 slot): {@spell circle of death}"
+														"2nd level (3 slots): {@spell gentle repose|MOD}, {@spell ray of enfeeblement}",
+														"3rd level (3 slots): {@spell animate dead} {@spell revivify|MOD}, {@spell speak with dead}",
+														"4th level (3 slots): {@spell blight}, {@spell death ward|MOD}",
+														"5th level (2 slots): {@spell contagion|MOD}, {@spell raise dead|MOD}",
+														"6th level (1 slot): {@spell circle of death|MOD}"
 													]
 												}
 											],
@@ -4663,9 +4842,9 @@
 													"style": "list-no-bullets",
 													"items": [
 														"1st level (4 slots): {@spell entangle}, {@spell speak with animals}",
-														"2nd level (3 slots): {@spell flaming sphere}, {@spell moonbeam}, {@spell spike growth}",
+														"2nd level (3 slots): {@spell flaming sphere}, {@spell moonbeam|MOD}, {@spell spike growth}",
 														"3rd level (3 slots): {@spell call lightning}, {@spell plant growth}",
-														"4th level (3 slots): {@spell dominate beast}, {@spell grasping vine}",
+														"4th level (3 slots): {@spell dominate beast}, {@spell grasping vine|MOD}",
 														"5th level (2 slots): {@spell insect plague}, {@spell tree stride}",
 														"6th level (1 slot): {@spell wall of thorns}"
 													]
@@ -4684,11 +4863,11 @@
 													"style": "list-no-bullets",
 													"items": [
 														"1st level (4 slots): {@spell bane}, {@spell bless}",
-														"2nd level (3 slots): {@spell augury}, {@spell detect thoughts}",
-														"3rd level (3 slots): {@spell clairvoyance}, {@spell dispel magic}, {@spell nondetection}",
-														"4th level (3 slots): {@spell arcane eye}, {@spell locate creature}",
-														"5th level (2 slots): {@spell geas}, {@spell legend lore}",
-														"6th level (1 slot): {@spell true seeing}"
+														"2nd level (3 slots): {@spell augury|MOD}, {@spell detect thoughts}",
+														"3rd level (3 slots): {@spell clairvoyance|MOD}, {@spell dispel magic|MOD}, {@spell nondetection|MOD}",
+														"4th level (3 slots): {@spell arcane eye}, {@spell locate creature|MOD}",
+														"5th level (2 slots): {@spell geas|MOD}, {@spell legend lore|MOD}",
+														"6th level (1 slot): {@spell true seeing|MOD}"
 													]
 												}
 											],
@@ -4719,7 +4898,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Hag-Lair-DM.jpg"
+										"path": "book/VGM/Hag-Lair-DM.webp"
 									},
 									"title": "Hag Lairs (DM)",
 									"width": 1091,
@@ -4727,27 +4906,30 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"offsetX": 19,
-										"offsetY": 15,
-										"scale": 1.87,
-										"distance": 10
+										"offsetX": 38,
+										"offsetY": 30,
+										"scale": 3.74
 									},
-									"imageType": "map"
+									"imageType": "map",
+									"id": "1a8"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Hag-Lair-Players.jpg"
+										"path": "book/VGM/Hag-Lair-Players.webp"
 									},
 									"title": "Hag Lairs (Players)",
 									"width": 4200,
 									"height": 2900,
 									"grid": {
 										"type": "square",
-										"distance": 10
+										"scale": 2
 									},
-									"imageType": "mapPlayer"
+									"imageType": "mapPlayer",
+									"mapParent": {
+										"id": "1a8"
+									}
 								},
 								"Whether naturally or by manufactured means, the lair is well defended from intrusion. It might be reachable only by a steep mountain path, or it might be surrounded by a fence the hag builds out of posts capped with magically warded skulls. Often, a lair reflects the outlook of its primary inhabitant-a murderous hag's home might be crafted to look like a coffin or a mausoleum, and that of a gluttonous one might look like a tavern or a gingerbread house. Because such places are convenient for them, sea hags often establish their lairs inside the hulls of wrecked or abandoned ships.",
 								{
@@ -4798,7 +4980,7 @@
 											"type": "list",
 											"items": [
 												"Until initiative count 20 on the next round, the hag can pass through solid walls, doors, ceilings, and floors as if the surfaces weren't there.",
-												"The hag targets any number of doors and windows that she can see, causing each one to either open or close as she wishes. Closed doors can be magically locked (requiring a successful DC 20 Strength check to force open) until she chooses to make them unlocked, or until she uses this lair action again to open them."
+												"The hag targets any number of doors and windows that she can see, causing each one to either open or close as she wishes. Closed doors can be magically locked (requiring a successful {@dc 20} Strength check to force open) until she chooses to make them unlocked, or until she uses this lair action again to open them."
 											]
 										},
 										"A powerful {@b annis hag} might have the following additional lair action:",
@@ -4826,8 +5008,8 @@
 										{
 											"type": "list",
 											"items": [
-												"One creature the hag can see within 120 feet of her must succeed on a DC 15 Charisma saving throw or be banished to a prison demiplane. To escape, the creature must use its action to make a Charisma check contested by the hag's. If the creature wins, it escapes the demiplane. Otherwise, the effect ends on initiative count 20 on the next round. When the effect ends, the creature reappears in the space it left or in the nearest unoccupied space if that one is occupied.",
-												"The hag targets up to three creatures that she can see within 60 feet of her. Each target must succeed on a DC 15 Constitution saving throw or be flung up to 30 feet through the air. A creature that strikes a solid object or is released in midair takes {@dice 1d6} bludgeoning damage for every 10 feet moved or fallen."
+												"One creature the hag can see within 120 feet of her must succeed on a {@dc 15} Charisma saving throw or be banished to a prison demiplane. To escape, the creature must use its action to make a Charisma check contested by the hag's. If the creature wins, it escapes the demiplane. Otherwise, the effect ends on initiative count 20 on the next round. When the effect ends, the creature reappears in the space it left or in the nearest unoccupied space if that one is occupied.",
+												"The hag targets up to three creatures that she can see within 60 feet of her. Each target must succeed on a {@dc 15} Constitution saving throw or be flung up to 30 feet through the air. A creature that strikes a solid object or is released in midair takes {@dice 1d6} bludgeoning damage for every 10 feet moved or fallen."
 											]
 										},
 										"A powerful {@b sea hag} might have the following additional lair actions:",
@@ -5145,6 +5327,16 @@
 								"Because the kobolds make sure they stay out of the way of anyone more dangerous than themselves, grow their own subterranean food, and prefer to sneak about at night, the people of a town might go for weeks or months without noticing evidence that kobolds are in the area, and years between actual sightings."
 							],
 							"id": "0f6"
+						},
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/c1-7.webp"
+							},
+							"credit": "Brynn Metheney",
+							"width": 1000,
+							"height": 435
 						},
 						{
 							"type": "entries",
@@ -5470,6 +5662,15 @@
 							"name": "Tactics",
 							"page": 67,
 							"entries": [
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-18.webp"
+									},
+									"width": 393,
+									"height": 1000
+								},
 								"Because they are physically weak individually, kobolds know they have to use superior numbers and cunning to take down powerful foes. In addition to their Pack Tactics trait described in the Monster Manual, they use traps, ambushes, terrain, allied monsters, and any other advantage they can squeeze out of their environment. Essentially, the only way kobolds can win is not to play fair.",
 								"Kobolds work together to accomplish difficult tasks they couldn't manage alone. They carve intricate tunnel systems that enable them to hold off and discourage enemies several times their size. Without engaging in much verbal communication, each kobold knows what has to be done to succeed. Kobolds' ability to work together is remarkable, especially compared to the behavior of other small humanoids like goblins, which tend to squabble among themselves and cooperate only when threatened by a strong leader.",
 								"Kobolds avoid combat on a large scale, instead sticking to hit-and-run raids using smaller groups of warriors. If they have time, they prepare the battlefield with small bolt-holes for them to hide in and simple pit traps to hamper their opponents.",
@@ -5520,7 +5721,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Kobold-Lair-DM.jpg"
+										"path": "book/VGM/Kobold-Lair-DM.webp"
 									},
 									"title": "Kobold Lair (DM)",
 									"width": 545,
@@ -5532,13 +5733,14 @@
 										"offsetY": 6,
 										"scale": 4.15
 									},
-									"imageType": "map"
+									"imageType": "map",
+									"id": "1a9"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Kobold-Lair-Players.jpg"
+										"path": "book/VGM/Kobold-Lair-Players.webp"
 									},
 									"title": "Kobold Lair (Players)",
 									"width": 1600,
@@ -5550,7 +5752,10 @@
 										"offsetY": 25,
 										"scale": 2
 									},
-									"imageType": "mapPlayer"
+									"imageType": "mapPlayer",
+									"mapParent": {
+										"id": "1a9"
+									}
 								},
 								"Creatures larger than a kobold have to squat or crawl in order to fit through the tunnels of a kobold warren, which by itself is enough to deter most hostile humanoids (such as orcs or hobgoblins) from trying to invade the kobolds' territory. Adventurers trying to eradicate a kobold infestation often find themselves stuck in low passages too narrow to turn around in, forcing them to move in single file and putting the burden of combat on the first and last people in line.",
 								"The layout of a kobold tribe's lair changes over time. The inhabitants regularly collapse or seal off tunnels and caves as they carve new ones. As such, any information that might be gleaned about the layout or location of areas within the lair becomes increasingly inaccurate as the kobolds \"migrate\" through the rock to meet the needs and ensure the safety of the community.",
@@ -5686,7 +5891,7 @@
 								"Despite all their unique and overwhelming abilities, the mind flayers are a race on the edge of extinction.",
 								"Thousands of years ago, the illithids were the dominant power of the Inner Planes. From their astral domains, they launched flying vessels called nautiloids, able to cross between planes, so that they could harvest intelligent humanoids from hundreds of worlds.",
 								"The mind flayers relied on a slave race, the gith, to provide physical labor and sustenance when other sources of food grew thin. Eventually, the gith revolted. Whether the mind flayers became decadent or the gith discovered a weakness, none can say. What is known is that after centuries of domination, the mind flayer empire collapsed in less than a year. The gith rose up, slaughtered their masters, and destroyed almost all traces of the illithids' astral domains.",
-								"Only the mind flayers that had infiltrated the worlds of the Material Plane survived, and their safety was shortlived. Both the githzerai and the githyanki, two factions that arose from the victorious gith, sent hunting parties to root out and slaughter the remaining mind flayers.",
+								"Only the mind flayers that had infiltrated the worlds of the Material Plane survived, and their safety was short-lived. Both the githzerai and the githyanki, two factions that arose from the victorious gith, sent hunting parties to root out and slaughter the remaining mind flayers.",
 								"To this day, isolated clutches of mind flayers remain in hiding, seeking ways to recapture their former glory but hampered by their paranoia of being discovered and destroyed by their enemies.",
 								{
 									"type": "entries",
@@ -5718,6 +5923,15 @@
 									"id": "115"
 								},
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/c1-8.webp"
+									},
+									"width": 908,
+									"height": 1000
+								},
+								{
 									"type": "entries",
 									"name": "Ceremorphosis",
 									"page": 72,
@@ -5744,6 +5958,15 @@
 								"An elder brain has a perfect recollection of its race's history. Consequently, it views itself as both a refugee and a victim, forced into hiding by barbaric monsters.",
 								"An elder brain also sees itself as a savior of the mind flayer race and a living memorial that preserves the memories of the mind flayers' prey. By its twisted logic, humanoids whose brains are devoured by the colony are rendered immortal, their memories preserved forever in the elder brain's labyrinthine mind. When a mind flayer grows old, becomes infirm, or is grievously injured, the elder brain absorbs it-another form of immortality, as the mind flayer's mind dwells within the hive mind forever after.",
 								"See chapter 3 for more information on elder brains.",
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-19.webp"
+									},
+									"width": 1000,
+									"height": 627
+								},
 								{
 									"type": "entries",
 									"name": "Renegade Illithids",
@@ -6030,7 +6253,7 @@
 							"page": 75,
 							"entries": [
 								"Among mind flayers, thoughts aren't communicated in language per se, but are instead transmitted telepathically as concepts and associations, which other humanoids interpret in their own language.",
-								"Telepathic communication with a mind flayer is frequently  accompanied by a mental static that \"sounds\" to the receiver like an underlying sussuration peppered with guttural clicks. The intensity of this static increases when a mind flayer refers to itself, because with the saying of its name, the illithid is communicating far more information about itself than other humanoids can comprehend. The syllables that make up mind flayer names as expressed in other languages are thus weak approximations of the sound that others hear in their minds when illithids refer to themselves.",
+								"Telepathic communication with a mind flayer is frequently  accompanied by a mental static that \"sounds\" to the receiver like an underlying susurration peppered with guttural clicks. The intensity of this static increases when a mind flayer refers to itself, because with the saying of its name, the illithid is communicating far more information about itself than other humanoids can comprehend. The syllables that make up mind flayer names as expressed in other languages are thus weak approximations of the sound that others hear in their minds when illithids refer to themselves.",
 								"An illithid might adopt a name that is easier for minions and allies to speak or that makes it seem more fearsome to enemies, but each begins its life with a thought-name such as the examples in the Mind Flayer Names table, which are suitable for any campaign.",
 								{
 									"type": "table",
@@ -6112,7 +6335,7 @@
 							"page": 75,
 							"entries": [
 								"The \"writing\" of mind flayers, known as Qualith, isn't as simple as a set of symbols representing sounds or ideas. An inscription in Qualith captures the thoughts of its creator and psionically transmits the thoughts to a mind flayer who later reads the inscription by touching it with its tentacles. Mind flayers write in Qualith by psionically imprinting their messages on nonmagical, nonliving material they grasp or caress with their tentacles. The imprinting causes imperceptible surface changes to the object, and abrasion or degradation of the material can cause the inscription to fade and fail.",
-								"An expression in Qualith is made up of four-line stanzas packed into interlocking blocks, creating complex patterns that are indecipherable by other creatures. Someone that touches a Qualith inscription, however, can receive fragmentary insight into the multilayered thoughts contained within it. A non-illithid that wants to understand a Qualith inscription can make an Intelligence check (DC based on the complexity of the contained thoughts) to try to derive some of the inscription's meaning. Multiple successful attempts might uncover different aspects about the illithid author, its intended meaning, and its intended audience. A failed attempt results in a crushing headache and, in extreme cases, madness. A {@spell comprehend languages} spell provides understanding of the inscription roughly equivalent to what a mind flayer would get from it."
+								"An expression in Qualith is made up of four-line stanzas packed into interlocking blocks, creating complex patterns that are indecipherable by other creatures. Someone that touches a Qualith inscription, however, can receive fragmentary insight into the multilayered thoughts contained within it. A non-illithid that wants to understand a Qualith inscription can make an Intelligence check (DC based on the complexity of the contained thoughts) to try to derive some of the inscription's meaning. Multiple successful attempts might uncover different aspects about the illithid author, its intended meaning, and its intended audience. A failed attempt results in a crushing headache and, in extreme cases, madness. A {@spell comprehend languages|MOD} spell provides understanding of the inscription roughly equivalent to what a mind flayer would get from it."
 							],
 							"id": "125"
 						},
@@ -6219,6 +6442,15 @@
 							"id": "12c"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-20.webp"
+							},
+							"width": 377,
+							"height": 1000
+						},
+						{
 							"type": "entries",
 							"name": "Mind Flayer Lairs",
 							"page": 77,
@@ -6228,7 +6460,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Mind-Flayer-Colony-DM.jpg"
+										"path": "book/VGM/Mind-Flayer-Colony-DM.webp"
 									},
 									"title": "Mind Flayer Colony (DM)",
 									"width": 545,
@@ -6238,7 +6470,8 @@
 										"size": 138,
 										"distance": 50
 									},
-									"imageType": "map"
+									"imageType": "map",
+									"id": "1aa"
 								},
 								"No two lairs are the same, as the resident elder brain drives the form and function of each one. The lair shown in the accompanying map is typical and includes many elements found in every colony's stronghold.",
 								"The illithids, with their ability to levitate, design major portions of their lairs so as to make movement as difficult as possible for ordinary two-legged creatures. In such locations, thralls must climb or use ropes to move from place to place.",
@@ -6466,7 +6699,7 @@
 									"page": 81,
 									"entries": [
 										"{@i Weapon (whip), rare (requires attunement by a mind flayer)}",
-										"In the hands of a creature other than a mind flayer, a mind lash functions as a normal whip. In the hands of an illithid, this magic weapon strips away a creature's will to survive as it also strips away flesh, dealing an extra {@dice 2d4} psychic damage to any target it hits. Any creature that takes psychic damage from the mind lash must also succeed on a DC 15 Wisdom saving throw or have disadvantage on Intelligence, Wisdom, and Charisma saving throws for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+										"In the hands of a creature other than a mind flayer, a mind lash functions as a normal whip. In the hands of an illithid, this magic weapon strips away a creature's will to survive as it also strips away flesh, dealing an extra {@dice 2d4} psychic damage to any target it hits. Any creature that takes psychic damage from the mind lash must also succeed on a {@dc 15} Wisdom saving throw or have disadvantage on Intelligence, Wisdom, and Charisma saving throws for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 									],
 									"id": "148"
 								},
@@ -6535,6 +6768,15 @@
 						"To feel the thunder of orcish war drums outside the gate and to hear a chorus of voices growling, \"Gruumsh!\" is the nightmare of every civilized place in the world. For no matter how thick its walls, skilled its archers, or brave its knights, few settlements have ever withstood a full-scale onslaught of orcs.",
 						"Every soldier who lives through a fight with orcs tells of confronting a hulking foe that can cleave through a warrior with a single blow, part of a force that can cut down enemies as though they were trembling stalks of wheat before the scythe. Only a skilled and determined hero can hope to survive single combat with an orc.",
 						"Savage and fearless, orc tribes are ever in search of elves, dwarves, and humans to destroy. Motivated by their hatred of the civilized races of the world and their need to satisfy the demands of their deities, the orcs know that if they fight well and bring glory to their tribe, Gruumsh will call them home to the plane of Acheron. It is there in the afterlife where the chosen ones will join Gruumsh and his armies in their endless extraplanar battle for supremacy.",
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-22.webp"
+							},
+							"width": 1000,
+							"height": 627
+						},
 						{
 							"type": "entries",
 							"name": "Gods of the Orcs",
@@ -6609,6 +6851,15 @@
 									"id": "154"
 								},
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/c1-9.webp"
+									},
+									"width": 1000,
+									"height": 517
+								},
+								{
 									"type": "entries",
 									"name": "All Are Fighters",
 									"page": 85,
@@ -6653,6 +6904,15 @@
 							"id": "150"
 						},
 						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-23.webp"
+							},
+							"width": 1000,
+							"height": 627
+						},
+						{
 							"type": "entries",
 							"name": "Orc Culture and Beliefs",
 							"page": 86,
@@ -6690,7 +6950,7 @@
 									"name": "Symbolic Communication",
 									"page": 87,
 									"entries": [
-										"Orcs have a written language adapted from that of the dwarves, but they aren't a literate culture and rarely keep records or write down their thoughts. When orcs need to communicate in writing, they use crude symbols to convey basic information, such as \"food stored here,\" \"danger close,\" or \"go this way.\" A orc raiding party might leave such a sign in its wake, as an aid to other warriors that travel through the same area later on. Mountain guides, druids, and rangers might be familiar with many of these symbols, enabling them to keep their charges from inadvertently stumbling into a tribe's territory."
+										"Orcs have a written language adapted from that of the dwarves, but they aren't a literate culture and rarely keep records or write down their thoughts. When orcs need to communicate in writing, they use crude symbols to convey basic information, such as \"food stored here,\" \"danger close,\" or \"go this way.\" An orc raiding party might leave such a sign in its wake, as an aid to other warriors that travel through the same area later on. Mountain guides, druids, and rangers might be familiar with many of these symbols, enabling them to keep their charges from inadvertently stumbling into a tribe's territory."
 									],
 									"id": "15b"
 								},
@@ -7115,7 +7375,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Orc-Stronghold-DM.jpg"
+										"path": "book/VGM/Orc-Stronghold-DM.webp"
 									},
 									"title": "Orc Stronghold (DM)",
 									"width": 800,
@@ -7127,22 +7387,26 @@
 										"offsetY": 3,
 										"scale": 3.5
 									},
-									"imageType": "map"
+									"imageType": "map",
+									"id": "1ab"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Orc-Stronghold-Players.jpg"
+										"path": "book/VGM/Orc-Stronghold-Players.webp"
 									},
 									"title": "Orc Stronghold (Players)",
 									"width": 5500,
 									"height": 7500,
 									"grid": {
 										"type": "square",
-										"distance": 10
+										"scale": 2
 									},
-									"imageType": "mapPlayer"
+									"imageType": "mapPlayer",
+									"mapParent": {
+										"id": "1ab"
+									}
 								},
 								"Every encampment is divided along lines of worship. Those who revere Gruumsh, Ilneval, Bahgtru, and Luthic are given the best parts of the lair, while the followers of Yurtrus and Shargaas are relegated to the deep, dark recesses of the site, away from the rest of the tribe.",
 								"At the center of the camp is the tribe's war hearth. Once a war hearth is lit, the priests of Gruumsh keep it continually burning, for it represents the rage within Gruumsh's unblinking eye. The orcs converge on the hearth to celebrate victory and to feast after a kill. If a tribe moves its camp, coals from the hearth are kept glowing within shells and pots so they can be used to start the war hearth at the new encampment.",
@@ -7328,6 +7592,15 @@
 								"The detached, intellectual nature of the yuan-ti doesn't lend itself to fervent or devout worship in the manner that others revere their deities. Nonetheless, they acknowledge a wide range of supernatural and divine entities. Some of these are true deities, some are primordial spirits as powerful as gods, and some are creatures of questionable origin.",
 								"In addition to the three primary deities discussed below, the yuan-ti worship over a dozen other \"serpent gods\"-lesser beings such as animal spirits, ascended heroes, divine servants of more powerful gods, and demon lords. Many of the cults devoted to these lesser gods are unique to a particular city, and followers of the three main yuan-ti deities usually consider these religious practices quaint rather than threatening.",
 								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-25.webp"
+									},
+									"width": 377,
+									"height": 1000
+								},
+								{
 									"type": "entries",
 									"name": "Dendar",
 									"page": 93,
@@ -7440,6 +7713,15 @@
 								}
 							],
 							"id": "170"
+						},
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/VGM/volo01-26.webp"
+							},
+							"width": 1000,
+							"height": 348
 						},
 						{
 							"type": "entries",
@@ -8362,6 +8644,15 @@
 							"entries": [
 								"Most yuan-ti cities were built during the height of their empire centuries ago. Since they no longer have the vast number of expendable slaves necessary for large work projects, the yuan-ti content themselves with maintaining these ancient places rather than building new ones for their needs. Although these sites are hundreds or even thousands of years old, they don't look or feel primitive-the yuan-ti empire was once very advanced, and although it has declined, its culture is still thriving on a smaller scale.",
 								"Because the yuan-ti were previously human, their architecture reflects human ideas about art and beauty. Over time this perspective was skewed toward the concept that the snake is the perfect form, so serpents are a common theme in their aesthetic.",
+								{
+									"type": "image",
+									"href": {
+										"type": "internal",
+										"path": "book/VGM/volo01-27.webp"
+									},
+									"width": 381,
+									"height": 1000
+								},
 								"The major buildings in a city usually have four sides and a sloped or staggered pyramid-like exterior. It is customary for stone buildings to have a series of tiles or carvings of snakes encircling the ground level at head height. These features are sometimes trapped or magically warded to prevent anyone from climbing the building's exterior. Interior walls usually have floor-level holes or tunnels that a Medium or Large snake could pass through, allowing the yuan-ti's serpentine pets, as well as abominations and malisons in snake form, to bypass human-style doors for convenience or in order to respond quickly to invaders. In well-traveled areas, ramps replace stairs, making it easier to snake-bodied yuan-ti to move between levels.",
 								"A yuan-ti settlement usually has a paved plaza, and major roads are also paved. Fountains, gardens, and carved, freestanding columns are common elements. Six-foot-high walls divide the community into city blocks or districts, with open arches allowing traffic to pass through.",
 								"Yuan-ti lairs in human settlements are nothing like the accommodations in their own cities. Because these locations are used mainly by humanoid purebloods and cultists (or were built by humanoids and taken over by yuan-ti), stairs and humanoid architecture are the norm. Each of these sites resembles the headquarters of a spy ring, a thieves' guild, or a hedonistic cult rather than the outpost of an evil empire bent on cannibalism and world domination, but it usually has a sacrificial slab tucked away in a corner for special events.",
@@ -8379,7 +8670,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Yuan-Ti-Temple-DM.jpg"
+										"path": "book/VGM/Yuan-Ti-Temple-DM.webp"
 									},
 									"title": "Yuan-Ti Temple (DM)",
 									"width": 1091,
@@ -8387,18 +8678,18 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"offsetX": 24,
-										"offsetY": 38,
-										"scale": 2.32,
-										"distance": 10
+										"offsetX": 48,
+										"offsetY": 76,
+										"scale": 4.64
 									},
-									"imageType": "map"
+									"imageType": "map",
+									"id": "1ac"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Yuan-Ti-Temple-L1.jpg"
+										"path": "book/VGM/Yuan-Ti-Temple-L1.webp"
 									},
 									"title": "Yuan-Ti Temple\u2014Level 1 (Players)",
 									"width": 1350,
@@ -8406,7 +8697,7 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"distance": 10
+										"scale": 2
 									},
 									"imageType": "mapPlayer"
 								},
@@ -8414,7 +8705,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Yuan-Ti-Temple-L2.jpg"
+										"path": "book/VGM/Yuan-Ti-Temple-L2.webp"
 									},
 									"title": "Yuan-Ti Temple\u2014Level 2 (Players)",
 									"width": 1100,
@@ -8422,7 +8713,7 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"distance": 10
+										"scale": 2
 									},
 									"imageType": "mapPlayer"
 								},
@@ -8430,7 +8721,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Yuan-Ti-Temple-L3.jpg"
+										"path": "book/VGM/Yuan-Ti-Temple-L3.webp"
 									},
 									"title": "Yuan-Ti Temple\u2014Level 3 (Players)",
 									"width": 900,
@@ -8438,7 +8729,7 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"distance": 10
+										"scale": 2
 									},
 									"imageType": "mapPlayer"
 								},
@@ -8446,7 +8737,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Yuan-Ti-Temple-L4.jpg"
+										"path": "book/VGM/Yuan-Ti-Temple-L4.webp"
 									},
 									"title": "Yuan-Ti Temple\u2014Level 4 (Players)",
 									"width": 750,
@@ -8454,7 +8745,7 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"distance": 10
+										"scale": 2
 									},
 									"imageType": "mapPlayer"
 								},
@@ -8462,7 +8753,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/VGM/Yuan-Ti-Temple-L5.jpg"
+										"path": "book/VGM/Yuan-Ti-Temple-L5.webp"
 									},
 									"title": "Yuan-Ti Temple\u2014Level 5 (Players)",
 									"width": 856,
@@ -8470,7 +8761,7 @@
 									"grid": {
 										"type": "square",
 										"size": 50,
-										"distance": 10
+										"scale": 2
 									},
 									"imageType": "mapPlayer"
 								},
@@ -8685,6 +8976,15 @@
 						}
 					],
 					"id": "16c"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "book/VGM/c1-10.webp"
+					},
+					"width": 759,
+					"height": 1000
 				}
 			],
 			"id": "000"
@@ -9020,6 +9320,144 @@
 				}
 			],
 			"id": "1a6"
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Lead Designer:",
+							"entry": "Mike Mearls"
+						},
+						{
+							"type": "item",
+							"name": "Lead Rules Developer:",
+							"entry": "Jeremy Crawford"
+						},
+						{
+							"type": "item",
+							"name": "Designers:",
+							"entry": "Adam Lee, Kim Mohan, Christopher Perkins, Sean K Reynolds, Matt Sernett, Chris Sims, Steve Winter"
+						},
+						{
+							"type": "item",
+							"name": "Additional Design:",
+							"entry": " Ed Greenwood"
+						},
+						{
+							"type": "item",
+							"name": "Managing Editor:",
+							"entry": "Jeremy Crawford"
+						},
+						{
+							"type": "item",
+							"name": "Editors:",
+							"entry": "Kim Mohan, Christopher Perkins, Michele Carter"
+						},
+						{
+							"type": "item",
+							"name": "Editorial Assistance:",
+							"entry": "Chris Dupuis, Ben Petrisor, Stan!"
+						},
+						{
+							"type": "item",
+							"name": "Art Director:",
+							"entry": "Kate Irwin"
+						},
+						{
+							"type": "item",
+							"name": "Additional Art Direction:",
+							"entry": "Shauna Narciso, Richard Whitters"
+						},
+						{
+							"type": "item",
+							"name": "Graphic Designer:",
+							"entry": "Emi Tanji"
+						},
+						{
+							"type": "item",
+							"name": "Cover Illustrator:",
+							"entry": "Tyler Jacobson"
+						},
+						{
+							"type": "item",
+							"name": "Interior Illustrators:",
+							"entry": "Tom Babbey, John-Paul Balmet, Thomas M. Baxa, Mark Behm, Eric Belisle, Christopher Bradley, Filip Burburan, Christopher Burdett, Sam Burley, Conceptopolis, Stephen Crowe, Daarken, Eric Deschamps, Dave Dorman, Mike Faille, Scott M. Fischer, Lars Grant-West, Rebecca Guay, Lake Hurwitz, Tyler Jacobson, Jeremy Jarvis, Jorge Lacera, Daniel Ljunggren, Howard Lyon, Warren Mahy, Brynn Metheney, Scott Murphy, Marco Nelor, Jim Nelson, Marc Sasso, Chris Seaman, Craig J Spearing, Cory Trego-Erdner, Franz Vohwinkel, Richard Whitters, Eva Widermann, Shawn Wood, Ben Wootten"
+						},
+						{
+							"type": "item",
+							"name": "Cartographers:",
+							"entry": "Jared Blando"
+						},
+						{
+							"type": "item",
+							"name": "Other D&D Team Members:",
+							"entry": "Greg Bilsland, Bart Carroll, John Feil, Trevor Kidd, Christopher Lindsay, Shelly Mazzanoble, Hilary Ross, Liz Schuh, Nathan Stewart, Greg Tito"
+						},
+						{
+							"type": "item",
+							"name": "Project Manager:",
+							"entry": "Heather Fleming"
+						},
+						{
+							"type": "item",
+							"name": "Product Engineer:",
+							"entry": "Cynda Callaway"
+						},
+						{
+							"type": "item",
+							"name": "Imaging Technicians:",
+							"entry": "Sven Bolen, Carmen Cheung, Kevin Yee"
+						},
+						{
+							"type": "item",
+							"name": "Art Administration:",
+							"entry": "David Gershman"
+						},
+						{
+							"type": "item",
+							"name": "Prepress Specialist:",
+							"entry": "Jefferson Dunlap"
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "About This Book",
+							"entries": [
+								"Monsters are the heart of this book\u2014where they live, how they think, how they might befriend you, and how they might harm you. Chapter 1 delves into the stories of some of the monstrous groups presented in the {@book Monster Manual|MM}. Chapter 2 supplements the race options in the Player's Handbook, and chapter 3 introduces a host of monsters and their stat blocks. Appendix A provides a few new beasts, and appendix B is stocked with nonplayer characters to populate your D&D adventures. Appendix C lets you look up stat blocks in this book by challenge rating, creature type, and environment.",
+								"Sprinkled throughout the book are observations and musings from two denizens of the Forgotten Realms: the legendary explorer Volothamp Geddarm (Volo to his friends) and the Archmage of Shadowdale himself, Elminster Aumar. For the benefit of DMs and players everywhere, Volo and Elminster share their insights with regard to some of the monsters found herein, and their words hold a measure of truth regardless of the D&D world in which these monsters are met.",
+								{
+									"type": "entries",
+									"name": "Playtesters:",
+									"entries": [
+										"Robert Alaniz, Jay Anderson, Kevin Baumann, Jerry Behrendt, Bill Benham, Stacy Bermes, Matthew Budde, Mik Calow, Anthony Caroselli, Chris Eadie, Frank Foulis, Jason Fransella, Jason Fuller, Jeffrey Fuller, Nick Graves, Richard Green, Gregory Harris, Ken Hart, Sterling Hershey, Eric Hufstetler, Paul Hughes, Mark Knapik, Yan Lacharité, Shane Leahy, Tom Lommel, Jonathan Longstaff, Matt Maranda, Chris \"Kong\" McDaniel, Lou Michelli, Mike Mihalas, Daren Mitchell, William Myers, Kevin Neff, Robert Quillen II, David \"Oak\" Rice, Sam Robertson, Arthur Severance, Pieter Sleijpen, Phil Tobin, Steve Townshend, Kyle Turner, William Vaughan, Arthur Wright"
+									],
+									"id": "160"
+								}
+							],
+							"id": "15c"
+						}
+					],
+					"id": "100"
+				},
+				{
+					"type": "entries",
+					"entries": [
+						"{@note Disclaimer: Wizards of the Coast does not vouch for, guarantee, or provide any promise regarding the validity of the information provided in this volume by Volothamp Geddarm. Do not trust Volo. Do not go on quests offered by Volo. Do not listen to Volo. Avoid being seen with him for risk of guilt by association. If Volo appears in your campaign, your DM is undoubtedly trying to kill your character in a manner that can be blamed on your own actions. The DM is probably trying to do that anyway, but with Volo's appearance, you know for sure. We're not convinced that Elminster's commentary is all that trustworthy either, but he turned us into flumphs the last time we mentioned him in one of these disclaimers.}"
+					],
+					"id": "1ad"
+				}
+			],
+			"id": "057"
 		}
 	]
 }

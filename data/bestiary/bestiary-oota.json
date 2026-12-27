@@ -6,19 +6,21 @@
 				"MTF"
 			]
 		},
-		"otherSources": {
-			"monster": {
-				"MTF": "OotA"
-			}
-		},
 		"internalCopies": [
 			"monster"
-		]
+		],
+		"otherSources": {
+			"monster": {
+				"MTF": "OotA",
+				"MM": "OotA"
+			}
+		}
 	},
 	"monster": [
 		{
 			"name": "Aljanor Keenblade",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 149,
 			"_copy": {
@@ -48,15 +50,18 @@
 		{
 			"name": "Amarith Coppervein",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 142,
 			"_copy": {
 				"name": "Veteran",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -121,10 +126,12 @@
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -134,6 +141,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -232,6 +240,7 @@
 		{
 			"name": "Blurg",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 29,
 			"_copy": {
@@ -243,9 +252,42 @@
 						"replace": "the orog",
 						"with": "Blurg",
 						"flags": "i"
+					},
+					"languages": [
+						{
+							"mode": "appendIfNotExistsArr",
+							"items": [
+								"Dwarvish",
+								"Elvish",
+								"Undercommon"
+							]
+						}
+					],
+					"spellcasting": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Innate Spellcasting",
+								"headerEntries": [
+									"Blurg can innately cast can cast the {@spell teleport} spell once per day, but the intended destination must be within 30 feet of another {@adventure society member|OotA|1|Society of Brilliance}. This teleport effect can be disrupted (see \"{@adventure Faerzress|OotA|1|Faerzress}\"), which is how society members sometimes end up in far corners of the Underdark, separated from their fellows."
+								],
+								"daily": {
+									"1e": [
+										"{@spell teleport}"
+									]
+								},
+								"hidden": [
+									"daily"
+								]
+							}
+						]
 					}
 				}
 			},
+			"alignment": [
+				"N"
+			],
+			"int": 18,
 			"hasToken": true,
 			"hasFluffImages": true
 		},
@@ -320,22 +362,27 @@
 				"CS"
 			],
 			"miscTags": [
-				"AOE"
+				"AOE",
+				"DIS"
 			],
 			"conditionInflict": [
 				"incapacitated",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Buppido",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 6,
 			"_copy": {
 				"name": "Derro",
-				"source": "MTF",
+				"source": "OotA",
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -382,6 +429,11 @@
 			"senses": [
 				"darkvision 30 ft.",
 				"tremorsense 60 ft."
+			],
+			"tokenCustom": true,
+			"traitTags": [
+				"Keen Senses",
+				"Tunneler"
 			],
 			"senseTags": [
 				"D",
@@ -484,10 +536,14 @@
 			],
 			"miscTags": [
 				"AOE",
+				"DIS",
 				"MW"
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true
 		},
@@ -574,6 +630,7 @@
 		{
 			"name": "Deepking Horgar Steelshadow V",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 82,
 			"size": [
@@ -657,7 +714,7 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"Horgar magically turns {@condition invisible} until he attacks, casts a spell, or uses his Enlarge, or until his concentration is broken, up to 1 hour (as if concentrating on a spell). Any equipment Horgar wears or carries is {@condition invisible} with him."
+						"Horgar magically turns {@condition invisible} until he attacks, casts a spell, or uses his Enlarge, or until his {@status concentration} is broken, up to 1 hour (as if {@status concentration||concentrating} on a spell). Any equipment Horgar wears or carries is {@condition invisible} with him."
 					]
 				},
 				{
@@ -669,7 +726,7 @@
 				{
 					"name": "+2 Warhammer",
 					"entries": [
-						"{@atk mw} {@hit 8} to hit, reach 5 ft., one target. {@h}10 ({@damage 1d8 + 6}) bludgeoning damage, or 11 ({@damage 1d10 + 6}) bludgeoning damage if used with two hands. While Horgar is enlarged, the damage increases to 15 ({@dice 2d8 + 6}) or 17 ({@damage 2d10 + 6}) bludgeoning damage, respectively."
+						"{@atk mw} {@hit 8} to hit, reach 5 ft., one target. {@h}10 ({@damage 1d8 + 6}) bludgeoning damage, or 11 ({@damage 1d10 + 6}) bludgeoning damage if used with two hands. While Horgar is enlarged, the damage increases to 15 ({@damage 2d8 + 6}) or 17 ({@damage 2d10 + 6}) bludgeoning damage, respectively."
 					]
 				},
 				{
@@ -693,6 +750,11 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+2 warhammer|dmg",
+				"gauntlets of ogre power|dmg",
+				"heavy crossbow|phb"
+			],
 			"traitTags": [
 				"Sunlight Sensitivity"
 			],
@@ -710,6 +772,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -790,7 +853,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the derro has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the derro has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -808,6 +871,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hooked shortspear|oota",
+				"light repeating crossbow|oota"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Sunlight Sensitivity"
@@ -823,11 +890,15 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -853,15 +924,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The derro savant is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The derro knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell ray of frost}"
 							]
 						},
@@ -869,7 +941,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell burning hands}",
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell sleep}"
 							]
 						},
@@ -877,7 +949,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell invisibility}",
-								"{@spell spider climb}"
+								"{@spell spider climb|MOD}"
 							]
 						},
 						"3": {
@@ -894,6 +966,9 @@
 			"spellcastingTags": [
 				"CS"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -901,6 +976,7 @@
 		{
 			"name": "Droki",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 231,
 			"size": [
@@ -955,6 +1031,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Droki's innate spellcasting ability is Charisma (spell save {@dc 13}). He can innately cast the following spells, requiring no material components:"
 					],
@@ -987,7 +1064,7 @@
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"Droki deals an extra 7 ({@dice 2d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Droki that isn't {@condition incapacitated} and Droki doesn't have disadvantage on the attack roll."
+						"Droki deals an extra 7 ({@damage 2d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Droki that isn't {@condition incapacitated} and Droki doesn't have disadvantage on the attack roll."
 					]
 				},
 				{
@@ -1025,6 +1102,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Sneak Attack",
@@ -1052,10 +1132,18 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1068,11 +1156,47 @@
 			"_copy": {
 				"name": "Acolyte",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
+			"traitTags": [
+				"Fey Ancestry",
+				"Sunlight Sensitivity"
+			],
+			"spellcastingTags": [
+				"CC",
+				"I"
+			],
+			"hasToken": true
+		},
+		{
+			"name": "Drow Assassin",
+			"source": "OotA",
+			"page": 140,
+			"_copy": {
+				"name": "Assassin",
+				"source": "MM",
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
+			},
+			"alignment": [
+				"N",
+				"E"
+			],
+			"tokenCredit": "SagaSketchBook",
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1090,11 +1214,17 @@
 			"_copy": {
 				"name": "Bandit",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1111,11 +1241,17 @@
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1132,11 +1268,17 @@
 			"_copy": {
 				"name": "Cultist",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1153,11 +1295,17 @@
 			"_copy": {
 				"name": "Guard",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1174,11 +1322,17 @@
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1195,11 +1349,17 @@
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Keen Senses",
@@ -1261,6 +1421,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"senseTags": [
 				"B"
 			],
@@ -1268,6 +1431,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -1279,11 +1443,17 @@
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				]
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sneak Attack",
@@ -1383,6 +1553,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The darkhaft's innate spellcasting ability is Intelligence (spell save {@dc 10}) it can innately cast the following spells, requiring no components:"
 					],
@@ -1435,9 +1606,13 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} until it attacks, casts a spell, or uses its Enlarge, or until its concentration is broken, up to 1 hour (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} until it attacks, casts a spell, or uses its Enlarge, or until its {@status concentration} is broken, up to 1 hour (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
+			],
+			"attachedItems": [
+				"javelin|phb",
+				"war pick|phb"
 			],
 			"traitTags": [
 				"Sunlight Sensitivity"
@@ -1457,6 +1632,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1524,12 +1700,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Keeper of the Flame's innate spellcasting ability is Wisdom (spell save {@dc 12}.) It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
 						"{@spell friends}",
-						"{@spell message}"
+						"{@spell message|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -1540,15 +1717,16 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Keeper of the Flame is a 3rd-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The Keeper of the Flame has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell mending}",
-								"{@spell sacred flame}"
+								"{@spell sacred flame|MOD}"
 							]
 						},
 						"1": {
@@ -1606,9 +1784,13 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} until it attacks, casts a spell, or uses its Enlarge, or until its concentration is broken, up to 1 hour (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} until it attacks, casts a spell, or uses its Enlarge, or until its {@status concentration} is broken, up to 1 hour (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
+			],
+			"attachedItems": [
+				"javelin|phb",
+				"war pick|phb"
 			],
 			"traitTags": [
 				"Sunlight Sensitivity"
@@ -1634,6 +1816,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1643,6 +1826,11 @@
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1702,6 +1890,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"war pick|phb"
+			],
 			"senseTags": [
 				"B"
 			],
@@ -1709,6 +1900,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -1716,15 +1908,18 @@
 		{
 			"name": "Eldeth Feldrun",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 6,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1835,6 +2030,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"war pick|phb"
+			],
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -1852,11 +2051,106 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
 			],
 			"hasToken": true
+		},
+		{
+			"name": "Female Steeder",
+			"source": "OotA",
+			"page": 238,
+			"reprintedAs": [
+				"Female Steeder|MTF"
+			],
+			"size": [
+				"L"
+			],
+			"type": "beast",
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				{
+					"ac": 14,
+					"from": [
+						"natural armor"
+					]
+				}
+			],
+			"hp": {
+				"average": 30,
+				"formula": "4d10 + 8"
+			},
+			"speed": {
+				"walk": 30,
+				"climb": 30
+			},
+			"str": 15,
+			"dex": 16,
+			"con": 14,
+			"int": 2,
+			"wis": 10,
+			"cha": 3,
+			"skill": {
+				"stealth": "+7"
+			},
+			"senses": [
+				"darkvision 120 ft."
+			],
+			"passive": 10,
+			"cr": "1",
+			"trait": [
+				{
+					"name": "Spider Climb",
+					"entries": [
+						"The steeder can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+					]
+				},
+				{
+					"name": "Leap",
+					"entries": [
+						"The steeder can expend all its movement on its turn to jump up to 90 feet vertically or horizontally, provided that its speed is at least 30 feet."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Bite",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one creature. {@h}7 ({@damage 1d8 + 3}) piercing damage, and the target must make a {@dc 12} Constitution saving throw, taking 9 ({@damage 2d8}) acid damage on a failed save, or half as much damage on a successful one."
+					]
+				},
+				{
+					"name": "Sticky Leg (Recharges when the Steeder Has No Creatures Grappled)",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one Medium or smaller creature. {@h}The target is stuck to the steeder's leg and {@condition grappled} until it escapes (escape {@dc 12})."
+					]
+				}
+			],
+			"traitTags": [
+				"Spider Climb"
+			],
+			"senseTags": [
+				"SD"
+			],
+			"damageTags": [
+				"A",
+				"P"
+			],
+			"miscTags": [
+				"MW"
+			],
+			"conditionInflict": [
+				"grappled"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"hasToken": true,
+			"hasFluff": true
 		},
 		{
 			"name": "Fiendish Giant Spider",
@@ -1925,6 +2219,7 @@
 		{
 			"name": "Gash",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 181,
 			"_copy": {
@@ -1955,12 +2250,21 @@
 			"speed": {
 				"walk": 25
 			},
+			"languages": [
+				"Gnoll",
+				"Abyssal"
+			],
+			"languageTags": [
+				"AB",
+				"OTH"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Ghazrim DuLoc",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 141,
 			"_copy": {
@@ -2091,6 +2395,7 @@
 		{
 			"name": "Glabbagool",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 35,
 			"_copy": {
@@ -2114,8 +2419,41 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Glyphic Shroomlight",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "OotA",
+			"page": 103,
+			"_copy": {
+				"name": "Acolyte",
+				"source": "MM",
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the veteran",
+						"with": "Glyphic",
+						"flags": "i"
+					}
+				}
+			},
+			"tokenCredit": "Garcia",
+			"tokenCustom": true,
+			"spellcastingTags": [
+				"CC",
+				"I"
+			],
+			"hasToken": true
+		},
+		{
 			"name": "Grazilaxx",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 29,
 			"_copy": {
@@ -2127,15 +2465,49 @@
 						"replace": "the mind flayer",
 						"with": "Grazilaxx",
 						"flags": "i"
+					},
+					"languages": [
+						{
+							"mode": "appendIfNotExistsArr",
+							"items": [
+								"Dwarvish",
+								"Elvish",
+								"Undercommon"
+							]
+						}
+					],
+					"spellcasting": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Innate Spellcasting",
+								"headerEntries": [
+									"Grazilaxx can innately cast can cast the {@spell teleport} spell once per day, but the intended destination must be within 30 feet of another {@adventure society member|OotA|1|Society of Brilliance}. This teleport effect can be disrupted (see \"{@adventure Faerzress|OotA|1|Faerzress}\"), which is how society members sometimes end up in far corners of the Underdark, separated from their fellows."
+								],
+								"daily": {
+									"1e": [
+										"{@spell teleport}"
+									]
+								},
+								"hidden": [
+									"daily"
+								]
+							}
+						]
 					}
 				}
 			},
+			"alignment": [
+				"N"
+			],
+			"int": 18,
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Grisha",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 232,
 			"size": [
@@ -2146,7 +2518,8 @@
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Damaran"
+						"prefix": "Damaran",
+						"prefixHidden": true
 					}
 				]
 			},
@@ -2193,15 +2566,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Grisha is a 6th-level-spellcaster. His spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2211,14 +2585,14 @@
 								"{@spell cure wounds}",
 								"{@spell divine favor}",
 								"{@spell inflict wounds}",
-								"{@spell protection from evil and good}",
+								"{@spell protection from extraplanar beings|MOD}",
 								"{@spell shield of faith}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell continual flame}",
+								"{@spell continual flame|MOD}",
 								"{@spell hold person}",
 								"{@spell magic weapon}",
 								"{@spell spiritual weapon}"
@@ -2228,7 +2602,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell bestow curse}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell spirit guardians}"
 							]
 						}
@@ -2246,9 +2620,12 @@
 				{
 					"name": "+1 Flail",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}7 ({@damage 1d8 + 3}) bludgeoning damage"
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}7 ({@damage 1d8 + 3}) bludgeoning damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"+1 flail|dmg"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -2269,7 +2646,12 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -2338,6 +2720,7 @@
 				"Undercommon",
 				"Common"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -2419,6 +2802,7 @@
 		{
 			"name": "Ilvara Mizzrym",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 9,
 			"_copy": {
@@ -2641,20 +3025,21 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ixitxachitl is a 5th-level spellcaster that uses Wisdom as its spellcasting ability (spell save {@dc 11}, {@hit 3} to hit with spell attacks). The ixitxachitl has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell create or destroy water}"
 							]
 						},
@@ -2668,7 +3053,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell tongues}"
 							]
 						}
@@ -2709,6 +3094,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -2744,15 +3132,18 @@
 		{
 			"name": "Jimjar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 6,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Deep Gnome",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2820,15 +3211,18 @@
 		{
 			"name": "Khalessa Draga",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 149,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2845,7 +3239,7 @@
 						"items": {
 							"name": "Special Equipment",
 							"entries": [
-								"Khalessa owns a {@item hat of disguise}, which she uses to appear as a female drow while in the company of drow."
+								"Khalessa owns a {@item hat of disguise}, which she uses to appear as a female drow while in the company of drow, and she wears a {@item Piwafwi (Cloak of Elvenkind)|OotA|piwafwi}."
 							]
 						}
 					}
@@ -2854,9 +3248,15 @@
 			"alignment": [
 				"N"
 			],
+			"languages": [
+				"Common",
+				"Elvish",
+				"Undercommon"
+			],
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Khalessa can innately cast the following spell, requiring no material components:"
 					],
@@ -2879,15 +3279,12 @@
 		{
 			"name": "Kinyel Druu'giir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 134,
 			"_copy": {
-				"name": "Assassin",
-				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				},
+				"name": "Drow Assassin",
+				"source": "OotA",
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2911,6 +3308,7 @@
 		{
 			"name": "Kurr",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 179,
 			"_copy": {
@@ -2991,6 +3389,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"halberd|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2998,6 +3399,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -3059,13 +3461,13 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of its turns, the spy can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of its turns, the spy can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"The spy deals an extra 7 ({@dice 2d6}) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the spy that isn't {@condition incapacitated} and the spy doesn't have disadvantage on the attack roll."
+						"The spy deals an extra 7 ({@damage 2d6}) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the spy that isn't {@condition incapacitated} and the spy doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -3089,6 +3491,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Sneak Attack"
 			],
@@ -3103,6 +3509,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -3112,6 +3519,7 @@
 		{
 			"name": "Lorthuun",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 141,
 			"_copy": {
@@ -3136,39 +3544,33 @@
 									"style": "list-hang-notitle",
 									"items": [
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "1. Charm Ray",
-											"style": "italic",
 											"entry": "The targeted creature must succeed on a {@dc 16} Wisdom saving throw or be {@condition charmed} by the beholder for 1 hour, or until the beholder harms the creature."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "2. Paralyzing Ray",
-											"style": "italic",
 											"entry": "The targeted creature must succeed on a {@dc 16} Constitution saving throw or be {@condition paralyzed} for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "3. Fear Ray",
-											"style": "italic",
 											"entry": "The targeted creature must succeed on a {@dc 16} Wisdom saving throw or be {@condition frightened} for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "4. Slowing Ray",
-											"style": "italic",
 											"entry": "The targeted creature must succeed on a {@dc 16} Dexterity saving throw. On a failed save, the target's speed is halved for 1 minute. In addition, the creature can't take reactions, and it can take either an action or a bonus action on its turn, not both. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "5. Enervation Ray",
-											"style": "italic",
 											"entry": "The targeted creature must make a {@dc 16} Constitution saving throw, taking 36 ({@damage 8d8}) necrotic damage on a failed save, or half as much damage on a successful one."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "6. Telekinetic Ray",
-											"style": "italic",
 											"entries": [
 												"If the target is a creature, it must succeed on a {@dc 16} Strength saving throw or the beholder moves it up to 30 feet in any direction. It is {@condition restrained} by the ray's telekinetic grip until the start of the beholder's next turn or until the beholder is {@condition incapacitated}.",
 												"If the target is an object weighing 300 pounds or less that isn't being worn or carried, it is moved up to 30 feet in any direction. The beholder can also exert fine control on objects with this ray, such as manipulating a simple tool or opening a door or a container."
@@ -3189,18 +3591,114 @@
 			"hasToken": true
 		},
 		{
+			"name": "Male Steeder",
+			"source": "OotA",
+			"page": 231,
+			"reprintedAs": [
+				"Male Steeder|MTF"
+			],
+			"size": [
+				"M"
+			],
+			"type": "beast",
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				{
+					"ac": 12,
+					"from": [
+						"natural armor"
+					]
+				}
+			],
+			"hp": {
+				"average": 13,
+				"formula": "2d8 + 4"
+			},
+			"speed": {
+				"walk": 30,
+				"climb": 30
+			},
+			"str": 15,
+			"dex": 12,
+			"con": 14,
+			"int": 2,
+			"wis": 10,
+			"cha": 3,
+			"skill": {
+				"stealth": "+5"
+			},
+			"senses": [
+				"darkvision 120 ft."
+			],
+			"passive": 10,
+			"cr": "1/4",
+			"trait": [
+				{
+					"name": "Spider Climb",
+					"entries": [
+						"The steeder can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+					]
+				},
+				{
+					"name": "Leap",
+					"entries": [
+						"The steeder can expend all its movement on its turn to jump up to 60 feet vertically or horizontally, provided that its speed is at least 30 feet."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Bite",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one creature. {@h}7 ({@damage 1d8 + 2}) piercing damage, and the target must make a {@dc 12} Constitution saving throw, taking 4 ({@damage 1d8}) acid damage on a failed save, or half as much damage on a successful one."
+					]
+				},
+				{
+					"name": "Sticky Leg (Recharges when the Steeder Has No Creatures Grappled)",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one Small or Tiny creature. {@h}The target is stuck to the steeder's leg and {@condition grappled} until it escapes (escape {@dc 12})."
+					]
+				}
+			],
+			"traitTags": [
+				"Spider Climb"
+			],
+			"senseTags": [
+				"SD"
+			],
+			"damageTags": [
+				"A",
+				"P"
+			],
+			"miscTags": [
+				"MW"
+			],
+			"conditionInflict": [
+				"grappled"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"hasToken": true,
+			"hasFluff": true
+		},
+		{
 			"name": "Mev Flintknapper",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 103,
 			"_copy": {
-				"name": "Priest",
+				"name": "Veteran",
 				"source": "MM",
-				"_trait": {
-					"name": "Deep Gnome",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3210,6 +3708,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"spellcastingTags": [
 				"CC",
 				"I"
@@ -3219,6 +3718,7 @@
 		{
 			"name": "Narrak",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 232,
 			"size": [
@@ -3271,13 +3771,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Narrak is a 5th-level spellcaster. His spellcasting ability is Charisma (Save {@dc 13}, {@hit 5} to hit with spell attacks) Narrak has two 2nd-level spell slots, which he regains after finishing a short or long rest, and knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell eldritch blast}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell friends}",
 								"{@spell poison spray}"
 							]
@@ -3287,11 +3788,11 @@
 							"slots": 2,
 							"spells": [
 								"{@spell armor of Agathys}",
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell hex}",
 								"{@spell hold person}",
 								"{@spell ray of enfeeblement}",
-								"{@spell spider climb}"
+								"{@spell spider climb|MOD}"
 							]
 						}
 					},
@@ -3338,6 +3839,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Sunlight Sensitivity"
@@ -3362,17 +3866,23 @@
 				"CL"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"charmed",
 				"paralyzed"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Ougalop",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 142,
 			"_copy": {
@@ -3393,15 +3903,18 @@
 		{
 			"name": "Peebles",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 134,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Deep Gnome",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3411,6 +3924,10 @@
 					}
 				}
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"spellcastingTags": [
 				"I"
 			],
@@ -3420,6 +3937,7 @@
 		{
 			"name": "Prince Derendil",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 6,
 			"_copy": {
@@ -3444,6 +3962,7 @@
 		{
 			"name": "Princess Ebonmire",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 111,
 			"_copy": {
@@ -3494,15 +4013,35 @@
 							]
 						}
 					},
-					"action": {
-						"mode": "appendArr",
-						"items": {
-							"name": "Throne Activation",
-							"entries": [
-								"While seated on her throne, Quenthel can use an action on her turn to cast {@spell disintegrate} (save DC 19). A target that fails its saving throw takes {@dice 10d6 + 40} force damage. If this damage reduces the target to 0 hit points, it is disintegrated."
+					"action": [
+						{
+							"mode": "replaceArr",
+							"replace": "Multiattack",
+							"items": {
+								"name": "Multiattack",
+								"entries": [
+									"Quenthel makes three tentacle rod attacks."
+								]
+							}
+						},
+						{
+							"mode": "appendArr",
+							"items": [
+								{
+									"name": "Tentacle Rod",
+									"entries": [
+										"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) piercing damage. If she hits a target with all three tentacles, it must make a {@dc 15} Constitution saving throw. On a failure, the creature's speed is halved, it has disadvantage on Dexterity saving throws, and it can't use reactions for 1 minute. Moreover, on each of its turns, it can take either an action or a bonus action, but not both. At the end of each of its turns, it can repeat the saving throw, ending the effect on itself on a success."
+									]
+								},
+								{
+									"name": "Throne Activation",
+									"entries": [
+										"While seated on her throne, Quenthel can use an action on her turn to cast {@spell disintegrate} (save {@dc 19}). A target that fails its saving throw takes {@damage 10d6 + 40} force damage. If this damage reduces the target to 0 hit points, it is disintegrated."
+									]
+								}
 							]
 						}
-					}
+					]
 				}
 			},
 			"ac": [
@@ -3534,6 +4073,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Quenthel's spellcasting ability is Charisma (spell save {@dc 19}). She can innately cast the following spells, requiring no material components:"
 					],
@@ -3544,70 +4084,171 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"Quenthel is a 20th-level spellcaster. Her spellcasting ability is Wisdom (save {@dc 20}, {@hit 12} to hit with spell attacks). The drow has the following cleric spells prepared:"
+						"Quenthel is a 20th-level spellcaster. Her spellcasting ability is Wisdom (save {@dc 20}, {@hit 12} to hit with spell attacks). Quenthel can cast any {@filter cleric spell up to 9th level|spells|level=0;1;2;3;4;5;6;7;8;9|class=cleric} at will."
 					],
 					"will": [
-						"Any {@filter cleric spell up to 9th level|spells|level=0;1;2;3;4;5;6;7;8;9|class=cleric}."
+						"aid",
+						"animate dead",
+						"antimagic field",
+						"astral projection",
+						"augury",
+						"aura of life",
+						"aura of purity",
+						"aura of vitality",
+						"bane",
+						"banishment",
+						"beacon of hope",
+						"bestow curse",
+						"blade barrier",
+						"bless",
+						"blindness/deafness",
+						"calm emotions",
+						"ceremony",
+						"clairvoyance",
+						"command",
+						"commune",
+						"conjure celestial",
+						"contagion",
+						"continual flame",
+						"control water",
+						"control weather",
+						"create food and water",
+						"create or destroy water",
+						"create undead",
+						"cure wounds",
+						"dawn",
+						"daylight",
+						"death ward",
+						"detect evil and good",
+						"detect magic",
+						"detect poison and disease",
+						"dispel evil and good",
+						"dispel magic",
+						"divination",
+						"divine word",
+						"earthquake",
+						"enhance ability",
+						"etherealness",
+						"feign death",
+						"find the path",
+						"find traps",
+						"fire storm",
+						"flame strike",
+						"forbiddance",
+						"freedom of movement",
+						"gate",
+						"geas",
+						"gentle repose",
+						"glyph of warding",
+						"greater restoration",
+						"guardian of faith",
+						"guidance",
+						"guiding bolt",
+						"hallow",
+						"harm",
+						"heal",
+						"healing word",
+						"heroes' feast",
+						"hold person",
+						"holy aura",
+						"holy weapon",
+						"inflict wounds",
+						"insect plague",
+						"legend lore",
+						"lesser restoration",
+						"life transference",
+						"light",
+						"locate creature",
+						"locate object",
+						"magic circle",
+						"mass cure wounds",
+						"mass heal",
+						"mass healing word",
+						"meld into stone",
+						"mending",
+						"planar ally",
+						"planar binding",
+						"plane shift",
+						"power word heal",
+						"prayer of healing",
+						"protection from energy",
+						"protection from evil and good",
+						"protection from poison",
+						"purify food and drink",
+						"raise dead",
+						"regenerate",
+						"remove curse",
+						"resistance",
+						"resurrection",
+						"revivify",
+						"sacred flame",
+						"sanctuary",
+						"scrying",
+						"sending",
+						"shield of faith",
+						"silence",
+						"spare the dying",
+						"speak with dead",
+						"spirit guardians",
+						"spirit shroud",
+						"spiritual weapon",
+						"stone shape",
+						"summon celestial",
+						"sunbeam",
+						"sunburst",
+						"symbol",
+						"temple of the gods",
+						"thaumaturgy",
+						"toll the dead",
+						"tongues",
+						"true resurrection",
+						"true seeing",
+						"warding bond",
+						"water walk",
+						"word of radiance",
+						"word of recall",
+						"zone of truth"
 					],
-					"spells": {
-						"0": {
-							"spells": [
-								"{@spell guidance}",
-								"{@spell poison spray}",
-								"{@spell resistance}",
-								"{@spell spare the dying}",
-								"{@spell thaumaturgy}"
-							]
-						},
-						"1": {
-							"slots": 4,
-							"spells": [
-								"{@spell animal friendship}",
-								"{@spell cure wounds}",
-								"{@spell detect poison and disease}",
-								"{@spell ray of sickness}"
-							]
-						},
-						"2": {
-							"slots": 3,
-							"spells": [
-								"{@spell lesser restoration}",
-								"{@spell protection from poison}",
-								"{@spell web}"
-							]
-						},
-						"3": {
-							"slots": 3,
-							"spells": [
-								"{@spell conjure animals} (2 giant spiders)",
-								"{@spell dispel magic}"
-							]
-						},
-						"4": {
-							"slots": 3,
-							"spells": [
-								"{@spell divination}",
-								"{@spell freedom of movement}"
-							]
-						},
-						"5": {
-							"slots": 2,
-							"spells": [
-								"{@spell insect plague}",
-								"{@spell mass cure wounds}"
-							]
-						}
-					},
-					"ability": "wis"
+					"ability": "wis",
+					"hidden": [
+						"will"
+					]
 				}
+			],
+			"tokenCustom": true,
+			"conditionInflictSpell": [
+				"blinded",
+				"charmed",
+				"deafened",
+				"exhaustion",
+				"frightened",
+				"grappled",
+				"incapacitated",
+				"invisible",
+				"paralyzed",
+				"petrified",
+				"poisoned",
+				"prone",
+				"restrained",
+				"stunned",
+				"unconscious"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -3640,8 +4281,60 @@
 			"hasToken": true
 		},
 		{
+			"name": "Rihuud",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "OotA",
+			"page": 59,
+			"_copy": {
+				"name": "Stone Giant",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the giant",
+						"with": "Rihuud",
+						"flags": "i"
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Two Heads",
+							"entries": [
+								"Rihuud has advantage on Wisdom ({@skill Perception}) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, or knocked {@condition unconscious}."
+							]
+						}
+					},
+					"action": [
+						{
+							"mode": "replaceArr",
+							"replace": "Multiattack",
+							"items": {
+								"name": "Multiattack",
+								"entries": [
+									"Rihuud makes two unarmed strikes."
+								]
+							}
+						},
+						{
+							"mode": "replaceArr",
+							"replace": "Greatclub",
+							"items": {
+								"name": "Unarmed Strike",
+								"entries": [
+									"{@atk mw} {@hit 9} to hit, reach 10 ft., one target. {@h}13 ({@damage 2d6 + 6}) bludgeoning damage."
+								]
+							}
+						}
+					]
+				}
+			},
+			"hasToken": true
+		},
+		{
 			"name": "Ront",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 7,
 			"_copy": {
@@ -3662,6 +4355,7 @@
 		{
 			"name": "Rumpadump",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 72,
 			"_copy": {
@@ -3682,6 +4376,7 @@
 		{
 			"name": "Rystia Zav",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 135,
 			"_copy": {
@@ -3712,6 +4407,7 @@
 		{
 			"name": "Sarith Kzekarit",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 7,
 			"_copy": {
@@ -3732,6 +4428,7 @@
 		{
 			"name": "Shedrak of the Eyes",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 176,
 			"_copy": {
@@ -3770,6 +4467,7 @@
 		{
 			"name": "Shuushar the Awakened",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 7,
 			"_copy": {
@@ -3790,6 +4488,7 @@
 		{
 			"name": "Skriss",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 29,
 			"_copy": {
@@ -3801,24 +4500,60 @@
 						"replace": "the troglodyte",
 						"with": "Skriss",
 						"flags": "i"
+					},
+					"languages": [
+						{
+							"mode": "appendIfNotExistsArr",
+							"items": [
+								"Dwarvish",
+								"Elvish",
+								"Undercommon"
+							]
+						}
+					],
+					"spellcasting": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Innate Spellcasting",
+								"headerEntries": [
+									"Skriss can innately cast can cast the {@spell teleport} spell once per day, but the intended destination must be within 30 feet of another {@adventure society member|OotA|1|Society of Brilliance}. This teleport effect can be disrupted (see \"{@adventure Faerzress|OotA|1|Faerzress}\"), which is how society members sometimes end up in far corners of the Underdark, separated from their fellows."
+								],
+								"daily": {
+									"1e": [
+										"{@spell teleport}"
+									]
+								},
+								"hidden": [
+									"daily"
+								]
+							}
+						]
 					}
 				}
 			},
+			"alignment": [
+				"N"
+			],
+			"int": 18,
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Sladis Vadir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 135,
 			"_copy": {
 				"name": "Druid",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3845,6 +4580,7 @@
 		{
 			"name": "Sloopidoop",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 29,
 			"_copy": {
@@ -3856,15 +4592,49 @@
 						"replace": "the kuo-toa",
 						"with": "Sloopidoop",
 						"flags": "i"
+					},
+					"languages": [
+						{
+							"mode": "appendIfNotExistsArr",
+							"items": [
+								"Dwarvish",
+								"Elvish",
+								"Undercommon"
+							]
+						}
+					],
+					"spellcasting": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Innate Spellcasting",
+								"headerEntries": [
+									"Sloopidoop can innately cast can cast the {@spell teleport} spell once per day, but the intended destination must be within 30 feet of another {@adventure society member|OotA|1|Society of Brilliance}. This teleport effect can be disrupted (see \"{@adventure Faerzress|OotA|1|Faerzress}\"), which is how society members sometimes end up in far corners of the Underdark, separated from their fellows."
+								],
+								"daily": {
+									"1e": [
+										"{@spell teleport}"
+									]
+								},
+								"hidden": [
+									"daily"
+								]
+							}
+						]
 					}
 				}
 			},
+			"alignment": [
+				"N"
+			],
+			"int": 18,
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Sovereign Basidia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 88,
 			"_copy": {
@@ -3894,6 +4664,7 @@
 		{
 			"name": "Spider King",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 74,
 			"_copy": {
@@ -3938,6 +4709,7 @@
 		{
 			"name": "Spiderbait",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 31,
 			"_copy": {
@@ -3949,6 +4721,15 @@
 						"replace": "the goblin",
 						"with": "Spiderbait",
 						"flags": "i"
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Thrill-Seeker",
+							"entries": [
+								"Spiderbait has advantage on checks made to avoid being {@status surprised}."
+							]
+						}
 					}
 				}
 			},
@@ -3966,6 +4747,7 @@
 		{
 			"name": "Stool",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 7,
 			"_copy": {
@@ -3990,11 +4772,17 @@
 			"_copy": {
 				"name": "Wererat",
 				"source": "MM",
-				"_trait": {
-					"name": "Deep Gnome",
-					"source": "DMG"
-				}
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				]
 			},
+			"tokenCustom": true,
+			"senseTags": [
+				"SD"
+			],
 			"spellcastingTags": [
 				"I"
 			],
@@ -4003,6 +4791,7 @@
 		{
 			"name": "The Pudding King",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 233,
 			"size": [
@@ -4071,11 +4860,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Pudding King's innate spellcasting ability is Intelligence (spell save {@dc 12}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell nondetection} (self only)"
+						"{@spell nondetection|MOD} (self only)"
 					],
 					"daily": {
 						"1e": [
@@ -4088,13 +4878,14 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Pudding King is a 9th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks). The Pudding King knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell poison spray}",
@@ -4145,7 +4936,7 @@
 				{
 					"name": "Stone Camouflage",
 					"entries": [
-						"The Pudding King has advantage on Dexterity (Stealth) checks made to hide in rocky terrain."
+						"The Pudding King has advantage on Dexterity ({@skill Stealth}) checks made to hide in rocky terrain."
 					]
 				},
 				{
@@ -4181,6 +4972,12 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"war pick|phb"
+			],
+			"traitTags": [
+				"Camouflage"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -4206,6 +5003,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -4214,12 +5012,18 @@
 				"deafened",
 				"poisoned"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Themberchaud",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 53,
 			"_copy": {
@@ -4241,15 +5045,18 @@
 		{
 			"name": "Topsy",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 8,
 			"_copy": {
 				"name": "Wererat",
 				"source": "MM",
-				"_trait": {
-					"name": "Deep Gnome",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4263,6 +5070,9 @@
 				"Gnomish",
 				"Terran",
 				"Undercommon"
+			],
+			"senseTags": [
+				"SD"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -4322,7 +5132,7 @@
 				{
 					"name": "Chameleon Skin",
 					"entries": [
-						"The troglodyte has advantage on Dexterity (Stealth) checks made to hide."
+						"The troglodyte has advantage on Dexterity ({@skill Stealth}) checks made to hide."
 					]
 				},
 				{
@@ -4370,6 +5180,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"greatclub|phb"
+			],
 			"traitTags": [
 				"Sunlight Sensitivity"
 			],
@@ -4389,10 +5203,15 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4400,15 +5219,18 @@
 		{
 			"name": "Turvy",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 8,
 			"_copy": {
 				"name": "Wererat",
 				"source": "MM",
-				"_trait": {
-					"name": "Deep Gnome",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Deep Gnome",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4423,8 +5245,29 @@
 				"Terran",
 				"Undercommon"
 			],
+			"senseTags": [
+				"SD"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Two-Headed Troll",
+			"source": "OotA",
+			"page": 211,
+			"_copy": {
+				"name": "Troll",
+				"source": "MM"
+			},
+			"bonus": [
+				{
+					"name": "Extra Bite",
+					"entries": [
+						"As part of its Multiattack routine, the troll can make a Bite attack."
+					]
+				}
+			],
+			"hasToken": true
 		},
 		{
 			"name": "Vampiric Ixitxachitl",
@@ -4500,6 +5343,9 @@
 				"HPR",
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -4549,20 +5395,21 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ixitxachitl is a 5th-level spellcaster that uses Wisdom as its spellcasting ability (Spell save {@dc 11}, {@hit 3} to hit with spell attacks). The ixitxachitl has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell create or destroy water}"
 							]
 						},
@@ -4576,7 +5423,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell tongues}"
 							]
 						}
@@ -4618,12 +5465,19 @@
 				"HPR",
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Veldyskar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 151,
 			"_copy": {
@@ -4648,16 +5502,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Veldyskar can innately cast the following spell, requiring no material components:"
 					],
 					"daily": {
 						"1": [
-							"{@spell greater restoration}"
+							"{@spell greater restoration|MOD}"
 						]
 					}
 				}
 			],
+			"tokenCustom": true,
 			"spellcastingTags": [
 				"I"
 			],
@@ -4737,6 +5593,11 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"longsword|phb",
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4749,6 +5610,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -4764,10 +5626,12 @@
 			"_copy": {
 				"name": "Bandit Captain",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4780,7 +5644,7 @@
 						"items": {
 							"name": "Special Equipment",
 							"entries": [
-								"Viln carries a {@item scimitar of speed} and can make one attack with it as a bonus action on her turn. Viln also carries four daggers coated with {@item purple worm poison}. The poison on a dagger's blade is good for one hit only, whether the poison takes effect or not."
+								"Viln carries a {@item scimitar of speed} and can make one attack with it as a bonus action on her turn. Viln also carries four {@item dagger|PHB|daggers} coated with {@item purple worm poison}. The poison on a dagger's blade is good for one hit only, whether the poison takes effect or not."
 							]
 						}
 					},
@@ -4801,6 +5665,7 @@
 				"E"
 			],
 			"cr": "5",
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -4813,15 +5678,18 @@
 		{
 			"name": "Vizeran DeVir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 155,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4850,6 +5718,7 @@
 		{
 			"name": "Xazax the Eyemonger",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 142,
 			"_copy": {
@@ -4870,22 +5739,123 @@
 		{
 			"name": "Y",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 29,
 			"_copy": {
 				"name": "Derro Savant",
-				"source": "MTF",
+				"source": "OotA",
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
 						"replace": "the derro savant",
 						"with": "Y",
 						"flags": "i"
+					},
+					"languages": [
+						{
+							"mode": "appendIfNotExistsArr",
+							"items": [
+								"Dwarvish",
+								"Elvish",
+								"Undercommon"
+							]
+						}
+					],
+					"spellcasting": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Innate Spellcasting",
+								"headerEntries": [
+									"Y can innately cast can cast the {@spell teleport} spell once per day, but the intended destination must be within 30 feet of another {@adventure society member|OotA|1|Society of Brilliance}. This teleport effect can be disrupted (see \"{@adventure Faerzress|OotA|1|Faerzress}\"), which is how society members sometimes end up in far corners of the Underdark, separated from their fellows."
+								],
+								"daily": {
+									"1e": [
+										"{@spell teleport}"
+									]
+								},
+								"hidden": [
+									"daily"
+								]
+							}
+						]
 					}
 				}
 			},
+			"alignment": [
+				"N"
+			],
+			"int": 18,
 			"hasToken": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Yantha Coaxrock",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "OotA",
+			"page": 138,
+			"_copy": {
+				"name": "Deep Gnome (Svirfneblin)",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the gnome",
+						"with": "Yantha",
+						"flags": "i"
+					}
+				}
+			},
+			"int": 16,
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Yantha is a 5th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 13}). She has the following wizard spells prepared:"
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell dancing lights}",
+								"{@spell friends}",
+								"{@spell mending}",
+								"{@spell prestidigitation}"
+							]
+						},
+						"1": {
+							"slots": 4,
+							"spells": [
+								"{@spell comprehend languages|MOD}",
+								"{@spell detect magic|MOD}",
+								"{@spell Floating Disk|MOD}"
+							]
+						},
+						"2": {
+							"slots": 3,
+							"spells": [
+								"{@spell detect thoughts}",
+								"{@spell hold person}"
+							]
+						},
+						"3": {
+							"slots": 2,
+							"spells": [
+								"{@spell sending|MOD}"
+							]
+						}
+					},
+					"ability": "int"
+				}
+			],
+			"tokenCredit": "Paizo",
+			"tokenCustom": true,
+			"spellcastingTags": [
+				"CW"
+			],
+			"hasToken": true
 		},
 		{
 			"name": "Yestabrod",
@@ -4955,7 +5925,7 @@
 				{
 					"name": "Caustic Spores (1/Day)",
 					"entries": [
-						"Yestabrod releases spores in a 30-foot cone. Each creature in that area must succeed on a {@dc 12} Dexterity saving throw or take {@dice 1d6} acid damage at the start of each of Yestabrod's turns. A creature can repeat the saving throw at the end of each of its turn, ending the effect on itself on a success."
+						"Yestabrod releases spores in a 30-foot cone. Each creature in that area must succeed on a {@dc 12} Dexterity saving throw or take {@damage 1d6} acid damage at the start of each of Yestabrod's turns. A creature can repeat the saving throw at the end of each of its turn, ending the effect on itself on a success."
 					]
 				},
 				{
@@ -4997,10 +5967,14 @@
 			],
 			"miscTags": [
 				"AOE",
+				"DIS",
 				"MW"
 			],
-			"hasToken": true,
-			"hasFluffImages": true
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"hasToken": true
 		},
 		{
 			"name": "Young Basilisk",
@@ -5034,8 +6008,8 @@
 				{
 					"name": "Petrifying Gaze",
 					"entries": [
-						"If a creature starts its turn within 15 feet of the basilisk and the two of them can see each other, the basilisk can force the creature to make a {@dc 12} Constitution saving throw if the basilisk isn't {@condition incapacitated}. On a failed save, the creature magically begins to turn to stone and is {@condition restrained}. It must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is {@condition petrified} until freed by the  {@spell greater restoration} spell or other magic.",
-						"A creature that isn't {@quickref Surprise|PHB|3|0|surprised} can avert its eyes to avoid the saving throw at the start of its turn. If it does so, it can't see the basilisk until the start of its next turn, when it can avert its eyes again. If it looks at the basilisk in the meantime, it must immediately make the save.",
+						"If a creature starts its turn within 15 feet of the basilisk and the two of them can see each other, the basilisk can force the creature to make a {@dc 12} Constitution saving throw if the basilisk isn't {@condition incapacitated}. On a failed save, the creature magically begins to turn to stone and is {@condition restrained}. It must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is {@condition petrified} until freed by the  {@spell greater restoration|MOD} spell or other magic.",
+						"A creature that isn't {@status surprised} can avert its eyes to avoid the saving throw at the start of its turn. If it does so, it can't see the basilisk until the start of its next turn, when it can avert its eyes again. If it looks at the basilisk in the meantime, it must immediately make the save.",
 						"If the basilisk sees its reflection within 30 feet of it in bright light, it mistakes itself for a rival and targets itself with its gaze."
 					]
 				}
@@ -5051,6 +6025,9 @@
 			"conditionInflict": [
 				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true
 		},
@@ -5100,6 +6077,7 @@
 		{
 			"name": "Yuk Yuk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 31,
 			"_copy": {
@@ -5111,6 +6089,15 @@
 						"replace": "the goblin",
 						"with": "Yuk Yuk",
 						"flags": "i"
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Thrill-Seeker",
+							"entries": [
+								"Yuk Yuk has advantage on checks made to avoid being {@status surprised}."
+							]
+						}
 					}
 				}
 			},
@@ -5198,6 +6185,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"mace|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -5212,6 +6203,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -5221,6 +6213,7 @@
 		{
 			"name": "Zilchyn Q'Leptin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "OotA",
 			"page": 137,
 			"_copy": {

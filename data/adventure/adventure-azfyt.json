@@ -11,7 +11,7 @@
 					"name": "Story Overview",
 					"page": 2,
 					"entries": [
-						"Vezska, a member of the Golgari Swarm, came upon a discarded magic item on her travels throughout the Undercity of the Tenth District. She surreptitiously had the item identified as a {@item vial of thought capture|azfyt}, an item allows the user to encode and store thought strands. As a findbroker, Vezska takes discarded items and resells them to surface dwellers. Once she determined what she had, Vezska put out to her network that she was in possession of the item and got a prospective client within hours.",
+						"Vezska, a member of the Golgari Swarm, came upon a discarded magic item on her travels throughout the Undercity of the Tenth District. She surreptitiously had the item identified as a {@item vial of thought capture|AZfyT}, an item allows the user to encode and store thought strands. As a findbroker, Vezska takes discarded items and resells them to surface dwellers. Once she determined what she had, Vezska put out to her network that she was in possession of the item and got a prospective client within hours.",
 						"The client promised a handsome sum of zinos (gold pieces) to Vezska but had a catch\u2013the vial had to be delivered to them with three specific thoughts already captured. Vezska accepted the deal, got the information from the client on the individuals and thoughts that needed capturing, and contacted the adventurers for help.",
 						"The vial belongs to a powerful operative of House Dimir, the guild of secrets and spies. Its absence from its owner's possession will not go undetected for too long..."
 					],
@@ -39,10 +39,10 @@
 							"name": "Adventure Summary",
 							"page": 2,
 							"entries": [
-								"The adventure begins with the characters in a sewer tunnel below the streets where they've arranged a meeting with Vezska, a Golgari findbroker. She came into possession of a {@item vial of thought capture|azfyt}, a magic item that allows the user to capture a few thoughts and store them for later access. A client approached her and wanted to purchase not only the vial, but specific thoughts to be placed in it. Vezska decided that it was best to outsource this sort of work and contacted the adventurers.",
+								"The adventure begins with the characters in a sewer tunnel below the streets where they've arranged a meeting with Vezska, a Golgari findbroker. She came into possession of a {@item vial of thought capture|AZfyT}, a magic item that allows the user to capture a few thoughts and store them for later access. A client approached her and wanted to purchase not only the vial, but specific thoughts to be placed in it. Vezska decided that it was best to outsource this sort of work and contacted the adventurers.",
 								"Vezska presents an errand list to the adventurers, which includes names of three individuals and the specific thoughts that they need to store within the vial. Once all three thoughts are captured within the vial, the adventurers can return to Vezska to collect their reward. She will deliver the \"filled\" vial to her client.",
 								"The adventurers must visit three individuals and find a way to get the thoughts out of each one. Each individual has reasons for holding back their information, so the party must find a way to obtain the specific thoughts\u2013through deception, negotiation, or coercion. Once they have all three thoughts, they can return to Vezska and collect their reward.",
-								"It's not just that easy, though. The {@item vial of thought capture|azfyt} is a prized item among House Dimir, a guild that trades in knowledge and secrets. The magic item has a built-in silent alarm system to notify the owner if someone uses it. After it is first activated while in possession of the characters, the Dimir operative that owns the item is notified pending retrieval specialists to reacquire the vial from the party by whatever means necessary."
+								"It's not just that easy, though. The {@item vial of thought capture|AZfyT} is a prized item among House Dimir, a guild that trades in knowledge and secrets. The magic item has a built-in silent alarm system to notify the owner if someone uses it. After it is first activated while in possession of the characters, the Dimir operative that owns the item is notified pending retrieval specialists to reacquire the vial from the party by whatever means necessary."
 							],
 							"id": "004"
 						},
@@ -140,7 +140,8 @@
 						"path": "adventure/AZfyT/findbroker.webp"
 					},
 					"width": 1366,
-					"height": 828
+					"height": 828,
+					"credit": "Bram Sels"
 				},
 				{
 					"type": "section",
@@ -181,12 +182,12 @@
 								{
 									"type": "list",
 									"items": [
-										"\"I came upon a very intriguing item in my travels of late. A small dark blue vial that I sensed must be a magic item of sorts. After doing some inquires, I found my suspicions were correct. It's called a {@item vial of thought capture|azfyt}.\"",
+										"\"I came upon a very intriguing item in my travels of late. A small dark blue vial that I sensed must be a magic item of sorts. After doing some inquires, I found my suspicions were correct. It's called a {@item vial of thought capture|AZfyT}.\"",
 										"\"Of course, I needed to find a way to turn it into coin, so I put out word to a select group of potential buyers that are into this sort of thing. I got an interested offer after just a few hours, but there were stipulations. Nevertheless, I accepted the offer, but I need your help in fulfilling it.\"",
 										"\"My client wants not only the vial, but also three specific thoughts to be captured in it. I have the names of the individuals and the thoughts that need to be captured in the vial. I know nothing else about the specifics of the request, only that it needs to be fulfilled for the arrangement to be satisfied.\""
 									]
 								},
-								"Vezska offers the party 500 zinos (gp) upon successful completion of the task and return of the \"filled\" vial to her by no later than mid-day tomorrow. They can rendezvous at this location again. If a character attempts to negotiate a higher offer, a successful DC 15 Charisma ({@skill Persuasion}) check gets Vezska to up her offer to 750 zinos. This check can be made with advantage for a character that has Vezska as a contact.",
+								"Vezska offers the party 500 zinos (gp) upon successful completion of the task and return of the \"filled\" vial to her by no later than mid-day tomorrow. They can rendezvous at this location again. If a character attempts to negotiate a higher offer, a successful {@dc 15} Charisma ({@skill Persuasion}) check gets Vezska to up her offer to 750 zinos. This check can be made with advantage for a character that has Vezska as a contact.",
 								{
 									"type": "list",
 									"style": "list-hang-notitle",
@@ -194,7 +195,7 @@
 										{
 											"type": "item",
 											"name": "Treasure",
-											"entry": "If a character has Vezska as a contact, or if there is a member of the Golgari in the group, Vezska gives that character a rust-covered pendant with the Golgari symbol on it, a {@reward Golgari charm|GGR}. When activated, the charm can cast either {@spell dispel magic}, {@spell false life} (3rd-level version), or {@spell stinking cloud} once before vanishing. More information on guild charms can be found in {@book Guildmaster's Guide to Ravnica|ggr|5|guild charms}. She only has one charm to give and she favors a Golgari member over all others."
+											"entry": "If a character has Vezska as a contact, or if there is a member of the Golgari in the group, Vezska gives that character a rust-covered pendant with the Golgari symbol on it, a {@reward Golgari charm|GGR}. When activated, the charm can cast either {@spell dispel magic|MOD}, {@spell false life} (3rd-level version), or {@spell stinking cloud} once before vanishing. More information on guild charms can be found in {@book Guildmaster's Guide to Ravnica|ggr|5|guild charms}. She only has one charm to give and she favors a Golgari member over all others."
 										}
 									]
 								},
@@ -205,7 +206,8 @@
 										"path": "adventure/AZfyT/golgari locket.webp"
 									},
 									"width": 1200,
-									"height": 734
+									"height": 734,
+									"credit": "Milivoj Ćeran"
 								},
 								{
 									"type": "entries",
@@ -213,7 +215,7 @@
 									"page": 4,
 									"entries": [
 										"This dark blue vial allows you to read another's surface thoughts and capture them as thought strands, storing the strands within the vial. As an action, you can activate the vial to target a creature you can see within 10 feet of you to learn its surface thoughts and pull the thoughts learned out of the creature's head as a tangible glowing string of energy known as a thought strand. The strands can be stored in the vial for up to 24 hours or until the vial reaches capacity, in which case the oldest strands dissipate. A creature affected by the vial knows that its thoughts are being probed.",
-										"The vial can also store thought strands created by the {@spell encode thoughts|GGR} cantrip. It does not extend the duration of those strands beyond 8 hours, but stored strands do not disappear if you cast {@spell encode thoughts|GGR} again during the duration of the cantrip.",
+										"The vial can also store thought strands created by the {@spell encode thoughts|MOD} cantrip. It does not extend the duration of those strands beyond 8 hours, but stored strands do not disappear if you cast {@spell encode thoughts|MOD} again during the duration of the cantrip.",
 										"The vial has 3 charges and can store up to 3 thought strands. It regains all its charges daily at dusk."
 									],
 									"id": "009"
@@ -234,12 +236,12 @@
 										{
 											"type": "item",
 											"name": "Argona",
-											"entry": "A red-haired, roan, female centaur and horncaller (a type of beastmaster) in the Selesnya Conclave. The characters must learn the name of the gardening book that she recently returned to the Ismeri Library."
+											"entry": "A red-haired, roan, female centaur and horncaller (a type of beast master) in the Selesnya Conclave. The characters must learn the name of the gardening book that she recently returned to the Ismeri Library."
 										},
 										{
 											"type": "item",
 											"name": "Delrim Munn",
-											"entry": "A male vedalken student at Prism University. The characters must obtain the location of a secret passage at the Ismeri Library that Delrim accidently discovered."
+											"entry": "A male vedalken student at Prism University. The characters must obtain the location of a secret passage at the Ismeri Library that Delrim accidentally discovered."
 										},
 										{
 											"type": "item",
@@ -258,10 +260,11 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/GGR/026-213.png"
+						"path": "book/GGR/026-213.webp"
 					},
 					"width": 1000,
-					"height": 611
+					"height": 611,
+					"credit": "Grzegorz Rutkowski"
 				},
 				{
 					"type": "section",
@@ -292,7 +295,7 @@
 											"name": "Gather Information",
 											"page": 5,
 											"entries": [
-												"Characters can go to public gathering places to attempt to find out where the individuals are located. After {@dice 1d4} hours, a character sifting through many idle conversations makes a DC 10 Charisma check. On a success, they find out either the place of work or the residence of the individual, as they choose. Characters get advantage on this check if they are in the precinct where the subject lives.",
+												"Characters can go to public gathering places to attempt to find out where the individuals are located. After {@dice 1d4} hours, a character sifting through many idle conversations makes a {@dc 10} Charisma check. On a success, they find out either the place of work or the residence of the individual, as they choose. Characters get advantage on this check if they are in the precinct where the subject lives.",
 												{
 													"type": "list",
 													"items": [
@@ -332,7 +335,7 @@
 									"type": "list",
 									"items": [
 										"Two spies create a distraction nearby (such as overturning a cart, starting an argument, etc.) while the thought spy moves in using {@skill Stealth} and {@skill Sleight of Hand} to steal it. If the party is suitably distracted, opposed rolls by the characters to detect the theft are at disadvantage.",
-										"The thought spy casts {@spell disguise self} to appear as an innocuous individual (a shopkeep, librarian, etc.) and walks up to the character with the vial and asks to accompany the disguised spy back to their place for help. The thought spy takes them to a nearby House Dimir safehouse (where the other spies are waiting) and attempts to obtain the item through a Dexterity ({@skill Sleight of Hand}) check, {@spell charm person} spell, or by force. If the retrieval team resorts to using force, a {@creature flying horror|ggr} arrives as backup after one round of combat.",
+										"The thought spy casts {@spell disguise self} to appear as an innocuous individual (a shopkeep, librarian, etc.) and walks up to the character with the vial and asks to accompany the disguised spy back to their place for help. The thought spy takes them to a nearby House Dimir safehouse (where the other spies are waiting) and attempts to obtain the item through a Dexterity ({@skill Sleight of Hand}) check, {@spell charm person|MOD} spell, or by force. If the retrieval team resorts to using force, a {@creature flying horror|ggr} arrives as backup after one round of combat.",
 										"If the spies outnumber the group with the vial (such as if the party decides to split up), they might attempt to ambush them down an alley hidden from public view. The spies do not attack to kill, having orders only to obtain the item. Any character reduced to 0 hit points by their attacks is knocked {@condition unconscious} instead of dying.",
 										"Captured spies know only that they were brought in to retrieve the vial and drop it off at a secure location in the undercity. The secretive cells of the Dimir ensure that no unneeded information is passed on to operatives in the field."
 									]
@@ -360,7 +363,8 @@
 								"path": "adventure/AZfyT/flying horror.webp"
 							},
 							"width": 1200,
-							"height": 876
+							"height": 876,
+							"credit": "Adam Paquette"
 						}
 					],
 					"id": "010"
@@ -384,7 +388,7 @@
 										{
 											"type": "entries",
 											"name": "Zeppelids",
-											"page": 6,
+											"page": 7,
 											"entries": [
 												"These are immense floating creatures that remain buoyant through many air sacs on their balloon-like bodies. The result of the Simic Combine's biomancy, they are easily tamed and are often used by Ravnicans for air transportation. An enclosed compartment is often harnessed to their frames to carry travelers.",
 												"Once the characters arrive at the platform, read the following:",
@@ -410,15 +414,15 @@
 									"page": 7,
 									"entries": [
 										"If the characters approach Argona, she hails them and tries to downplay her frustration now that others have noticed her. She explains what she's doing and tells the characters the topiaries keep moving away when she draws close. She must trim four of them today\u2013two that look like brushstriders (an elk-like creature) and two that look like ceratoks (a rhino-like creature). Each should only take a few minutes to trim, but she admits even though she's been learning how to garden, she's not a plant person and they're skittish.",
-										"If the characters explain why they're here and what they want from her, Argona asks them for a favor in exchange for the information they seek\u2013help her cut the topiaries. The characters can accept her deal, or they can instead make a DC 15 Charisma ({@skill Persuasion}) check. On a success, they ply the information from her and leave her to her toils. If the characters mention that they are going to capture her thought in a vial and opt out of helping her, the check is made with disadvantage.",
+										"If the characters explain why they're here and what they want from her, Argona asks them for a favor in exchange for the information they seek\u2013help her cut the topiaries. The characters can accept her deal, or they can instead make a {@dc 15} Charisma ({@skill Persuasion}) check. On a success, they ply the information from her and leave her to her toils. If the characters mention that they are going to capture her thought in a vial and opt out of helping her, the check is made with disadvantage.",
 										"There are four topiaries\u2013two are brushstriders ({@creature awakened shrub||animated shrubs}) and two are ceratoks ({@creature awakened tree||animated trees}). In order to successfully get close to trim them, a character can attempt one of the following methods:",
 										{
 											"type": "list",
 											"items": [
-												"A successful DC 15 Intelligence ({@skill Nature}) check allows a character to approach the plant cautiously, close enough to do the work needed.",
-												"A successful DC 15 Dexterity ({@skill Sleight of Hand}) check allows a character to hide the shears and surreptitiously trim the topiary.",
+												"A successful {@dc 15} Intelligence ({@skill Nature}) check allows a character to approach the plant cautiously, close enough to do the work needed.",
+												"A successful {@dc 15} Dexterity ({@skill Sleight of Hand}) check allows a character to hide the shears and surreptitiously trim the topiary.",
 												"Use of a restraint, such as strong ropes or an {@spell entangle} spell. Roll initiative and conduct this like a combat, with the topiary attempting to escape and attacking if a character comes within range unless properly {@condition restrained}.",
-												"Anything else creative that a character tries might be effective. In general, the difficulty of any check to succeed is DC 15, but you can give advantage if others are helping."
+												"Anything else creative that a character tries might be effective. In general, the difficulty of any check to succeed is {@dc 15}, but you can give advantage if others are helping."
 											]
 										}
 									],
@@ -462,7 +466,8 @@
 						"path": "adventure/AZfyT/sage row savant.webp"
 					},
 					"width": 1145,
-					"height": 750
+					"height": 750,
+					"credit": "Bastien Lecouffe-Deharme"
 				},
 				{
 					"type": "section",
@@ -485,7 +490,7 @@
 									"id": "01e"
 								},
 								"The stairway terminates in a steel door with a brownish metal box bolted to the left wall. The box contains nine sets of earplugs, as well as a big green button. Pushing the button alerts the occupants inside the room that someone is calling outside.",
-								"The door has a sliding slot on the inside for someone to look outside. It is locked and requires a successful DC 16 Dexterity check with {@item thieves' tools|PHB} to pick the lock or a successful DC 20 Strength ({@skill Athletics}) check to break down the door.",
+								"The door has a sliding slot on the inside for someone to look outside. It is locked and requires a successful {@dc 16} Dexterity check with {@item thieves' tools|PHB} to pick the lock or a successful {@dc 20} Strength ({@skill Athletics}) check to break down the door.",
 								"If the characters press the button Delrim answers the door, shouting a greeting over the din of the water wheels. After the door opens read the following:",
 								{
 									"type": "insetReadaloud",
@@ -494,7 +499,7 @@
 									],
 									"id": "01f"
 								},
-								"For anyone to hear anything in the lab, characters must yell or find some other way to communicate (such as a {@spell message} cantrip). Delrim doesn't wait long for the characters to initiate conversation before yelling \"ARE YOU READY? LET'S BEGIN!\" He then throws a switch near the apparatus and the conduction coils crackle with electricity.",
+								"For anyone to hear anything in the lab, characters must yell or find some other way to communicate (such as a {@spell message|MOD} cantrip). Delrim doesn't wait long for the characters to initiate conversation before yelling \"ARE YOU READY? LET'S BEGIN!\" He then throws a switch near the apparatus and the conduction coils crackle with electricity.",
 								{
 									"type": "image",
 									"href": {
@@ -502,7 +507,8 @@
 										"path": "adventure/AZfyT/electrostatic field.webp"
 									},
 									"width": 1242,
-									"height": 708
+									"height": 708,
+									"credit": "Dan Scott"
 								},
 								{
 									"type": "entries",
@@ -559,7 +565,8 @@
 						"path": "adventure/AZfyT/rubblebelt raiders.webp"
 					},
 					"width": 1271,
-					"height": 820
+					"height": 820,
+					"credit": "Chippy"
 				},
 				{
 					"type": "section",
@@ -576,10 +583,21 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/GGR/095-415.png"
+										"path": "book/GGR/095-415.webp"
 									},
 									"width": 2513,
-									"height": 3338
+									"height": 3338,
+									"imageType": "map",
+									"grid": {
+										"type": "square",
+										"size": 146,
+										"offsetX": -43,
+										"offsetY": -25,
+										"scale": 3
+									},
+									"title": "Rubblebelt Encampment",
+									"credit": "Dyson Logos",
+									"id": "032"
 								},
 								"Herringbone has spent the last couple of days here after completing a transaction with the warband's leader. Most of the rest of the warband is out raiding, but Herringbone stayed around to keep the few squatters company.",
 								{
@@ -612,22 +630,22 @@
 												{
 													"type": "item",
 													"name": "Barter",
-													"entry": "The group could try to barter for the information. They would need to offer something of substantial value. The Golgari charm would be considered a good trade in kind. Other valuable items might be acceptable. Characters bartering need to succeed on a DC 15 Charisma ({@skill Persuasion}) check to get Herringbone to take the deal, as long as the item in question is worth 100 zinos (gp) or more."
+													"entry": "The group could try to barter for the information. They would need to offer something of substantial value. The Golgari charm would be considered a good trade in kind. Other valuable items might be acceptable. Characters bartering need to succeed on a {@dc 15} Charisma ({@skill Persuasion}) check to get Herringbone to take the deal, as long as the item in question is worth 100 zinos (gp) or more."
 												},
 												{
 													"type": "item",
 													"name": "Intimidate",
-													"entry": "They could try to intimidate Herringbone, but unless they subdue all the Gruul first, that's a tall order. If the group tries this tactic, it requires a very convincing threat along with a DC 20 Charisma ({@skill Intimidation}) check to get him to back down and give the party the information. A Gruul member of the Burning Tree clan has advantage on this check, as they have the most fearsome reputation amongst the Gruul, cowing Herringbone's associates."
+													"entry": "They could try to intimidate Herringbone, but unless they subdue all the Gruul first, that's a tall order. If the group tries this tactic, it requires a very convincing threat along with a {@dc 20} Charisma ({@skill Intimidation}) check to get him to back down and give the party the information. A Gruul member of the Burning Tree clan has advantage on this check, as they have the most fearsome reputation amongst the Gruul, cowing Herringbone's associates."
 												},
 												{
 													"type": "item",
 													"name": "Deceive",
-													"entry": "It's possible to deceive Herringbone in thinking about the answer, and then subtly using the vial of thought capture to gather the thought strand. This requires an expert in deceit to navigate the conversation and an unseen hand in manipulating the vial. A DC 20 Charisma ({@skill Deception}) check and a DC 15 Dexterity ({@skill Sleight of Hand}) check can obtain the thought strand."
+													"entry": "It's possible to deceive Herringbone in thinking about the answer, and then subtly using the vial of thought capture to gather the thought strand. This requires an expert in deceit to navigate the conversation and an unseen hand in manipulating the vial. A {@dc 20} Charisma ({@skill Deception}) check and a {@dc 15} Dexterity ({@skill Sleight of Hand}) check can obtain the thought strand."
 												},
 												{
 													"type": "item",
 													"name": "Charm",
-													"entry": "A character could use magic such as {@spell charm person} to get the answer from Herringbone, although the Gruul may attack the party if one of the anarchs can tell if Herringbone has been {@condition charmed}, requiring an anarch to succeed on a DC 10 Wisdom ({@skill Insight}) check."
+													"entry": "A character could use magic such as {@spell charm person|MOD} to get the answer from Herringbone, although the Gruul may attack the party if one of the anarchs can tell if Herringbone has been {@condition charmed}, requiring an anarch to succeed on a {@dc 10} Wisdom ({@skill Insight}) check."
 												},
 												{
 													"type": "item",
@@ -723,19 +741,109 @@
 					"type": "list",
 					"columns": 2,
 					"items": [
-						"{@5etools Azorius Vedlaken Wizard|pdf/adventure/AZfyT/Azorius Vedlaken Wizard 2.pdf}",
-						"{@5etools Boros Minotaur Fighter|pdf/adventure/AZfyT/Boros Minotaur Fighter 2.pdf}",
-						"{@5etools Dimir Human Rogue|pdf/adventure/AZfyT/Dimir Human Rogue 2.pdf}",
-						"{@5etools Golgari Elf Druid|pdf/adventure/AZfyT/Golgari Elf Druid 2.pdf}",
-						"{@5etools Gruul Human Barbarian|pdf/adventure/AZfyT/Gruul Human Barbarian 2.pdf}",
-						"{@5etools Izzet Goblin Sorcerer|pdf/adventure/AZfyT/Izzet Goblin Sorcerer 2.pdf}",
-						"{@5etools Orzhov Human Cleric|pdf/adventure/AZfyT/Orzhov Human Cleric 2.pdf}",
-						"{@5etools Rakdos Goblin Bard|pdf/adventure/AZfyT/Rakdos Goblin Bard 2.pdf}",
-						"{@5etools Selesnya Loxodon Paladin|pdf/adventure/AZfyT/Selesnya Loxodon Paladin 2.pdf}",
-						"{@5etools Simic Hybrid Monk|pdf/adventure/AZfyT/Simic Hybrid Monk 2.pdf}"
+						"{@5etoolsImg Azorius Vedalken Wizard|pdf/AZfyT/Azorius Vedlaken Wizard 2.pdf}",
+						"{@5etoolsImg Boros Minotaur Fighter|pdf/AZfyT/Boros Minotaur Fighter 2.pdf}",
+						"{@5etoolsImg Dimir Human Rogue|pdf/AZfyT/Dimir Human Rogue 2.pdf}",
+						"{@5etoolsImg Golgari Elf Druid|pdf/AZfyT/Golgari Elf Druid 2.pdf}",
+						"{@5etoolsImg Gruul Human Barbarian|pdf/AZfyT/Gruul Human Barbarian 2.pdf}",
+						"{@5etoolsImg Izzet Goblin Sorcerer|pdf/AZfyT/Izzet Goblin Sorcerer 2.pdf}",
+						"{@5etoolsImg Orzhov Human Cleric|pdf/AZfyT/Orzhov Human Cleric 2.pdf}",
+						"{@5etoolsImg Rakdos Goblin Bard|pdf/AZfyT/Rakdos Goblin Bard 2.pdf}",
+						"{@5etoolsImg Selesnya Loxodon Paladin|pdf/AZfyT/Selesnya Loxodon Paladin 2.pdf}",
+						"{@5etoolsImg Simic Hybrid Monk|pdf/AZfyT/Simic Hybrid Monk 2.pdf}"
 					]
 				}
 			]
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Adventure Writer",
+							"entries": [
+								"Chris Tulach"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Editor",
+							"entries": [
+								"Bill Benham"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Art Direction",
+							"entries": [
+								"Emi Tanji"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Graphic Designer",
+							"entries": [
+								"Trish Yochum"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Additional Art Direction",
+							"entries": [
+								"Jeremy Jarvis, Dawn Murin, Shauna Narciso, Cynthia Sheppard"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Cartography",
+							"entries": [
+								"Dyson Logos"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Interior Illustrators",
+							"entries": [
+								"Clint Cearley, Milivoj Ćeran, Jedd Chevrier, Chippy, Bastien L. Deharme, Mathias Kollros, Adam Paquette, Grzegorz Rutkowski, Bram Sels, Dan Scott, Magali Villeneuve"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Ravnica World Design",
+							"entries": [
+								"Doug Beyer, Sam Burley, Jeremy Cranford, Kelly Digges, Brady Dommermuth, Jenna Helland, Cory H. Herndon, Jeremy Jarvis, Kimberly Kreines, Chris L'etoile, Adam Lee, Ari Levitch, Alison Lührs, Shawn Main, Dawn Murin, Richard Whitters, Mark Winters, James Wyatt"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Producer",
+							"entries": [
+								"Bill Benham, Dan Tovar"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Imaging Technician",
+							"entries": [
+								"Kevin Yee"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Other D&D Team Members",
+							"entries": [
+								"Bart Carroll, Jeremy Crawford, David Gershman, Pelham Greene, Kate Irwin, Adam Lee, Ari Levitch, Christopher Lindsay, Mike Mearls, Shelly Mazzanoble, Shauna Narciso, Christopher Perkins, Ben Petrisor, Hilary Ross, Liz Schuh, Nathan Stewart, Greg Tito, Anna Vo, Kate Welch, Richard Whitters, Shawn Wood"
+							]
+						}
+					]
+				}
+			],
+			"id": "031"
 		}
 	]
 }

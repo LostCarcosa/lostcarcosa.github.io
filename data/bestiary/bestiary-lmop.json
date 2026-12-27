@@ -16,6 +16,9 @@
 			"name": "Ash Zombie",
 			"source": "LMoP",
 			"page": 31,
+			"reprintedAs": [
+				"Ash Zombie|PaBTSO"
+			],
 			"size": [
 				"M"
 			],
@@ -95,6 +98,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -155,6 +161,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mage is a 4th-level spellcaster that uses Intelligence as its spellcasting ability (spell save {@dc 13}; {@hit 5} to hit with spell attacks). The mage knows the following spells from the wizard's spell list:"
 					],
@@ -169,8 +176,8 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
-								"{@spell magic missile}"
+								"{@spell charm person|MOD}",
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -198,6 +205,9 @@
 					"source": "RMBRE"
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C",
 				"D",
@@ -215,7 +225,12 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -226,13 +241,18 @@
 			"isNamedCreature": true,
 			"source": "LMoP",
 			"page": 41,
+			"reprintedAs": [
+				"Gundren Rockseeker|PaBTSO"
+			],
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -242,6 +262,9 @@
 			"isNamedCreature": true,
 			"source": "LMoP",
 			"page": 59,
+			"reprintedAs": [
+				"Mormesk the Wraith|PaBTSO"
+			],
 			"size": [
 				"M"
 			],
@@ -345,6 +368,9 @@
 				"HPR",
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -355,6 +381,9 @@
 			"isNamedCreature": true,
 			"source": "LMoP",
 			"page": 59,
+			"reprintedAs": [
+				"Nezznar the Spider|PaBTSO"
+			],
 			"size": [
 				"M"
 			],
@@ -410,6 +439,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Nezznar can innately cast the following spells, requiring no material components:"
 					],
@@ -425,6 +455,7 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Nezznar is a 4th-level spellcaster that uses Intelligence as his spellcasting ability (spell save {@dc 13}; {@hit 5} to hit with spell attacks). Nezznar has the following spells prepared from the wizard's spell list:"
 					],
@@ -440,7 +471,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -448,7 +479,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell invisibility}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						}
 					},
@@ -459,7 +490,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Nezznar has a {@item spider staff|lmop}."
+						"Nezznar has a {@item spider staff|LMoP}."
 					]
 				},
 				{
@@ -513,6 +544,10 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -523,13 +558,18 @@
 			"isNamedCreature": true,
 			"source": "LMoP",
 			"page": 50,
+			"reprintedAs": [
+				"Nundro Rockseeker|PaBTSO"
+			],
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -537,6 +577,9 @@
 			"name": "Redbrand Ruffian",
 			"source": "LMoP",
 			"page": 61,
+			"reprintedAs": [
+				"Redbrand Ruffian|PaBTSO"
+			],
 			"size": [
 				"M"
 			],
@@ -593,6 +636,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -603,6 +649,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -614,6 +661,9 @@
 			"isNamedCreature": true,
 			"source": "LMoP",
 			"page": 61,
+			"reprintedAs": [
+				"Sildar Hallwinter|PaBTSO"
+			],
 			"size": [
 				"M"
 			],
@@ -688,6 +738,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack",
 				"Parry"
@@ -700,6 +754,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -725,7 +780,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		}
 	]
 }

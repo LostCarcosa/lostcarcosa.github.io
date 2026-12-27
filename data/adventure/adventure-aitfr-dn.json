@@ -12,7 +12,8 @@
 						"path": "adventure/AitFR-DN/16_1476395070.webp"
 					},
 					"width": 1242,
-					"height": 1057
+					"height": 1057,
+					"credit": "Aaron J. Riley"
 				},
 				"A large, grassy hill stands in the High Moors, cracked by some ancient stress. It was thought to be a barrow, once, but it was never meant to be a tomb. It is a vault turned into a prison as punishment for the poor souls who vowed to defend it... and failed.",
 				"Inside this hill, beneath it, and beyond it, secrets await\u2014secrets that could destroy an artifact of great power, for good or ill. Despite the danger and despite the woe that befell previous trespassers inside the hill, someone must venture inside to learn those secrets. The artifact could already be in the wrong hands.",
@@ -985,7 +986,8 @@
 						"type": "internal",
 						"path": "adventure/AitFR-DN/thumbnail/16_1476395079.webp"
 					},
-					"id": "040"
+					"id": "040",
+					"credit": "Will Hindmarch"
 				},
 				{
 					"type": "entries",
@@ -1045,7 +1047,7 @@
 			"name": "Part 2: The Inner Lair",
 			"page": 5,
 			"entries": [
-				"The colossal sphere that is now Kyrilla's lair was meant to traverse various planes of existence for decades, until someone could decide what to do with the Stone of Creation. The idea was to use an extradimensional space conjured by Kyrilla's keystone of creation to feed and house Kyrilla and Kathikon. They would navigate the well shaft using {@spell levitate} spells\u2014to which Kyrilla no longer has access. Almost nothing went as hoped.",
+				"The colossal sphere that is now Kyrilla's lair was meant to traverse various planes of existence for decades, until someone could decide what to do with the Stone of Creation. The idea was to use an extradimensional space conjured by Kyrilla's keystone of creation to feed and house Kyrilla and Kathikon. They would navigate the well shaft using {@spell levitate|MOD} spells\u2014to which Kyrilla no longer has access. Almost nothing went as hoped.",
 				{
 					"type": "entries",
 					"entries": [
@@ -1084,9 +1086,9 @@
 											"type": "list",
 											"items": [
 												"The angled floors make these areas {@quickref difficult terrain||3} for any creature on the ground that is not climbing. No check is necessary to climb in these areas under normal circumstances.",
-												"A creature that takes the {@action Dash} action can make a DC 12 Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check to ignore the effects of {@quickref difficult terrain||3} until the start of its next turn. Make the check at the start of the creature's movement.",
+												"A creature that takes the {@action Dash} action can make a {@dc 12} Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check to ignore the effects of {@quickref difficult terrain||3} until the start of its next turn. Make the check at the start of the creature's movement.",
 												"A creature without a climbing speed that takes damage while on the ground must make a Dexterity saving throw with a DC equal to the damage it takes; if it fails the save, it loses its footing.",
-												"A creature that is knocked {@condition prone} must make a DC 12 Dexterity saving throw to avoid losing its footing."
+												"A creature that is knocked {@condition prone} must make a {@dc 12} Dexterity saving throw to avoid losing its footing."
 											]
 										}
 									],
@@ -1097,7 +1099,7 @@
 									"name": "Lost Footing",
 									"page": 6,
 									"entries": [
-										"A creature that loses its footing is knocked {@condition prone} and tumbles downhill until it reaches an occupied space or the edge of the area where it lost its footing. There, it either stops (if it hits a barrier like a wall) or it may make a DC 12 Dexterity saving throw to catch itself on the edge of the area; otherwise it falls into the next adjacent area."
+										"A creature that loses its footing is knocked {@condition prone} and tumbles downhill until it reaches an occupied space or the edge of the area where it lost its footing. There, it either stops (if it hits a barrier like a wall) or it may make a {@dc 12} Dexterity saving throw to catch itself on the edge of the area; otherwise it falls into the next adjacent area."
 									],
 									"id": "016"
 								}
@@ -1167,7 +1169,7 @@
 						},
 						"The statue, of course, is the {@condition petrified} form of {@creature Hamish Hewland|AitFR-DN} (see appendix A), the giant who accompanied Sylvene, Waltarn, and Artura here more than 50 years ago. Hamish tried to reseal the lair but caught sight of Kathikon on the other side just as he was fixing the slab into position. Kathikon was satisfied to leave Hamish there, holding the slab in place, in hopes that it would slow or thwart future visitors.",
 						"Hamish's round, wooden shield\u2014big enough for a giant\u2014is still propped up near the statue's feet, but it has rotted beyond practical use.",
-						"If restored to life with a {@spell greater restoration} spell or similar magic, Hamish comes back to life with a gasp. As far as Hamish is concerned, he had been fleeing the dark well beyond, alongside his adventuring peers, just moments ago. He realized he was being {@condition petrified} for one fleeting moment, then he was unthinking stone. Hamish was down to 11 hit points when he was {@condition petrified}.",
+						"If restored to life with a {@spell greater restoration|MOD} spell or similar magic, Hamish comes back to life with a gasp. As far as Hamish is concerned, he had been fleeing the dark well beyond, alongside his adventuring peers, just moments ago. He realized he was being {@condition petrified} for one fleeting moment, then he was unthinking stone. Hamish was down to 11 hit points when he was {@condition petrified}.",
 						"Hamish is willing to help the adventurers if he believes their intentions are good. He shares any lore he knows from the section \"Hamish's Tale,\" if he thinks it won't get people needlessly hurt. He wants to avoid descending the well shaft, or venturing beyond, after his last experience in there. He's happy to help with climbing gear, provide light, and otherwise be of use.",
 						{
 							"type": "image",
@@ -1176,7 +1178,8 @@
 								"path": "adventure/AitFR-DN/16_1476395089.webp"
 							},
 							"width": 1242,
-							"height": 1031
+							"height": 1031,
+							"credit": "Daniel Zrom"
 						}
 					],
 					"id": "01a"
@@ -1274,8 +1277,8 @@
 						},
 						"This foul liquid combines all the fluids that have ebbed, flowed, or been bled into the lair over time. Most of it is rain and groundwater that have seeped in but all of it has become a gruesome and powerful poison through the accursed power of Kyrilla's lair.",
 						"The poison pool is 2 feet deep and {@quickref difficult terrain||3}. The bottom of it is covered in broken pieces of statues made from yuan-ti cultists she {@condition petrified} and then had destroyed.",
-						"A living creature whose eyes, nose, ears, or mouth are submerged in the poison must make a DC 14 Constitution saving throw, suffering 11 ({@damage 2d10}) poison damage if it fails, or half as much if it succeeds. A creature that starts its turn submerged repeats the saving throw.",
-						"A creature that drinks a mouthful of the poison must succeed on a DC 14 Constitution saving throw or be {@condition poisoned} for 1 minute. The creature can attempt a new saving throw at the end of each of its turns, ending the condition on a success.",
+						"A living creature whose eyes, nose, ears, or mouth are submerged in the poison must make a {@dc 14} Constitution saving throw, suffering 11 ({@damage 2d10}) poison damage if it fails, or half as much if it succeeds. A creature that starts its turn submerged repeats the saving throw.",
+						"A creature that drinks a mouthful of the poison must succeed on a {@dc 14} Constitution saving throw or be {@condition poisoned} for 1 minute. The creature can attempt a new saving throw at the end of each of its turns, ending the condition on a success.",
 						"The pool also hides a mass of bones that are actually the {@condition prone} body of another skeletal horror. Merely disturbing the pool isn't enough to stir its attention; it waits until living flesh touches the pool\u2014or when Kyrilla commands it\u2014then rises to attack intruders.",
 						{
 							"type": "entries",
@@ -1354,7 +1357,7 @@
 							"name": "Tuning Chaos",
 							"page": 9,
 							"entries": [
-								"The instruments tuned to the arcane frequency of the Elemental Chaos can be used in at least two ways. First, the chimes can be used to create components for a {@spell plane shift} spell leading to the tumultuous Elemental Chaos\u2014components like the tuning fork itself, which is already crafted for such a purpose. Second, the fork (or another of its kind tuned to the Elemental Chaos) can be used to destroy the {@item Stone of Creation|AitFR-AVT} or its related artifacts, as described in appendix B."
+								"The instruments tuned to the arcane frequency of the Elemental Chaos can be used in at least two ways. First, the chimes can be used to create components for a {@spell plane shift|MOD} spell leading to the tumultuous Elemental Chaos\u2014components like the tuning fork itself, which is already crafted for such a purpose. Second, the fork (or another of its kind tuned to the Elemental Chaos) can be used to destroy the {@item Stone of Creation|AitFR-AVT} or its related artifacts, as described in appendix B."
 							],
 							"id": "031"
 						}
@@ -1458,7 +1461,8 @@
 						"path": "adventure/AitFR-DN/16_1476395101.webp"
 					},
 					"width": 1028,
-					"height": 499
+					"height": 499,
+					"credit": "Viko Menezes"
 				}
 			],
 			"id": "03c"
@@ -1508,6 +1512,47 @@
 				}
 			],
 			"id": "03f"
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Adventure Writing & Maps",
+							"entries": [
+								"Will Hindmarch"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Adventure Graphic Designer",
+							"entries": [
+								"Bree Heiss"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Illustrators",
+							"entries": [
+								"Viko Menezes, Aaron J. Riley, and Daniel Zrom"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Adventures in the Forgotten Realms Set Leads",
+							"entries": [
+								"James Wyatt (narrative), Zach Stella (art), with contributions from Tyler Jacobson"
+							]
+						}
+					]
+				}
+			],
+			"id": "041"
 		}
 	]
 }

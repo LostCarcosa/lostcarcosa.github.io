@@ -1,12 +1,22 @@
 "use strict";
 
-class PageFilterFeats extends PageFilter {
+class PageFilterFeats extends PageFilterBase {
 	// region static
+	static _PREREQ_KEYs_OTHER_IGNORED = new Set(["level"]);
+
+	static _TRAIT_DISPLAY_VALUES = {
+		"Armor Proficiency": "Armor Training",
+	};
 	// endregion
 
 	constructor () {
 		super();
 
+		this._categoryFilter = new Filter({
+			header: "Category",
+			displayFn: Parser.featCategoryToFull,
+			items: [...Object.keys(Parser.FEAT_CATEGORY_TO_FULL), "Other"],
+		});
 		this._asiFilter = new Filter({
 			header: "Ability Bonus",
 			items: [
@@ -22,7 +32,7 @@ class PageFilterFeats extends PageFilter {
 		});
 		this._otherPrereqFilter = new Filter({
 			header: "Other",
-			items: ["Ability", "Race", "Psionics", "Proficiency", "Special", "Spellcasting"],
+			items: [...FilterCommon.PREREQ_FILTER_ITEMS],
 		});
 		this._levelFilter = new Filter({
 			header: "Level",
@@ -39,26 +49,39 @@ class PageFilterFeats extends PageFilter {
 				"Tool Proficiency",
 				"Weapon Proficiency",
 			],
+			displayFn: val => this.constructor._TRAIT_DISPLAY_VALUES[val] || val,
 		});
 		this._vulnerableFilter = FilterCommon.getDamageVulnerableFilter();
 		this._resistFilter = FilterCommon.getDamageResistFilter();
 		this._immuneFilter = FilterCommon.getDamageImmuneFilter();
-		this._defenceFilter = new MultiFilter({header: "Damage", filters: [this._vulnerableFilter, this._resistFilter, this._immuneFilter]});
+		this._defenseFilter = new MultiFilter({header: "Damage", filters: [this._vulnerableFilter, this._resistFilter, this._immuneFilter]});
 		this._conditionImmuneFilter = FilterCommon.getConditionImmuneFilter();
-		this._miscFilter = new Filter({header: "Miscellaneous", items: ["Has Info", "Has Images", "SRD", "Basic Rules"], isMiscFilter: true});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Has Info", "Has Images", "Legacy"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
+		});
 	}
 
 	static mutateForFilters (feat) {
+		this._mutateForFilters_commonSources(feat);
+
 		const ability = Renderer.getAbilityData(feat.ability);
 		feat._fAbility = ability.asCollection.filter(a => !ability.areNegative.includes(a)); // used for filtering
 
+		feat._fCategory = feat.category || "Other";
+
 		const prereqText = Renderer.utils.prerequisite.getHtml(feat.prerequisite, {isListMode: true}) || VeCt.STR_NONE;
 
-		const preSet = new Set();
-		(feat.prerequisite || []).forEach(it => preSet.add(...Object.keys(it)));
-		feat._fPrereqOther = [...preSet].map(it => (it === "other" ? "special" : it === "spellcasting2020" ? "spellcasting" : it).uppercaseFirst());
-		if (feat.prerequisite) feat._fPrereqLevel = feat.prerequisite.filter(it => it.level != null).map(it => `Level ${it.level.level ?? it.level}`);
-		feat._fBenifits = [
+		feat._fPrereqOther = FilterCommon.getFilterValuesPrerequisite(feat.prerequisite, {ignoredKeys: this._PREREQ_KEYs_OTHER_IGNORED});
+		feat._fPrereqLevel = feat.prerequisite
+			? feat.prerequisite
+				.filter(it => it.level != null)
+				.map(it => `Level ${it.level.level ?? it.level}`)
+			: [];
+		feat._fBenefits = [
+			...(feat.traitTags || []),
 			feat.resist ? "Damage Resistance" : null,
 			feat.immune ? "Damage Immunity" : null,
 			feat.conditionImmune ? "Condition Immunity" : null,
@@ -68,45 +91,45 @@ class PageFilterFeats extends PageFilter {
 			feat.weaponProficiencies ? "Weapon Proficiency" : null,
 			feat.toolProficiencies ? "Tool Proficiency" : null,
 			feat.languageProficiencies ? "Language Proficiency" : null,
-		].filter(it => it);
+		].filter(Boolean);
 		if (feat.skillToolLanguageProficiencies?.length) {
-			if (feat.skillToolLanguageProficiencies.some(it => (it.choose || []).some(x => x.from || [].includes("anySkill")))) feat._fBenifits.push("Skill Proficiency");
-			if (feat.skillToolLanguageProficiencies.some(it => (it.choose || []).some(x => x.from || [].includes("anyTool")))) feat._fBenifits.push("Tool Proficiency");
-			if (feat.skillToolLanguageProficiencies.some(it => (it.choose || []).some(x => x.from || [].includes("anyLanguage")))) feat._fBenifits.push("Language Proficiency");
+			if (feat.skillToolLanguageProficiencies.some(it => (it.choose || []).some(x => x.from || [].includes("anySkill")))) feat._fBenefits.push("Skill Proficiency");
+			if (feat.skillToolLanguageProficiencies.some(it => (it.choose || []).some(x => x.from || [].includes("anyTool")))) feat._fBenefits.push("Tool Proficiency");
+			if (feat.skillToolLanguageProficiencies.some(it => (it.choose || []).some(x => x.from || [].includes("anyLanguage")))) feat._fBenefits.push("Language Proficiency");
 		}
-		feat._fMisc = feat.srd ? ["SRD"] : [];
-		if (feat.basicRules) feat._fMisc.push("Basic Rules");
-		if (feat.hasFluff || feat.fluff?.entries) feat._fMisc.push("Has Info");
-		if (feat.hasFluffImages || feat.fluff?.images) feat._fMisc.push("Has Images");
+		this._mutateForFilters_commonMisc(feat);
 		if (feat.repeatable != null) feat._fMisc.push(feat.repeatable ? "Repeatable" : "Not Repeatable");
 
-		feat._slAbility = ability.asText || VeCt.STR_NONE;
+		feat._slAbility = ability.asTextShort || VeCt.STR_NONE;
 		feat._slPrereq = prereqText;
 
-		FilterCommon.mutateForFilters_damageVulnResImmune_player(feat);
-		FilterCommon.mutateForFilters_conditionImmune_player(feat);
+		FilterCommon.mutateForFilters_damageVulnResImmunePlayer(feat);
+		FilterCommon.mutateForFilters_conditionImmunePlayer(feat);
 	}
 
 	addToFilters (feat, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(feat.source);
-		if (feat.prerequisite) this._levelFilter.addItem(feat._fPrereqLevel);
+		this._sourceFilter.addItem(feat._fSources);
+		this._categoryFilter.addItem(feat.category);
+		this._levelFilter.addItem(feat._fPrereqLevel);
+		this._otherPrereqFilter.addItem(feat._fPrereqOther);
 		this._vulnerableFilter.addItem(feat._fVuln);
 		this._resistFilter.addItem(feat._fRes);
 		this._immuneFilter.addItem(feat._fImm);
 		this._conditionImmuneFilter.addItem(feat._fCondImm);
-		this._benefitsFilter.addItem(feat._fBenifits);
+		this._benefitsFilter.addItem(feat._fBenefits);
 		this._miscFilter.addItem(feat._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
 		opts.filters = [
 			this._sourceFilter,
+			this._categoryFilter,
 			this._asiFilter,
 			this._prerequisiteFilter,
 			this._benefitsFilter,
-			this._defenceFilter,
+			this._defenseFilter,
 			this._conditionImmuneFilter,
 			this._miscFilter,
 		];
@@ -115,13 +138,14 @@ class PageFilterFeats extends PageFilter {
 	toDisplay (values, ft) {
 		return this._filterBox.toDisplay(
 			values,
-			ft.source,
+			ft._fSources,
+			ft._fCategory,
 			ft._fAbility,
 			[
 				ft._fPrereqOther,
 				ft._fPrereqLevel,
 			],
-			ft._fBenifits,
+			ft._fBenefits,
 			[
 				ft._fVuln,
 				ft._fRes,
@@ -135,7 +159,7 @@ class PageFilterFeats extends PageFilter {
 
 globalThis.PageFilterFeats = PageFilterFeats;
 
-class ModalFilterFeats extends ModalFilter {
+class ModalFilterFeats extends ModalFilterBase {
 	/**
 	 * @param opts
 	 * @param opts.namespace
@@ -151,19 +175,20 @@ class ModalFilterFeats extends ModalFilter {
 		});
 	}
 
-	_$getColumnHeaders () {
+	_getColumnHeaders () {
 		const btnMeta = [
-			{sort: "name", text: "Name", width: "4"},
-			{sort: "ability", text: "Ability", width: "3"},
+			{sort: "name", text: "Name", width: "3-5"},
+			{sort: "category", text: "Category", width: "1-5"},
+			{sort: "ability", text: "Ability", width: "2"},
 			{sort: "prerequisite", text: "Prerequisite", width: "3"},
 			{sort: "source", text: "Source", width: "1"},
 		];
-		return ModalFilter._$getFilterColumnHeaders(btnMeta);
+		return ModalFilterBase._getFilterColumnHeaders(btnMeta);
 	}
 
 	async _pLoadAllData () {
 		return [
-			...(await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/feats.json`)).feat,
+			...(await DataLoader.pCacheAndGetAllSite(UrlUtil.PG_FEATS)),
 			...((await PrereleaseUtil.pGetBrewProcessed()).feat || []),
 			...((await BrewUtil2.pGetBrewProcessed()).feat || []),
 		];
@@ -176,17 +201,18 @@ class ModalFilterFeats extends ModalFilter {
 		const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_FEATS](feat);
 		const source = Parser.sourceJsonToAbv(feat.source);
 
-		eleRow.innerHTML = `<div class="w-100 ve-flex-vh-center lst--border veapp__list-row no-select lst__wrp-cells">
-			<div class="col-0-5 pl-0 ve-flex-vh-center">${this._isRadio ? `<input type="radio" name="radio" class="no-events">` : `<input type="checkbox" class="no-events">`}</div>
+		eleRow.innerHTML = `<div class="w-100 ve-flex-vh-center lst__row-border veapp__list-row no-select lst__wrp-cells">
+			<div class="ve-col-0-5 pl-0 ve-flex-vh-center">${this._isRadio ? `<input type="radio" name="radio" class="no-events">` : `<input type="checkbox" class="no-events">`}</div>
 
-			<div class="col-0-5 px-1 ve-flex-vh-center">
-				<div class="ui-list__btn-inline px-2" title="Toggle Preview (SHIFT to Toggle Info Preview)">[+]</div>
+			<div class="ve-col-0-5 px-1 ve-flex-vh-center">
+				<div class="ui-list__btn-inline px-2 no-select" title="Toggle Preview (SHIFT to Toggle Info Preview)">[+]</div>
 			</div>
 
-			<div class="col-4 ${feat._versionBase_isVersion ? "italic" : ""} ${this._getNameStyle()}">${feat._versionBase_isVersion ? `<span class="px-3"></span>` : ""}${feat.name}</div>
-			<span class="col-3 ${feat._slAbility === VeCt.STR_NONE ? "italic" : ""}">${feat._slAbility}</span>
-				<span class="col-3 ${feat._slPrereq === VeCt.STR_NONE ? "italic" : ""}">${feat._slPrereq}</span>
-			<div class="col-1 pr-0 text-center ${Parser.sourceJsonToColor(feat.source)}" title="${Parser.sourceJsonToFull(feat.source)}" ${Parser.sourceJsonToStyle(feat.source)}>${source}</div>
+			<div class="ve-col-3-5 px-1 ${feat._versionBase_isVersion ? "italic" : ""} ${this._getNameStyle()}">${feat._versionBase_isVersion ? `<span class="px-3"></span>` : ""}${feat.name}</div>
+			<span class="ve-col-1-5 px-1 ve-text-center ${feat.category == null ? "italic" : ""}" ${feat.category ? `title="${Parser.featCategoryToFull(feat.category).qq()}"` : ""}>${feat.category || "\u2014"}</span>
+			<span class="ve-col-2 px-1 ${feat._slAbility === VeCt.STR_NONE ? "italic" : ""}">${feat._slAbility}</span>
+			<span class="ve-col-3 px-1 ${feat._slPrereq === VeCt.STR_NONE ? "italic" : ""}">${feat._slPrereq}</span>
+			<div class="ve-col-1 pl-1 pr-0 ve-flex-h-center ${Parser.sourceJsonToSourceClassname(feat.source)}" title="${Parser.sourceJsonToFull(feat.source)}">${source}${Parser.sourceJsonToMarkerHtml(feat.source, {isList: true})}</div>
 		</div>`;
 
 		const btnShowHidePreview = eleRow.firstElementChild.children[1].firstElementChild;
@@ -199,6 +225,8 @@ class ModalFilterFeats extends ModalFilter {
 				hash,
 				source,
 				sourceJson: feat.source,
+				...ListItem.getCommonValues(feat),
+				category: feat.category || "Other",
 				ability: feat._slAbility,
 				prerequisite: feat._slPrereq,
 			},

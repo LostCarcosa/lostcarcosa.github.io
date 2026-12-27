@@ -71,7 +71,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the ancient deep crow can take the Hide action as a bonus action."
+						"While in dim light or darkness, the ancient deep crow can take the {@action Hide} action as a bonus action."
 					]
 				}
 			],
@@ -105,7 +105,7 @@
 				{
 					"name": "Detect",
 					"entries": [
-						"The deep crow makes a Wisdom (Perception) check."
+						"The deep crow makes a Wisdom ({@skill Perception}) check."
 					]
 				},
 				{
@@ -145,6 +145,7 @@
 				"Y"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
@@ -153,6 +154,10 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -160,6 +165,7 @@
 		{
 			"name": "Auspicia Dran",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 208,
 			"size": [
@@ -209,6 +215,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Auspicia's innate spellcasting ability is Intelligence. She can innately cast the following spells, requiring no components:"
 					],
@@ -217,7 +224,7 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell augury}"
+							"{@spell augury|MOD}"
 						]
 					},
 					"ability": "int"
@@ -243,6 +250,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"light crossbow|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -259,9 +270,13 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -270,6 +285,7 @@
 		{
 			"name": "Brahma Lutier",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 205,
 			"size": [
@@ -314,6 +330,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Brahma is a 4th-level spellcaster. Her spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). She has the following bard spells prepared:"
 					],
@@ -321,16 +338,16 @@
 						"0": {
 							"spells": [
 								"{@spell mage hand}",
-								"{@spell message}",
-								"{@spell vicious mockery}"
+								"{@spell message|MOD}",
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell heroism}",
-								"{@spell illusory script}",
+								"{@spell illusory script|MOD}",
 								"{@spell sleep}",
 								"{@spell unseen servant}"
 							]
@@ -401,6 +418,13 @@
 				"charmed",
 				"invisible",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -499,6 +523,9 @@
 				"grappled",
 				"restrained",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -609,6 +636,9 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -672,13 +702,13 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the deep crow can take the Hide action as a bonus action."
+						"While in dim light or darkness, the deep crow can take the {@action Hide} action as a bonus action."
 					]
 				},
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the deep crow has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the deep crow has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -735,6 +765,7 @@
 		{
 			"name": "Donaar Blit'zen",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 201,
 			"size": [
@@ -794,6 +825,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Donaar is a 5th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following paladin spells prepared:"
 					],
@@ -802,7 +834,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell command}",
-								"{@spell compelled duel}",
+								"{@spell compelled duel|MOD}",
 								"{@spell cure wounds}",
 								"{@spell wrathful smite}"
 							]
@@ -813,8 +845,8 @@
 								"{@spell aid}",
 								"{@spell branding smite}",
 								"{@spell lesser restoration}",
-								"{@spell warding bond}",
-								"{@spell zone of truth}"
+								"{@spell warding bond|MOD}",
+								"{@spell zone of truth|MOD}"
 							]
 						}
 					},
@@ -855,6 +887,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"whip|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -876,12 +912,21 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflictSpell": [
 				"frightened",
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -890,6 +935,7 @@
 		{
 			"name": "Flabbergast",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 200,
 			"size": [
@@ -947,13 +993,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Flabbergast is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -962,7 +1009,7 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
 								"{@spell distort value|AI}*"
 							]
@@ -971,7 +1018,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell gift of gab|AI}*",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
@@ -1008,6 +1055,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"DR",
@@ -1026,9 +1076,15 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1037,6 +1093,7 @@
 		{
 			"name": "Jim Darkmagic",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 197,
 			"size": [
@@ -1092,13 +1149,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Jim is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 7} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell friends}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
@@ -1109,7 +1167,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell disguise self}",
-								"{@spell Jim's magic missile|AI}*",
+								"{@spell Magic Missile|MOD}*",
 								"{@spell mage armor}"
 							]
 						},
@@ -1124,20 +1182,20 @@
 							"slots": 3,
 							"spells": [
 								"{@spell incite greed|AI}*",
-								"{@spell fireball}"
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell conjure minor elementals}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 1,
 							"spells": [
-								"{@spell mislead}"
+								"{@spell mislead|MOD}"
 							]
 						}
 					},
@@ -1175,6 +1233,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -1189,9 +1250,14 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1200,6 +1266,7 @@
 		{
 			"name": "K'thriss Drow'b",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 202,
 			"size": [
@@ -1208,7 +1275,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -1265,6 +1336,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"K'thriss's innate spellcasting ability is Charisma (spell save {@dc 14}). He can innately cast the following spells, requiring no material components:"
 					],
@@ -1282,18 +1354,19 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"K'thriss is a 5th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks). He regains his expended spell slots when he finishes a short or long rest, and knows the following warlock spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
-								"{@spell eldritch blast}",
+								"{@spell grave assault|MOD}",
+								"{@spell eldritch blast|MOD}",
 								"{@spell mending}",
 								"{@spell prestidigitation}",
 								"{@spell thorn whip}",
-								"{@spell vicious mockery}"
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"3": {
@@ -1304,7 +1377,7 @@
 								"{@spell fly}",
 								"{@spell hex}",
 								"{@spell misty step}",
-								"{@spell sending}",
+								"{@spell sending|MOD}",
 								"{@spell shatter}"
 							]
 						}
@@ -1316,7 +1389,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"K'thriss wears a {@item robe of stars} (accounted for in his statistics). The robe allows him to cast the following spells: 6/day: {@spell magic missile} (7 missiles)"
+						"K'thriss wears a {@item robe of stars} (accounted for in his statistics). The robe allows him to cast the following spells: 6/day: {@spell magic missile|MOD} (7 missiles)"
 					]
 				},
 				{
@@ -1328,7 +1401,7 @@
 				{
 					"name": "Fey Ancestry",
 					"entries": [
-						"K'thriss has advantage on saving throws against being {@condition charmed}, and magic can't put him to sleep. Sunlight Sensitivity. While in sunlight, K'thriss has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"K'thriss has advantage on saving throws against being {@condition charmed}, and magic can't put him to sleep. Sunlight Sensitivity. While in sunlight, K'thriss has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -1345,6 +1418,9 @@
 						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) slashing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"sickle|phb"
 			],
 			"traitTags": [
 				"Fey Ancestry"
@@ -1377,7 +1453,13 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1507,6 +1589,10 @@
 				"poisoned",
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1514,6 +1600,7 @@
 		{
 			"name": "Môrgæn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 199,
 			"size": [
@@ -1577,6 +1664,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Môrgæn's spellcasting ability is Intelligence. She can innately cast the following spells, requiring no material components:"
 					],
@@ -1587,6 +1675,7 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Môrgæn is a 9th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). She has the following ranger spells prepared:"
 					],
@@ -1602,7 +1691,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell pass without trace}",
+								"{@spell pass without trace|MOD}",
 								"{@spell spike growth}"
 							]
 						},
@@ -1644,6 +1733,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -1679,6 +1771,9 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1686,6 +1781,7 @@
 		{
 			"name": "Oak Truestrike",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 205,
 			"size": [
@@ -1754,7 +1850,7 @@
 				{
 					"name": "Keen Hearing and Sight",
 					"entries": [
-						"Oak has advantage on Wisdom (Perception) checks that rely on hearing or sight."
+						"Oak has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or sight."
 					]
 				}
 			],
@@ -1786,6 +1882,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Keen Senses"
@@ -1800,6 +1899,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1811,6 +1911,7 @@
 		{
 			"name": "Omin Dran",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 196,
 			"size": [
@@ -1873,15 +1974,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Omin is a 9th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 15}, {@hit 7} to hit with spell attacks). He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}",
+								"{@spell guidance|MOD}",
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -1909,7 +2011,7 @@
 							"spells": [
 								"{@spell beacon of hope}",
 								"{@spell crusader's mantle}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell mass healing word}",
 								"{@spell spirit guardians}"
 							]
@@ -1917,10 +2019,10 @@
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell death ward}",
+								"{@spell death ward|MOD}",
 								"{@spell freedom of movement}",
-								"{@spell locate creature}",
-								"{@spell stoneskin}"
+								"{@spell locate creature|MOD}",
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
@@ -1929,8 +2031,8 @@
 								"{@spell dispel evil and good}",
 								"{@spell flame strike}",
 								"{@spell hold monster}",
-								"{@spell greater restoration}",
-								"{@spell legend lore}"
+								"{@spell greater restoration|MOD}",
+								"{@spell legend lore|MOD}"
 							]
 						}
 					},
@@ -1941,7 +2043,7 @@
 				{
 					"name": "Divine Strike",
 					"entries": [
-						"Once on each of his turns when he hits a creature with a weapon attack, Omin can cause the attack to deal an extra 4 ({@dice 1d8}) damage of the same type dealt by the weapon."
+						"Once on each of his turns when he hits a creature with a weapon attack, Omin can cause the attack to deal an extra 4 ({@damage 1d8}) damage of the same type dealt by the weapon."
 					]
 				},
 				{
@@ -1973,6 +2075,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"maul|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -2001,12 +2106,18 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"deafened",
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2015,6 +2126,7 @@
 		{
 			"name": "Pendragon Beestinger",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 206,
 			"size": [
@@ -2067,13 +2179,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Pendragon is a 4th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell poison spray}",
@@ -2083,9 +2196,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell sleep}"
 							]
 						},
@@ -2117,6 +2230,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"languageTags": [
 				"C",
 				"DR",
@@ -2138,7 +2254,12 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2147,6 +2268,7 @@
 		{
 			"name": "Phoenix Anvil",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 206,
 			"size": [
@@ -2199,16 +2321,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Phoenix is a 4th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
 								"{@spell mending}",
-								"{@spell sacred flame}"
+								"{@spell sacred flame|MOD}"
 							]
 						},
 						"1": {
@@ -2252,6 +2375,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"warhammer|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2270,6 +2396,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -2278,6 +2405,15 @@
 			"conditionInflictSpell": [
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2285,6 +2421,7 @@
 		{
 			"name": "Portentia Dran",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 208,
 			"size": [
@@ -2342,7 +2479,7 @@
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"Portentia deals an extra 14 ({@dice 4d6}) damage when she hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Portentia that isn't {@condition incapacitated} and Portentia doesn't have disadvantage on the attack roll."
+						"Portentia deals an extra 14 ({@damage 4d6}) damage when she hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Portentia that isn't {@condition incapacitated} and Portentia doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -2366,6 +2503,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Sneak Attack"
 			],
@@ -2384,6 +2524,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2445,6 +2586,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Prophetess is a 5th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Prophetess has the following cleric spells prepared:"
 					],
@@ -2452,7 +2594,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2474,7 +2616,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell spirit guardians}"
 							]
 						}
@@ -2486,7 +2628,7 @@
 				{
 					"name": "Divine Eminence",
 					"entries": [
-						"As a bonus action, Prophetess can expend a spell slot to cause her melee weapon attacks to magically deal an extra 10 ({@damage 3d6}) radiant damage to a target on a hit. This benefit lasts until the end of the turn. If Prophetess expends a spell slot of 2nd level or higher, the extra damage increases by {@dice 1d6} for each level above 1st."
+						"As a bonus action, Prophetess can expend a spell slot to cause her melee weapon attacks to magically deal an extra 10 ({@damage 3d6}) radiant damage to a target on a hit. This benefit lasts until the end of the turn. If Prophetess expends a spell slot of 2nd level or higher, the extra damage increases by {@damage 1d6} for each level above 1st."
 					]
 				},
 				{
@@ -2503,6 +2645,9 @@
 						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}9 ({@damage 2d6 + 2}) bludgeoning damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"maul|phb"
 			],
 			"traitTags": [
 				"Fey Ancestry"
@@ -2527,13 +2672,19 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Rosie Beestinger",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 203,
 			"size": [
@@ -2591,20 +2742,21 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rosie's innate spellcasting ability is Wisdom (spell save {@dc 12}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell minor illusion}",
-						"{@spell sacred flame}",
+						"{@spell sacred flame|MOD}",
 						"{@spell thaumaturgy}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell command}",
 							"{@spell darkness}",
-							"{@spell darkvision}",
-							"{@spell pass without trace}",
+							"{@spell darkvision|MOD}",
+							"{@spell pass without trace|MOD}",
 							"{@spell silence}"
 						]
 					},
@@ -2661,7 +2813,7 @@
 				{
 					"name": "Deflect Missiles",
 					"entries": [
-						"In response to being hit by a ranged weapon attack, Rosie deflects the missile. The damage she takes from the attack is reduced by {@dice 1d10 + 9}. If the damage is reduced to 0, she catches the missile if it's small enough to hold in one hand and she has a hand free."
+						"In response to being hit by a ranged weapon attack, Rosie deflects the missile. The damage she takes from the attack is reduced by {@damage 1d10 + 9}. If the damage is reduced to 0, she catches the missile if it's small enough to hold in one hand and she has a hand free."
 					]
 				}
 			],
@@ -2684,11 +2836,16 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"deafened",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2760,7 +2917,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"Splugoth can take the Disengage or Hide action as a bonus action on each of his turns."
+						"Splugoth can take the {@action Disengage} or {@action Hide} action as a bonus action on each of his turns."
 					]
 				},
 				{
@@ -2794,9 +2951,12 @@
 				{
 					"name": "Absorb Attack",
 					"entries": [
-						"When a creature Splugoth can see hits him with a melee weapon attack, the weapon snags on a pocket of residual resurrectional energy and is caught fast. The attack is negated and the weapon cannot be used until the creature succeeds on a {@dc 12} Strength (Athletics) check as an action to pull it out of Splugoth. Natural weapons can have their attacks negated by this feature, but can then be retracted automatically at the end of the attacking creature's turn."
+						"When a creature Splugoth can see hits him with a melee weapon attack, the weapon snags on a pocket of residual resurrectional energy and is caught fast. The attack is negated and the weapon cannot be used until the creature succeeds on a {@dc 12} Strength ({@skill Athletics}) check as an action to pull it out of Splugoth. Natural weapons can have their attacks negated by this feature, but can then be retracted automatically at the end of the attacking creature's turn."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"senseTags": [
 				"D"
@@ -2814,10 +2974,14 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2826,6 +2990,7 @@
 		{
 			"name": "Viari",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 198,
 			"size": [
@@ -2903,7 +3068,7 @@
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"Viari deals an extra 14 ({@dice 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Viari that isn't {@condition incapacitated} and Viari doesn't have disadvantage on the attack roll."
+						"Viari deals an extra 14 ({@damage 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Viari that isn't {@condition incapacitated} and Viari doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -2941,6 +3106,11 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 shortsword|dmg",
+				"dagger|phb",
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Sneak Attack"
 			],
@@ -2956,6 +3126,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2967,6 +3138,7 @@
 		{
 			"name": "Walnut Dankgrass",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "AI",
 			"page": 204,
 			"size": [
@@ -3028,6 +3200,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Walnut is a 7th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 14}, {@hit 6} to hit with spell attacks). She has the following druid spells prepared:"
 					],
@@ -3044,22 +3217,22 @@
 							"spells": [
 								"{@spell cure wounds}",
 								"{@spell entangle}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell flame blade}",
-								"{@spell moonbeam}",
-								"{@spell pass without trace}"
+								"{@spell moonbeam|MOD}",
+								"{@spell pass without trace|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell call lightning}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell plant growth}"
 							]
 						},
@@ -3116,6 +3289,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -3147,12 +3323,18 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
 			],
 			"conditionInflictSpell": [
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,

@@ -31,6 +31,7 @@
 		{
 			"name": "Anastrasya Karelova",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 93,
 			"_copy": {
@@ -72,11 +73,18 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"halberd|phb"
+			],
+			"miscTags": [
+				"MLW"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Arabelle",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 38,
 			"_copy": {
@@ -129,6 +137,7 @@
 		{
 			"name": "Arrigal",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 121,
 			"_copy": {
@@ -162,6 +171,7 @@
 				"Hags"
 			],
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 228,
 			"size": [
@@ -218,14 +228,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Baba Lysaga is a 16th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). Baba Lysaga has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
-								"{@spell fire bolt}",
+								"{@spell acid splash|MOD}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -234,10 +245,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell sleep}",
-								"{@spell witch bolt}"
+								"{@spell witch bolt|MOD}"
 							]
 						},
 						"2": {
@@ -251,8 +262,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
-								"{@spell fireball}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell lightning bolt}"
 							]
 						},
@@ -260,23 +271,23 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blight}",
-								"{@spell Evard's black tentacles}",
-								"{@spell polymorph}"
+								"{@spell Black Tentacles|MOD}",
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
 								"{@spell cloudkill}",
-								"{@spell geas}",
-								"{@spell scrying}"
+								"{@spell geas|MOD}",
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell programmed illusion}",
-								"{@spell true seeing}"
+								"{@spell programmed illusion|MOD}",
+								"{@spell true seeing|MOD}"
 							]
 						},
 						"7": {
@@ -306,7 +317,7 @@
 				{
 					"name": "Blessing of Mother Night",
 					"entries": [
-						"Baba Lysaga is shielded against divination magic, as though protected by a {@spell nondetection} spell."
+						"Baba Lysaga is shielded against divination magic, as though protected by a {@spell nondetection|MOD} spell."
 					]
 				}
 			],
@@ -329,6 +340,9 @@
 						"Baba Lysaga summons {@dice 1d4} swarms of insects. A summoned swarm appears in an unoccupied space within 60 feet of Baba Lysaga and acts as her ally. It remains until it dies or until Baba Lysaga dismisses it as an action."
 					]
 				}
+			],
+			"attachedItems": [
+				"quarterstaff|phb"
 			],
 			"traitTags": [
 				"Shapechanger"
@@ -360,7 +374,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -369,6 +389,7 @@
 		{
 			"name": "Baba Lysaga's Creeping Hut",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 226,
 			"size": [
@@ -434,7 +455,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The hut is {@condition incapacitated} while the magic gem that animates it is in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the hut must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
+						"The hut is {@condition incapacitated} while the magic gem that animates it is in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the hut must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
 					]
 				},
 				{
@@ -489,6 +510,7 @@
 		{
 			"name": "Baron Vargas Vallakovich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 105,
 			"_copy": {
@@ -611,6 +633,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The witch is a 3rd-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The witch has the following wizard spells prepared:"
 					],
@@ -655,6 +678,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -676,9 +702,14 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -687,6 +718,7 @@
 		{
 			"name": "Beucephalus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 93,
 			"_copy": {
@@ -711,6 +743,7 @@
 		{
 			"name": "Bluto Krogarov",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 38,
 			"_copy": {
@@ -732,6 +765,7 @@
 		{
 			"name": "Bray Martikov",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 98,
 			"_copy": {
@@ -752,6 +786,7 @@
 		{
 			"name": "Brom Martikov",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 98,
 			"_copy": {
@@ -837,7 +872,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The broom is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the broom must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
+						"The broom is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the broom must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
 					]
 				},
 				{
@@ -891,6 +926,7 @@
 		{
 			"name": "Clovin Belview",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 147,
 			"_copy": {
@@ -925,6 +961,7 @@
 		{
 			"name": "Cyrus Belview",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 77,
 			"_copy": {
@@ -958,6 +995,7 @@
 		{
 			"name": "Danika Dorakova",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 98,
 			"_copy": {
@@ -982,6 +1020,7 @@
 		{
 			"name": "Davian Martikov",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 173,
 			"_copy": {
@@ -1031,6 +1070,7 @@
 		{
 			"name": "Donavich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 46,
 			"_copy": {
@@ -1061,6 +1101,7 @@
 		{
 			"name": "Doru",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 47,
 			"_copy": {
@@ -1081,6 +1122,7 @@
 		{
 			"name": "Emil Toranescu",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 81,
 			"_copy": {
@@ -1105,6 +1147,7 @@
 		{
 			"name": "Escher",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 70,
 			"_copy": {
@@ -1125,6 +1168,7 @@
 		{
 			"name": "Exethanter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 189,
 			"_copy": {
@@ -1147,6 +1191,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The lich is an 18th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). The lich has the following wizard spells prepared:"
 					],
@@ -1171,6 +1216,7 @@
 		{
 			"name": "Ezmerelda d'Avenir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 231,
 			"size": [
@@ -1231,13 +1277,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ezmerelda is a 7th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). Ezmerelda has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -1246,25 +1293,25 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell protection from evil and good}",
-								"{@spell magic missile}",
+								"{@spell protection from extraplanar beings|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell darkvision}",
-								"{@spell knock}",
+								"{@spell darkvision|MOD}",
+								"{@spell knock|MOD}",
 								"{@spell mirror image}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell clairvoyance}",
+								"{@spell clairvoyance|MOD}",
 								"{@spell lightning bolt}",
-								"{@spell magic circle}"
+								"{@spell magic circle|MOD}"
 							]
 						},
 						"4": {
@@ -1313,7 +1360,7 @@
 				{
 					"name": "Curse (Recharges after a Long Rest)",
 					"entries": [
-						"Ezmerelda targets one creature that she can see within 30 feet of her. The target must succeed on a {@dc 14} Wisdom saving throw or be cursed. While cursed, the target has vulnerability to one type of damage of Ezmerelda's choice. The curse lasts until ended with a {@spell greater restoration} spell, a {@spell remove curse} spell, or similar magic. When the curse ends, Ezmerelda takes {@dice 3d6} psychic damage."
+						"Ezmerelda targets one creature that she can see within 30 feet of her. The target must succeed on a {@dc 14} Wisdom saving throw or be cursed. While cursed, the target has vulnerability to one type of damage of Ezmerelda's choice. The curse lasts until ended with a {@spell greater restoration|MOD} spell, a {@spell remove curse} spell, or similar magic. When the curse ends, Ezmerelda takes {@damage 3d6} psychic damage."
 					]
 				},
 				{
@@ -1322,6 +1369,11 @@
 						"Ezmerelda targets one creature that she can see within 10 feet of her and casts one of the following spells on the target (save {@dc 14}), requiring neither somatic nor material components to do so: animal friendship, charm person, or hold person. If the target succeeds on the initial saving throw, Ezmerelda is {@condition blinded} until the end of her next turn. Once a target succeeds on a saving throw against this effect, it is immune to the Evil Eye power of all Vistani for 24 hours."
 					]
 				}
+			],
+			"attachedItems": [
+				"+1 handaxe|dmg",
+				"+1 rapier|dmg",
+				"silvered shortsword|phb"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -1343,12 +1395,21 @@
 				"CW"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1357,6 +1418,7 @@
 		{
 			"name": "Gadof Blinsky",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 118,
 			"_copy": {
@@ -1379,6 +1441,7 @@
 		{
 			"name": "Gertruda",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 68,
 			"_copy": {
@@ -1456,12 +1519,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The portrait's innate spellcasting ability is Intelligence (spell save {@dc 12}). The portrait can innately cast the following spells, requiring no material components:"
 					],
 					"daily": {
 						"3e": [
-							"{@spell counterspell}",
+							"{@spell counterspell|MOD}",
 							"{@spell crown of madness}",
 							"{@spell hypnotic pattern}",
 							"{@spell telekinesis}"
@@ -1481,7 +1545,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The portrait is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the portrait must succeed on a Constitution saving throw against the caster's spell save DC or become {@condition unconscious} for 1 minute."
+						"The portrait is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the portrait must succeed on a Constitution saving throw against the caster's spell save DC or become {@condition unconscious} for 1 minute."
 					]
 				},
 				{
@@ -1509,6 +1573,9 @@
 				"charmed",
 				"restrained"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1516,6 +1583,7 @@
 		{
 			"name": "Helga Ruvak",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 64,
 			"_copy": {
@@ -1535,6 +1603,7 @@
 		{
 			"name": "Henrik van der Voort",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 116,
 			"_copy": {
@@ -1557,6 +1626,7 @@
 		{
 			"name": "Ireena Kolyana",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 44,
 			"_copy": {
@@ -1591,6 +1661,7 @@
 		{
 			"name": "Ismark Kolyanovich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 43,
 			"_copy": {
@@ -1621,6 +1692,7 @@
 		{
 			"name": "Izek Strazni",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 232,
 			"size": [
@@ -1684,7 +1756,7 @@
 				{
 					"name": "Battleaxe",
 					"entries": [
-						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}13 ({@damage 2d8 + 4}) slashing damage, or 15 ({@dice 2d10 + 4}) when used with two hands."
+						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}13 ({@damage 2d8 + 4}) slashing damage, or 15 ({@damage 2d10 + 4}) when used with two hands."
 					]
 				},
 				{
@@ -1693,6 +1765,9 @@
 						"{@atk rs} {@hit 5} to hit, range 60 ft., one target. {@h}10 ({@damage 3d6}) fire damage. If the target is a flammable object that isn't being worn or carried, it catches fire."
 					]
 				}
+			],
+			"attachedItems": [
+				"battleaxe|phb"
 			],
 			"traitTags": [
 				"Brute"
@@ -1708,6 +1783,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -1717,6 +1793,7 @@
 		{
 			"name": "Kasimir Velikov",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 233,
 			"_copy": {
@@ -1741,7 +1818,7 @@
 							{
 								"name": "Special Equipment",
 								"entries": [
-									"Kasimir wears a {@item ring of warmth} and carries a spellbook containing all the spells he has prepared plus the following spells: {@spell arcane lock}, {@spell comprehend languages}, {@spell hold person}, {@spell identify}, {@spell locate object}, {@spell nondetection}, {@spell polymorph}, {@spell protection from evil and good}, and {@spell wall of stone}."
+									"Kasimir wears a {@item ring of warmth} and carries a spellbook containing all the spells he has prepared plus the following spells: {@spell arcane lock|MOD}, {@spell comprehend languages|MOD}, {@spell hold person}, {@spell identify|MOD}, {@spell locate object}, {@spell nondetection|MOD}, {@spell polymorph|MOD}, {@spell protection from extraplanar beings|MOD}, and {@spell wall of stone}."
 								]
 							}
 						]
@@ -1753,7 +1830,8 @@
 				"tags": [
 					{
 						"tag": "elf",
-						"prefix": "Dusk"
+						"prefix": "Dusk",
+						"prefixHidden": true
 					}
 				]
 			},
@@ -1766,13 +1844,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kasimir is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). Kasimir has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -1781,9 +1860,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -1791,14 +1870,14 @@
 							"slots": 3,
 							"spells": [
 								"{@spell misty step}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
@@ -1825,12 +1904,18 @@
 			"senseTags": [
 				"D"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Kiril Stoyanovich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 203,
 			"_copy": {
@@ -1901,6 +1986,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"damageTags": [
 				"B",
 				"S"
@@ -1910,6 +1996,7 @@
 		{
 			"name": "Lady Fiona Wachter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 110,
 			"_copy": {
@@ -1940,6 +2027,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Fiona is a 5th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Fiona has the following cleric spells prepared:"
 					],
@@ -1962,8 +2050,8 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell augury}",
-								"{@spell gentle repose}",
+								"{@spell augury|MOD}",
+								"{@spell gentle repose|MOD}",
 								"{@spell hold person}"
 							]
 						},
@@ -1979,11 +2067,16 @@
 				}
 			],
 			"damageTagsSpell": [],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Lady Lydia Petrovna",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 105,
 			"_copy": {
@@ -2005,6 +2098,7 @@
 		{
 			"name": "Lief Lipsiege",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 62,
 			"_copy": {
@@ -2026,6 +2120,7 @@
 		{
 			"name": "Ludmilla Vilisevic",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 93,
 			"_copy": {
@@ -2045,6 +2140,7 @@
 		{
 			"name": "Luvash",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 121,
 			"_copy": {
@@ -2075,6 +2171,7 @@
 		{
 			"name": "Mad Mary",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 44,
 			"_copy": {
@@ -2091,11 +2188,13 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Madam Eva",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 233,
 			"size": [
@@ -2149,6 +2248,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Madam Eva is a 16th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 17}, {@hit 9} to hit with spell attacks). Madam Eva has the following cleric spells prepared:"
 					],
@@ -2157,7 +2257,7 @@
 							"spells": [
 								"{@spell light}",
 								"{@spell mending}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2166,8 +2266,8 @@
 							"spells": [
 								"{@spell bane}",
 								"{@spell command}",
-								"{@spell detect evil and good}",
-								"{@spell protection from evil and good}"
+								"{@spell detect extraplanar beings|MOD}",
+								"{@spell protection from extraplanar beings|MOD}"
 							]
 						},
 						"2": {
@@ -2189,7 +2289,7 @@
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell divination}",
+								"{@spell divination|MOD}",
 								"{@spell freedom of movement}",
 								"{@spell guardian of faith}"
 							]
@@ -2197,22 +2297,22 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell greater restoration}",
-								"{@spell raise dead}"
+								"{@spell greater restoration|MOD}",
+								"{@spell raise dead|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell find the path}",
+								"{@spell find the path|MOD}",
 								"{@spell harm}",
-								"{@spell true seeing}"
+								"{@spell true seeing|MOD}"
 							]
 						},
 						"7": {
 							"slots": 1,
 							"spells": [
-								"{@spell fire storm}",
+								"{@spell fire storm|MOD}",
 								"{@spell regenerate}"
 							]
 						},
@@ -2236,15 +2336,18 @@
 				{
 					"name": "Curse (Recharges after a Long Rest)",
 					"entries": [
-						"Madam Eva targets one creature that she can see within 30 feet of her. The target must succeed on a {@dc 17} Wisdom saving throw or be cursed. While cursed, the target is {@condition blinded} and {@condition deafened}. The curse lasts until ended with a {@spell greater restoration} spell, a {@spell remove curse} spell, or similar magic. When the curse ends, Madam Eva takes {@dice 5d6} psychic damage."
+						"Madam Eva targets one creature that she can see within 30 feet of her. The target must succeed on a {@dc 17} Wisdom saving throw or be cursed. While cursed, the target is {@condition blinded} and {@condition deafened}. The curse lasts until ended with a {@spell greater restoration|MOD} spell, a {@spell remove curse} spell, or similar magic. When the curse ends, Madam Eva takes {@damage 5d6} psychic damage."
 					]
 				},
 				{
 					"name": "Evil Eye (Recharges after a Short or Long Rest)",
 					"entries": [
-						"Madam Eva targets one creature that she can see within 10 feet of her and casts one of the following spells on the target (save {@dc 17}), requiring neither somatic nor material components to do so: {@spell animal friendship}, {@spell charm person}, or {@spell hold person}. If the target succeeds on the initial saving throw, Madam Eva is {@condition blinded} until the end of her next turn. Once a target succeeds on a saving throw against this effect, it is immune to the Evil Eye power of all Vistani for 24 hours."
+						"Madam Eva targets one creature that she can see within 10 feet of her and casts one of the following spells on the target (save {@dc 17}), requiring neither somatic nor material components to do so: {@spell animal friendship}, {@spell charm person|MOD}, or {@spell hold person}. If the target succeeds on the initial saving throw, Madam Eva is {@condition blinded} until the end of her next turn. Once a target succeeds on a saving throw against this effect, it is immune to the Evil Eye power of all Vistani for 24 hours."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"languageTags": [
 				"AB",
@@ -2266,6 +2369,8 @@
 				"CC"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -2275,12 +2380,22 @@
 			"conditionInflictSpell": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Majesto",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 115,
 			"_copy": {
@@ -2295,11 +2410,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Marzena Belview",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 150,
 			"_copy": {
@@ -2333,6 +2450,7 @@
 		{
 			"name": "Milivoj",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 97,
 			"_copy": {
@@ -2363,6 +2481,7 @@
 		{
 			"name": "Mishka Belview",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 150,
 			"_copy": {
@@ -2460,7 +2579,7 @@
 				{
 					"name": "Mimicry",
 					"entries": [
-						"The mongrelfolk can mimic any sounds it has heard, including voices. A creature that hears the sounds can tell they are imitations with a successful {@dc 12} Wisdom (Insight) check."
+						"The mongrelfolk can mimic any sounds it has heard, including voices. A creature that hears the sounds can tell they are imitations with a successful {@dc 12} Wisdom ({@skill Insight}) check."
 					]
 				}
 			],
@@ -2490,6 +2609,12 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
+			"traitTags": [
+				"Mimicry"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2501,6 +2626,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2512,6 +2638,7 @@
 		{
 			"name": "Morgantha",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 48,
 			"_copy": {
@@ -2531,6 +2658,7 @@
 		{
 			"name": "Nikolai Wachter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 110,
 			"_copy": {
@@ -2560,6 +2688,7 @@
 		{
 			"name": "Otto Belview",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 147,
 			"_copy": {
@@ -2590,6 +2719,7 @@
 		{
 			"name": "Parriwimple",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 43,
 			"_copy": {
@@ -2628,6 +2758,7 @@
 		{
 			"name": "Patrina Velikovna",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 89,
 			"_copy": {
@@ -2647,7 +2778,8 @@
 				"tags": [
 					{
 						"tag": "elf",
-						"prefix": "Dusk"
+						"prefix": "Dusk",
+						"prefixHidden": true
 					}
 				]
 			},
@@ -2780,6 +2912,7 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2788,7 +2921,6 @@
 		},
 		{
 			"name": "Phantom Warrior (Archer)",
-			"isNpc": true,
 			"source": "CoS",
 			"page": 142,
 			"_copy": {
@@ -2825,6 +2957,7 @@
 		{
 			"name": "Piccolo",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 118,
 			"_copy": {
@@ -2845,6 +2978,7 @@
 		{
 			"name": "Pidlwick II",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 236,
 			"size": [
@@ -2914,6 +3048,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb",
+				"dart|phb"
+			],
 			"traitTags": [
 				"Ambusher"
 			],
@@ -2925,6 +3063,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2936,6 +3075,7 @@
 		{
 			"name": "Rahadin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 237,
 			"size": [
@@ -2995,17 +3135,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rahadin's innate spellcasting ability is Intelligence. He can innately cast the following spells, requiring no components:"
 					],
 					"daily": {
 						"1": [
 							"{@spell magic weapon}",
-							"{@spell nondetection}"
+							"{@spell nondetection|MOD}"
 						],
 						"3": [
 							"{@spell misty step}",
-							"{@spell phantom steed}"
+							"{@spell phantom steed|MOD}"
 						]
 					},
 					"ability": "int"
@@ -3051,6 +3192,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -3074,9 +3218,13 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3088,6 +3236,7 @@
 				"Rudolph van Richten"
 			],
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 238,
 			"size": [
@@ -3147,13 +3296,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rictavio is a 9th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 15}, {@hit 7} to hit with spell attacks). Rictavio has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
 								"{@spell mending}",
 								"{@spell thaumaturgy}"
@@ -3163,15 +3313,15 @@
 							"slots": 4,
 							"spells": [
 								"{@spell cure wounds}",
-								"{@spell detect evil and good}",
-								"{@spell protection from evil and good}",
+								"{@spell detect extraplanar beings|MOD}",
+								"{@spell protection from extraplanar beings|MOD}",
 								"{@spell sanctuary}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell augury}",
+								"{@spell augury|MOD}",
 								"{@spell lesser restoration}",
 								"{@spell protection from poison}"
 							]
@@ -3179,7 +3329,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell magic circle}",
+								"{@spell magic circle|MOD}",
 								"{@spell remove curse}",
 								"{@spell speak with dead}"
 							]
@@ -3187,7 +3337,7 @@
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell death ward}",
+								"{@spell death ward|MOD}",
 								"{@spell freedom of movement}"
 							]
 						},
@@ -3205,13 +3355,13 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"In addition to his sword cane, Rictavio wears a {@item hat of disguise} and a {@item ring of mind shielding}, and he carries a {@item spell scroll (5th level)||spell scroll} of {@spell raise dead}."
+						"In addition to his sword cane, Rictavio wears a {@item hat of disguise} and a {@item ring of mind shielding}, and he carries a {@item spell scroll (5th level)||spell scroll} of {@spell raise dead|MOD}."
 					]
 				},
 				{
 					"name": "Undead Slayer",
 					"entries": [
-						"When Rictavio hits an undead with a weapon attack, the undead takes an extra 10 ({@dice 3d6}) damage of the weapon's type."
+						"When Rictavio hits an undead with a weapon attack, the undead takes an extra 10 ({@damage 3d6}) damage of the weapon's type."
 					]
 				}
 			],
@@ -3247,6 +3397,11 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3254,6 +3409,7 @@
 		{
 			"name": "Rosavalda \"Rose\" Durst",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 217,
 			"_copy": {
@@ -3296,6 +3452,7 @@
 		{
 			"name": "Sangzor",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 160,
 			"_copy": {
@@ -3336,6 +3493,7 @@
 		{
 			"name": "Savid",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 133,
 			"_copy": {
@@ -3353,10 +3511,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					{
-						"tag": "elf",
-						"prefix": "Dusk"
-					}
+					"elf"
 				]
 			},
 			"alignment": [
@@ -3367,6 +3522,7 @@
 		{
 			"name": "Sir Godfrey Gwilym",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 139,
 			"_copy": {
@@ -3385,6 +3541,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Sir Godfrey is a 16th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 14}, {@hit 6} to hit with spell attacks). He has the following paladin spells prepared:"
 					],
@@ -3408,7 +3565,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blinding smite}",
-								"{@spell dispel magic}"
+								"{@spell dispel magic|MOD}"
 							]
 						},
 						"4": {
@@ -3428,6 +3585,11 @@
 			],
 			"spellcastingTags": [
 				"CP"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -3450,7 +3612,7 @@
 						"items": {
 							"name": "Life Drain",
 							"entries": [
-								"{@atk ms} {@hit 4} to hit, reach 5 ft., one creature. {@h}10 ({@damage 3d6}) cold damage. The target must succeed on a DC 10 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hit point maximum to 0."
+								"{@atk ms} {@hit 4} to hit, reach 5 ft., one creature. {@h}10 ({@damage 3d6}) cold damage. The target must succeed on a {@dc 10} Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hit point maximum to 0."
 							]
 						}
 					}
@@ -3473,6 +3635,7 @@
 		{
 			"name": "Stanimir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 20,
 			"_copy": {
@@ -3500,6 +3663,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mage is a 9th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). The mage has the following wizard spells prepared:"
 					],
@@ -3515,7 +3679,7 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell mage armor}",
 								"{@spell shield}",
 								"{@spell sleep}"
@@ -3525,14 +3689,14 @@
 							"slots": 3,
 							"spells": [
 								"{@spell misty step}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell bestow curse}",
-								"{@spell phantom steed}",
+								"{@spell phantom steed|MOD}",
 								"{@spell vampiric touch}"
 							]
 						},
@@ -3540,13 +3704,13 @@
 							"slots": 3,
 							"spells": [
 								"{@spell greater invisibility}",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
 							"slots": 1,
 							"spells": [
-								"{@spell dominate person}"
+								"{@spell dominate person|MOD}"
 							]
 						}
 					},
@@ -3556,11 +3720,16 @@
 			"damageTagsSpell": [
 				"N"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Stella Wachter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 113,
 			"_copy": {
@@ -3658,6 +3827,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Strahd is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 18}, {@hit 10} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
@@ -3672,7 +3842,7 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell comprehend languages}",
+								"{@spell comprehend languages|MOD}",
 								"{@spell fog cloud}",
 								"{@spell sleep}"
 							]
@@ -3689,8 +3859,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell fireball}",
-								"{@spell nondetection}"
+								"{@spell fireball|MOD}",
+								"{@spell nondetection|MOD}"
 							]
 						},
 						"4": {
@@ -3698,14 +3868,14 @@
 							"spells": [
 								"{@spell blight}",
 								"{@spell greater invisibility}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 1,
 							"spells": [
-								"{@spell animate objects}",
-								"{@spell scrying}"
+								"{@spell animate objects|MOD}",
+								"{@spell scrying|MOD}"
 							]
 						}
 					},
@@ -3750,10 +3920,32 @@
 					"name": "Vampire Weaknesses",
 					"entries": [
 						"Strahd has the following flaws:",
-						"{@i Forbiddance.} He can't enter a residence without an invitation from one of the occupants.",
-						"{@i Harmed by Running Water.} He takes 20 acid damage if he ends his turn in running water.",
-						"{@i Stake to the Heart.} If a piercing weapon made of wood is driven into his heart while he is {@condition incapacitated} in his coffin, he is {@condition paralyzed} until the stake is removed.",
-						"{@i Sunlight Hypersensitivity.} While in sunlight, Strahd takes 20 radiant damage at the start of his turn, and he has disadvantage on attack rolls and ability checks."
+						{
+							"type": "list",
+							"style": "list-hang-subtrait",
+							"items": [
+								{
+									"type": "itemSub",
+									"name": "Forbiddance",
+									"entry": "He can't enter a residence without an invitation from one of the occupants."
+								},
+								{
+									"type": "itemSub",
+									"name": "Harmed by Running Water",
+									"entry": "He takes 20 acid damage if he ends his turn in running water."
+								},
+								{
+									"type": "itemSub",
+									"name": "Stake to the Heart",
+									"entry": "If a piercing weapon made of wood is driven into his heart while he is {@condition incapacitated} in his coffin, he is {@condition paralyzed} until the stake is removed."
+								},
+								{
+									"type": "itemSub",
+									"name": "Sunlight Hypersensitivity",
+									"entry": "While in sunlight, Strahd takes 20 radiant damage at the start of his turn, and he has disadvantage on attack rolls and ability checks"
+								}
+							]
+						}
 					]
 				}
 			],
@@ -3862,8 +4054,21 @@
 				"invisible",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Strahd Zombie",
@@ -3968,6 +4173,7 @@
 		{
 			"name": "Strahd's Animated Armor",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 227,
 			"size": [
@@ -4039,7 +4245,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The armor is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the armor must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
+						"The armor is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the armor must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
 					]
 				},
 				{
@@ -4069,6 +4275,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"traitTags": [
 				"Antimagic Susceptibility",
 				"False Appearance"
@@ -4088,6 +4297,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -4097,6 +4307,7 @@
 		{
 			"name": "Szoldar Szoldarovich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 100,
 			"_copy": {
@@ -4120,11 +4331,13 @@
 			"alignment": [
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "The Abbot",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 151,
 			"_copy": {
@@ -4148,6 +4361,7 @@
 		{
 			"name": "The Mad Mage of Mount Baratok",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 39,
 			"_copy": {
@@ -4175,6 +4389,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mad mage is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). He can cast {@spell disguise self} and {@spell invisibility} at will and has the following wizard spells prepared:"
 					],
@@ -4185,7 +4400,7 @@
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
@@ -4195,9 +4410,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -4206,13 +4421,13 @@
 							"spells": [
 								"{@spell mirror image}",
 								"{@spell misty step}",
-								"{@spell web}"
+								"{@spell web|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
 								"{@spell lightning bolt}"
 							]
@@ -4221,22 +4436,22 @@
 							"slots": 3,
 							"spells": [
 								"{@spell Mordenkainen's faithful hound}",
-								"{@spell polymorph}",
-								"{@spell stoneskin}"
+								"{@spell polymorph|MOD}",
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell Bigby's hand}",
+								"{@spell Arcane Hand|MOD}",
 								"{@spell cone of cold}",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell true seeing}"
+								"{@spell true seeing|MOD}"
 							]
 						},
 						"7": {
@@ -4254,7 +4469,7 @@
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell time stop}"
+								"{@spell time stop|MOD}"
 							]
 						}
 					},
@@ -4272,11 +4487,17 @@
 				"O",
 				"P"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Thornboldt \"Thorn\" Durst",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 217,
 			"_copy": {
@@ -4324,6 +4545,9 @@
 				{
 					"source": "WBtW"
 				}
+			],
+			"reprintedAs": [
+				"Tree Blight|XMM"
 			],
 			"size": [
 				"H"
@@ -4441,6 +4665,7 @@
 		{
 			"name": "Urwin Martikov",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 98,
 			"_copy": {
@@ -4464,6 +4689,7 @@
 		{
 			"name": "Vasilka",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 151,
 			"_copy": {
@@ -4483,6 +4709,7 @@
 		{
 			"name": "Victor Vallakovich",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 105,
 			"_copy": {
@@ -4507,11 +4734,13 @@
 				"N",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Vilnius",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 185,
 			"_copy": {
@@ -4546,10 +4775,12 @@
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4560,10 +4791,12 @@
 			"_copy": {
 				"name": "Bandit",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4574,10 +4807,12 @@
 			"_copy": {
 				"name": "Bandit Captain",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4588,10 +4823,12 @@
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true,
 			"hasFluffImages": true
@@ -4603,10 +4840,12 @@
 			"_copy": {
 				"name": "Guard",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4617,10 +4856,12 @@
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4631,16 +4872,19 @@
 			"_copy": {
 				"name": "Thug",
 				"source": "MM",
-				"_trait": {
-					"name": "Vistana",
-					"source": "CoS"
-				}
+				"_templates": [
+					{
+						"name": "Vistana",
+						"source": "CoS"
+					}
+				]
 			},
 			"hasToken": true
 		},
 		{
 			"name": "Vladimir Horngaard",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 241,
 			"size": [
@@ -4712,13 +4956,13 @@
 				{
 					"name": "Rejuvenation",
 					"entries": [
-						"When Vladimir's body is destroyed, his soul lingers. After 24 hours, the soul inhabits and animates another corpse on the same plane of existence and regains all its hit points. While the soul is bodiless, a {@spell wish} spell can be used to force the soul to go to the afterlife and not return."
+						"When Vladimir's body is destroyed, his soul lingers. After 24 hours, the soul inhabits and animates another corpse on the same plane of existence and regains all its hit points. While the soul is bodiless, a {@spell wish|MOD} spell can be used to force the soul to go to the afterlife and not return."
 					]
 				},
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Vladimir wields a +2 greatsword with a hilt sculpted to resemble silver dragon wings and a pommel shaped like a silver dragon's head clutching a black opal between its teeth. "
+						"Vladimir wields a {@item +2 greatsword} with a hilt sculpted to resemble silver dragon wings and a pommel shaped like a silver dragon's head clutching a black opal between its teeth. "
 					]
 				},
 				{
@@ -4756,9 +5000,12 @@
 				{
 					"name": "Vengeful Glare",
 					"entries": [
-						"Vladimir can target Strahd within 30 feet provided he can see Strahd. Strahd must make a {@dc 15} Wisdom saving throw. One a failure, Strahd is {@condition paralyzed} until Vladimir deals damage to him, or until the end of Vladimir's next turn. When the paralysis ends, Strahd is {@condition frightened} of Vladimir for 1 minute. Strahd can repeat the saving throw at the end of each of his turns, with disadvantage if he can see Vladimir, ending the {@condition frightened} condition on itself on a success."
+						"Vladimir can target Strahd within 30 feet provided he can see Strahd. Strahd must make a {@dc 15} Wisdom saving throw. On a failure, Strahd is {@condition paralyzed} until Vladimir deals damage to him, or until the end of Vladimir's next turn. When the paralysis ends, Strahd is {@condition frightened} of Vladimir for 1 minute. Strahd can repeat the saving throw at the end of each of his turns, with disadvantage if he can see Vladimir, ending the {@condition frightened} condition on itself on a success."
 					]
 				}
+			],
+			"attachedItems": [
+				"+2 greatsword|dmg"
 			],
 			"traitTags": [
 				"Regeneration",
@@ -4780,7 +5027,11 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4789,6 +5040,7 @@
 		{
 			"name": "Volenta Popofsky",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 93,
 			"_copy": {
@@ -4838,6 +5090,7 @@
 		{
 			"name": "Yevgeni Krushkin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 100,
 			"_copy": {
@@ -4861,7 +5114,8 @@
 			"alignment": [
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Young Wereraven",
@@ -4882,11 +5136,13 @@
 				"average": 7,
 				"formula": "2d6"
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Zuleika Toranescu",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 204,
 			"_copy": {
@@ -4907,6 +5163,7 @@
 		{
 			"name": "Zygfrek Belview",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "CoS",
 			"page": 148,
 			"_copy": {

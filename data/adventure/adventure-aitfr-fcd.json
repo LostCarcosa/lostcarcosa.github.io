@@ -12,7 +12,8 @@
 						"path": "adventure/AitFR-FCD/16_1476395139.webp"
 					},
 					"width": 2484,
-					"height": 2096
+					"height": 2096,
+					"credit": "Anna Steinbauer"
 				},
 				"One power-hungry wizard's search for an arcane and dangerous artifact has finally come to an end. He has found his prize. And so new troubles begin. With his newfound power, this villainous wizard promises to conjure castles for cold-hearted mercenaries and wayward armies who pledge fealty to him. These are the early days of a plan to wage war on the Sword Coast, and it falls to the characters to fight the wizard behind it before he musters an army around the artifact he pulled from the cyan depths of Highstar Lake.",
 				"This short Dungeons & Dragons® adventure is written to suit four to six characters of 10th level. With this text and the core D&D manuals, you have everything you need to play. You may find the Sword Coast Adventurer's Guide of additional use for its coverage of the High Moors of Faerûn\u2014the chilly, grassy highlands where this adventure is set.",
@@ -50,7 +51,7 @@
 							"name": "The Moment to Strike",
 							"page": 2,
 							"entries": [
-								"Adventurers already entwined in this adventure series might have ample reason to confront Tyreus by now. They can locate him either by searching the High Moors or by following leads in Secomber, as described in \"The Lure of Power.\" Depending on what allies the adventurers have made in previous adventures, any number of NPCs could seek out the characters to let them know about a mysterious new castle on the shore of Highstar Lake and the bluecoated wizard some call the Cobalt Mage.",
+								"Adventurers already entwined in this adventure series might have ample reason to confront Tyreus by now. They can locate him either by searching the High Moors or by following leads in Secomber, as described in \"The Lure of Power.\" Depending on what allies the adventurers have made in previous adventures, any number of NPCs could seek out the characters to let them know about a mysterious new castle on the shore of Highstar Lake and the blue-coated wizard some call the Cobalt Mage.",
 								"Otherwise, while passing through Secomber, the adventurers could encounter mercenaries headed for Highstar Lake. The mercenaries post bills looking for sword-arms to defend the Castle of the Cobalt Mage, whom they say can grow castles from the ground. Tyreus isn't afraid of drawing the adventurers to him\u2014he wants to face them, defeat them, and move on with his plans for the Sword Coast."
 							],
 							"id": "004"
@@ -582,15 +583,17 @@
 					"grid": {
 						"type": "square",
 						"size": 52,
-						"offsetX": 19,
-						"offsetY": 28,
-						"distance": 10
+						"offsetX": 38,
+						"offsetY": 56,
+						"scale": 2
 					},
 					"hrefThumbnail": {
 						"type": "internal",
 						"path": "adventure/AitFR-FCD/thumbnail/16_1476395147.webp"
 					},
-					"id": "053"
+					"id": "053",
+					"credit": "Will Hindmarch",
+					"expectsLightBackground": true
 				},
 				{
 					"type": "entries",
@@ -961,7 +964,7 @@
 											"page": 8,
 											"entries": [
 												"This area is an overlook and a checkpoint, designed by Tyreus to harm intruders and alert him of approaching threats. It has no ceiling and is open to the air, allowing air elementals to reach it with ease. The floor of this area includes a wide, metal grate that can be opened to create a pit into the lake below; the switch is by the doorway on the keep's side of the room.",
-												"The third floor's eastern doorway is trapped with a glyph of warding's explosive runes and a linked glyph connected to an alarm glyph (DC 18 to detect both); the effect glyph for the alarm is in Tyreus's sanctum (area 10). The glyphs respond to any creature that does not say the password \"visionary\" before passing through the doorway. If {@creature Tyreus, Illusionist|AitFR-FCD|Tyreus} is alerted to an intruder, he prepares for combat as described in his entry in appendix A. For more about {@spell linked glyphs|AitFR-AVT}, see appendix B."
+												"The third floor's eastern doorway is trapped with a glyph of warding's explosive runes and a linked glyph connected to an alarm glyph ({@dc 18} to detect both); the effect glyph for the alarm is in Tyreus's sanctum (area 10). The glyphs respond to any creature that does not say the password \"visionary\" before passing through the doorway. If {@creature Tyreus, Illusionist|AitFR-FCD|Tyreus} is alerted to an intruder, he prepares for combat as described in his entry in appendix A. For more about {@spell linked glyphs|AitFR-AVT}, see appendix B."
 											],
 											"id": "034"
 										}
@@ -978,7 +981,8 @@
 								"path": "adventure/AitFR-FCD/16_1476395159.webp"
 							},
 							"width": 2484,
-							"height": 2104
+							"height": 2104,
+							"credit": "Gabor Szikszai"
 						},
 						{
 							"type": "entries",
@@ -1020,7 +1024,7 @@
 											"page": 8,
 											"entries": [
 												"This area is an overlook and a checkpoint, designed by Tyreus to harm intruders and alert him of approaching threats. It has no ceiling and is open to the air, allowing air elementals to reach it with ease. The floor of this area includes a wide, metal grate that can be opened to create a pit into the lake below; the switch is by the doorway on the keep's side of the room.",
-												"The third floor's eastern doorway is trapped with a glyph of warding's explosive runes and a linked glyph connected to an alarm glyph (DC 18 to detect both); the effect glyph for the alarm is in Tyreus's sanctum (area 10). The glyphs respond to any creature that does not say the password \"visionary\" before passing through the doorway. If {@creature Tyreus, Illusionist|AitFR-FCD|Tyreus} is alerted to an intruder, he prepares for combat as described in his entry in appendix A. For more about {@spell linked glyphs|AitFR-AVT}, see appendix B."
+												"The third floor's eastern doorway is trapped with a glyph of warding's explosive runes and a linked glyph connected to an alarm glyph ({@dc 18} to detect both); the effect glyph for the alarm is in Tyreus's sanctum (area 10). The glyphs respond to any creature that does not say the password \"visionary\" before passing through the doorway. If {@creature Tyreus, Illusionist|AitFR-FCD|Tyreus} is alerted to an intruder, he prepares for combat as described in his entry in appendix A. For more about {@spell linked glyphs|AitFR-AVT}, see appendix B."
 											],
 											"id": "03a"
 										}
@@ -1046,14 +1050,13 @@
 								"The keystone for this fortress is fitted into the arched ceiling here, 10 feet above the ground.",
 								{
 									"type": "entries",
-									"name": "",
 									"entries": [
 										{
 											"type": "entries",
 											"name": "Traps",
 											"page": 8,
 											"entries": [
-												"Two magical glyphs are hidden in the floor in the center of this room (DC 18 to detect them both) and keyed to activate if anyone but Tyreus or the fortress's mystical servants touches the 10-foot area in the center of the room. The first is an alarm glyph from a linked glyph spell; its effect glyph is located in Tyreus's sanctum. The second glyph is a spell glyph that casts {@spell wall of force} to create a dome over intruders, theoretically trapping intruders and buying Tyreus or his minions time to arrive. The wall of force's dome covers a circle with a 10-foot radius out from the center of the room."
+												"Two magical glyphs are hidden in the floor in the center of this room ({@dc 18} to detect them both) and keyed to activate if anyone but Tyreus or the fortress's mystical servants touches the 10-foot area in the center of the room. The first is an alarm glyph from a linked glyph spell; its effect glyph is located in Tyreus's sanctum. The second glyph is a spell glyph that casts {@spell wall of force} to create a dome over intruders, theoretically trapping intruders and buying Tyreus or his minions time to arrive. The wall of force's dome covers a circle with a 10-foot radius out from the center of the room."
 											],
 											"id": "03e"
 										},
@@ -1085,7 +1088,7 @@
 									],
 									"id": "041"
 								},
-								"Tyreus keeps a tidy but plush residence, with lush tapestries, soft rugs, velvet curtains, and a large round bed, all summoned into existence as part of the fortress. The portait over the fireplace is of Tyreus himself. It depicts him as he wishes to be in ten or twenty years. Nothing of actual value is here aside from a book of arcane history he stole from another wizard's library."
+								"Tyreus keeps a tidy but plush residence, with lush tapestries, soft rugs, velvet curtains, and a large round bed, all summoned into existence as part of the fortress. The portrait over the fireplace is of Tyreus himself. It depicts him as he wishes to be in ten or twenty years. Nothing of actual value is here aside from a book of arcane history he stole from another wizard's library."
 							],
 							"id": "040"
 						},
@@ -1141,7 +1144,7 @@
 											"name": "Treasure",
 											"page": 9,
 											"entries": [
-												"The books stacked on the floor and scattered on the table were all looted from other wizards' collections. They include speculations on the origins and location of the {@item Stone of Creation|AitFR-AVT} as well as the sigil combinations for various teleportation circles (in locations of the DM's choosing). One of them is a {@item spellbook|phb} containing the spells {@spell teleport}, {@spell teleportation circle}, {@spell stone shape}, {@spell stoneskin}, and {@spell wall of stone}. The historical and arcane texts are worth a total of 2,250 gp to the right collectors."
+												"The books stacked on the floor and scattered on the table were all looted from other wizards' collections. They include speculations on the origins and location of the {@item Stone of Creation|AitFR-AVT} as well as the sigil combinations for various teleportation circles (in locations of the DM's choosing). One of them is a {@item spellbook|phb} containing the spells {@spell teleport}, {@spell teleportation circle|MOD}, {@spell stone shape}, {@spell stoneskin|MOD}, and {@spell wall of stone}. The historical and arcane texts are worth a total of 2,250 gp to the right collectors."
 											],
 											"id": "049"
 										}
@@ -1159,7 +1162,7 @@
 								{
 									"type": "insetReadaloud",
 									"entries": [
-										"A long dining table dominates the room, framed by a huge fireplace at one end. Above the fireplace, a taxidermy head of a blue dragon is frozen in mid-snarl; its eyes seem to be diamonds. The dark table is decorated with a cobalt-blue runner, and a sideboard gleams with golden cups on a golden tray, next to a decanter of darkred wine. The table is set with six low chairs and a single, high-backed chair at the head, near the fireplace."
+										"A long dining table dominates the room, framed by a huge fireplace at one end. Above the fireplace, a taxidermy head of a blue dragon is frozen in mid-snarl; its eyes seem to be diamonds. The dark table is decorated with a cobalt-blue runner, and a sideboard gleams with golden cups on a golden tray, next to a decanter of dark red wine. The table is set with six low chairs and a single, high-backed chair at the head, near the fireplace."
 									],
 									"id": "04b"
 								},
@@ -1179,7 +1182,7 @@
 									],
 									"id": "04d"
 								},
-								"Even Tyreus isn't sure what this room is for other than adding height to the keep and looking out at the stars of Faerûn. The circle of sigils is a place for Tyreus to cast {@spell teleport}ation circle and other spells but is not an active or permanent magical feature.",
+								"Even Tyreus isn't sure what this room is for other than adding height to the keep and looking out at the stars of Faerûn. The circle of sigils is a place for Tyreus to cast {@spell teleportation circle|MOD} and other spells but is not an active or permanent magical feature.",
 								"The throne quietly serves two purposes: first, to aggrandize Tyreus, and second, to make visitors think he has mastered the Stone of Creation and made it his own. The throne, of course, is not magical at all\u2014it is another conjured part of Tyreus's fantasy castle.",
 								"If he can, Tyreus attempts to intimidate (or even combat) intruders here.",
 								{
@@ -1254,9 +1257,77 @@
 						"{@item Chip of Creation|AitFR-AVT}",
 						"{@item Keystone of Creation|AitFR-AVT}"
 					]
+				},
+				{
+					"type": "gallery",
+					"images": [
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "adventure/AitFR-FCD/Kobold.webp"
+							},
+							"credit": "Russ Nicholson",
+							"width": 1243,
+							"height": 1060,
+							"expectsLightBackground": true
+						},
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "adventure/AitFR-FCD/Beholder.webp"
+							},
+							"credit": "Justine Jones",
+							"width": 1927,
+							"height": 1624,
+							"expectsLightBackground": true
+						}
+					]
 				}
 			],
 			"id": "052"
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Adventure Writing & Maps",
+							"entries": [
+								"Will Hindmarch"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Adventure Graphic Designer",
+							"entries": [
+								"Bree Heiss"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Illustrators",
+							"entries": [
+								"Justine Jones, Russ Nicholson, Anna Steinbauer, and Gabor Szikszai"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Adventures in the Forgotten Realms Set Leads",
+							"entries": [
+								"James Wyatt (narrative), Zach Stella (art), with contributions from Tyler Jacobson"
+							]
+						}
+					]
+				}
+			],
+			"id": "054"
 		}
 	]
 }

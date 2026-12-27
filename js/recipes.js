@@ -1,39 +1,50 @@
 "use strict";
 
 class RecipesSublistManager extends SublistManager {
-	constructor () {
-		super({
-			sublistClass: "subrecipes",
-		});
-	}
-
 	_getCustomHashId ({entity}) {
 		return Renderer.recipe.getCustomHashId(entity);
+	}
+
+	static _getRowTemplate () {
+		return [
+			new SublistCellTemplate({
+				name: "Name",
+				css: "bold ve-col-9 pl-0 pr-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Type",
+				css: "ve-col-3 ve-text-center pl-1 pr-0",
+				colStyle: "text-center",
+			}),
+		];
 	}
 
 	async pGetSublistItem (itRaw, hash, {customHashId = null} = {}) {
 		const it = await Renderer.hover.pApplyCustomHashId(UrlUtil.getCurrentPage(), itRaw, customHashId);
 		const name = it._displayName || it.name;
+		const cellsText = [name, it.type || "\u2014"];
 
-		const $ele = $(`<div class="lst__row lst__row--sublist ve-flex-col">
-			<a href="#${hash}" class="lst--border lst__row-inner">
-				<span class="bold col-9 pl-0">${name}</span>
-				<span class="col-3 text-center pr-0">${it.type || "\u2014"}</span>
+		const ele = ee`<div class="lst__row lst__row--sublist ve-flex-col">
+			<a href="#${hash}" class="lst__row-border lst__row-inner">
+				${this.constructor._getRowCellsHtml({values: cellsText})}
 			</a>
-		</div>`)
-			.contextmenu(evt => this._handleSublistItemContextMenu(evt, listItem))
-			.click(evt => this._listSub.doSelect(listItem, evt));
+		</div>`
+			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.onn("click", evt => this._listSub.doSelect(listItem, evt));
 
 		const listItem = new ListItem(
 			hash,
-			$ele,
+			ele,
 			name,
 			{
 				hash,
+				page: it.page,
 				type: it.type,
 			},
 			{
 				entity: it,
+				mdRow: [...cellsText],
 				customHashId,
 			},
 		);
@@ -55,37 +66,37 @@ class RecipesPage extends ListPage {
 
 			pageFilter,
 
-			listClass: "recipes",
-
 			dataProps: ["recipe"],
 
 			listSyntax: new ListSyntaxRecipes({fnGetDataList: () => this._dataList, pFnGetFluff}),
 		});
 	}
 
-	getListItem (it, rpI, isExcluded) {
-		this._pageFilter.mutateAndAddToFilters(it, isExcluded);
+	getListItem (ent, rpI, isExcluded) {
+		this._pageFilter.mutateAndAddToFilters(ent, isExcluded);
 
 		const eleLi = document.createElement("div");
 		eleLi.className = `lst__row ve-flex-col ${isExcluded ? "lst__row--blocklisted" : ""}`;
 
-		const source = Parser.sourceJsonToAbv(it.source);
-		const hash = UrlUtil.autoEncodeHash(it);
+		const source = Parser.sourceJsonToAbv(ent.source);
+		const hash = UrlUtil.autoEncodeHash(ent);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="lst--border lst__row-inner">
-			<span class="col-6 bold pl-0">${it.name}</span>
-			<span class="col-4 text-center">${it.type || "\u2014"}</span>
-			<span class="col-2 text-center ${Parser.sourceJsonToColor(it.source)} pr-0" title="${Parser.sourceJsonToFull(it.source)}" ${Parser.sourceJsonToStyle(it.source)}>${source}</span>
+		eleLi.innerHTML = `<a href="#${hash}" class="lst__row-border lst__row-inner">
+			<span class="ve-col-6 bold pl-0 pr-1">${ent.name}</span>
+			<span class="ve-col-4 px-1 ve-text-center">${ent.type || "\u2014"}</span>
+			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(ent.source)} pl-1 pr-0" title="${Parser.sourceJsonToFull(ent.source)}">${source}</span>
 		</a>`;
 
 		const listItem = new ListItem(
 			rpI,
 			eleLi,
-			it.name,
+			ent.name,
 			{
 				hash,
 				source,
-				type: it.type,
+				page: ent.page,
+				type: ent.type,
+				alias: PageFilterRecipes.getListAliases(ent),
 			},
 			{
 				isExcluded,
@@ -103,32 +114,33 @@ class RecipesPage extends ListPage {
 	_renderStats_doBuildStatsTab ({ent, scaleFactor = null}) {
 		if (scaleFactor != null) ent = Renderer.recipe.getScaledRecipe(ent, scaleFactor);
 
-		const $selScaleFactor = $(`
+		const selScaleFactor = ee`
 			<select title="Scale Recipe" class="form-control input-xs form-control--minimal ve-popwindow__hidden">
-				${[0.5, 1, 2, 3, 4].map(it => `<option value="${it}">×${it}</option>`)}
-			</select>`)
-			.change(() => {
-				const scaleFactor = Number($selScaleFactor.val());
+				${[0.5, 1, 2, 3, 4].map(it => `<option value="${it}" ${(scaleFactor || 1) === it ? "selected" : ""}>×${it}</option>`)}
+			</select>`
+			.onn("change", () => {
+				const scaleFactor = Number(selScaleFactor.val());
 
 				if (scaleFactor !== this._lastRender?._scaleFactor) {
 					if (scaleFactor === 1) Hist.setSubhash(VeCt.HASH_SCALED, null);
 					else Hist.setSubhash(VeCt.HASH_SCALED, scaleFactor);
 				}
 			});
-		$selScaleFactor.val(`${scaleFactor || 1}`);
+		selScaleFactor.val(`${scaleFactor || 1}`);
 
-		this._$pgContent.empty().append(RenderRecipes.$getRenderedRecipe(ent, {$selScaleFactor}));
+		this._pgContent.empty().append(RenderRecipes.getRenderedRecipe(ent, {selScaleFactor}));
+		Renderer.initLazyImageLoaders();
 		this._lastRender = {entity: ent};
 	}
 
-	async pDoLoadSubHash (sub) {
-		sub = await super.pDoLoadSubHash(sub);
+	async _pDoLoadSubHash ({sub, lockToken}) {
+		sub = await super._pDoLoadSubHash({sub, lockToken});
 
 		const scaledHash = sub.find(it => it.startsWith(RecipesPage._HASH_START_SCALED));
 		if (scaledHash) {
-			const scaleTo = Number(UrlUtil.unpackSubHash(scaledHash)[VeCt.HASH_SCALED][0]);
+			const scaleFactor = Number(UrlUtil.unpackSubHash(scaledHash)[VeCt.HASH_SCALED][0]);
 			const r = this._dataList[Hist.lastLoadedId];
-			this._renderStats_doBuildStatsTab({ent: r, scaleTo});
+			this._renderStats_doBuildStatsTab({ent: r, scaleFactor});
 		}
 	}
 }
@@ -136,5 +148,6 @@ RecipesPage._HASH_START_SCALED = `${VeCt.HASH_SCALED}${HASH_SUB_KV_SEP}`;
 
 const recipesPage = new RecipesPage();
 recipesPage.sublistManager = new RecipesSublistManager();
-
 window.addEventListener("load", () => recipesPage.pOnLoad());
+
+globalThis.dbg_page = recipesPage;

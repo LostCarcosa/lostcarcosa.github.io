@@ -1,6 +1,6 @@
 "use strict";
 
-class PageFilterVariantRules extends PageFilter {
+class PageFilterVariantRules extends PageFilterBase {
 	// region static
 	// endregion
 
@@ -8,19 +8,27 @@ class PageFilterVariantRules extends PageFilter {
 		super();
 
 		this._ruleTypeFilter = new Filter({header: "Rule Type", items: ["O", "V", "VO", "VV", "U"], displayFn: Parser.ruleTypeToFull});
-		this._miscFilter = new Filter({header: "Miscellaneous", items: ["SRD"], isMiscFilter: true});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Legacy"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
+		});
 	}
 
 	static mutateForFilters (rule) {
-		rule._fMisc = rule.srd ? ["SRD"] : [];
+		this._mutateForFilters_commonSources(rule);
+		this._mutateForFilters_commonMisc(rule);
+
 		rule._fRuleType = rule.ruleType || "U";
 	}
 
 	addToFilters (rule, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(rule.source);
+		this._sourceFilter.addItem(rule._fSources);
 		this._ruleTypeFilter.addItem(rule._fRuleType);
+		this._miscFilter.addItem(rule._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -34,7 +42,7 @@ class PageFilterVariantRules extends PageFilter {
 	toDisplay (values, r) {
 		return this._filterBox.toDisplay(
 			values,
-			r.source,
+			r._fSources,
 			r._fRuleType,
 			r._fMisc,
 		);

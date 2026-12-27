@@ -76,7 +76,7 @@
 				{
 					"name": "Surprise Attack",
 					"entries": [
-						"If the drake surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 7 ({@dice 2d6}) damage from the attack."
+						"If the drake surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 7 ({@damage 2d6}) damage from the attack."
 					]
 				}
 			],
@@ -110,6 +110,7 @@
 		{
 			"name": "Azbara Jos",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 88,
 			"otherSources": [
@@ -174,6 +175,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Azbara is a 6th-level spellcaster that uses Intelligence as his spellcasting ability (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Azbara has the following spells prepared from the wizard spell list:"
 					],
@@ -190,9 +192,9 @@
 							"slots": 4,
 							"spells": [
 								"{@spell fog cloud}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -206,9 +208,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						}
 					},
@@ -243,6 +245,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"DR",
@@ -264,9 +269,14 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -274,6 +284,7 @@
 		{
 			"name": "Blagothkus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 89,
 			"otherSources": [
@@ -337,18 +348,20 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Blagothkus can innately cast the following spells (spell save {@dc 15}), requiring no material components:"
 					],
 					"daily": {
 						"3e": [
 							"{@spell fog cloud}",
-							"{@spell levitate}"
+							"{@spell levitate|MOD}"
 						]
 					}
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Blagothkus is a 5th-level spellcaster that uses Intelligence as his spellcasting ability (spell save {@dc 15}, {@hit 7} to hit with spell attacks). Blagothkus has the following spells prepared from the wizard spell list:"
 					],
@@ -363,9 +376,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell identify}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell identify|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -410,6 +423,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -434,8 +450,14 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -443,6 +465,7 @@
 		{
 			"name": "Captain Othelstan",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 89,
 			"otherSources": [
@@ -537,6 +560,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"flail|phb",
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -550,6 +577,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -628,7 +656,7 @@
 				{
 					"name": "Fanatic Advantage",
 					"entries": [
-						"Once per turn, if the dragonclaw makes a weapon attack with advantage on the attack roll and hits, it deals an extra 7 ({@dice 2d6}) damage."
+						"Once per turn, if the dragonclaw makes a weapon attack with advantage on the attack roll and hits, it deals an extra 7 ({@damage 2d6}) damage."
 					]
 				},
 				{
@@ -652,6 +680,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -666,6 +697,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -754,7 +786,7 @@
 				{
 					"name": "Fanatic Advantage",
 					"entries": [
-						"Once per turn, if the dragonwing makes a weapon attack with advantage on the attack roll and hits, the target takes an extra 7 ({@dice 2d6}) damage."
+						"Once per turn, if the dragonwing makes a weapon attack with advantage on the attack roll and hits, the target takes an extra 7 ({@damage 2d6}) damage."
 					]
 				},
 				{
@@ -780,9 +812,12 @@
 				{
 					"name": "Scimitar",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) slashing damage plus 3 ({@dice 1d6}) damage of the type to which the cultist has resistance."
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) slashing damage plus 3 ({@damage 1d6}) damage of the type to which the cultist has resistance."
 					]
 				}
+			],
+			"attachedItems": [
+				"scimitar|phb"
 			],
 			"traitTags": [
 				"Pack Tactics"
@@ -798,6 +833,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -805,6 +841,7 @@
 		{
 			"name": "Dralmorrer Borngray",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 90,
 			"otherSources": [
@@ -878,13 +915,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Dralmorrer is a 7th-level spellcaster that uses Intelligence as his spellcasting ability (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Dralmorrer has the following spells prepared from the wizard spell list:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell prestidigitation}",
 								"{@spell shocking grasp}"
 							]
@@ -892,10 +930,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell longstrider}",
-								"{@spell magic missile}",
+								"{@spell longstrider|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -949,6 +987,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -980,9 +1022,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1007,7 +1053,7 @@
 						"items": {
 							"name": "Multiattack",
 							"entries": [
-								"The troll attacks five times, once with its bite and four times with its claws. If two or more claws hit the same target, the troll rends the target, dealing an extra {@dice 2d6} slashing damage."
+								"The troll attacks five times, once with its bite and four times with its claws. If two or more claws hit the same target, the troll rends the target, dealing an extra {@damage 2d6} slashing damage."
 							]
 						}
 					}
@@ -1021,6 +1067,7 @@
 		{
 			"name": "Frulam Mondath",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 90,
 			"otherSources": [
@@ -1082,6 +1129,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Frulam is a 5th-level spellcaster that uses Wisdom as her spellcasting ability (spell save {@dc 14}, {@hit 6} to hit with spell attacks). Frulam has the following spells prepared from the cleric spell list:"
 					],
@@ -1089,7 +1137,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -1131,9 +1179,12 @@
 				{
 					"name": "Halberd",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 10 ft., one target. {@h}7 ({@damage 1d10 + 2}) bludgeoning damage."
+						"{@atk mw} {@hit 5} to hit, reach 10 ft., one target. {@h}7 ({@damage 1d10 + 2}) slashing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"halberd|phb"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -1155,8 +1206,14 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1282,6 +1339,7 @@
 		{
 			"name": "Jamna Gleamsilver",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 91,
 			"otherSources": [
@@ -1349,6 +1407,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Jamna is a 4th-level spellcaster that uses Intelligence as her spellcasting ability (spell save {@dc 12}, {@hit 4} to hit with spell attacks). Jamna has the following spells prepared from the wizard spell list."
 					],
@@ -1364,10 +1423,10 @@
 						"1": {
 							"slots": 3,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell color spray}",
 								"{@spell disguise self}",
-								"{@spell longstrider}"
+								"{@spell longstrider|MOD}"
 							]
 						}
 					},
@@ -1378,7 +1437,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"Jamna can take a bonus action to take the Dash, Disengage, or Hide action."
+						"Jamna can take a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -1398,9 +1457,12 @@
 				{
 					"name": "Shortsword",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage, or 9 ({@dice 1d6 + 3}) plus ({@dice 1d6}) piercing damage if the target is Medium or larger."
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage, or 9 ({@damage 1d6 + 3}) plus ({@damage 1d6}) piercing damage if the target is Medium or larger."
 					]
 				}
+			],
+			"attachedItems": [
+				"shortsword|phb"
 			],
 			"senseTags": [
 				"D"
@@ -1424,7 +1486,11 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1432,6 +1498,7 @@
 		{
 			"name": "Langdedrosa Cyanwrath",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 91,
 			"otherSources": [
@@ -1536,6 +1603,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"spear|phb"
+			],
 			"senseTags": [
 				"B",
 				"D"
@@ -1555,9 +1626,13 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1565,6 +1640,7 @@
 		{
 			"name": "Leosin Erlanthar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 87,
 			"otherSources": [
@@ -1588,11 +1664,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Linan Swift",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 8,
 			"otherSources": [
@@ -1623,10 +1701,15 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"spear|phb"
+			],
 			"damageTags": [
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"THW"
@@ -1636,6 +1719,7 @@
 		{
 			"name": "Ontharr Frume",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 28,
 			"otherSources": [
@@ -1665,11 +1749,13 @@
 					"human"
 				]
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Pharblex Spattergoo",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 91,
 			"otherSources": [
@@ -1732,6 +1818,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Pharblex is a 6th-level spellcaster that uses Wisdom as his spellcasting ability (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Pharblex has the following spells prepared from the druid spell list:"
 					],
@@ -1739,7 +1826,7 @@
 						"0": {
 							"spells": [
 								"{@spell druidcraft}",
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell poison spray}"
 							]
 						},
@@ -1749,13 +1836,13 @@
 								"{@spell cure wounds}",
 								"{@spell entangle}",
 								"{@spell healing word}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell barkskin}",
+								"{@spell barkskin|MOD}",
 								"{@spell beast sense}",
 								"{@spell spike growth}"
 							]
@@ -1817,8 +1904,12 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
-				"Amphibious"
+				"Amphibious",
+				"Camouflage"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -1840,9 +1931,14 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1850,6 +1946,7 @@
 		{
 			"name": "Raggnar Redtooth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 74,
 			"otherSources": [
@@ -1873,11 +1970,13 @@
 			"ac": [
 				11
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Rath Modar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 92,
 			"otherSources": [
@@ -1946,13 +2045,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rath is an 11th-level spellcaster who uses Intelligence as his spellcasting ability (spell save {@dc 15}, {@hit 7} to hit with spell attacks). Rath has the following spells prepared from the wizard spell list:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}",
 								"{@spell shocking grasp}"
@@ -1961,10 +2061,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell color spray}",
 								"{@spell mage armor}",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -1978,8 +2078,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell major image}"
 							]
 						},
@@ -1993,7 +2093,7 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell mislead}",
+								"{@spell mislead|MOD}",
 								"{@spell seeming}"
 							]
 						},
@@ -2011,7 +2111,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Rath has a {@item staff of fire}, and scrolls of {@spell dimension door}, {@spell feather fall}, and {@spell fireball}."
+						"Rath has a {@item staff of fire}, and scrolls of {@spell dimension door}, {@spell feather fall}, and {@spell fireball|MOD}."
 					]
 				}
 			],
@@ -2030,6 +2130,9 @@
 						"When a creature Rath can see makes an attack roll against him, he can interpose an illusory duplicate between the attacker and him. The attack automatically misses Rath, then the illusion dissipates."
 					]
 				}
+			],
+			"attachedItems": [
+				"quarterstaff|phb"
 			],
 			"languageTags": [
 				"C",
@@ -2055,7 +2158,14 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -2153,7 +2263,7 @@
 				{
 					"name": "Dark Advantage",
 					"entries": [
-						"Once per turn, Rezmir can deal an extra 10 ({@dice 3d6}) damage when she hits with a weapon attack, provided Rezmir has advantage on the attack roll."
+						"Once per turn, Rezmir can deal an extra 10 ({@damage 3d6}) damage when she hits with a weapon attack, provided Rezmir has advantage on the attack roll."
 					]
 				},
 				{
@@ -2203,7 +2313,7 @@
 				{
 					"name": "Darkness (Costs 2 Actions)",
 					"entries": [
-						"A 15-foot radius of magical darkness extends from a point Rezmir can see within 60 feet of her and spreads around corners. The darkness lasts as long as Rezmir maintains concentration, up to 1 minute. A creature with darkvision can't see through this darkness, and no natural light can illuminate it. If any of the area overlaps with a area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled."
+						"A 15-foot radius of magical darkness extends from a point Rezmir can see within 60 feet of her and spreads around corners. The darkness lasts as long as Rezmir maintains {@status concentration}, up to 1 minute. A creature with darkvision can't see through this darkness, and no natural light can illuminate it. If any of the area overlaps with a area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled."
 					]
 				},
 				{
@@ -2215,9 +2325,12 @@
 				{
 					"name": "Hide",
 					"entries": [
-						"Rezmir takes the Hide action."
+						"Rezmir takes the {@action Hide} action."
 					]
 				}
+			],
+			"attachedItems": [
+				"greatsword|phb"
 			],
 			"traitTags": [
 				"Amphibious",
@@ -2244,7 +2357,12 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -2252,6 +2370,7 @@
 		{
 			"name": "Sandesyl Morgia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 81,
 			"otherSources": [
@@ -2272,11 +2391,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Talis the White",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 93,
 			"otherSources": [
@@ -2344,14 +2465,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Talis is a 9th-level spellcaster that uses Wisdom as her spellcasting ability (spell save {@dc 14}, {@hit 6} to hit with spell attacks). Talis has the following spells prepared from the cleric spell list:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
-								"{@spell resistance}",
+								"{@spell guidance|MOD}",
+								"{@spell resistance|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2375,15 +2497,15 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell mass healing word}",
-								"{@spell sending}"
+								"{@spell sending|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell death ward}",
+								"{@spell death ward|MOD}",
 								"{@spell freedom of movement}"
 							]
 						},
@@ -2425,6 +2547,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -2450,6 +2575,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2459,12 +2585,17 @@
 				"deafened",
 				"prone"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Trepsin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "HotDQ",
 			"page": 63,
 			"otherSources": [
@@ -2531,7 +2662,7 @@
 				{
 					"name": "Multiattack",
 					"entries": [
-						"The troll attacks five times, once with its bite and four times with its claws. If two or more claws hit the same target, the troll rends the target, dealing an extra {@dice 2d6} slashing damage."
+						"The troll attacks five times, once with its bite and four times with its claws. If two or more claws hit the same target, the troll rends the target, dealing an extra {@damage 2d6} slashing damage."
 					]
 				},
 				{

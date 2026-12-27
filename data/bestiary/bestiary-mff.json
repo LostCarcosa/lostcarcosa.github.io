@@ -55,7 +55,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The assassin bug has advantage on Wisdom (Perception) checks that rely on smell."
+						"The assassin bug has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				}
 			],
@@ -75,7 +75,7 @@
 				{
 					"name": "Ovipositor",
 					"entries": [
-						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}The target is infested with {@dice 1d3} assassin bug eggs, which immediately hatch into assassin bug maggots. At the start of each of the target's turns, the target takes {@dice 1d6} piercing damage per maggot infesting it. Applying fire to the bite wound before the end of the target's next turn deals 1 fire damage to the target and kills these assassin bug maggots. After this time, the maggots are too far under the skin to be burned.",
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}The target is infested with {@dice 1d3} assassin bug eggs, which immediately hatch into assassin bug maggots. At the start of each of the target's turns, the target takes {@damage 1d6} piercing damage per maggot infesting it. Applying fire to the bite wound before the end of the target's next turn deals 1 fire damage to the target and kills these assassin bug maggots. After this time, the maggots are too far under the skin to be burned.",
 						"If a target infested by assassin bug maggots ends its turn with 0 hit points, it dies as the maggots burrow into its heart and kill it. Any effect that cures disease kills all assassin bug maggots infesting the target."
 					]
 				}
@@ -98,11 +98,15 @@
 				"P"
 			],
 			"miscTags": [
+				"DIS",
 				"MW"
 			],
 			"conditionInflict": [
 				"paralyzed",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -190,6 +194,9 @@
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -338,13 +345,13 @@
 				{
 					"name": "Dire Cacophony",
 					"entries": [
-						"Any creature other than a dire corby that starts its turn within 60 feet of a dire corby and can hear it must make a {@dc 11} Wisdom saving throw. On a failed save, the creature is unable to use the Dash action, cannot climb, or cast spells other than cantrips until the start of its next turn."
+						"Any creature other than a dire corby that starts its turn within 60 feet of a dire corby and can hear it must make a {@dc 11} Wisdom saving throw. On a failed save, the creature is unable to use the {@action Dash} action, cannot climb, or cast spells other than cantrips until the start of its next turn."
 					]
 				},
 				{
 					"name": "Keen Hearing",
 					"entries": [
-						"The dire corby has advantage on Wisdom (Perception) checks that rely on hearing."
+						"The dire corby has advantage on Wisdom ({@skill Perception}) checks that rely on hearing."
 					]
 				}
 			],
@@ -379,6 +386,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -459,17 +469,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The eye of fear and flame's innate spellcasting ability is Intelligence (spell save {@dc 16}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell detect evil and good}",
+						"{@spell detect extraplanar beings|MOD}",
 						"{@spell detect thoughts}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell etherealness}",
-							"{@spell true seeing}"
+							"{@spell true seeing|MOD}"
 						]
 					},
 					"ability": "int"
@@ -548,6 +559,13 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -604,11 +622,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The giant's innate spellcasting ability is Charisma. It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell fog cloud}",
 						"{@spell light}"
 					],
@@ -631,7 +650,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The giant has advantage on Wisdom (Perception) checks that rely on smell."
+						"The giant has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				}
 			],
@@ -661,6 +680,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -679,9 +701,13 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -737,6 +763,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The forlarren's innate spellcasting ability is Charisma (spell save {@dc 14}). It can innately cast the following spells, requiring no material components:"
 					],
@@ -824,6 +851,10 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -894,7 +925,7 @@
 				{
 					"name": "Swarming Rush",
 					"entries": [
-						"A jermlaine adds {@dice 1d4} to its weapon damage rolls while within 5 feet of another, conscious jermlaine."
+						"A jermlaine adds {@damage 1d4} to its weapon damage rolls while within 5 feet of another, conscious jermlaine."
 					]
 				}
 			],
@@ -912,6 +943,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb",
+				"dart|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -926,6 +961,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1102,6 +1138,7 @@
 				"B"
 			],
 			"miscTags": [
+				"CUR",
 				"MW"
 			],
 			"hasToken": true,
@@ -1173,6 +1210,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1184,6 +1224,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1470,6 +1511,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"mace|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1485,6 +1529,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -1577,6 +1622,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1592,6 +1640,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -1782,6 +1831,9 @@
 				"paralyzed",
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1871,6 +1923,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ygorl's innate spellcasting ability is Charisma (spell save {@dc 23}, {@hit 15} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
@@ -1878,15 +1931,15 @@
 						"{@spell blight}",
 						"{@spell blink}",
 						"{@spell chaos bolt|XGE}*",
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell fly}",
 						"{@spell shield}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell circle of death}",
+							"{@spell circle of death|MOD}",
 							"{@spell enervation|XGE}*",
-							"{@spell symbol} (discord only)"
+							"{@spell symbol|MOD} (discord only)"
 						],
 						"2e": [
 							"{@spell finger of death}",
@@ -1896,8 +1949,8 @@
 						"1e": [
 							"{@spell power word kill}",
 							"{@spell power word stun}",
-							"{@spell symbol} (death only)",
-							"{@spell weird}"
+							"{@spell symbol|MOD} (death only)",
+							"{@spell weird|MOD}"
 						]
 					},
 					"footerEntries": [
@@ -1936,7 +1989,7 @@
 				{
 					"name": "Scythe",
 					"entries": [
-						"{@atk mw} {@hit 14} to hit, reach 10 ft., one creature. {@h}18 ({@damage 2d10 + 7}) slashing damage plus 19 ({@damage 3d12}) necrotic damage. Any creature reduced to 0 hit points by this attack dies, with its body and everything it is wearing and carrying, except magic items, exploding into a cloud of ash. The creature can be restored to life only by means of a {@spell wish} spell."
+						"{@atk mw} {@hit 14} to hit, reach 10 ft., one creature. {@h}18 ({@damage 2d10 + 7}) slashing damage plus 19 ({@damage 3d12}) necrotic damage. Any creature reduced to 0 hit points by this attack dies, with its body and everything it is wearing and carrying, except magic items, exploding into a cloud of ash. The creature can be restored to life only by means of a {@spell wish|MOD} spell."
 					]
 				},
 				{
@@ -2023,6 +2076,16 @@
 				"incapacitated",
 				"stunned",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

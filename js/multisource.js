@@ -6,7 +6,6 @@ class ListPageMultiSource extends ListPage {
 		super({
 			...rest,
 			isLoadDataAfterFilterInit: true,
-			isBindHashHandlerUnknown: true,
 		});
 
 		this._propLoader = propLoader;
@@ -36,14 +35,18 @@ class ListPageMultiSource extends ListPage {
 
 	async _pForceLoadDefaultSources () {
 		const defaultSources = Object.keys(this._loadedSources)
-			.filter(s => PageFilter.defaultSourceSelFn(s));
+			.filter(s => PageFilterBase.defaultSourceSelFn(s));
 		await Promise.all(defaultSources.map(src => this._pLoadSource(src, "yes")));
 	}
 
 	async pDoLoadExportedSublistSources (exportedSublist) {
 		if (!exportedSublist?.sources?.length) return;
-		await (exportedSublist.sources || [])
-			.filter(src => SourceUtil.isSiteSource(src))
+
+		const sourcesJson = exportedSublist.sources
+			.map(src => Parser.sourceJsonToJson(src));
+
+		await sourcesJson
+			.filter(src => this._isLoadableSiteSource({src}))
 			.pMap(src => this._pLoadSource(src, "yes"));
 
 		// region Note that we can't e.g. load the sources in the background, because the list won't update, and therefore
@@ -53,16 +56,21 @@ class ListPageMultiSource extends ListPage {
 		//    - cache the to-be-loaded sublist in local storage
 		//    - reload the page
 		//    - load the cached sublist
-		const sourcesUnknown = (exportedSublist.sources || [])
+		const sourcesUnknown = sourcesJson
 			.filter(src => !SourceUtil.isSiteSource(src) && !PrereleaseUtil.hasSourceJson(src) && !BrewUtil2.hasSourceJson(src));
 		if (!sourcesUnknown.length) return;
 
 		JqueryUtil.doToast({
-			content: `Could not load content from the following source${sourcesUnknown.length === 1 ? "" : "s"}: ${sourcesUnknown.map(it => `"${it}"`).join(", ")}. You may need to load ${sourcesUnknown.length === 1 ? "it" : "them"} as homebrew first.`,
+			content: `Could not load content from the following pinned list source${sourcesUnknown.length === 1 ? "" : "s"}: ${sourcesUnknown.map(it => `"${it}"`).join(", ")}. You may need to load ${sourcesUnknown.length === 1 ? "it" : "them"} as homebrew first.`,
 			type: "danger",
 			isAutoHide: false,
 		});
 		// endregion
+	}
+
+	_isLoadableSiteSource ({src}) {
+		if (!SourceUtil.isSiteSource(src)) return false;
+		return !!(this._loadedSources[src] || this._loadedSources[Object.keys(this._loadedSources).find(k => k.toLowerCase() === src)]);
 	}
 
 	async _pLoadSource (src, nextFilterVal) {
@@ -70,7 +78,7 @@ class ListPageMultiSource extends ListPage {
 		if (nextFilterVal !== "yes") return;
 
 		const toLoad = this._loadedSources[src] || this._loadedSources[Object.keys(this._loadedSources).find(k => k.toLowerCase() === src)];
-		if (toLoad.loaded) return;
+		if (!toLoad || toLoad.loaded) return;
 
 		const data = await DataUtil[this._propLoader].pLoadSingleSource(src);
 		this._addData(data);
@@ -88,7 +96,7 @@ class ListPageMultiSource extends ListPage {
 			.forEach(src => this._loadedSources[src] = {source: src, loaded: false});
 
 		// collect a list of sources to load
-		const defaultSel = [...siteSourcesAvail].filter(s => PageFilter.defaultSourceSelFn(s));
+		const defaultSel = [...siteSourcesAvail].filter(s => PageFilterBase.defaultSourceSelFn(s));
 
 		const userSel = [
 			// Selected in filter
@@ -150,7 +158,7 @@ class ListPageMultiSource extends ListPage {
 		}
 
 		Object.keys(this._loadedSources)
-			.map(src => new FilterItem({item: src, pFnChange: this._pLoadSource.bind(this)}))
+			.map(src => new SourceFilterItem({item: src}))
 			.forEach(fi => this._pageFilter.sourceFilter.addItem(fi));
 
 		const prerelease = await (this._prereleaseDataSource ? this._prereleaseDataSource() : PrereleaseUtil.pGetBrewProcessed());
@@ -164,5 +172,20 @@ class ListPageMultiSource extends ListPage {
 		return hashSourceRaw
 			? [...siteSourcesAvail].find(it => it.toLowerCase() === hashSourceRaw.toLowerCase())
 			: null;
+	}
+
+	async pHandleUnknownHash (link, sub) {
+		const {source: srcLink} = UrlUtil.autoDecodeHash(link);
+
+		const src = Object.keys(this._loadedSources)
+			.find(src => src.toLowerCase() === srcLink);
+
+		if (src) {
+			await this._pLoadSource(src, "yes");
+			Hist.hashChange();
+			return;
+		}
+
+		await super.pHandleUnknownHash(link, sub);
 	}
 }

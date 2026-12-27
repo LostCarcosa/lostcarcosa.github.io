@@ -298,7 +298,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "adventure/TTP/Snout of Omgar Player.jpg"
+								"path": "adventure/TTP/Snout of Omgar Player.webp"
 							},
 							"title": "Snout of Omgar - Player",
 							"width": 2080,
@@ -342,7 +342,7 @@
 							"type": "entries",
 							"name": "Adventure Hooks",
 							"id": "003",
-							"page": 1,
+							"page": 2,
 							"entries": [
 								"Here are some hooks you can use to lure characters to the Snout of Omgar:",
 								{
@@ -376,10 +376,11 @@
 					"entries": [
 						"The following tortle NPCs can be added to the {@adventure list of guides|toa|1|Finding a Guide} available for hire in Chult. One of the tortle guides, Kwilgok, works for the {@adventure merchant prince Jobal|ToA|1|Jobal} in {@adventure Port Nyanzaru|ToA|1}. The others, Eeyal and Mudgraw, are freelancers operating out of {@adventure Fort Beluarian|ToA|2|Fort Beluarian} and {@adventure Ahoyhoy|ttp|3|Ahoyhoy}, respectively.",
 						{
-							"type": "optfeature",
+							"type": "entries",
 							"name": "Eeyal",
 							"page": 4,
 							"entries": [
+								"{@i tortle guide (Fort Beluarian)}",
 								"When the characters meet Eeyal, give them {@adventure handout A|ttp|4|Handout A: Eeyal}.",
 								"Eeyal is a {@creature tortle|mtf} who wears goggles that she crafted for herself to protect her eyes against volcanic ash. It took her almost a year, but she traveled from the Snout of Omgar to {@adventure Fort Beluarian|ToA|2|Fort Beluarian} on foot, crossing Chult through rough mountains, dense jungles, and undead-infested territory. She's seen {@adventure Lake Luo|ToA|2|Lake luo}, the garden palace of {@adventure Nangalore|ToA|2|Nangalore}, the gorge of {@adventure Ataaz Muhahah|ToA|2|Ataaz Muhahah}, and the ruins of {@adventure Mezro|ToA|2|Mezro}. She even found a shipwreck in the jungle ({@adventure the Wreck of the Narwhal|ToA|2|Wreck of the Narwhal}) and befriended a {@creature weretiger} that lives there.",
 								"A skilled artisan, Eeyal carries a set of {@item smith's tools|phb} and a set of {@item tinker's tools|phb}. She also owns a {@item climber's kit|phb}, a {@item healer's kit|phb}, and a {@item dungeoneer's pack|phb}. This equipment is hooked to a specially crafted leather harness attached to Eeyal's shell. Eeyal claims to have the right tool for every contingency and is so protective of her gear that she insists on carrying it all herself.",
@@ -389,31 +390,30 @@
 								"Frightened of subterranean places, Eeyal won't voluntarily travel underground unless there's no other alternative.",
 								"Eeyal is trustworthy and charges 5 gp per day. She also offers a discount rate of 40 gp for a tenday, but the payment must be made up front and is non-refundable."
 							],
-							"prerequisite": "tortle guide (Fort Beluarian)",
 							"id": "06b"
 						},
 						{
-							"type": "optfeature",
+							"type": "entries",
 							"name": "Kwilgok",
 							"entries": [
+								"{@i Prerequisite tortle guide (Port Nyanzaru)}",
 								"When the characters meet Kwilgok, give them {@adventure handout B|ttp|4|Handout B: Kwilgok}.",
 								"Three years ago, a trade ship visited the tortle fort of {@adventure Ahoyhoy|ttp|3|Ahoyhoy}, and Kwilgok was able to book passage on it. In {@adventure Port Nyanzaru|ToA|1}, he discovered a world like no other. He found work repairing docks and, within a year, had enough coin to buy a used {@creature ankylosaurus}, which he rode in several high-stakes {@adventure dinosaur races|ToA|1|Dinosaur Racing}. He lost more than he won but caught the eye of the {@adventure Merchant Prince Jobal|ToA|1|Jobal}, who convinced him there was more profit in wilderness exploration. Kwilgok the {@creature tortle|mtf} became a guide and, like all legitimate guides in {@adventure Port Nyanzaru|ToA|1}, gives a slice of his earnings to {@adventure Jobal|ToA|1|Jobal}.",
 								"Kwilgok travels with a cantankerous {@creature ankylosaurus} named Deadly Treasure. The tortle rides in a howdah on the ankylosaurus's back and guides the beast using a {@item Pole (10-foot)|phb|10-foot pole}) with succulent leaves tied to one end. Although he doesn't allow others to ride the beast, many would-be explorers are so impressed by the dinosaur that they're happy to pay Kwilgok's fee of 6 gp per day, with payment for 30 days up front.",
 								"Although he's an able and honest guide, Kwilgok won't stick his neck out for his employers. He gets steady work because of his easy-going demeanor and his willingness to lead an expedition to any corner of Chult. He has traveled up the {@adventure River Soshenstar|ToA|2|River Soshenstar} many times and knows the {@adventure Aldani Basin|ToA|2|Aldani Basin} and the surrounding region quite well. He's also led expeditions to {@adventure Orolunga|ToA|2|Orolunga}, though he's never encountered the elusive oracle rumored to dwell there. One place he'd rather not revisit is {@adventure Dangwaru, the Typhoon Palace|ttp|3|Dangwaru (The Typhoon Palace)}. When he was young, Kwilgok decided on a lark to explore the ruins and encountered evil shadows there. The shadows nearly spelled his doom, but he managed to flee the palace in a weakened state. The shadows still haunt Kwilgok's dreams, and he has no wish to face them again.",
 								"Kwilgok is 26 years old, stands just shy of 6 feet tall, and weighs 450 pounds."
 							],
-							"prerequisite": "tortle guide (Port Nyanzaru)",
 							"id": "06c"
 						},
 						{
-							"type": "optfeature",
+							"type": "entries",
 							"name": "Mudgraw",
 							"entries": [
+								"{@i Prerequisite tortle druid guide (Ahoyhoy)}",
 								"When the characters meet Mudgraw, give them {@adventure handout C|ttp|4|Handout C: Mudgraw}. Characters who visit the tortle fort of {@adventure Ahoyhoy|ttp|3|Ahoyhoy} can secure Mudgraw as a guide. Convinced that he is a natural leader, Mudgraw likes to bellow and be heard, and he never admits to being wrong, even when he doesn't know what he's talking about. The {@creature tortle druid|mtf} can't pass up a good adventure and is willing to travel off the island. He has previously led expeditions to {@adventure Omu|ToA|3|Omu}, {@adventure Shilku|ToA|2|Shilku}, and the {@adventure Heart of Ubtao|ToA|2|Heart of Ubtao}. It's been five years since he last visited the Heart; consequently, he knows nothing about its current inhabitants.",
 								"Mudgraw's only visit to {@adventure Omu|ToA|3|Omu}, three years ago, ended in disaster. He and a company of human treasure-hunters from the city of Athkatla were ambushed by {@filter yuan-ti|bestiary|tag=yuan-ti}, and Mudgraw was forced to abandon his companions. He hid in a ruin that was once a shrine to the god Ubtao, was transfixed by the maze-like imagery on the walls, and found a wooden {@item holy symbol|phb} left behind by the shrine's previous inhabitants. He believes that Ubtao helped him escape the city and now wears the {@item holy symbol|phb} around his neck. He regrets abandoning the expedition and prefers not to speak of it. One of his favorite new sayings is, \"Life is a maze.\" Mudgraw uses it whenever he's vexed or when he has information he'd rather not divulge.",
 								"Mudgraw is 44 years old, stands 6 feet tall, and weighs 480 pounds. He charges 5 gp per day but will waive his fee if he is given the chance to lead another expedition to {@adventure Omu|ToA|3|Omu}. Mudgraw sees any such expedition as an opportunity for atonement."
 							],
-							"prerequisite": "tortle druid guide (Ahoyhoy)",
 							"id": "06d"
 						}
 					]
@@ -434,7 +434,7 @@
 					"page": 5,
 					"entries": [
 						"Roll a {@dice d20} three times per day of game time, checking for encounters each morning, afternoon, and evening or night. A random encounter occurs on a roll of 18 or higher. Roll a {@dice d100} and check the Snout of Omgar Encounters table for the appropriate terrain. After determining what the characters encounter, you can use the information presented below to bring the encounter to life. Let the players narrate their way through avoiding easy encounters, or increase the difficulty of easy encounters to keep them exciting.",
-						"Random encounters aren't tailored to characters of a particular level. If the characters encounter hostile creatures beyond their ability to defeat, give them opportunities to run, hide, negotiate, or otherwise avoid certain death. You can also have other creatures arrive and provide a distraction that the characters can use to make their escape. For example, if a character needs to make a crucial ability check or saving throw, a {@creature chwinga|toa} (see {@adventure Tomb of Annihilation|ToA}) might appear, cast {@spell guidance} or {@spell resistance} on the character, and then disappear on its next turn.",
+						"Random encounters aren't tailored to characters of a particular level. If the characters encounter hostile creatures beyond their ability to defeat, give them opportunities to run, hide, negotiate, or otherwise avoid certain death. You can also have other creatures arrive and provide a distraction that the characters can use to make their escape. For example, if a character needs to make a crucial ability check or saving throw, a {@creature chwinga|toa} (see {@adventure Tomb of Annihilation|ToA}) might appear, cast {@spell guidance|MOD} or {@spell resistance|MOD} on the character, and then disappear on its next turn.",
 						{
 							"type": "table",
 							"page": 5,
@@ -562,7 +562,9 @@
 								]
 							],
 							"data": {
-								"tableInclude": true
+								"genTables": {
+									"tableInclude": true
+								}
 							}
 						},
 						{
@@ -571,7 +573,7 @@
 							"id": "008",
 							"page": 5,
 							"entries": [
-								"The characters spot an {@creature almiraj|toa} (see {@adventure Tomb of Annihilation|ToA}) roughly 60 feet away. The almiraj runs from any creature that approaches within 30 feet of it. Any character who successfully traps the almiraj can use an action to make a DC 14 Wisdom ({@skill Animal Handling}) check. If the check succeeds, the almiraj becomes calm and doesn't attack the character or run away unless it feels threatened or is harmed."
+								"The characters spot an {@creature almiraj|toa} (see {@adventure Tomb of Annihilation|ToA}) roughly 60 feet away. The almiraj runs from any creature that approaches within 30 feet of it. Any character who successfully traps the almiraj can use an action to make a {@dc 14} Wisdom ({@skill Animal Handling}) check. If the check succeeds, the almiraj becomes calm and doesn't attack the character or run away unless it feels threatened or is harmed."
 							]
 						},
 						{
@@ -652,7 +654,7 @@
 							"id": "011",
 							"page": 6,
 							"entries": [
-								"Characters spot the slimy trail of a {@creature flail snail|vgm} (see {@adventure Tomb of Annihilation|ToA} or {@book Volo's Guide to Monsters|vgm}). If they decide to follow it, a successful DC 10 Wisdom ({@skill Survival}) check correctly deduces which direction the snail was traveling. The snail wants to be left alone and attacks only those who antagonize it."
+								"Characters spot the slimy trail of a {@creature flail snail|vgm} (see {@adventure Tomb of Annihilation|ToA} or {@book Volo's Guide to Monsters|vgm}). If they decide to follow it, a successful {@dc 10} Wisdom ({@skill Survival}) check correctly deduces which direction the snail was traveling. The snail wants to be left alone and attacks only those who antagonize it."
 							]
 						},
 						{
@@ -661,7 +663,7 @@
 							"id": "012",
 							"page": 6,
 							"entries": [
-								"The party encounters {@dice 1d6} {@creature flying snake||flying snakes}. These snakes attack only when threatened. A flying snake that is successfully grappled can be stuffed in a sack or other soft container. After 1 hour of confinement, the snake settles down. A character who succeeds on a DC 13 Wisdom ({@skill Animal Handling}) check can remove a calm snake from the container without causing it to attack or fly away."
+								"The party encounters {@dice 1d6} {@creature flying snake||flying snakes}. These snakes attack only when threatened. A flying snake that is successfully grappled can be stuffed in a sack or other soft container. After 1 hour of confinement, the snake settles down. A character who succeeds on a {@dc 13} Wisdom ({@skill Animal Handling}) check can remove a calm snake from the container without causing it to attack or fly away."
 							]
 						},
 						{
@@ -697,7 +699,7 @@
 							"id": "016",
 							"page": 6,
 							"entries": [
-								"Without warning, {@dice 1d6} {@creature jaculi|toa|jaculis} (see {@adventure Tomb of Annihilation|ToA}) launch themselves at the party from trees or mountain ledges. Any character with a passive Wisdom ({@skill Perception}) score of 14 or higher spots the jaculis before they strike, but all others are {@quickref Surprise|PHB|3|0|surprised}."
+								"Without warning, {@dice 1d6} {@creature jaculi|toa|jaculis} (see {@adventure Tomb of Annihilation|ToA}) launch themselves at the party from trees or mountain ledges. Any character with a passive Wisdom ({@skill Perception}) score of 14 or higher spots the jaculis before they strike, but all others are {@status surprised}."
 							]
 						},
 						{
@@ -751,7 +753,7 @@
 							"id": "01c",
 							"page": 8,
 							"entries": [
-								"The characters are attacked by {@dice 1d4+2} {@creature topi|ttp|topis} (see \"{@creature topi|ttp|Topi}\") that escaped from the {@adventure Typhoon Palace|ttp|3|Dangwaru (The Typhoon Palace)}."
+								"The characters are attacked by {@dice 1d4+2} {@creature topi|ttp|topis} (see \"{@creature Topi|ttp}\") that escaped from the {@adventure Typhoon Palace|ttp|3|Dangwaru (The Typhoon Palace)}."
 							]
 						},
 						{
@@ -1171,7 +1173,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "adventure/TTP/Ahoyhoy Player.jpg"
+								"path": "adventure/TTP/Ahoyhoy Player.webp"
 							},
 							"title": "Ahoyhoy - Player",
 							"width": 1459,
@@ -1259,7 +1261,7 @@
 									"id": "071"
 								},
 								"See {@area 9|028} for more information on the tortle guards. They are friendly toward visitors who show no outward signs of hostility.",
-								"The double door at the south gate is unlocked but can be barred shut if the need arises. Forcing open the barred door requires a successful DC 27 Strength ({@skill Athletics}) check. The barred door can also be smashed open; it has AC 15, a damage threshold of 10, 120 hit points, and immunity to poison and psychic damage. The door is 10 feet tall and 12 feet wide, set into a 15-foot-high stone wall. The surrounding walls are also 15 feet high.",
+								"The double door at the south gate is unlocked but can be barred shut if the need arises. Forcing open the barred door requires a successful {@dc 27} Strength ({@skill Athletics}) check. The barred door can also be smashed open; it has AC 15, a damage threshold of 10, 120 hit points, and immunity to poison and psychic damage. The door is 10 feet tall and 12 feet wide, set into a 15-foot-high stone wall. The surrounding walls are also 15 feet high.",
 								"Wooden stairs lead down to the beach. The tortle fishing boats are functionally identical to {@item rowboat|dmg|rowboats} (see {@book chapter 5 of the Dungeon Master's Guide|dmg|5} for more information on {@item rowboat|dmg|rowboats})."
 							]
 						},
@@ -2153,9 +2155,9 @@
 							"grid": {
 								"type": "square",
 								"size": 52,
-								"offsetX": -3,
-								"offsetY": -13,
-								"distance": 10
+								"offsetX": -6,
+								"offsetY": -26,
+								"scale": 2
 							},
 							"id": "08c",
 							"hrefThumbnail": {
@@ -2167,7 +2169,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "adventure/TTP/Dangwaru Player.jpg"
+								"path": "adventure/TTP/Dangwaru Player.webp"
 							},
 							"title": "Dangwaru - Player",
 							"width": 2149,
@@ -2176,8 +2178,8 @@
 							"grid": {
 								"type": "square",
 								"size": 56,
-								"offsetY": -15,
-								"distance": 10
+								"offsetY": -30,
+								"scale": 2
 							},
 							"mapParent": {
 								"id": "08c",
@@ -2215,7 +2217,7 @@
 									],
 									"id": "074"
 								},
-								"Slanting beams of sunlight or moonlight shine through the holes in the portico roof, depending on the time of day or night. Although the tiny {@creature lizard|MM|lizards} are harmless, a hostile {@creature giant lizard} lurks amid the plants in the southeast corner of the portico. Characters who enter the portico can spot the {@creature giant lizard} with a successful DC 15 Wisdom ({@skill Perception}) check. Anyone who comes within 20 feet of it or the portcullis (see {@area 4|02d}) is attacked. The {@creature giant lizard} is hungry and fights until slain.",
+								"Slanting beams of sunlight or moonlight shine through the holes in the portico roof, depending on the time of day or night. Although the tiny {@creature lizard|MM|lizards} are harmless, a hostile {@creature giant lizard} lurks amid the plants in the southeast corner of the portico. Characters who enter the portico can spot the {@creature giant lizard} with a successful {@dc 15} Wisdom ({@skill Perception}) check. Anyone who comes within 20 feet of it or the portcullis (see {@area 4|02d}) is attacked. The {@creature giant lizard} is hungry and fights until slain.",
 								"The double door is unlocked and pushes open on rusty, squealing iron hinges. If the characters have found a holy symbol of {@deity Umberlee|Faerûnian|SCAG} amid the wrecks of High Horn (see \"{@adventure High Horn|ttp|3|High Horn},\") or elsewhere, they realize that the splitting waves carved on the double door closely match the symbol."
 							]
 						},
@@ -2251,7 +2253,7 @@
 							"id": "02d",
 							"page": 11,
 							"entries": [
-								"The palace doors open into an antechamber with a torch bracket mounted on the west wall. Set into the south wall is a heavy iron portcullis that can be raised and lowered using the winch in {@area 5|02e}. Although the portcullis is too sturdy to be damaged by weapons, casting a {@spell knock} spell on the portcullis raises it. A character can also lift the portcullis with a successful DC 25 Strength ({@skill Athletics}) check, and a Small character can squeeze between the portcullis bars with a successful DC 20 Dexterity ({@skill Acrobatics}) check."
+								"The palace doors open into an antechamber with a torch bracket mounted on the west wall. Set into the south wall is a heavy iron portcullis that can be raised and lowered using the winch in {@area 5|02e}. Although the portcullis is too sturdy to be damaged by weapons, casting a {@spell knock|MOD} spell on the portcullis raises it. A character can also lift the portcullis with a successful {@dc 25} Strength ({@skill Athletics}) check, and a Small character can squeeze between the portcullis bars with a successful {@dc 20} Dexterity ({@skill Acrobatics}) check."
 							]
 						},
 						{
@@ -2308,7 +2310,7 @@
 									"name": "Treasure",
 									"id": "031",
 									"entries": [
-										"A character who searches the 3-foot-deep sunken bath and succeeds on a DC 13 Wisdom ({@skill Perception}) check finds a holy symbol of {@deity Umberlee|Faerûnian|SCAG} (25 gp) in the undergrowth."
+										"A character who searches the 3-foot-deep sunken bath and succeeds on a {@dc 13} Wisdom ({@skill Perception}) check finds a holy symbol of {@deity Umberlee|Faerûnian|SCAG} (25 gp) in the undergrowth."
 									]
 								}
 							]
@@ -2333,7 +2335,7 @@
 									"id": "033",
 									"entries": [
 										"The statuette on the pedestal represents {@deity Umberlee|Faerûnian|SCAG}. A tortle carved it out of driftwood, painted it, and gave it to the palace's {@deity Umberlee|Faerûnian|SCAG} worshipers as a gift. It was placed here so that visitors could prostrate themselves before the sea goddess.",
-										"A {@spell glyph of warding} spell triggers the first time the statuette is removed from the pedestal by a creature that is not wearing a holy symbol of {@deity Umberlee|Faerûnian|SCAG}. A character who studies the statuette and succeeds on a DC 15 Intelligence ({@skill Investigation}) check spots the nearly invisible glyph, which is inscribed on the {@item trident|phb}. When triggered, the glyph erupts with magical energy in a 20-foot-radius sphere centered on it. Each creature in the area must make a DC 15 Dexterity saving throw, taking 22 ({@damage 5d8}) thunder damage on a failed save, or half as much damage on a successful one."
+										"A {@spell glyph of warding|MOD} spell triggers the first time the statuette is removed from the pedestal by a creature that is not wearing a holy symbol of {@deity Umberlee|Faerûnian|SCAG}. A character who studies the statuette and succeeds on a {@dc 15} Intelligence ({@skill Investigation}) check spots the nearly invisible glyph, which is inscribed on the {@item trident|phb}. When triggered, the glyph erupts with magical energy in a 20-foot-radius sphere centered on it. Each creature in the area must make a {@dc 15} Dexterity saving throw, taking 22 ({@damage 5d8}) thunder damage on a failed save, or half as much damage on a successful one."
 									]
 								}
 							]
@@ -2353,12 +2355,12 @@
 									"id": "07a"
 								},
 								"The tortles built a cistern on the roof that catches rainwater and channels it through the crab sculpture into the pool. If a creature bathes in the pool, a dozen {@creature crab||crabs} scuttle out of holes in the giant stone crab sculpture to clean the bather. The process takes 10 minutes. The {@creature crab||crabs} are harmless and can be killed normally.",
-								"A {@spell detect magic} spell reveals an aura of transmutation magic emanating from the pool. The pool has the following powers, which an {@spell identify} spell can ascertain:",
+								"A {@spell detect magic|MOD} spell reveals an aura of transmutation magic emanating from the pool. The pool has the following powers, which an {@spell identify|MOD} spell can ascertain:",
 								{
 									"type": "list",
 									"items": [
 										"A creature that speaks a prayer to {@deity Umberlee|Faerûnian|SCAG} while tossing 10 gp or more worth of treasure into the pool gains the magical ability to breathe water for 24 hours while retaining its normal mode of respiration. The treasure vanishes as the blessing is conferred.",
-										"Any creature that damages the basin must succeed on a DC 15 Constitution saving throw or be transformed into a {@creature crab} for 24 hours. The effect is otherwise identical to that of the {@spell polymorph} spell."
+										"Any creature that damages the basin must succeed on a {@dc 15} Constitution saving throw or be transformed into a {@creature crab} for 24 hours. The effect is otherwise identical to that of the {@spell polymorph|MOD} spell."
 									]
 								},
 								{
@@ -2377,7 +2379,7 @@
 							"id": "036",
 							"page": 13,
 							"entries": [
-								"A stone walkway above the water's edge has partially collapsed into the churning sea, leaving wide gaps. What remains of the walkway is structurally sound. To cross the damaged area safely on foot, a creature must succeed on a DC 15 Strength ({@skill Athletics}) check. If the check fails, the creature falls 30 feet down a rocky slope, taking 10 ({@damage 3d6}) bludgeoning damage from the fall and landing in 10-foot-deep water. Characters who ascend the walkway from the north can circumvent the damaged section by crawling through the window into {@area 6|02f}, moving through the palace, and exiting through the window in the west wall of {@area 8|032}, from where they can continue to the south.",
+								"A stone walkway above the water's edge has partially collapsed into the churning sea, leaving wide gaps. What remains of the walkway is structurally sound. To cross the damaged area safely on foot, a creature must succeed on a {@dc 15} Strength ({@skill Athletics}) check. If the check fails, the creature falls 30 feet down a rocky slope, taking 10 ({@damage 3d6}) bludgeoning damage from the fall and landing in 10-foot-deep water. Characters who ascend the walkway from the north can circumvent the damaged section by crawling through the window into {@area 6|02f}, moving through the palace, and exiting through the window in the west wall of {@area 8|032}, from where they can continue to the south.",
 								{
 									"type": "entries",
 									"name": "Seaside Entrance",
@@ -2417,12 +2419,12 @@
 									"name": "Throne",
 									"id": "03a",
 									"entries": [
-										"The granite throne weighs 3,000 pounds and radiates a strong aura of transmutation magic under the scrutiny of a {@spell detect magic} spell or a similar effect. An {@spell identify} spell reveals its magical properties:",
+										"The granite throne weighs 3,000 pounds and radiates a strong aura of transmutation magic under the scrutiny of a {@spell detect magic|MOD} spell or a similar effect. An {@spell identify|MOD} spell reveals its magical properties:",
 										{
 											"type": "list",
 											"items": [
 												"A humanoid that sits in the throne can use it to cast the {@spell control weather} spell without needing components. As long as the creature remains seated in the throne, it doesn't need to concentrate to maintain the spell. Leaving the throne ends the effect, whereupon the weather gradually returns to normal.",
-												"A humanoid that sits in the throne can transform itself into a sea gull (use the {@creature raven} statistics without the Mimicry trait) or an {@creature octopus}. The effect is identical to that of a {@spell polymorph} spell, except the duration is 8 hours and the creature can end the effect on itself at any time (no action required)."
+												"A humanoid that sits in the throne can transform itself into a sea gull (use the {@creature raven} statistics without the Mimicry trait) or an {@creature octopus}. The effect is identical to that of a {@spell polymorph|MOD} spell, except the duration is 8 hours and the creature can end the effect on itself at any time (no action required)."
 											]
 										}
 									]
@@ -2442,7 +2444,7 @@
 									],
 									"id": "07c"
 								},
-								"The water here is 20 feet deep and tumultuous. Any creature that starts its turn in the water must succeed on a DC 10 Strength saving throw or be dashed against the walls, taking {@damage 2d6} bludgeoning damage, and dragged {@dice 1d6*5|1d6 × 5 feet} westward or eastward by the current as the water rushes into the cave or recedes.",
+								"The water here is 20 feet deep and tumultuous. Any creature that starts its turn in the water must succeed on a {@dc 10} Strength saving throw or be dashed against the walls, taking {@damage 2d6} bludgeoning damage, and dragged {@dice 1d6*5|1d6 × 5 feet} westward or eastward by the current as the water rushes into the cave or recedes.",
 								{
 									"type": "entries",
 									"name": "Balcony",
@@ -2456,7 +2458,7 @@
 									"name": "Bridge",
 									"id": "03d",
 									"entries": [
-										"The bridge hangs 30 feet above the water and connects areas {@area 22|04f|x} and {@area 24|051|x}. Many of its planks are missing, and those that remain are rotted and unsafe. When a character uses the bridge, roll a {@dice d6}. On a roll of 1, a plank snaps underfoot, forcing the character to succeed on a DC 10 Dexterity saving throw or fall into the water below. Roll only once per character per crossing. Each time the bridge loses a plank, increase the DC of future saving throws by 1."
+										"The bridge hangs 30 feet above the water and connects areas {@area 22|04f|x} and {@area 24|051|x}. Many of its planks are missing, and those that remain are rotted and unsafe. When a character uses the bridge, roll a {@dice d6}. On a roll of 1, a plank snaps underfoot, forcing the character to succeed on a {@dc 10} Dexterity saving throw or fall into the water below. Roll only once per character per crossing. Each time the bridge loses a plank, increase the DC of future saving throws by 1."
 									]
 								},
 								{
@@ -2518,7 +2520,7 @@
 							"id": "042",
 							"page": 15,
 							"entries": [
-								"The Typhoon Palace's resident cleric of {@deity Umberlee|Faerûnian|SCAG} claimed these rooms for herself. The double door to this suite has a {@spell glyph of warding} spell inscribed above it that triggers when a creature passes between the opened doors. Only a creature wearing a holy symbol of {@deity Umberlee|Faerûnian|SCAG} does not trigger the glyph and can pass through the doors safely. A character who studies the door frame and succeeds on a DC 15 Intelligence ({@skill Investigation}) check spots the nearly invisible glyph. When triggered, the glyph erupts with magical energy in a 20-foot-radius sphere centered on it. Each creature in the area must make a DC 15 Dexterity saving throw, taking 22 ({@damage 5d8}) cold damage on a failed save, or half as much damage on a successful one.",
+								"The Typhoon Palace's resident cleric of {@deity Umberlee|Faerûnian|SCAG} claimed these rooms for herself. The double door to this suite has a {@spell glyph of warding|MOD} spell inscribed above it that triggers when a creature passes between the opened doors. Only a creature wearing a holy symbol of {@deity Umberlee|Faerûnian|SCAG} does not trigger the glyph and can pass through the doors safely. A character who studies the door frame and succeeds on a {@dc 15} Intelligence ({@skill Investigation}) check spots the nearly invisible glyph. When triggered, the glyph erupts with magical energy in a 20-foot-radius sphere centered on it. Each creature in the area must make a {@dc 15} Dexterity saving throw, taking 22 ({@damage 5d8}) cold damage on a failed save, or half as much damage on a successful one.",
 								"When the characters first lay eyes on the cleric's bedchamber, read:",
 								{
 									"type": "insetReadaloud",
@@ -2542,7 +2544,7 @@
 									"id": "044",
 									"entries": [
 										"The western door off the cleric's bedchamber opens into a vestibule where the cleric of {@deity Umberlee|Faerûnian|SCAG} kept her personal belongings. Stone shelves stand against the bare stone walls, and two wooden chests rest in the middle of the floor.",
-										"The shelves contain worthless wooden statuettes of sea creatures given to the cleric of {@deity Umberlee|Faerûnian|SCAG} by tortle admirers, as well as four moldy books that are the logs from her days as captain of the {@adventure Bitch Queen|ttp|3|Bitch Queen}. These old logbooks chronicle the ship's voyages and are worth 25 gp each to an interested buyer in any port city. The chests are locked, and their keys can be found in {@area 24|051}. Picking a lock requires {@item thieves' tools|phb} and a successful DC 15 Dexterity check. One chest contains five outfits of {@item traveler's clothes|phb} sized for a large human female. The other chest holds priestly vestments befitting a cleric of {@deity Umberlee|Faerûnian|SCAG} and eight iron keys of different shapes and sizes. The keys open eight of the nine chests in {@area 18|047}. (The ninth key was taken and hidden in {@area 5|02e}.)"
+										"The shelves contain worthless wooden statuettes of sea creatures given to the cleric of {@deity Umberlee|Faerûnian|SCAG} by tortle admirers, as well as four moldy books that are the logs from her days as captain of the {@adventure Bitch Queen|ttp|3|Bitch Queen}. These old logbooks chronicle the ship's voyages and are worth 25 gp each to an interested buyer in any port city. The chests are locked, and their keys can be found in {@area 24|051}. Picking a lock requires {@item thieves' tools|phb} and a successful {@dc 15} Dexterity check. One chest contains five outfits of {@item traveler's clothes|phb} sized for a large human female. The other chest holds priestly vestments befitting a cleric of {@deity Umberlee|Faerûnian|SCAG} and eight iron keys of different shapes and sizes. The keys open eight of the nine chests in {@area 18|047}. (The ninth key was taken and hidden in {@area 5|02e}.)"
 									]
 								}
 							]
@@ -2576,7 +2578,7 @@
 									],
 									"id": "081"
 								},
-								"The orb at the east end of the hall is made of crystal and radiates an aura of conjuration magic under the scrutiny of a {@spell detect magic} spell or similar effect. The orb, which is 1 foot in diameter, sheds bright light in a 30-foot radius and dim light for an additional 30 feet. Whenever a creature touches the orb, roll a {@dice d6}. On a roll of 2 or higher, the orb teleports the creature to {@area 24|051}. On a roll of 1, the orb malfunctions and emits lightning in a 100-foot-long line as wide as the hall. Each creature in the area of effect must make a DC 15 Dexterity saving throw, taking 14 ({@damage 4d6}) lightning damage on a failed save, or half as much damage on a successful one. The orb can't be removed from its wall fixture. It has AC 10, 1 hit point, and immunity to poison and psychic damage. Destroying the orb extinguishes its light and renders the pieces nonmagical.",
+								"The orb at the east end of the hall is made of crystal and radiates an aura of conjuration magic under the scrutiny of a {@spell detect magic|MOD} spell or similar effect. The orb, which is 1 foot in diameter, sheds bright light in a 30-foot radius and dim light for an additional 30 feet. Whenever a creature touches the orb, roll a {@dice d6}. On a roll of 2 or higher, the orb teleports the creature to {@area 24|051}. On a roll of 1, the orb malfunctions and emits lightning in a 100-foot-long line as wide as the hall. Each creature in the area of effect must make a {@dc 15} Dexterity saving throw, taking 14 ({@damage 4d6}) lightning damage on a failed save, or half as much damage on a successful one. The orb can't be removed from its wall fixture. It has AC 10, 1 hit point, and immunity to poison and psychic damage. Destroying the orb extinguishes its light and renders the pieces nonmagical.",
 								"The doors along the north wall open into the rooms beyond. The doors to the west and south have hinges on this side and open into the hallway.",
 								"The clay urns are purely decorative and contain nothing of value."
 							]
@@ -2602,7 +2604,7 @@
 									"id": "048",
 									"page": 16,
 									"entries": [
-										"The 20-foot-square area south of the double door contains a mechanical trap with a magical sensor. When a creature enters this area, giant spring-loaded gears hidden in the walls cause blocks of stone on either side of the hall to slam together. Only a creature wearing a holy symbol of {@deity Umberlee|Faerûnian|SCAG} can move through the area without triggering the trap. A character standing north or south of the trapped area can discern, by looking at the scratches on the floor, that the walls are movable blocks of stone, but there's no way to identify the trap's trigger or the method of bypassing it without experimentation or the use of divination magic. A creature between the colliding blocks of stone must make a DC 13 Dexterity saving throw. On a success, the creature leaps out of the way in whichever direction it prefers, north or south. On a failed save, the creature takes 44 ({@damage 8d10}) bludgeoning damage. A creature reduced to 0 hit points by this damage is crushed to a pulp. After they slam shut, the blocks take 1 minute to retract into the walls, whereupon the trap resets."
+										"The 20-foot-square area south of the double door contains a mechanical trap with a magical sensor. When a creature enters this area, giant spring-loaded gears hidden in the walls cause blocks of stone on either side of the hall to slam together. Only a creature wearing a holy symbol of {@deity Umberlee|Faerûnian|SCAG} can move through the area without triggering the trap. A character standing north or south of the trapped area can discern, by looking at the scratches on the floor, that the walls are movable blocks of stone, but there's no way to identify the trap's trigger or the method of bypassing it without experimentation or the use of divination magic. A creature between the colliding blocks of stone must make a {@dc 13} Dexterity saving throw. On a success, the creature leaps out of the way in whichever direction it prefers, north or south. On a failed save, the creature takes 44 ({@damage 8d10}) bludgeoning damage. A creature reduced to 0 hit points by this damage is crushed to a pulp. After they slam shut, the blocks take 1 minute to retract into the walls, whereupon the trap resets."
 									]
 								},
 								{
@@ -2618,7 +2620,7 @@
 											],
 											"id": "083"
 										},
-										"The face, which is 12 feet tall and 10 feet wide, represents the sea goddess {@deity Umberlee|Faerûnian|SCAG}. It radiates an aura of transmutation magic under the scrutiny of a {@spell detect magic} spell or similar effect. When a creature openly wearing or brandishing a holy symbol of {@deity Umberlee|Faerûnian|SCAG} comes within 10 feet of the face, its mouth opens wide, creating a 5-foot-diameter opening that allows access to the caves beyond ({@area 22|04f}). The opening is lined with rows of triangular teeth similar to those of a giant shark, but they are easily avoided. The mouth closes after 1 minute but can be reopened from either side."
+										"The face, which is 12 feet tall and 10 feet wide, represents the sea goddess {@deity Umberlee|Faerûnian|SCAG}. It radiates an aura of transmutation magic under the scrutiny of a {@spell detect magic|MOD} spell or similar effect. When a creature openly wearing or brandishing a holy symbol of {@deity Umberlee|Faerûnian|SCAG} comes within 10 feet of the face, its mouth opens wide, creating a 5-foot-diameter opening that allows access to the caves beyond ({@area 22|04f}). The opening is lined with rows of triangular teeth similar to those of a giant shark, but they are easily avoided. The mouth closes after 1 minute but can be reopened from either side."
 									]
 								},
 								{
@@ -2626,7 +2628,7 @@
 									"name": "Treasure",
 									"id": "04a",
 									"entries": [
-										"This room contains booty ransacked from shipwrecks, held in two sealed barrels, nine locked wooden chests, four clay urns, and four sealed crates. The Treasury Containers table describes each container and its contents. Keys that unlock chests 1 through 8 can be found in {@area 15|042}; the key that unlocks chest 9 is hidden in {@area 5|02e}. A character using {@item thieves' tools|phb} can unlock a chest with a successful DC 15 Dexterity check."
+										"This room contains booty ransacked from shipwrecks, held in two sealed barrels, nine locked wooden chests, four clay urns, and four sealed crates. The Treasury Containers table describes each container and its contents. Keys that unlock chests 1 through 8 can be found in {@area 15|042}; the key that unlocks chest 9 is hidden in {@area 5|02e}. A character using {@item thieves' tools|phb} can unlock a chest with a successful {@dc 15} Dexterity check."
 									]
 								},
 								{
@@ -2759,7 +2761,7 @@
 									"name": "Treasure",
 									"id": "04d",
 									"entries": [
-										"When the ghost is laid to rest, it leaves behind a {@item Conch of Safe Rest|ttp|pearlescent conch shell} that weighs 2 pounds. The conch radiates an aura of evocation magic under the scrutiny of a {@spell detect magic} spell or similar effect. An {@spell identify} spell reveals that the conch is a single-use magic item with the following property: a creature can use an action to blow the conch like a horn, creating an effect identical with that of a {@spell Leomund's tiny hut} spell. The conch disappears once the spell takes effect. The effect ends if the creature that blew the horn leaves the spell's area."
+										"When the ghost is laid to rest, it leaves behind a {@item Conch of Safe Rest|ttp|pearlescent conch shell} that weighs 2 pounds. The conch radiates an aura of evocation magic under the scrutiny of a {@spell detect magic|MOD} spell or similar effect. An {@spell identify|MOD} spell reveals that the conch is a single-use magic item with the following property: a creature can use an action to blow the conch like a horn, creating an effect identical with that of a {@spell Leomund's tiny hut} spell. The conch disappears once the spell takes effect. The effect ends if the creature that blew the horn leaves the spell's area."
 									]
 								}
 							]
@@ -2796,7 +2798,7 @@
 							"id": "050",
 							"page": 17,
 							"entries": [
-								"At unpredictable intervals, seawater erupts through four holes in the floor of this 80-foot-long tunnel and then rushes back into {@area 12|03b}, dragging creatures in the tunnel along with it. Roll a {@dice d6} at the end of any turn in which one or more creatures are in the tunnel. On a roll of 1 or 2, water erupts from the blow holes and quickly recedes, forcing all Medium or smaller creatures in the tunnel to make a DC 10 Strength saving throw. Any creature that fails the save is flushed into {@area 12|03b}, taking 5 ({@damage 2d4}) bludgeoning damage as it plunges down the nearest blow hole. If the creature is secured by a rope, it is swept away only as far as the rope allows but still takes damage. A character flushed into {@area 12|03b} can make a DC 15 Dexterity check to ride a wave back up through one of the blow holes. On a successful check, the character takes 5 ({@damage 2d4}) bludgeoning damage and lands {@condition prone} in the tunnel."
+								"At unpredictable intervals, seawater erupts through four holes in the floor of this 80-foot-long tunnel and then rushes back into {@area 12|03b}, dragging creatures in the tunnel along with it. Roll a {@dice d6} at the end of any turn in which one or more creatures are in the tunnel. On a roll of 1 or 2, water erupts from the blow holes and quickly recedes, forcing all Medium or smaller creatures in the tunnel to make a {@dc 10} Strength saving throw. Any creature that fails the save is flushed into {@area 12|03b}, taking 5 ({@damage 2d4}) bludgeoning damage as it plunges down the nearest blow hole. If the creature is secured by a rope, it is swept away only as far as the rope allows but still takes damage. A character flushed into {@area 12|03b} can make a {@dc 15} Dexterity check to ride a wave back up through one of the blow holes. On a successful check, the character takes 5 ({@damage 2d4}) bludgeoning damage and lands {@condition prone} in the tunnel."
 							]
 						},
 						{
@@ -2826,7 +2828,7 @@
 									"items": [
 										"The {@creature giant slug|ttp} has 66 hit points.",
 										"It has a walking speed and climbing speed of 10 feet. It can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.",
-										"It can innately cast each of the following spells once per day, requiring no components: {@spell guiding bolt}, {@spell sanctuary}, and {@spell spiritual weapon}. Its spellcasting ability is Wisdom (spell save DC 11; +3 to hit with spell attacks).",
+										"It can innately cast each of the following spells once per day, requiring no components: {@spell guiding bolt}, {@spell sanctuary}, and {@spell spiritual weapon}. Its spellcasting ability is Wisdom (spell save {@dc 11}; +3 to hit with spell attacks).",
 										"When the slug takes damage in this cave, it can use its reaction to animate one of the tentacles of the kraken statue and cause it to make a melee weapon attack ({@hit +3|+3 to hit}) against one creature within 20 feet of the statue that the slug can see. The tentacle deals 8 ({@damage 1d8 + 4}) bludgeoning damage on a hit.",
 										"It has darkvision out to a range of 60 feet.",
 										"It understands {@language Abyssal|phb}, {@language primordial|phb|Aquan}, and {@language Common|phb}, but can't speak.",
@@ -2877,7 +2879,7 @@
 					"page": 18,
 					"entries": [
 						"The mountains are riddled with natural caves that have been taken over and expanded by {@creature geonid|ttp|geonids}. Each lair is a small labyrinth of twisting tunnels and chambers inhabited by {@dice 2d6} {@creature geonid|ttp|geonids} (see \"{@creature Geonid|ttp}\").",
-						"Each cave system is strewn with the bones of the {@creature geonid|ttp|geonids'} past meals ({@creature bat|mm|bats}, {@creature rat|mm|rats}, and {@creature lizard|MM|lizards}, mostly). There is a {@chance 30} chance that the {@creature geonid|ttp|geonids} share their lair either with a {@creature flail snail|vgm|Flail Snail} (see {@adventure Tomb of Annihilation|ToA} or {@book Volo's Guide to Monsters|vgm}) that doesn't react kindly to intruders or a gluttonous {@creature xorn} that demands gemstones for safe passage.",
+						"Each cave system is strewn with the bones of the {@creature geonid|ttp|geonids'} past meals ({@creature bat|mm|bats}, {@creature rat|mm|rats}, and {@creature lizard|MM|lizards}, mostly). There is a {@chance 30} chance that the {@creature geonid|ttp|geonids} share their lair either with a {@creature Flail Snail|vgm} (see {@adventure Tomb of Annihilation|ToA} or {@book Volo's Guide to Monsters|vgm}) that doesn't react kindly to intruders or a gluttonous {@creature xorn} that demands gemstones for safe passage.",
 						{
 							"type": "entries",
 							"name": "Treasure",
@@ -2964,8 +2966,8 @@
 									"name": "Treasure",
 									"id": "05e",
 									"entries": [
-										"The hag brought with her an old, unlocked sea chest containing her possessions. The chest lies buried under sand and rocks. Characters who spend at least 15 minutes searching the hag's lair uncover the rotting chest with a successful DC 15 Wisdom ({@skill Perception}) check. The check is made with disadvantage if the wreckage is underwater.",
-										"Myldryd's chest contains three trinkets (determined randomly by rolling on the {@item Trinket|phb|Trinket} table in {@book chapter 5 of the Player's Handbook|phb|5}), 200 cp, a comb made out of whalebone (5 sp), and a stuffed parrot with a carnelian gemstone (50 gp) hidden inside it. A secret compartment in the chest's lid can be found and opened with a successful DC 16 Wisdom ({@skill Perception}) check; it contains a {@item medallion of thoughts|DMG}."
+										"The hag brought with her an old, unlocked sea chest containing her possessions. The chest lies buried under sand and rocks. Characters who spend at least 15 minutes searching the hag's lair uncover the rotting chest with a successful {@dc 15} Wisdom ({@skill Perception}) check. The check is made with disadvantage if the wreckage is underwater.",
+										"Myldryd's chest contains three trinkets (determined randomly by rolling on the {@item Trinket|phb} table in {@book chapter 5 of the Player's Handbook|phb|5}), 200 cp, a comb made out of whalebone (5 sp), and a stuffed parrot with a carnelian gemstone (50 gp) hidden inside it. A secret compartment in the chest's lid can be found and opened with a successful {@dc 16} Wisdom ({@skill Perception}) check; it contains a {@item medallion of thoughts|DMG}."
 									]
 								}
 							]
@@ -2978,14 +2980,14 @@
 							"entries": [
 								"The sea mare was a merchant ship that fell prey to pirates twenty-four years ago. After the pirates killed the ship's crew and looted the hold, they tried to set the ship ablaze before abandoning it. A rainstorm extinguished the flames before they could do much damage, but strong winds blew the derelict vessel to its doom. Of all the wrecked ships found at High Horn, the sea mare is the one farthest from shore, nestled in a hole and lodged against a coral reef. It's mostly intact but lies completely underwater at high tide. Even at low tide, only the battered remains of the crow's nest can be seen above the water.",
 								"Tortles have tried numerous times to plunder the wreck, to no avail. With her dying breath, the ship's captain pledged her soul to Orcus and was transformed into a {@creature wight} that lurks in the ship's hold. Though she carries no weapons, she guards what's left of the cargo (see \"{@area Treasure|060|x}\" below).",
-								"Within the flooded hold, amid skeletons picked clean by fish, the characters can find an airtight stone sarcophagus carved in the likeness of a demon with folded wings. The sarcophagus weighs 2,000 pounds, and its lid has an {@spell arcane lock} spell cast on it. Opening the sarcophagus requires a {@spell knock} spell or a successful DC 28 Strength ({@skill Athletics}) check. It contains the mummified corpse of an archmage who perished after failing to become a lich. The corpse is wrapped in a black shroud. A stoppered bronze scroll tube rests at its feet, and a staff fashioned from a single branch of pale white wood (see \"{@area Treasure|060|x}\" below) lies beside it.",
+								"Within the flooded hold, amid skeletons picked clean by fish, the characters can find an airtight stone sarcophagus carved in the likeness of a demon with folded wings. The sarcophagus weighs 2,000 pounds, and its lid has an {@spell arcane lock|MOD} spell cast on it. Opening the sarcophagus requires a {@spell knock|MOD} spell or a successful {@dc 28} Strength ({@skill Athletics}) check. It contains the mummified corpse of an archmage who perished after failing to become a lich. The corpse is wrapped in a black shroud. A stoppered bronze scroll tube rests at its feet, and a staff fashioned from a single branch of pale white wood (see \"{@area Treasure|060|x}\" below) lies beside it.",
 								"The scroll tube contains a dry sheet of parchment bearing the following message in {@language Abyssal|phb}: \"Orcus, claim your prize! The secrets of lichdom remain yours, but my deeds and magic will live on, as will my soul in the Abyss.\"",
 								{
 									"type": "entries",
 									"name": "Treasure",
 									"id": "060",
 									"entries": [
-										"The top of the archmage's staff is shaped like a demon's claw. The staff is not magical, but it radiates a false aura of conjuration magic when studied under a {@spell detect magic} spell or similar magic. Casting {@spell dispel magic} on the staff removes the false aura. The staff is worth 25 gp and can be used as an {@item arcane focus|phb}."
+										"The top of the archmage's staff is shaped like a demon's claw. The staff is not magical, but it radiates a false aura of conjuration magic when studied under a {@spell detect magic|MOD} spell or similar magic. Casting {@spell dispel magic|MOD} on the staff removes the false aura. The staff is worth 25 gp and can be used as an {@item arcane focus|phb}."
 									]
 								}
 							]
@@ -3007,16 +3009,16 @@
 					"id": "062",
 					"page": 20,
 					"entries": [
-						"In the heart of the island's jungle are three pools of mud heated by geothermal vents. Each pool is within sight of the other two and is 5 feet deep, 50 feet wide, and roughly circular. (The pools shown on {@area map 1|001|x} are not to scale.) A {@spell detect magic} spell reveals a faint aura of abjuration magic around each pool. The tortles of the island like to bathe and relax in the mud pools for hours at a time, singing and bellowing to pass the time. A winding foot trail connects the mud pits to the tortle fort of {@adventure Ahoyhoy|ttp|3|Ahoyhoy}.",
-						"The \"lord\" of the mud pits is Florrb, a {@creature mud mephit} with {@dice 1d10} temporary hit points (which he gained by swimming in the mud pits). The mephit and the tortles share a common language ({@language primordial|phb|Aquan}). Through words and gestures, Florrb urges visitors to bathe in the mud and enjoy themselves. It demands no payment but insists on joining those who bathe. Florrb likes being in its natural element, but the longer the mephit remains in the mud, the more dour it becomes. A successful DC 10 Wisdom (Insight) check reveals that the mud mephit seems to be waiting for something to happen. Florrb doesn't want others to know what's really going on and reveals the cause of its anxiety only if magically compelled to do so.",
+						"In the heart of the island's jungle are three pools of mud heated by geothermal vents. Each pool is within sight of the other two and is 5 feet deep, 50 feet wide, and roughly circular. (The pools shown on {@area map 1|001|x} are not to scale.) A {@spell detect magic|MOD} spell reveals a faint aura of abjuration magic around each pool. The tortles of the island like to bathe and relax in the mud pools for hours at a time, singing and bellowing to pass the time. A winding foot trail connects the mud pits to the tortle fort of {@adventure Ahoyhoy|ttp|3|Ahoyhoy}.",
+						"The \"lord\" of the mud pits is Florrb, a {@creature mud mephit} with {@dice 1d10} temporary hit points (which he gained by swimming in the mud pits). The mephit and the tortles share a common language ({@language primordial|phb|Aquan}). Through words and gestures, Florrb urges visitors to bathe in the mud and enjoy themselves. It demands no payment but insists on joining those who bathe. Florrb likes being in its natural element, but the longer the mephit remains in the mud, the more dour it becomes. A successful {@dc 10} Wisdom (Insight) check reveals that the mud mephit seems to be waiting for something to happen. Florrb doesn't want others to know what's really going on and reveals the cause of its anxiety only if magically compelled to do so.",
 						{
 							"type": "entries",
 							"name": "Florrb's Problem",
 							"id": "063",
 							"page": 20,
 							"entries": [
-								"When the mud pits formed a hundred years ago, Florrb and two other {@creature mud mephit|mm|mud mephits} were transported into them from the Elemental Plane of Earth. The other two mephits found a way to getw back to their home plane, but Florrb was left behind. It wants to return home but doesn't know how. The other mephits were swimming in the mud pits when they disappeared. In the years since, other creatures have disappeared while bathing in the mud pits, but Florrb has yet to figure out the trick to activating them. With a successful DC 15 Charisma ({@skill Persuasion}) check, a character can help Florrb recall that each of other mephits disappeared during a volcanic eruption, as ash and embers were falling from the sky.",
-								"A {@spell legend lore} spell reveals that all three mud pits are portals to the Elemental Plane of Earth and that a special \"gate key\" is needed to unlock them from this side. The gate key is any open flame. (The flame and the mud pit symbolize the coming together of the four elements: earth and water in the mud, fire and air in the flame.) Whenever an open flame is burning within 10 feet of a mud pit, the pit becomes a portal linked to a similar but larger mud pit on the Elemental Plane of Earth. At such times, any creature that fully submerges itself in one pit emerges in the other. An open flame is not needed to travel from one of the mud pits on the Elemental Plane of Earth to its corresponding mud pit on the island."
+								"When the mud pits formed a hundred years ago, Florrb and two other {@creature mud mephit|mm|mud mephits} were transported into them from the Elemental Plane of Earth. The other two mephits found a way to get back to their home plane, but Florrb was left behind. It wants to return home but doesn't know how. The other mephits were swimming in the mud pits when they disappeared. In the years since, other creatures have disappeared while bathing in the mud pits, but Florrb has yet to figure out the trick to activating them. With a successful {@dc 15} Charisma ({@skill Persuasion}) check, a character can help Florrb recall that each of other mephits disappeared during a volcanic eruption, as ash and embers were falling from the sky.",
+								"A {@spell legend lore|MOD} spell reveals that all three mud pits are portals to the Elemental Plane of Earth and that a special \"gate key\" is needed to unlock them from this side. The gate key is any open flame. (The flame and the mud pit symbolize the coming together of the four elements: earth and water in the mud, fire and air in the flame.) Whenever an open flame is burning within 10 feet of a mud pit, the pit becomes a portal linked to a similar but larger mud pit on the Elemental Plane of Earth. At such times, any creature that fully submerges itself in one pit emerges in the other. An open flame is not needed to travel from one of the mud pits on the Elemental Plane of Earth to its corresponding mud pit on the island."
 							]
 						},
 						{
@@ -3078,16 +3080,60 @@
 					"type": "list",
 					"columns": 4,
 					"items": [
-						"{@creature decapus|ttp|Decapus}",
-						"{@creature geonid|ttp|Geonid}",
-						"{@creature giant slug|ttp|Giant Slug}",
-						"{@creature topi|ttp|Topi}",
-						"{@creature tortle|mtf|Tortle}",
-						"{@creature tortle druid|mtf|Tortle Druid}",
-						"{@creature two-headed plesiosaurus|ttp|Two-Headed Plesiosaurus}"
+						"{@creature Decapus|ttp}",
+						"{@creature Geonid|ttp}",
+						"{@creature Giant Slug|ttp}",
+						"{@creature Topi|ttp}",
+						"{@creature Tortle|mtf}",
+						"{@creature Tortle Druid|mtf}",
+						"{@creature Two-Headed Plesiosaurus|ttp}"
 					]
 				}
 			]
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Designer:",
+							"entry": "Christopher Perkins"
+						},
+						{
+							"type": "item",
+							"name": "Developer and Managing Editor:",
+							"entry": "Jeremy Crawford"
+						},
+						{
+							"type": "item",
+							"name": "Editor:",
+							"entry": "Kim Mohan"
+						},
+						{
+							"type": "item",
+							"name": "Illustrators:",
+							"entry": "Richard Whitters, Shawn Wood"
+						},
+						{
+							"type": "item",
+							"name": "Graphic Designer:",
+							"entry": "Emi Tanji"
+						},
+						{
+							"type": "item",
+							"name": "Cartographer:",
+							"entry": "Will Doyle"
+						},
+						"{@i Creature Catalog}, a D&D game accessory published in 1986 by TSR, Inc., provided inspiration and text for this supplement."
+					]
+				}
+			],
+			"id": "08d"
 		},
 		{
 			"type": "section",
@@ -3099,12 +3145,12 @@
 					"name": "Handout A: Eeyal",
 					"id": "068",
 					"entries": [
-						"eeyal's the name. i've traveled from the snout of omgar to {@adventure fort beluarian|ToA|2|Fort Beluarian} and know the hazards of chult well. i've seen many astounding sights and visited wondrous places in my travels. i carry my own gear, have all the necessary tools for survival, and leave nothing to chance. i don't believe in taking unnecessary risks. my fee is 5 gold pieces per day. i will also accept an up-front, non-refundable payment of 40 gold pieces for a tenday. i strongly recommend that you purchase a charter of exploration at {@adventure fort beluarian|ToA|2|Fort Beluarian} before heading into the jungle. fifty gold pieces is a small price to pay to keep the {@adventure flaming fist|ToA|1|Flaming Fist} off your backs.",
+						"Eeyal's the name. i've traveled from the snout of Omgar to {@adventure Fort Beluarian|ToA|2|Fort Beluarian} and know the hazards of Chult well. i've seen many astounding sights and visited wondrous places in my travels. i carry my own gear, have all the necessary tools for survival, and leave nothing to chance. i don't believe in taking unnecessary risks. my fee is 5 gold pieces per day. i will also accept an up-front, non-refundable payment of 40 gold pieces for a tenday. i strongly recommend that you purchase a charter of exploration at {@adventure Fort Beluarian|ToA|2|Fort Beluarian} before heading into the jungle. fifty gold pieces is a small price to pay to keep the {@adventure flaming fist|ToA|1|Flaming Fist} off your backs.",
 						{
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "adventure/TTP/Eeyal.jpg"
+								"path": "adventure/TTP/Eeyal.webp"
 							},
 							"width": 699,
 							"height": 700
@@ -3116,12 +3162,12 @@
 					"name": "Handout B: Kwilgok",
 					"id": "069",
 					"entries": [
-						"well met, strangers! i'm kwilgok-once a dinosaur racer, now the best guide in {@adventure port nyanzaru|ToA|1}. i've traveled up the {@adventure river soshenstar|ToA|2|River Soshenstar} to the {@adventure aldani basin|ToA|2|Aldani Basin} and back. i've visited so many corners of chult and can tell you: there's no land more beautiful and dangerous. this is my {@creature ankylosaurus}, deadly treasure. quite a prize, isn't she? follows me everywhere. we cost 6 gold pieces a day, with payment for 30 days up front. very expensive, yes, but worth it, i promise you. may the sun and the moon always watch over you.",
+						"Well met, strangers! I'm Kwilgok-once a dinosaur racer, now the best guide in {@adventure Port Nyanzaru|ToA|1}. i've traveled up the {@adventure river Soshenstar|ToA|2|River Soshenstar} to the {@adventure aldani basin|ToA|2|Aldani Basin} and back. i've visited so many corners of Chult and can tell you: there's no land more beautiful and dangerous. this is my {@creature ankylosaurus}, deadly treasure. quite a prize, isn't she? follows me everywhere. we cost 6 gold pieces a day, with payment for 30 days up front. very expensive, yes, but worth it, i promise you. may the sun and the moon always watch over you.",
 						{
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "adventure/TTP/Kwilgok.jpg"
+								"path": "adventure/TTP/Kwilgok.webp"
 							},
 							"width": 683,
 							"height": 700
@@ -3140,7 +3186,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "adventure/TTP/Mudgraw.jpg"
+								"path": "adventure/TTP/Mudgraw.webp"
 							},
 							"width": 631,
 							"height": 700

@@ -4,6 +4,7 @@ class Prx {
 	static addHook (prop, hook) {
 		this.px._hooks[prop] = this.px._hooks[prop] || [];
 		this.px._hooks[prop].push(hook);
+		return hook;
 	}
 
 	static addHookAll (hook) {
@@ -45,6 +46,10 @@ class Prx {
 	}
 }
 
+/**
+ * @mixin
+ * @param {Class} Cls
+ */
 function MixinProxyBase (Cls) {
 	class MixedProxyBase extends Cls {
 		constructor (...args) {
@@ -71,8 +76,21 @@ function MixinProxyBase (Cls) {
 			});
 		}
 
+		_isEqualSimple (a, b) {
+			if (Object.is(a, b)) return true;
+
+			if (!a || !b) return false;
+
+			const isArrayA = Array.isArray(a);
+			const isArrayB = Array.isArray(b);
+			if (isArrayA !== isArrayB) return false;
+			if (isArrayA) return a.length === 0 && b.length === 0;
+
+			return false;
+		}
+
 		_doProxySet (hookProp, object, prop, value) {
-			if (object[prop] === value) return true;
+			if (this._isEqualSimple(object[prop], value)) return true;
 			const prevValue = object[prop];
 			Reflect.set(object, prop, value);
 			this._doFireHooksAll(hookProp, prop, value, prevValue);
@@ -82,7 +100,7 @@ function MixinProxyBase (Cls) {
 
 		/** As per `_doProxySet`, but the hooks are run strictly in serial. */
 		async _pDoProxySet (hookProp, object, prop, value) {
-			if (object[prop] === value) return true;
+			if (this._isEqualSimple(object[prop], value)) return true;
 			const prevValue = object[prop];
 			Reflect.set(object, prop, value);
 			if (this.__hooksAll[hookProp]) for (const hook of this.__hooksAll[hookProp]) await hook(prop, value, prevValue);
@@ -125,6 +143,7 @@ function MixinProxyBase (Cls) {
 		_addHookAll (hookProp, hook) {
 			ProxyBase._addHookAll_to(this.__hooksAll, hookProp, hook);
 			if (this.__hooksAllTmp) ProxyBase._addHookAll_to(this.__hooksAllTmp, hookProp, hook);
+			return hook;
 		}
 
 		static _addHookAll_to (obj, hookProp, hook) {
@@ -275,7 +294,7 @@ class UiUtil {
 		return string === "true" ? true : string === "false" ? false : opts.fallbackOnNaB;
 	}
 
-	static intToBonus (int, {isPretty = false} = {}) { return `${int >= 0 ? "+" : int < 0 ? (isPretty ? "\u2012" : "-") : ""}${Math.abs(int)}`; }
+	static intToBonus (int, {isPretty = false} = {}) { return `${int >= 0 ? "+" : int < 0 ? (isPretty ? "\u2212" : "-") : ""}${Math.abs(int)}`; }
 
 	static getEntriesAsText (entryArray) {
 		if (!entryArray || !entryArray.length) return "";
@@ -324,7 +343,6 @@ class UiUtil {
 
 	/**
 	 * @param {Object} [opts] Options object.
-	 * @param {string} [opts.title] Modal title.
 	 *
 	 * @param {string} [opts.title] Modal title.
 	 *
@@ -335,18 +353,21 @@ class UiUtil {
 	 * @param [opts.isHeight100] {boolean}
 	 * @param [opts.isWidth100] {boolean}
 	 * @param [opts.isMinHeight0] {boolean}
+	 * @param [opts.isMinWidth0] {boolean}
 	 * @param [opts.isMaxWidth640p] {boolean}
 	 * @param [opts.isFullscreenModal] {boolean} An alternate mode.
 	 * @param [opts.isHeaderBorder] {boolean}
 	 *
 	 * @param {function} [opts.cbClose] Callback run when the modal is closed.
-	 * @param {JQuery} [opts.$titleSplit] Element to have split alongside the title.
+	 * @param {jQuery} [opts.$titleSplit] Element to have split alongside the title.
+	 * @param {HTMLElement} [opts.eleTitleSplit] Element to have split alongside the title.
 	 * @param {int} [opts.zIndex] Z-index of the modal.
 	 * @param {number} [opts.overlayColor] Overlay color.
 	 * @param {boolean} [opts.isPermanent] If the modal should be impossible to close.
 	 * @param {boolean} [opts.isIndestructible] If the modal elements should be detached, not removed.
 	 * @param {boolean} [opts.isClosed] If the modal should start off closed.
 	 * @param {boolean} [opts.isEmpty] If the modal should contain no content.
+	 * @param {number} [opts.headerType]
 	 * @param {boolean} [opts.hasFooter] If the modal has a footer.
 	 * @returns {object}
 	 */
@@ -354,6 +375,11 @@ class UiUtil {
 		opts = opts || {};
 
 		const doc = (opts.window || window).document;
+
+		/* eslint-disable vet-jquery/jquery */
+		if (opts.$titleSplit && opts.eleTitleSplit) throw new Error(`Only one of "$titleSplit" and "eleTitleSplit" may be specified!`);
+		const eleTitleSplit = opts.eleTitleSplit || opts.$titleSplit?.[0];
+		/* eslint-enable vet-jquery/jquery */
 
 		UiUtil._initModalEscapeHandler({doc});
 		UiUtil._initModalMouseupHandlers({doc});
@@ -369,6 +395,8 @@ class UiUtil {
 
 			if (opts.isIndestructible) wrpOverlay.detach();
 			else wrpOverlay.remove();
+
+			ContextUtil.closeAllMenus();
 
 			doTeardown();
 		};
@@ -406,6 +434,7 @@ class UiUtil {
 			opts.isUncappedHeight ? "ui-modal__inner--uncap-height" : "",
 			opts.isUncappedWidth ? "ui-modal__inner--uncap-width" : "",
 			opts.isMinHeight0 ? `ui-modal__inner--no-min-height` : "",
+			opts.isMinWidth0 ? `ui-modal__inner--no-min-width` : "",
 			opts.isMaxWidth640p ? `ui-modal__inner--max-width-640p` : "",
 			opts.isFullscreenModal ? `ui-modal__inner--mode-fullscreen my-0 pt-0` : "",
 			opts.hasFooter ? `pb-0` : "",
@@ -413,7 +442,7 @@ class UiUtil {
 
 		const btnCloseModal = opts.isFullscreenModal ? e_({
 			tag: "button",
-			clazz: `btn btn-danger btn-xs`,
+			clazz: `ve-btn ve-btn-danger ve-btn-xs`,
 			html: `<span class="glyphicon glyphicon-remove></span>`,
 			click: pHandleCloseClick(false),
 		}) : null;
@@ -421,7 +450,7 @@ class UiUtil {
 		const modalFooter = opts.hasFooter
 			? e_({
 				tag: "div",
-				clazz: `"no-shrink w-100 ve-flex-col ui-modal__footer ${opts.isFullscreenModal ? `ui-modal__footer--fullscreen mt-1` : ""}`,
+				clazz: `no-shrink w-100 ve-flex-col ui-modal__footer ${opts.isFullscreenModal ? `ui-modal__footer--fullscreen mt-1` : "mt-auto"}`,
 			})
 			: null;
 
@@ -436,13 +465,13 @@ class UiUtil {
 						children: [
 							opts.title
 								? e_({
-									tag: "h4",
+									tag: `h${opts.headerType || 4}`,
 									clazz: `my-2`,
 									html: opts.title.qq(),
 								})
 								: null,
 
-							opts.$titleSplit ? opts.$titleSplit[0] : null,
+							eleTitleSplit,
 
 							btnCloseModal,
 						].filter(Boolean),
@@ -456,7 +485,7 @@ class UiUtil {
 		}).appendTo(opts.isFullscreenModal ? overlayBlind : wrpOverlay);
 
 		wrpOverlay
-			.addEventListener("mouseup", evt => {
+			.addEventListener("mouseup", async evt => {
 				if (evt.target !== wrpOverlay) return;
 				if (evt.target !== UiUtil._MODAL_LAST_MOUSEDOWN) return;
 				if (opts.isPermanent) return;
@@ -475,9 +504,14 @@ class UiUtil {
 		if (!opts.isClosed) UiUtil._pushToModalStack(modalStackMeta);
 
 		const out = {
+			/* eslint-disable vet-jquery/jquery */
 			$modal: $(modal),
 			$modalInner: $(wrpScroller),
 			$modalFooter: $(modalFooter),
+			/* eslint-enable vet-jquery/jquery */
+			eleModal: modal,
+			eleModalInner: wrpScroller,
+			eleModalFooter: modalFooter,
 			doClose: pHandleCloseClick,
 			doTeardown,
 			pGetResolved: () => pResolveModal,
@@ -516,7 +550,7 @@ class UiUtil {
 		UiUtil._MODAL_STACK = [];
 
 		doc.addEventListener("keydown", evt => {
-			if (evt.which !== 27) return;
+			if (evt.key !== "Escape") return;
 			if (!UiUtil._MODAL_STACK.length) return;
 			if (EventUtil.isInInput(evt)) return;
 
@@ -537,46 +571,67 @@ class UiUtil {
 		return !!UiUtil._MODAL_STACK?.length;
 	}
 
-	static addModalSep ($modalInner) {
-		$modalInner.append(`<hr class="ui-modal__row-sep">`);
+	static addModalSep (eleModalInner) {
+		eleModalInner.appends(`<hr class="hr-2">`);
 	}
 
-	static $getAddModalRow ($modalInner, tag = "div") {
-		return $(`<${tag} class="ui-modal__row"></${tag}>`).appendTo($modalInner);
+	static getAddModalRow (eleModalInner, tag = "div") {
+		return ee`<${tag} class="ui-modal__row"></${tag}>`.appendTo(eleModalInner);
 	}
 
 	/**
-	 * @param $modalInner Element this row should be added to.
+	 * @param eleModalInner Element this row should be added to.
 	 * @param headerText Header text.
 	 * @param [opts] Options object.
 	 * @param [opts.helpText] Help text (title) of select dropdown.
-	 * @param [opts.$eleRhs] Element to attach to the right-hand side of the header.
+	 * @param [opts.eleRhs] Element to attach to the right-hand side of the header.
 	 */
-	static $getAddModalRowHeader ($modalInner, headerText, opts) {
+	static getAddModalRowHeader (eleModalInner, headerText, opts) {
 		opts = opts || {};
-		const $row = UiUtil.$getAddModalRow($modalInner, "h5").addClass("bold");
-		if (opts.$eleRhs) $$`<div class="split ve-flex-v-center w-100 pr-1"><span>${headerText}</span>${opts.$eleRhs}</div>`.appendTo($row);
-		else $row.text(headerText);
-		if (opts.helpText) $row.title(opts.helpText);
-		return $row;
+		const row = UiUtil.getAddModalRow(eleModalInner, "h5").addClass("bold");
+		if (opts.eleRhs) ee`<div class="split ve-flex-v-center w-100 pr-1"><span>${headerText}</span>${opts.eleRhs}</div>`.appendTo(row);
+		else row.txt(headerText);
+		if (opts.helpText) row.tooltip(opts.helpText);
+		return row;
 	}
 
-	static $getAddModalRowCb ($modalInner, labelText, objectWithProp, propName, helpText) {
-		const $row = UiUtil.$getAddModalRow($modalInner, "label").addClass(`ui-modal__row--cb`);
-		if (helpText) $row.title(helpText);
-		$row.append(`<span>${labelText}</span>`);
-		const $cb = $(`<input type="checkbox">`).appendTo($row)
-			.keydown(evt => {
-				if (evt.key === "Escape") $cb.blur();
+	static getAddModalRowCb (eleModalInner, labelText, objectWithProp, propName, helpText) {
+		const row = UiUtil.getAddModalRow(eleModalInner, "label").addClass(`ui-modal__row--cb`);
+		if (helpText) row.tooltip(helpText);
+		row.appends(`<span>${labelText}</span>`);
+		const cb = ee`<input type="checkbox">`.appendTo(row)
+			.onn("keydown", evt => {
+				if (evt.key === "Escape") cb.blure();
 			})
-			.prop("checked", objectWithProp[propName])
-			.on("change", () => objectWithProp[propName] = $cb.prop("checked"));
-		return $cb;
+			.prop("checked", !!objectWithProp[propName])
+			.onn("change", () => objectWithProp[propName] = cb.prop("checked"));
+		return cb;
 	}
 
 	/**
 	 *
-	 * @param $modalInner Element this row should be added to.
+	 * @param wrp
+	 * @param comp
+	 * @param prop
+	 * @param text
+	 * @param {?string} title
+	 * @return {HTMLElementExtended}
+	 */
+	static getAddModalRowCb2 ({wrp, comp, prop, text, title = null }) {
+		const cb = ComponentUiUtil.getCbBool(comp, prop);
+
+		const row = ee`<label class="split-v-center py-1 veapp__ele-hoverable">
+			<span>${text}</span>
+			${cb}
+		</label>`
+			.appendTo(wrp);
+		if (title) row.tooltip(title);
+
+		return cb;
+	}
+
+	/**
+	 * @param eleModalInner Element this row should be added to.
 	 * @param labelText Row label.
 	 * @param objectWithProp Object to mutate when changing select values.
 	 * @param propName Property to set in `objectWithProp`.
@@ -585,18 +640,18 @@ class UiUtil {
 	 * @param [opts.helpText] Help text (title) of select dropdown.
 	 * @param [opts.fnDisplay] Function used to map values to displayable versions.
 	 */
-	static $getAddModalRowSel ($modalInner, labelText, objectWithProp, propName, values, opts) {
+	static getAddModalRowSel (eleModalInner, labelText, objectWithProp, propName, values, opts) {
 		opts = opts || {};
-		const $row = UiUtil.$getAddModalRow($modalInner, "label").addClass(`ui-modal__row--sel`);
-		if (opts.helpText) $row.title(opts.helpText);
-		$row.append(`<span>${labelText}</span>`);
-		const $sel = $(`<select class="form-control input-xs w-30">`).appendTo($row);
-		values.forEach((val, i) => $(`<option value="${i}"></option>`).text(opts.fnDisplay ? opts.fnDisplay(val) : val).appendTo($sel));
+		const row = UiUtil.getAddModalRow(eleModalInner, "label").addClass(`ui-modal__row--sel`);
+		if (opts.helpText) row.tooltip(opts.helpText);
+		row.appends(`<span>${labelText}</span>`);
+		const sel = ee`<select class="form-control input-xs w-30">`.appendTo(row);
+		values.forEach((val, i) => ee`<option value="${i}"></option>`.txt(opts.fnDisplay ? opts.fnDisplay(val) : val).appendTo(sel));
 		// N.B. this doesn't support null values
 		const ix = values.indexOf(objectWithProp[propName]);
-		$sel.val(`${~ix ? ix : 0}`)
-			.change(() => objectWithProp[propName] = values[$sel.val()]);
-		return $sel;
+		sel.val(`${~ix ? ix : 0}`)
+			.onn("change", () => objectWithProp[propName] = values[sel.val()]);
+		return sel;
 	}
 
 	static _parseStrAsNumber (str, isInt) {
@@ -607,30 +662,42 @@ class UiUtil {
 		return out;
 	}
 
-	static bindTypingEnd ({$ipt, fnKeyup, fnKeypress, fnKeydown, fnClick} = {}) {
+	// eslint-disable-next-line vet-jquery/jquery
+	static bindTypingEnd ({ipt, $ipt, fnKeyup, fnKeypress, fnKeydown, fnClick, timeout} = {}) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (!ipt && !$ipt?.length) throw new Error(`"ipt" or "$ipt" must be provided!`);
+
+		// eslint-disable-next-line vet-jquery/jquery
+		ipt ||= e_({ele: $ipt[0]});
+
+		const onInput = evt => {
+			clearTimeout(timerTyping);
+			if (evt.key === "Enter") return fnKeyup(evt);
+			timerTyping = setTimeout(() => { fnKeyup(evt); }, timeout ?? UiUtil.TYPE_TIMEOUT_MS);
+		};
+
 		let timerTyping;
-		$ipt
-			.on("keyup search paste", evt => {
-				clearTimeout(timerTyping);
-				timerTyping = setTimeout(() => { fnKeyup(evt); }, UiUtil.TYPE_TIMEOUT_MS);
-			})
+		ipt
+			.onn("keyup", evt => onInput(evt))
+			.onn("search", evt => onInput(evt))
+			.onn("paste", evt => onInput(evt))
 			// Trigger on blur, as tabbing out of a field triggers the keyup on the element which was tabbed into. Our
 			//   intent. however, is to trigger on any keyup which began in this field.
-			.on("blur", evt => {
+			.onn("blur", evt => {
 				clearTimeout(timerTyping);
 				fnKeyup(evt);
 			})
-			.on("keypress", evt => {
+			.onn("keypress", evt => {
 				if (fnKeypress) fnKeypress(evt);
 			})
-			.on("keydown", evt => {
+			.onn("keydown", evt => {
 				if (fnKeydown) fnKeydown(evt);
 				clearTimeout(timerTyping);
 			})
-			.on("click", () => {
+			.onn("click", () => {
 				if (fnClick) fnClick();
 			})
-			.on("instantKeyup", () => {
+			.onn("instantKeyup", () => {
 				clearTimeout(timerTyping);
 				fnKeyup();
 			})
@@ -651,17 +718,45 @@ class UiUtil {
 }
 UiUtil.SEARCH_RESULTS_CAP = 75;
 UiUtil.TYPE_TIMEOUT_MS = 100; // auto-search after 100ms
+UiUtil.TYPE_TIMEOUT_LAZY_MS = 1500;
 UiUtil._MODAL_STACK = null;
 UiUtil._MODAL_LAST_MOUSEDOWN = null;
 
-class ListUiUtil {
-	static _EVT_PASS_THOUGH_TAGS = new Set(["A", "BUTTON"]);
+class ListSelectClickHandlerBase {
+	static _EVT_PASS_THOUGH_TAGS = new Set(["A", "BUTTON", "INPUT", "TEXTAREA"]);
+
+	constructor () {
+		this._firstSelection = null;
+		this._lastSelection = null;
+
+		this._selectionInitialValue = null;
+	}
+
+	/**
+	 * @abstract
+	 * @return {Array}
+	 */
+	get _visibleItems () { throw new Error("Unimplemented!"); }
+
+	/**
+	 * @abstract
+	 * @return {Array}
+	 */
+	get _allItems () { throw new Error("Unimplemented!"); }
+
+	/** @abstract */
+	_getCb (item, opts) { throw new Error("Unimplemented!"); }
+
+	/** @abstract */
+	_setCheckbox (item, opts) { throw new Error("Unimplemented!"); }
+
+	/** @abstract */
+	_setHighlighted (item, opts) { throw new Error("Unimplemented!"); }
 
 	/**
 	 * (Public method for Plutonium use)
 	 * Handle doing a checkbox-based selection toggle on a list.
-	 * @param list
-	 * @param item List item. Must have a "data" property with a "cbSel" (the checkbox).
+	 * @param item List item.
 	 * @param evt Click event.
 	 * @param [opts] Options object.
 	 * @param [opts.isNoHighlightSelection] If highlighting selected rows should be skipped.
@@ -669,13 +764,13 @@ class ListUiUtil {
 	 * @param [opts.fnGetCb] Function which gets the checkbox from a list item.
 	 * @param [opts.isPassThroughEvents] If e.g. click events to links/buttons in the list item should be allowed/ignored.
 	 */
-	static handleSelectClick (list, item, evt, opts) {
+	handleSelectClick (item, evt, opts) {
 		opts = opts || {};
 
 		if (opts.isPassThroughEvents) {
 			const evtPath = evt.composedPath();
 			const subEles = evtPath.slice(0, evtPath.indexOf(evt.currentTarget));
-			if (subEles.some(ele => ListUiUtil._EVT_PASS_THOUGH_TAGS.has(ele?.tagName))) return;
+			if (subEles.some(ele => ele?.type !== "checkbox" && this.constructor._EVT_PASS_THOUGH_TAGS.has(ele?.tagName))) return;
 		}
 
 		evt.preventDefault();
@@ -684,56 +779,65 @@ class ListUiUtil {
 		const cb = this._getCb(item, opts);
 		if (cb.disabled) return true;
 
-		if (evt && evt.shiftKey && list.__firstListSelection) {
-			if (list.__lastListSelection === item) {
+		if (evt && evt.shiftKey && this._firstSelection) {
+			if (this._lastSelection === item) {
 				// on double-tapping the end of the selection, toggle it on/off
 
-				this.setCheckbox(item, {...opts, toVal: !cb.checked});
-			} else if (list.__firstListSelection === item && list.__lastListSelection) {
+				const toVal = !cb.checked;
+				this._setCheckbox(item, {...opts, toVal});
+				this._setHighlighted(item, {toVal});
+			} else if (this._firstSelection === item && this._lastSelection) {
 				// If the item matches the last clicked, clear all checkboxes from our last selection
 
-				const ix1 = list.visibleItems.indexOf(list.__firstListSelection);
-				const ix2 = list.visibleItems.indexOf(list.__lastListSelection);
+				const ix1 = this._visibleItems.indexOf(this._firstSelection);
+				const ix2 = this._visibleItems.indexOf(this._lastSelection);
 
 				const [ixStart, ixEnd] = [ix1, ix2].sort(SortUtil.ascSort);
 				for (let i = ixStart; i <= ixEnd; ++i) {
-					const it = list.visibleItems[i];
-					this.setCheckbox(it, {...opts, toVal: false});
+					const item = this._visibleItems[i];
+					this._setCheckbox(item, {...opts, toVal: false});
+					this._setHighlighted(item, {toVal: false});
 				}
 
-				this.setCheckbox(item, opts);
+				this._setCheckbox(item, opts);
+				this._setHighlighted(item, opts);
 			} else {
-				// on a shift-click, toggle all the checkboxes to true...
+				// on a shift-click, toggle all the checkboxes to the value of the initial item...
+				this._selectionInitialValue = this._getCb(this._firstSelection, opts).checked;
 
-				const ix1 = list.visibleItems.indexOf(list.__firstListSelection);
-				const ix2 = list.visibleItems.indexOf(item);
-				const ix2Prev = list.__lastListSelection ? list.visibleItems.indexOf(list.__lastListSelection) : null;
+				const ix1 = this._visibleItems.indexOf(this._firstSelection);
+				const ix2 = this._visibleItems.indexOf(item);
+				const ix2Prev = this._lastSelection ? this._visibleItems.indexOf(this._lastSelection) : null;
 
 				const [ixStart, ixEnd] = [ix1, ix2].sort(SortUtil.ascSort);
+				const nxtOpts = {...opts, toVal: this._selectionInitialValue};
 				for (let i = ixStart; i <= ixEnd; ++i) {
-					const it = list.visibleItems[i];
-					this.setCheckbox(it, opts);
+					const item = this._visibleItems[i];
+					this._setCheckbox(item, nxtOpts);
+					this._setHighlighted(item, nxtOpts);
 				}
 
-				// ...except those between the last selection and this selection, set those to false
-				if (ix2Prev != null) {
+				// ...except when selecting; for those between the last selection and this selection, those to unchecked
+				if (this._selectionInitialValue && ix2Prev != null) {
 					if (ix2Prev > ixEnd) {
-						const nxtOpts = {...opts, toVal: false};
+						const nxtOpts = {...opts, toVal: !this._selectionInitialValue};
 						for (let i = ixEnd + 1; i <= ix2Prev; ++i) {
-							const it = list.visibleItems[i];
-							this.setCheckbox(it, nxtOpts);
+							const item = this._visibleItems[i];
+							this._setCheckbox(item, nxtOpts);
+							this._setHighlighted(item, nxtOpts);
 						}
 					} else if (ix2Prev < ixStart) {
-						const nxtOpts = {...opts, toVal: false};
+						const nxtOpts = {...opts, toVal: !this._selectionInitialValue};
 						for (let i = ix2Prev; i < ixStart; ++i) {
-							const it = list.visibleItems[i];
-							this.setCheckbox(it, nxtOpts);
+							const item = this._visibleItems[i];
+							this._setCheckbox(item, nxtOpts);
+							this._setHighlighted(item, nxtOpts);
 						}
 					}
 				}
 			}
 
-			list.__lastListSelection = item;
+			this._lastSelection = item;
 		} else {
 			// on a normal click, or if there's been no initial selection, just toggle the checkbox
 
@@ -744,90 +848,158 @@ class ListUiUtil {
 				if (opts.fnOnSelectionChange) opts.fnOnSelectionChange(item, cbMaster.checked);
 
 				if (!opts.isNoHighlightSelection) {
-					if (cbMaster.checked) item.ele instanceof $ ? item.ele.addClass("list-multi-selected") : item.ele.classList.add("list-multi-selected");
-					else item.ele instanceof $ ? item.ele.removeClass("list-multi-selected") : item.ele.classList.remove("list-multi-selected");
+					this._setHighlighted(item, {toVal: cbMaster.checked});
 				}
 			} else {
 				if (!opts.isNoHighlightSelection) {
-					item.ele instanceof $ ? item.ele.removeClass("list-multi-selected") : item.ele.classList.remove("list-multi-selected");
+					this._setHighlighted(item, {toVal: false});
 				}
 			}
 
-			list.__firstListSelection = item;
-			list.__lastListSelection = null;
+			this._firstSelection = item;
+			this._lastSelection = null;
+			this._selectionInitialValue = null;
 		}
 	}
 
 	/**
 	 * Handle doing a radio-based selection toggle on a list.
-	 * @param list
-	 * @param item List item. Must have a "data" property with a "cbSel" (the radio input).
+	 * @param item List item.
 	 * @param evt Click event.
 	 */
-	static handleSelectClickRadio (list, item, evt) {
+	handleSelectClickRadio (item, evt) {
 		evt.preventDefault();
 		evt.stopPropagation();
 
-		list.items.forEach(it => {
-			if (it === item) {
+		this._allItems.forEach(itemOther => {
+			const cb = this._getCb(itemOther);
+
+			if (itemOther === item) {
 				// Setting this to true *should* cause the browser to update the rest for us, but since list items can
 				//   be filtered/hidden, the browser won't necessarily update them all. Therefore, forcibly set
 				//   `checked = false` below.
-				it.data.cbSel.checked = true;
-				it.ele.classList.add("list-multi-selected");
+				cb.checked = true;
+				this._setHighlighted(itemOther, {toVal: true});
 			} else {
-				it.data.cbSel.checked = false;
-				it.ele.classList.remove("list-multi-selected");
+				cb.checked = false;
+				this._setHighlighted(itemOther, {toVal: false});
 			}
 		});
 	}
 
-	static _getCb (item, opts) { return opts.fnGetCb ? opts.fnGetCb(item) : item.data.cbSel; }
+	bindSelectAllCheckbox (cbAll) {
+		// eslint-disable-next-line vet-jquery/jquery
+		const _cbAll = cbAll instanceof jQuery ? cbAll[0] : cbAll;
+		if (!_cbAll) return;
+		_cbAll
+			.addEventListener("change", () => {
+				const isChecked = _cbAll.checked;
+				this.setCheckboxes({isChecked});
+			});
+	}
 
-	static setCheckbox (item, {fnGetCb, fnOnSelectionChange, isNoHighlightSelection, toVal = true} = {}) {
+	setCheckboxes ({isChecked, isIncludeHidden}) {
+		(isIncludeHidden ? this._allItems : this._visibleItems)
+			.forEach(item => {
+				const cb = this._getCb(item);
+
+				if (cb?.disabled) return;
+				if (cb) cb.checked = isChecked;
+
+				this._setHighlighted(item, {toVal: isChecked});
+			});
+	}
+}
+
+globalThis.ListSelectClickHandlerBase = ListSelectClickHandlerBase;
+
+class ListSelectClickHandler extends ListSelectClickHandlerBase {
+	constructor ({list}) {
+		super();
+		this._list = list;
+	}
+
+	get _visibleItems () { return this._list.visibleItems; }
+
+	get _allItems () { return this._list.items; }
+
+	_getCb (item, opts = {}) { return opts.fnGetCb ? opts.fnGetCb(item) : item.data.cbSel; }
+
+	_setCheckbox (item, {fnGetCb, fnOnSelectionChange, isNoHighlightSelection, toVal = true} = {}) {
 		const cbSlave = this._getCb(item, {fnGetCb, fnOnSelectionChange, isNoHighlightSelection});
-		if (cbSlave) {
-			cbSlave.checked = toVal;
-			if (fnOnSelectionChange) fnOnSelectionChange(item, toVal);
-		}
+
+		if (!cbSlave || cbSlave.disabled) return;
+
+		cbSlave.checked = toVal;
+		if (fnOnSelectionChange) fnOnSelectionChange(item, toVal);
+	}
+
+	_setHighlighted (item, {toVal = false} = {}) {
+		/* eslint-disable vet-jquery/jquery */
+		if (toVal) item.ele instanceof $ ? item.ele.addClass("list-multi-selected") : item.ele.classList.add("list-multi-selected");
+		else item.ele instanceof $ ? item.ele.removeClass("list-multi-selected") : item.ele.classList.remove("list-multi-selected");
+		/* eslint-enable vet-jquery/jquery */
+	}
+
+	/* -------------------------------------------- */
+
+	setCheckbox (item, {fnGetCb, fnOnSelectionChange, isNoHighlightSelection, toVal = true} = {}) {
+		this._setCheckbox(item, {fnGetCb, fnOnSelectionChange, isNoHighlightSelection, toVal});
 
 		if (isNoHighlightSelection) return;
 
-		if (toVal) item.ele instanceof $ ? item.ele.addClass("list-multi-selected") : item.ele.classList.add("list-multi-selected");
-		else item.ele instanceof $ ? item.ele.removeClass("list-multi-selected") : item.ele.classList.remove("list-multi-selected");
+		this._setHighlighted(item, {toVal});
+	}
+}
+
+globalThis.ListSelectClickHandler = ListSelectClickHandler;
+
+class RenderableCollectionSelectClickHandler extends ListSelectClickHandlerBase {
+	constructor ({comp, prop, namespace = null}) {
+		super();
+		this._comp = comp;
+		this._prop = prop;
+		this._namespace = namespace;
 	}
 
-	/**
-	 * (Public method for Plutonium use)
-	 */
-	static bindSelectAllCheckbox ($cbAll, list) {
-		$cbAll.change(() => {
-			const isChecked = $cbAll.prop("checked");
-			this.setCheckboxes({isChecked, list});
-		});
+	_getCb (item, opts) {
+		return item.cbSel;
 	}
 
-	static setCheckboxes ({isChecked, isIncludeHidden, list}) {
-		(isIncludeHidden ? list.items : list.visibleItems).forEach(item => {
-			if (item.data.cbSel) item.data.cbSel.checked = isChecked;
-
-			if (isChecked) item.ele instanceof $ ? item.ele.addClass("list-multi-selected") : item.ele.classList.add("list-multi-selected");
-			else item.ele instanceof $ ? item.ele.removeClass("list-multi-selected") : item.ele.classList.remove("list-multi-selected");
-		});
+	_setCheckbox (item, opts) {
+		item.cbSel.checked = opts.toVal;
 	}
 
-	static bindPreviewButton (page, allData, item, btnShowHidePreview, {$fnGetPreviewStats} = {}) {
+	_setHighlighted (item, {toVal = false} = {}) {
+		item.wrpRow.toggleClass("list-multi-selected", toVal);
+	}
+
+	get _allItems () {
+		const rendereds = this._comp._getRenderedCollection({prop: this._prop, namespace: this._namespace});
+		return this._comp._state[this._prop]
+			.map(ent => rendereds[ent.id]);
+	}
+
+	get _visibleItems () {
+		return this._allItems;
+	}
+}
+
+globalThis.RenderableCollectionSelectClickHandler = RenderableCollectionSelectClickHandler;
+
+class ListUiUtil {
+	static bindPreviewButton (page, allData, item, btnShowHidePreview, {fnGetPreviewStats} = {}) {
 		btnShowHidePreview.addEventListener("click", evt => {
 			const entity = allData[item.ix];
 			page = page || entity?.__prop;
 
 			const elePreviewWrp = this.getOrAddListItemPreviewLazy(item);
 
-			this.handleClickBtnShowHideListPreview(evt, page, entity, btnShowHidePreview, elePreviewWrp, {$fnGetPreviewStats});
+			this.handleClickBtnShowHideListPreview(evt, page, entity, btnShowHidePreview, elePreviewWrp, {fnGetPreviewStats});
 		});
 	}
 
-	static handleClickBtnShowHideListPreview (evt, page, entity, btnShowHidePreview, elePreviewWrp, {nxtText = null, $fnGetPreviewStats} = {}) {
+	static handleClickBtnShowHideListPreview (evt, page, entity, btnShowHidePreview, elePreviewWrp, {nxtText = null, fnGetPreviewStats} = {}) {
 		evt.stopPropagation();
 		evt.preventDefault();
 
@@ -843,27 +1015,27 @@ class ListUiUtil {
 		const isForce = (elePreviewWrp.dataset.dataType === "stats" && isFluff) || (elePreviewWrp.dataset.dataType === "fluff" && !isFluff);
 		if (!isForce && elePreviewWrpInner.innerHTML) return;
 
-		$(elePreviewWrpInner).empty().off("click").on("click", evt => { evt.stopPropagation(); });
+		elePreviewWrpInner.empty().off("click").onn("click", evt => { evt.stopPropagation(); });
 
 		if (isHidden) return;
 
 		elePreviewWrp.dataset.dataType = isFluff ? "fluff" : "stats";
 
-		const doAppendStatView = () => ($fnGetPreviewStats || Renderer.hover.$getHoverContent_stats)(page, entity, {isStatic: true}).appendTo(elePreviewWrpInner);
+		const doAppendStatView = () => (fnGetPreviewStats || Renderer.hover.getHoverContent_stats)(page, entity, {isStatic: true}).appendTo(elePreviewWrpInner);
 
 		if (!evt.shiftKey || !UrlUtil.URL_TO_HASH_BUILDER[page]) {
 			doAppendStatView();
 			return;
 		}
 
-		Renderer.hover.pGetHoverableFluff(page, entity.source, UrlUtil.URL_TO_HASH_BUILDER[page](entity))
+		Renderer.utils.pGetProxyFluff({entity})
 			.then(fluffEntity => {
 				// Avoid clobbering existing elements, as other events might have updated the preview area while we were
 				//  loading the fluff.
 				if (elePreviewWrpInner.innerHTML) return;
 
 				if (!fluffEntity) return doAppendStatView();
-				Renderer.hover.$getHoverContent_fluff(page, fluffEntity).appendTo(elePreviewWrpInner);
+				Renderer.hover.getHoverContent_fluff(page, fluffEntity).appendTo(elePreviewWrpInner);
 			});
 	}
 
@@ -872,21 +1044,23 @@ class ListUiUtil {
 		let elePreviewWrp;
 		if (item.ele.children.length === 1) {
 			elePreviewWrp = e_({
-				ag: "div",
+				tag: "div",
 				clazz: "ve-hidden ve-flex",
 				children: [
-					e_({tag: "div", clazz: "col-0-5"}),
-					e_({tag: "div", clazz: "col-11-5 ui-list__wrp-preview py-2 pr-2"}),
+					e_({tag: "div", clazz: "ve-col-0-5"}),
+					e_({tag: "div", clazz: "ve-col-11-5 ui-list__wrp-preview py-2 pr-2"}),
 				],
 			}).appendTo(item.ele);
 		} else elePreviewWrp = item.ele.lastElementChild;
 		return elePreviewWrp;
 	}
 
-	static bindPreviewAllButton ($btnAll, list) {
-		$btnAll
-			.click(async () => {
-				const nxtHtml = $btnAll.html() === ListUiUtil.HTML_GLYPHICON_EXPAND
+	static bindPreviewAllButton (btnAll, list) {
+		if (!btnAll) return;
+
+		btnAll
+			.addEventListener("click", async () => {
+				const nxtHtml = btnAll.innerHTML === ListUiUtil.HTML_GLYPHICON_EXPAND
 					? ListUiUtil.HTML_GLYPHICON_CONTRACT
 					: ListUiUtil.HTML_GLYPHICON_EXPAND;
 
@@ -898,12 +1072,17 @@ class ListUiUtil {
 					if (!isSure) return;
 				}
 
-				$btnAll.html(nxtHtml);
+				btnAll.innerHTML = nxtHtml;
 
 				list.visibleItems.forEach(listItem => {
 					if (listItem.data.btnShowHidePreview.innerHTML !== nxtHtml) listItem.data.btnShowHidePreview.click();
 				});
 			});
+
+		list.on("updated", () => {
+			const isShowExpand = list.visibleItems.every(listItem => listItem.data.btnShowHidePreview.innerHTML === ListUiUtil.HTML_GLYPHICON_EXPAND);
+			btnAll.innerHTML = isShowExpand ? ListUiUtil.HTML_GLYPHICON_EXPAND : ListUiUtil.HTML_GLYPHICON_CONTRACT;
+		});
 	}
 
 	// ==================
@@ -925,15 +1104,22 @@ class ListUiUtil {
 
 		build () {
 			return {
+				name: {
+					help: `"name:<query>" ("/query/" for regex; "!query" and "!/query/" to invert) to search by name.`,
+					fn: (listItem, searchTerm) => {
+						if (listItem.data._textCacheName == null) listItem.data._textCacheName = listItem.name.toLowerCase().trim();
+						return this._listSyntax_isTextMatch(listItem.data._textCacheName, searchTerm);
+					},
+				},
 				stats: {
-					help: `"stats:<text>" to search within stat blocks.`,
+					help: `"stats:<query>" ("/query/" for regex; "!query" and "!/query/" to invert) to search within stat blocks.`,
 					fn: (listItem, searchTerm) => {
 						if (listItem.data._textCacheStats == null) listItem.data._textCacheStats = this._getSearchCacheStats(this._dataList[listItem.ix]);
 						return this._listSyntax_isTextMatch(listItem.data._textCacheStats, searchTerm);
 					},
 				},
 				info: {
-					help: `"info:<text>" to search within info.`,
+					help: `"info:<query>" ("/query/" for regex; "!query" and "!/query/" to invert) to search within info.`,
 					fn: async (listItem, searchTerm) => {
 						if (listItem.data._textCacheFluff == null) listItem.data._textCacheFluff = await this._pGetSearchCacheFluff(this._dataList[listItem.ix]);
 						return this._listSyntax_isTextMatch(listItem.data._textCacheFluff, searchTerm);
@@ -941,7 +1127,7 @@ class ListUiUtil {
 					isAsync: true,
 				},
 				text: {
-					help: `"text:<text>" to search within stat blocks plus info.`,
+					help: `"text:<query>" ("/query/" for regex; "!query" and "!/query/" to invert) to search within stat blocks plus info.`,
 					fn: async (listItem, searchTerm) => {
 						if (listItem.data._textCacheAll == null) {
 							const {textCacheStats, textCacheFluff, textCacheAll} = await this._pGetSearchCacheAll(this._dataList[listItem.ix], {textCacheStats: listItem.data._textCacheStats, textCacheFluff: listItem.data._textCacheFluff});
@@ -956,31 +1142,47 @@ class ListUiUtil {
 			};
 		}
 
-		_listSyntax_isTextMatch (str, searchTerm) { return str && str.includes(searchTerm); }
+		_listSyntax_isTextMatch (str, searchTerm) {
+			if (!str) return false;
+			if (searchTerm instanceof RegExp) return searchTerm.test(str);
+			return str.includes(searchTerm);
+		}
 
 		// TODO(Future) the ideal solution to this is to render every entity to plain text (or failing that, Markdown) and
 		//   indexing that text with e.g. elasticlunr.
 		_getSearchCacheStats (entity) {
-			return this._getSearchCache_entries(entity);
+			return `${this._getSearchCache_name(entity)} -- ${this._getSearchCache_entries(entity)}`;
 		}
 
-		_getSearchCache_entries (entity) {
-			if (!entity.entries) return "";
+		_getSearchCache_name (entity) {
+			return Renderer.stripTags(entity.name).toLowerCase();
+		}
+
+		static _INDEXABLE_PROPS_ENTRIES = [
+			"entries",
+		];
+
+		_getSearchCache_entries (entity, {indexableProps = null} = {}) {
+			if ((indexableProps || this.constructor._INDEXABLE_PROPS_ENTRIES).every(it => !entity[it])) return "";
 			const ptrOut = {_: ""};
-			this._getSearchCache_handleEntryProp(entity, "entries", ptrOut);
+			(indexableProps || this.constructor._INDEXABLE_PROPS_ENTRIES).forEach(it => this._getSearchCache_handleEntryProp(entity, it, ptrOut));
 			return ptrOut._;
 		}
 
 		_getSearchCache_handleEntryProp (entity, prop, ptrOut) {
 			if (!entity[prop]) return;
 
+			this._getSearchCache_handleEntry(entity[prop], ptrOut);
+		}
+
+		_getSearchCache_handleEntry (entry, ptrOut) {
 			this.constructor._READONLY_WALKER = this.constructor._READONLY_WALKER || MiscUtil.getWalker({
 				keyBlocklist: new Set(["type", "colStyles", "style"]),
 				isNoModification: true,
 			});
 
 			this.constructor._READONLY_WALKER.walk(
-				entity[prop],
+				entry,
 				{
 					string: (str) => this._getSearchCache_handleString(ptrOut, str),
 				},
@@ -993,7 +1195,9 @@ class ListUiUtil {
 
 		async _pGetSearchCacheFluff (entity) {
 			const fluff = this._pFnGetFluff ? await this._pFnGetFluff(entity) : null;
-			return fluff ? this._getSearchCache_entries(fluff) : "";
+			return fluff
+				? `${this._getSearchCache_name(entity)} -- ${this._getSearchCache_entries(fluff, {indexableProps: ["entries"]})}`
+				: this._getSearchCache_name(entity);
 		}
 
 		async _pGetSearchCacheAll (entity, {textCacheStats = null, textCacheFluff = null}) {
@@ -1010,11 +1214,30 @@ class ListUiUtil {
 	// ==================
 }
 ListUiUtil.HTML_GLYPHICON_EXPAND = `[+]`;
-ListUiUtil.HTML_GLYPHICON_CONTRACT = `[\u2012]`;
+ListUiUtil.HTML_GLYPHICON_CONTRACT = `[\u2212]`;
 
 globalThis.ListUiUtil = ListUiUtil;
 
 class ProfUiUtil {
+	static _PROF_TO_FULL = {
+		"0": {
+			name: "No proficiency",
+			mult: 0,
+		},
+		"1": {
+			name: "Proficiency",
+			mult: 1,
+		},
+		"2": {
+			name: "Expertise",
+			mult: 2,
+		},
+		"3": {
+			name: "Half proficiency",
+			mult: 0.5,
+		},
+	};
+
 	/**
 	 * @param state Initial state.
 	 * @param [opts] Options object.
@@ -1023,7 +1246,7 @@ class ProfUiUtil {
 	static getProfCycler (state = 0, opts) {
 		opts = opts || {};
 
-		const STATES = opts.isSimple ? Object.keys(ProfUiUtil.PROF_TO_FULL).slice(0, 2) : Object.keys(ProfUiUtil.PROF_TO_FULL);
+		const STATES = opts.isSimple ? Object.keys(this._PROF_TO_FULL).slice(0, 2) : Object.keys(this._PROF_TO_FULL);
 
 		const NUM_STATES = Object.keys(STATES).length;
 
@@ -1032,51 +1255,33 @@ class ProfUiUtil {
 		if (state >= NUM_STATES) state = NUM_STATES - 1;
 		else if (state < 0) state = 0;
 
-		const $btnCycle = $(`<button class="ui-prof__btn-cycle"></button>`)
-			.click(() => {
-				$btnCycle
+		const btnCycle = ee`<button class="ui-prof__btn-cycle"></button>`
+			.onn("click", () => {
+				btnCycle
 					.attr("data-state", ++state >= NUM_STATES ? state = 0 : state)
-					.title(ProfUiUtil.PROF_TO_FULL[state].name)
+					.tooltip(this._PROF_TO_FULL[state].name)
 					.trigger("change");
 			})
-			.contextmenu(evt => {
+			.onn("contextmenu", evt => {
 				evt.preventDefault();
-				$btnCycle
+				btnCycle
 					.attr("data-state", --state < 0 ? state = NUM_STATES - 1 : state)
-					.title(ProfUiUtil.PROF_TO_FULL[state].name)
+					.tooltip(this._PROF_TO_FULL[state].name)
 					.trigger("change");
 			});
 		const setState = (nuState) => {
 			state = nuState;
 			if (state > NUM_STATES) state = 0;
 			else if (state < 0) state = NUM_STATES - 1;
-			$btnCycle.attr("data-state", state).title(ProfUiUtil.PROF_TO_FULL[state].name);
+			btnCycle.attr("data-state", state).tooltip(this._PROF_TO_FULL[state].name);
 		};
 		return {
-			$ele: $btnCycle,
+			ele: btnCycle,
 			setState,
 			getState: () => state,
 		};
 	}
 }
-ProfUiUtil.PROF_TO_FULL = {
-	"0": {
-		name: "No proficiency",
-		mult: 0,
-	},
-	"1": {
-		name: "Proficiency",
-		mult: 1,
-	},
-	"2": {
-		name: "Expertise",
-		mult: 2,
-	},
-	"3": {
-		name: "Half proficiency",
-		mult: 0.5,
-	},
-};
 
 class TabUiUtilBase {
 	static decorate (obj, {isInitMeta = false} = {}) {
@@ -1097,8 +1302,19 @@ class TabUiUtilBase {
 		};
 
 		/** Render a collection of tabs. */
-		obj._renderTabs = function (tabMetas, {$parent, propProxy = TabUiUtilBase._DEFAULT_PROP_PROXY, tabGroup = TabUiUtilBase._DEFAULT_TAB_GROUP, cbTabChange, additionalClassesWrpHeads} = {}) {
+		obj._renderTabs = function (
+			tabMetas,
+			{
+				eleParent = null,
+				propProxy = TabUiUtilBase._DEFAULT_PROP_PROXY,
+				tabGroup = TabUiUtilBase._DEFAULT_TAB_GROUP,
+				cbTabChange,
+				additionalClassesWrpHeads,
+				isStacked = false,
+			} = {},
+		) {
 			if (!tabMetas.length) throw new Error(`One or more tab meta must be specified!`);
+
 			obj._resetTabs({tabGroup});
 
 			const isSingleTab = tabMetas.length === 1;
@@ -1107,42 +1323,47 @@ class TabUiUtilBase {
 
 			this[__propProxy][propActive] = this[__propProxy][propActive] || 0;
 
-			const $dispTabTitle = obj.__$getDispTabTitle({isSingleTab});
+			const dispTabTitle = obj.__getDispTabTitle({isSingleTab});
 
 			const renderTabMetas_standard = (it, i) => {
-				const $btnTab = obj.__$getBtnTab({
+				const btnTab = obj.__getBtnTab({
 					isSingleTab,
 					tabMeta: it,
 					_propProxy,
 					propActive,
 					ixTab: i,
+					isStacked,
 				});
 
-				const $wrpTab = obj.__$getWrpTab({tabMeta: it, ixTab: i});
+				const wrpTab = obj.__getWrpTab({tabMeta: it, ixTab: i});
 
 				return {
 					...it,
 					ix: i,
-					$btnTab,
-					$wrpTab,
+					// eslint-disable-next-line vet-jquery/jquery
+					$btnTab: $(btnTab),
+					btnTab,
+					// eslint-disable-next-line vet-jquery/jquery
+					$wrpTab: $(wrpTab),
+					wrpTab: wrpTab,
 				};
 			};
 
 			const tabMetasOut = tabMetas.map((it, i) => {
-				if (it.type) return obj.__renderTypedTabMeta({tabMeta: it, ixTab: i});
+				if (it.type) return obj.__renderTypedTabMeta({tabMeta: it, ixTab: i, isStacked});
 				return renderTabMetas_standard(it, i);
 			}).filter(Boolean);
 
-			if ($parent) obj.__renderTabs_addToParent({$dispTabTitle, $parent, tabMetasOut, additionalClassesWrpHeads});
+			if (eleParent) obj.__renderTabs_addToParent({dispTabTitle, eleParent, tabMetasOut, additionalClassesWrpHeads, isStacked});
 
 			const hkActiveTab = () => {
 				tabMetasOut.forEach(it => {
 					if (it.type) return; // For specially typed tabs (e.g. buttons), do nothing
 
 					const isActive = it.ix === this[_propProxy][propActive];
-					if (isActive && $dispTabTitle) $dispTabTitle.text(isSingleTab ? "" : it.name);
-					if (it.$btnTab) it.$btnTab.toggleClass("active", isActive);
-					it.$wrpTab.toggleVe(isActive);
+					if (isActive && dispTabTitle) dispTabTitle.txt(isSingleTab ? "" : it.name);
+					if (it.btnTab) it.btnTab.toggleClass("active", isActive);
+					it.wrpTab.toggleVe(isActive);
 				});
 
 				if (cbTabChange) cbTabChange();
@@ -1160,15 +1381,44 @@ class TabUiUtilBase {
 			return tabMetasOut;
 		};
 
-		obj.__renderTabs_addToParent = function ({$dispTabTitle, $parent, tabMetasOut, additionalClassesWrpHeads}) {
+		obj._renderTabsDict = function (
+			tabMetasDict,
+			{
+				eleParent = null,
+				propProxy = TabUiUtilBase._DEFAULT_PROP_PROXY,
+				tabGroup = TabUiUtilBase._DEFAULT_TAB_GROUP,
+				cbTabChange,
+				additionalClassesWrpHeads,
+				isStacked = false,
+			} = {},
+		) {
+			const entries = Object.entries(tabMetasDict);
+			const byValue = obj._renderTabs(
+				entries.map(([, v]) => v),
+				{
+					eleParent,
+					propProxy,
+					tabGroup,
+					cbTabChange,
+					additionalClassesWrpHeads,
+					isStacked,
+				},
+			);
+			return Object.fromEntries(
+				entries
+					.map(([k], ix) => [k, byValue[ix]]),
+			);
+		};
+
+		obj.__renderTabs_addToParent = function ({dispTabTitle, eleParent, tabMetasOut, additionalClassesWrpHeads, isStacked}) {
 			const hasBorder = tabMetasOut.some(it => it.hasBorder);
-			$$`<div class="ve-flex-col w-100 h-100">
-				${$dispTabTitle}
+			ee`<div class="ve-flex-col w-100 h-100">
+				${dispTabTitle}
 				<div class="ve-flex-col w-100 h-100 min-h-0">
-					<div class="ve-flex ${hasBorder ? `ui-tab__wrp-tab-heads--border` : ""} ${additionalClassesWrpHeads || ""}">${tabMetasOut.map(it => it.$btnTab)}</div>
-					<div class="ve-flex w-100 h-100 min-h-0">${tabMetasOut.map(it => it.$wrpTab).filter(Boolean)}</div>
+					<div class="ve-flex ${isStacked ? `ve-flex-wrap ui-tab__wrp-tab-heads--stacked` : ""} ${hasBorder ? `ui-tab__wrp-tab-heads--border` : ""} ${additionalClassesWrpHeads || ""}">${tabMetasOut.map(it => it.btnTab)}</div>
+					<div class="ve-flex w-100 h-100 min-h-0">${tabMetasOut.map(it => it.wrpTab).filter(Boolean)}</div>
 				</div>
-			</div>`.appendTo($parent);
+			</div>`.appendTo(eleParent);
 		};
 
 		obj._resetTabs = function ({tabGroup = TabUiUtilBase._DEFAULT_TAB_GROUP} = {}) {
@@ -1230,21 +1480,22 @@ class TabUiUtilBase {
 			obj._setIxActiveTab({propProxy, tabGroup, ixActiveTab: ix});
 		};
 
-		obj.__$getBtnTab = function () { throw new Error("Unimplemented!"); };
-		obj.__$getWrpTab = function () { throw new Error("Unimplemented!"); };
+		obj.__getBtnTab = function () { throw new Error("Unimplemented!"); };
+		obj.__getWrpTab = function () { throw new Error("Unimplemented!"); };
 		obj.__renderTypedTabMeta = function () { throw new Error("Unimplemented!"); };
-		obj.__$getDispTabTitle = function () { throw new Error("Unimplemented!"); };
+		obj.__getDispTabTitle = function () { throw new Error("Unimplemented!"); };
 	}
 }
 TabUiUtilBase._DEFAULT_TAB_GROUP = "_default";
 TabUiUtilBase._DEFAULT_PROP_PROXY = "meta";
 
 TabUiUtilBase.TabMeta = class {
-	constructor ({name, icon = null, type = null, buttons = null} = {}) {
+	constructor ({name, icon = null, type = null, buttons = null, isSplitStart = false} = {}) {
 		this.name = name;
 		this.icon = icon;
 		this.type = type;
 		this.buttons = buttons;
+		this.isSplitStart = isSplitStart;
 	}
 };
 
@@ -1252,40 +1503,46 @@ class TabUiUtil extends TabUiUtilBase {
 	static decorate (obj, {isInitMeta = false} = {}) {
 		super.decorate(obj, {isInitMeta});
 
-		obj.__$getBtnTab = function ({tabMeta, _propProxy, propActive, ixTab}) {
-			return $(`<button class="btn btn-default ui-tab__btn-tab-head ${tabMeta.isHeadHidden ? "ve-hidden" : ""}">${tabMeta.name.qq()}</button>`)
-				.click(() => obj[_propProxy][propActive] = ixTab);
+		obj.__getBtnTab = function ({tabMeta, _propProxy, propActive, ixTab, isStacked = false}) {
+			return ee`<button class="ve-btn ve-btn-default ui-tab__btn-tab-head ${isStacked ? `ui-tab__btn-tab-head--stacked` : ""} pt-2p px-4p pb-0 ${tabMeta.isHeadHidden ? "ve-hidden" : ""}" ${tabMeta.title ? `title="${tabMeta.title.qq()}"` : ""}>${tabMeta.name.qq()}</button>`
+				.onn("click", () => obj[_propProxy][propActive] = ixTab);
 		};
 
-		obj.__$getWrpTab = function ({tabMeta}) {
-			return $(`<div class="ui-tab__wrp-tab-body ve-flex-col ve-hidden ${tabMeta.hasBorder ? "ui-tab__wrp-tab-body--border" : ""} ${tabMeta.hasBackground ? "ui-tab__wrp-tab-body--background" : ""}"></div>`);
+		obj.__getWrpTab = function ({tabMeta}) {
+			return ee`<div class="ui-tab__wrp-tab-body ve-flex-col ve-hidden ${tabMeta.hasBorder ? "ui-tab__wrp-tab-body--border" : ""} ${tabMeta.hasBackground ? "ui-tab__wrp-tab-body--background" : ""}"></div>`;
 		};
 
-		obj.__renderTypedTabMeta = function ({tabMeta, ixTab}) {
+		obj.__renderTypedTabMeta = function ({tabMeta, ixTab, isStacked = false}) {
 			switch (tabMeta.type) {
-				case "buttons": return obj.__renderTypedTabMeta_buttons({tabMeta, ixTab});
+				case "buttons": return obj.__renderTypedTabMeta_buttons({tabMeta, ixTab, isStacked});
 				default: throw new Error(`Unhandled tab type "${tabMeta.type}"`);
 			}
 		};
 
-		obj.__renderTypedTabMeta_buttons = function ({tabMeta, ixTab}) {
-			const $btns = tabMeta.buttons.map((meta, j) => {
-				const $btn = $(`<button class="btn ui-tab__btn-tab-head ${meta.type ? `btn-${meta.type}` : "btn-primary"}" ${meta.title ? `title="${meta.title.qq()}"` : ""}>${meta.html}</button>`)
-					.click(evt => meta.pFnClick(evt, $btn));
-				return $btn;
-			});
+		obj.__renderTypedTabMeta_buttons = function ({tabMeta, ixTab, isStacked = false}) {
+			const btns = tabMeta.buttons
+				.map((meta, j) => {
+					const btn = ee`<button class="ve-btn ui-tab__btn-tab-head ${isStacked ? `ui-tab__btn-tab-head--stacked` : ""} pt-2p px-4p pb-0 bbr-0 bbl-0 ${meta.type ? `ve-btn-${meta.type}` : "ve-btn-primary"}" ${meta.title ? `title="${meta.title.qq()}"` : ""}>${meta.html}</button>`
+						// eslint-disable-next-line vet-jquery/jquery
+						.onn("click", evt => meta.pFnClick({evt, $btn: $(btn), btn}));
+					return btn;
+				});
 
-			const $btnTab = $$`<div class="btn-group ve-flex-v-right ve-flex-h-right ml-2 w-100">${$btns}</div>`;
+			const btnTab = ee`<div class="ve-btn-group ve-flex-v-center ${tabMeta.isSplitStart ? "ml-auto" : "ml-2"}">${btns}</div>`;
 
 			return {
 				...tabMeta,
 				ix: ixTab,
-				$btns,
-				$btnTab,
+				// eslint-disable-next-line vet-jquery/jquery
+				$btns: btns.map(btn => $(btn)),
+				// eslint-disable-next-line vet-jquery/jquery
+				$btnTab: $(btnTab),
+				btns,
+				btnTab,
 			};
 		};
 
-		obj.__$getDispTabTitle = function () { return null; };
+		obj.__getDispTabTitle = function () { return null; };
 	}
 }
 
@@ -1294,6 +1551,7 @@ globalThis.TabUiUtil = TabUiUtil;
 TabUiUtil.TabMeta = class extends TabUiUtilBase.TabMeta {
 	constructor (opts) {
 		super(opts);
+		this.title = opts.title;
 		this.hasBorder = !!opts.hasBorder;
 		this.hasBackground = !!opts.hasBackground;
 		this.isHeadHidden = !!opts.isHeadHidden;
@@ -1305,23 +1563,23 @@ class TabUiUtilSide extends TabUiUtilBase {
 	static decorate (obj, {isInitMeta = false} = {}) {
 		super.decorate(obj, {isInitMeta});
 
-		obj.__$getBtnTab = function ({isSingleTab, tabMeta, _propProxy, propActive, ixTab}) {
-			return isSingleTab ? null : $(`<button class="btn btn-default btn-sm ui-tab-side__btn-tab mb-2 br-0 btr-0 bbr-0 text-left ve-flex-v-center" title="${tabMeta.name.qq()}"><div class="${tabMeta.icon} ui-tab-side__icon-tab mr-2 mobile-ish__mr-0 text-center"></div><div class="mobile-ish__hidden">${tabMeta.name.qq()}</div></button>`)
-				.click(() => this[_propProxy][propActive] = ixTab);
+		obj.__getBtnTab = function ({isSingleTab, tabMeta, _propProxy, propActive, ixTab}) {
+			return isSingleTab ? null : ee`<button class="ve-btn ve-btn-default ve-btn-sm ui-tab-side__btn-tab mb-2 br-0 btr-0 bbr-0 ve-text-left ve-flex-v-center" title="${tabMeta.title ? tabMeta.title.qq() : tabMeta.name.qq()}"><div class="${tabMeta.icon} ui-tab-side__icon-tab mr-2 mobile-lg__mr-0 ve-text-center"></div><div class="mobile-lg__hidden">${tabMeta.name.qq()}</div></button>`
+				.onn("click", () => this[_propProxy][propActive] = ixTab);
 		};
 
-		obj.__$getWrpTab = function ({tabMeta}) {
-			return $(`<div class="ve-flex-col w-100 h-100 ui-tab-side__wrp-tab ${tabMeta.isNoPadding ? "" : "px-3 py-2"} overflow-y-auto"></div>`);
+		obj.__getWrpTab = function ({tabMeta}) {
+			return ee`<div class="ve-flex-col w-100 h-100 ui-tab-side__wrp-tab ${tabMeta.isNoPadding ? "" : "px-3 py-2"} ve-overflow-y-auto"></div>`;
 		};
 
-		obj.__renderTabs_addToParent = function ({$dispTabTitle, $parent, tabMetasOut}) {
-			$$`<div class="ve-flex-col w-100 h-100">
-				${$dispTabTitle}
+		obj.__renderTabs_addToParent = function ({dispTabTitle, eleParent, tabMetasOut}) {
+			ee`<div class="ve-flex-col w-100 h-100">
+				${dispTabTitle}
 				<div class="ve-flex w-100 h-100 min-h-0">
-					<div class="ve-flex-col h-100 pt-2">${tabMetasOut.map(it => it.$btnTab)}</div>
-					<div class="ve-flex-col w-100 h-100 min-w-0">${tabMetasOut.map(it => it.$wrpTab).filter(Boolean)}</div>
+					<div class="ve-flex-col h-100 pt-2">${tabMetasOut.map(it => it.btnTab)}</div>
+					<div class="ve-flex-col w-100 h-100 min-w-0">${tabMetasOut.map(it => it.wrpTab).filter(Boolean)}</div>
 				</div>
-			</div>`.appendTo($parent);
+			</div>`.appendTo(eleParent);
 		};
 
 		obj.__renderTypedTabMeta = function ({tabMeta, ixTab}) {
@@ -1332,26 +1590,33 @@ class TabUiUtilSide extends TabUiUtilBase {
 		};
 
 		obj.__renderTypedTabMeta_buttons = function ({tabMeta, ixTab}) {
-			const $btns = tabMeta.buttons.map((meta, j) => {
-				const $btn = $(`<button class="btn ${meta.type ? `btn-${meta.type}` : "btn-primary"} btn-sm" ${meta.title ? `title="${meta.title.qq()}"` : ""}>${meta.html}</button>`)
-					.click(evt => meta.pFnClick(evt, $btn));
+			const btns = tabMeta.buttons.map((meta, j) => {
+				const btn = ee`<button class="ve-btn ${meta.type ? `ve-btn-${meta.type}` : "ve-btn-primary"} ve-btn-sm" ${meta.title ? `title="${meta.title.qq()}"` : ""}>${meta.html}</button>`
+					// eslint-disable-next-line vet-jquery/jquery
+					.onn("click", evt => meta.pFnClick({evt, $btn: $(btn), btn}));
 
-				if (j === tabMeta.buttons.length - 1) $btn.addClass(`br-0 btr-0 bbr-0`);
+				if (j === tabMeta.buttons.length - 1) {
+					btn.addClass(`br-0`)
+						.addClass(`btr-0`)
+						.addClass(`bbr-0`);
+				}
 
-				return $btn;
+				return btn;
 			});
 
-			const $btnTab = $$`<div class="btn-group ve-flex-v-center ve-flex-h-right mb-2">${$btns}</div>`;
+			const btnTab = ee`<div class="ve-btn-group ve-flex-v-center ve-flex-h-right mb-2">${btns}</div>`;
 
 			return {
 				...tabMeta,
 				ix: ixTab,
-				$btnTab,
+				btnTab,
+				// eslint-disable-next-line vet-jquery/jquery
+				$btnTab: $(btnTab),
 			};
 		};
 
-		obj.__$getDispTabTitle = function ({isSingleTab}) {
-			return $(`<div class="ui-tab-side__disp-active-tab-name ${isSingleTab ? `ui-tab-side__disp-active-tab-name--single` : ""} bold"></div>`);
+		obj.__getDispTabTitle = function ({isSingleTab}) {
+			return ee`<div class="ui-tab-side__disp-active-tab-name ${isSingleTab ? `ui-tab-side__disp-active-tab-name--single` : ""} bold"></div>`;
 		};
 	}
 }
@@ -1474,7 +1739,6 @@ SearchUiUtil.NO_HOVER_CATEGORIES = new Set([
 	Parser.CAT_ID_BOOK,
 	Parser.CAT_ID_QUICKREF,
 	Parser.CAT_ID_PAGE,
-	Parser.CAT_ID_LEGENDARY_GROUP,
 ]);
 
 // based on DM screen's AddMenuSearchTab
@@ -1492,19 +1756,31 @@ class SearchWidget {
 	}
 
 	/**
-	 * @param $iptSearch input element
+	 * @param iptSearch input element
 	 * @param opts Options object.
 	 * @param opts.fnSearch Function which runs the search.
+	 * @param opts.pFnSearch Function which runs the search.
 	 * @param opts.fnShowWait Function which displays loading dots
 	 * @param opts.flags Flags object; modified during user interaction.
 	 * @param opts.flags.isWait Flag tracking "waiting for user to stop typing"
 	 * @param opts.flags.doClickFirst Flag tracking "should first result get clicked"
 	 * @param opts.flags.doClickFirst Flag tracking "should first result get clicked"
-	 * @param opts.$ptrRows Pointer to array of rows.
+	 * @param opts.ptrRows Pointer to array of rows.
 	 */
-	static bindAutoSearch ($iptSearch, opts) {
+	static bindAutoSearch (iptSearch, opts) {
+		if (opts.fnSearch && opts.pFnSearch) throw new Error(`Options "fnSearch" and "pFnSearch" are mutually exclusive!`);
+
+		iptSearch = e_({ele: iptSearch});
+
+		// Chain each search from the previous, to ensure the last search wins
+		let pSearching = null;
+		const addSearchPromiseTask = () => {
+			if (pSearching) pSearching = pSearching.then(() => opts.pFnSearch());
+			else pSearching = opts.pFnSearch();
+		};
+
 		UiUtil.bindTypingEnd({
-			$ipt: $iptSearch,
+			ipt: iptSearch,
 			fnKeyup: evt => {
 				if (evt.type === "blur") return;
 
@@ -1518,6 +1794,7 @@ class SearchWidget {
 				}
 
 				opts.fnSearch && opts.fnSearch();
+				if (opts.pFnSearch) addSearchPromiseTask();
 			},
 			fnKeypress: evt => {
 				switch (evt.key) {
@@ -1528,6 +1805,7 @@ class SearchWidget {
 					case "Enter": {
 						opts.flags.doClickFirst = true;
 						opts.fnSearch && opts.fnSearch();
+						if (opts.pFnSearch) addSearchPromiseTask();
 					}
 				}
 			},
@@ -1540,53 +1818,57 @@ class SearchWidget {
 
 				switch (evt.key) {
 					case "ArrowDown": {
-						if (opts.$ptrRows && opts.$ptrRows._[0]) {
+						if (opts.ptrRows && opts.ptrRows._[0]) {
 							evt.stopPropagation();
 							evt.preventDefault();
-							opts.$ptrRows._[0][0].focus();
+							opts.ptrRows._[0].focuse();
 						}
 						break;
 					}
 					case "Enter": {
-						if (opts.$ptrRows && opts.$ptrRows._[0]) {
+						if (opts.ptrRows && opts.ptrRows._[0]) {
 							evt.preventDefault();
-							opts.$ptrRows._[0].click();
+							opts.ptrRows._[0].trigger("click");
 						}
 						break;
 					}
 				}
 			},
 			fnClick: () => {
-				if (opts.fnSearch && $iptSearch.val() && $iptSearch.val().trim().length) opts.fnSearch();
+				if (!opts.fnSearch && !opts.pFnSearch) return;
+				if (!iptSearch.val().trim()) return;
+
+				if (opts.fnSearch) opts.fnSearch();
+				if (opts.pFnSearch) addSearchPromiseTask();
 			},
 		});
 	}
 
-	static bindRowHandlers ({result, $row, $ptrRows, fnHandleClick}) {
-		return $row
-			.keydown(evt => {
-				switch (evt.which) {
-					case 13: { // enter
+	static bindRowHandlers ({result, row, ptrRows, fnHandleClick, iptSearch}) {
+		return row
+			.onn("keydown", evt => {
+				switch (evt.key) {
+					case "Enter": {
 						return fnHandleClick(result);
 					}
-					case 38: { // up
+					case "ArrowUp": {
 						evt.preventDefault();
-						const ixRow = $ptrRows._.indexOf($row);
-						const $prev = $ptrRows._[ixRow - 1];
-						if ($prev) $prev.focus();
-						else $ptrRows.focus();
+						const ixRow = ptrRows._.indexOf(row);
+						const prev = ptrRows._[ixRow - 1];
+						if (prev) prev.focuse();
+						else iptSearch.focuse();
 						break;
 					}
-					case 40: { // down
+					case "ArrowDown": {
 						evt.preventDefault();
-						const ixRow = $ptrRows._.indexOf($row);
-						const $nxt = $ptrRows._[ixRow + 1];
-						if ($nxt) $nxt.focus();
+						const ixRow = ptrRows._.indexOf(row);
+						const nxt = ptrRows._[ixRow + 1];
+						if (nxt) nxt.focuse();
 						break;
 					}
 				}
 			})
-			.click(() => fnHandleClick(result));
+			.onn("click", () => fnHandleClick(result));
 	}
 
 	static docToPageSourceHash (doc) {
@@ -1620,13 +1902,13 @@ class SearchWidget {
 			doClickFirst: false,
 			isWait: false,
 		};
-		this._$ptrRows = {_: []};
+		this._ptrRows = {_: []};
 
-		this._$selCat = null;
-		this._$iptSearch = null;
-		this._$wrpResults = null;
+		this._selCat = null;
+		this._iptSearch = null;
+		this._wrpResults = null;
 
-		this._$rendered = null;
+		this._rendered = null;
 	}
 
 	static pDoGlobalInit () {
@@ -1649,11 +1931,11 @@ class SearchWidget {
 		};
 	}
 
-	__$getRow (r) {
-		return $(`<div class="ui-search__row" tabindex="0">
+	__getRow (r) {
+		return ee`<div class="ui-search__row" tabindex="0">
 			<span>${r.doc.n}</span>
 			<span>${r.doc.s ? `<i title="${Parser.sourceJsonToFull(r.doc.s)}">${Parser.sourceJsonToAbv(r.doc.s)}${r.doc.p ? ` p${r.doc.p}` : ""}</i>` : ""}</span>
-		</div>`);
+		</div>`;
 	}
 
 	static __getAllTitle () {
@@ -1664,30 +1946,33 @@ class SearchWidget {
 		return it;
 	}
 
-	get $wrpSearch () {
-		if (!this._$rendered) this._render();
-		return this._$rendered;
+	getWrpSearch () {
+		if (!this._rendered) {
+			this._render();
+			this.__pDoSearch().then(null);
+		}
+		return this._rendered;
 	}
 
 	__showMsgInputRequired () {
 		this._flags.isWait = true;
-		this._$wrpResults.empty().append(SearchWidget.getSearchEnter());
+		this._wrpResults.empty().appends(SearchWidget.getSearchEnter());
 	}
 
 	__showMsgWait () {
-		this._$wrpResults.empty().append(SearchWidget.getSearchLoading());
+		this._wrpResults.empty().appends(SearchWidget.getSearchLoading());
 	}
 
 	__showMsgNoResults () {
 		this._flags.isWait = true;
-		this._$wrpResults.empty().append(SearchWidget.getSearchNoResults());
+		this._wrpResults.empty().appends(SearchWidget.getSearchNoResults());
 	}
 
-	__doSearch () {
-		const searchInput = this._$iptSearch.val().trim();
+	async __pDoSearch () {
+		const searchInput = this._iptSearch.val().trim();
 
 		const index = this._indexes[this._cat];
-		const results = index.search(searchInput, this.__getSearchOptions());
+		const results = await globalThis.OmnisearchBacking.pGetFilteredResults(index.search(searchInput, this.__getSearchOptions()));
 
 		const {toProcess, resultCount} = (() => {
 			if (results.length) {
@@ -1728,8 +2013,8 @@ class SearchWidget {
 			}
 		})();
 
-		this._$wrpResults.empty();
-		this._$ptrRows._ = [];
+		this._wrpResults.empty();
+		this._ptrRows._ = [];
 
 		if (resultCount) {
 			const handleClick = (r) => {
@@ -1746,14 +2031,14 @@ class SearchWidget {
 			const res = toProcess.slice(0, UiUtil.SEARCH_RESULTS_CAP);
 
 			res.forEach(r => {
-				const $row = this.__$getRow(r).appendTo(this._$wrpResults);
-				SearchWidget.bindRowHandlers({result: r, $row, $ptrRows: this._$ptrRows, fnHandleClick: handleClick});
-				this._$ptrRows._.push($row);
+				const row = this.__getRow(r).appendTo(this._wrpResults);
+				SearchWidget.bindRowHandlers({result: r, row, ptrRows: this._ptrRows, fnHandleClick: handleClick, iptSearch: this._iptSearch});
+				this._ptrRows._.push(row);
 			});
 
 			if (resultCount > UiUtil.SEARCH_RESULTS_CAP) {
 				const diff = resultCount - UiUtil.SEARCH_RESULTS_CAP;
-				this._$wrpResults.append(`<div class="ui-search__row ui-search__row--readonly">...${diff} more result${diff === 1 ? " was" : "s were"} hidden. Refine your search!</div>`);
+				this._wrpResults.appends(`<div class="ui-search__row ui-search__row--readonly">...${diff} more result${diff === 1 ? " was" : "s were"} hidden. Refine your search!</div>`);
 			}
 		} else {
 			if (!searchInput.trim()) this.__showMsgInputRequired();
@@ -1762,47 +2047,50 @@ class SearchWidget {
 	}
 
 	_render () {
-		if (!this._$rendered) {
-			this._$rendered = $(`<div class="ui-search__wrp-output"></div>`);
-			const $wrpControls = $(`<div class="ui-search__wrp-controls"></div>`).appendTo(this._$rendered);
+		if (this._rendered) return;
 
-			this._$selCat = $(`<select class="form-control ui-search__sel-category">
-				<option value="ALL">${SearchWidget.__getAllTitle()}</option>
-				${Object.keys(this._indexes).sort().filter(it => it !== "ALL").map(it => `<option value="${it}">${SearchWidget.__getCatOptionText(it)}</option>`).join("")}
-			</select>`)
-				.appendTo($wrpControls).toggle(Object.keys(this._indexes).length !== 1)
-				.on("change", () => {
-					this._cat = this._$selCat.val();
-					this.__doSearch();
-				});
+		this._iptSearch = ee`<input class="ui-search__ipt-search search form-control" autocomplete="off" placeholder="Search...">`;
+		this._wrpResults = ee`<div class="ui-search__wrp-results"></div>`;
 
-			this._$iptSearch = $(`<input class="ui-search__ipt-search search form-control" autocomplete="off" placeholder="Search...">`).appendTo($wrpControls);
-			this._$wrpResults = $(`<div class="ui-search__wrp-results"></div>`).appendTo(this._$rendered);
-
-			let lastSearchTerm = "";
-			SearchWidget.bindAutoSearch(this._$iptSearch, {
-				flags: this._flags,
-				fnSearch: this.__doSearch.bind(this),
-				fnShowWait: this.__showMsgWait.bind(this),
-				$ptrRows: this._$ptrRows,
+		this._selCat = ee`<select class="form-control ui-search__sel-category">
+			<option value="ALL">${SearchWidget.__getAllTitle()}</option>
+			${Object.keys(this._indexes).sort().filter(it => it !== "ALL").map(it => `<option value="${it}">${SearchWidget.__getCatOptionText(it)}</option>`).join("")}
+		</select>`
+			.toggleVe(Object.keys(this._indexes).length !== 1)
+			.onn("change", async () => {
+				this._cat = this._selCat.val();
+				await this.__pDoSearch();
 			});
 
-			// On the first keypress, switch to loading dots
-			this._$iptSearch.keydown(evt => {
-				if (evt.key === "Escape") this._$iptSearch.blur();
-				if (!this._$iptSearch.val().trim().length) return;
-				if (evt.which !== 13) {
-					if (lastSearchTerm === "") this.__showMsgWait();
-					lastSearchTerm = this._$iptSearch.val();
-				}
-			});
+		this._rendered = ee`<div class="ui-search__wrp-output">
+			<div class="ui-search__wrp-controls">
+				${this._iptSearch}
+				${this._selCat}
+			</div>
+			${this._wrpResults}
+		</div>`;
 
-			this.__doSearch();
-		}
+		let lastSearchTerm = "";
+		SearchWidget.bindAutoSearch(this._iptSearch, {
+			flags: this._flags,
+			pFnSearch: this.__pDoSearch.bind(this),
+			fnShowWait: this.__showMsgWait.bind(this),
+			ptrRows: this._ptrRows,
+		});
+
+		// On the first keypress, switch to loading dots
+		this._iptSearch.onn("keydown", evt => {
+			if (evt.key === "Escape") this._iptSearch.blure();
+			if (!this._iptSearch.val().trim().length) return;
+			if (evt.key !== "Enter") {
+				if (lastSearchTerm === "") this.__showMsgWait();
+				lastSearchTerm = this._iptSearch.val();
+			}
+		});
 	}
 
 	doFocus () {
-		this._$iptSearch.focus();
+		this._iptSearch.focuse();
 	}
 
 	static async pAddToIndexes (prop, entry) {
@@ -1829,13 +2117,26 @@ class SearchWidget {
 	// region entity searches
 	static async pGetUserSpellSearch (opts) {
 		opts = opts || {};
+
+		const styleHint = opts.styleHint || VetoolsConfig.get("styleSwitcher", "style");
+
 		await SearchWidget.P_LOADING_CONTENT;
 
 		const nxtOpts = {
 			fnTransform: doc => {
 				const cpy = MiscUtil.copyFast(doc);
 				Object.assign(cpy, SearchWidget.docToPageSourceHash(cpy));
-				cpy.tag = `{@spell ${doc.n.toSpellCase()}${doc.s !== Parser.SRC_PHB ? `|${doc.s}` : ""}}`;
+				const {name: hashNameRaw} = UrlUtil.autoDecodeHash(cpy.u);
+				const hashName = hashNameRaw.toTitleCase();
+				const isRename = hashName.toLowerCase() !== cpy.n.toLowerCase();
+				const pts = [
+					isRename ? hashName : cpy.n.toSpellCase(),
+					doc.s !== Parser.SRC_PHB ? doc.s : "",
+					isRename ? cpy.n.toSpellCase() : "",
+				];
+				while (pts.at(-1) === "") pts.pop();
+				if (styleHint !== "classic") pts[0] = pts[0].toTitleCase();
+				cpy.tag = `{@spell ${pts.join("|")}}`;
 				return cpy;
 			},
 		};
@@ -1942,7 +2243,7 @@ class SearchWidget {
 		};
 		await SearchWidget.pLoadCustomIndex({
 			contentIndexName: "entity_Races",
-			errorName: "races",
+			errorName: "species",
 			customIndexSubSpecs: [
 				new SearchWidget.CustomIndexSubSpec({
 					dataSource,
@@ -1954,7 +2255,7 @@ class SearchWidget {
 		});
 
 		return SearchWidget.pGetUserEntitySearch(
-			"Select Race",
+			"Select Species",
 			"entity_Races",
 			{
 				fnTransform: doc => {
@@ -2077,7 +2378,7 @@ class SearchWidget {
 			const allItems = (await Renderer.item.pBuildList()).filter(it => !it._isItemGroup);
 			return {
 				item: allItems.filter(it => {
-					if (it.type === "GV") return false;
+					if (it.type && DataUtil.itemType.unpackUid(it.type).abbreviation === Parser.ITM_TYP_ABV__GENERIC_VARIANT) return false;
 					if (isBasicIndex == null) return true;
 					const isBasic = it.rarity === "none" || it.rarity === "unknown" || it._category === "basic";
 					return isBasicIndex ? isBasic : !isBasic;
@@ -2156,14 +2457,14 @@ class SearchWidget {
 				},
 				searchOpts,
 			);
-			const {$modalInner, doClose} = UiUtil.getShowModal({
+			const {eleModalInner, doClose} = UiUtil.getShowModal({
 				title,
 				cbClose: (doResolve) => {
-					searchWidget.$wrpSearch.detach();
+					searchWidget.getWrpSearch().detach();
 					if (doResolve) resolve(null); // ensure resolution
 				},
 			});
-			$modalInner.append(searchWidget.$wrpSearch);
+			eleModalInner.appends(searchWidget.getWrpSearch());
 			searchWidget.doFocus();
 		});
 	}
@@ -2219,6 +2520,7 @@ class SearchWidget {
 				...(brew[subSpec.prop] || []),
 			]
 				.pSerialAwaitMap(async ent => {
+					const src = SourceUtil.getEntitySource(ent);
 					const doc = {
 						id: id++,
 						c: subSpec.catId,
@@ -2226,8 +2528,10 @@ class SearchWidget {
 						h: 1,
 						n: ent.name,
 						q: subSpec.page,
-						s: ent.source,
+						s: src,
 						u: UrlUtil.URL_TO_HASH_BUILDER[subSpec.page](ent),
+						dP: SourceUtil.isPartneredSourceWotc(src) ? 1 : 0,
+						dR: ent.reprintedAs || ent.isReprinted ? 1 : 0,
 					};
 					if (subSpec.pFnGetDocExtras) Object.assign(doc, await subSpec.pFnGetDocExtras({ent, doc, subSpec}));
 					index.addDoc(doc);
@@ -2238,8 +2542,8 @@ class SearchWidget {
 	}
 
 	static _showLoadingModal () {
-		const {$modalInner, doClose} = UiUtil.getShowModal({isPermanent: true});
-		$(`<div class="ve-flex-vh-center w-100 h-100"><span class="dnd-font italic ve-muted">Loading...</span></div>`).appendTo($modalInner);
+		const {eleModalInner, doClose} = UiUtil.getShowModal({isPermanent: true});
+		ee`<div class="ve-flex-vh-center w-100 h-100"><span class="dnd-font italic ve-muted">Loading...</span></div>`.appendTo(eleModalInner);
 		return doClose;
 	}
 	// endregion
@@ -2253,30 +2557,216 @@ class InputUiUtil {
 		return UiUtil.getShowModal(getShowModalOpts);
 	}
 
-	static _$getBtnOk ({comp = null, opts, doClose}) {
-		return $(`<button class="btn btn-primary mr-2">${opts.buttonText || "OK"}</button>`)
-			.click(evt => {
+	static _getBtnOk ({comp = null, opts, doClose}) {
+		return ee`<button class="ve-btn ve-btn-primary mr-2">${opts.buttonText || "OK"}</button>`
+			.onn("click", evt => {
 				evt.stopPropagation();
 				if (comp && !comp._state.isValid) return JqueryUtil.doToast({content: `Please enter valid input!`, type: "warning"});
 				doClose(true);
 			});
 	}
 
-	static _$getBtnCancel ({comp = null, opts, doClose}) {
-		return $(`<button class="btn btn-default">Cancel</button>`)
-			.click(evt => {
+	static _getBtnCancel ({comp = null, opts, doClose}) {
+		return ee`<button class="ve-btn ve-btn-default">Cancel</button>`
+			.onn("click", evt => {
 				evt.stopPropagation();
 				doClose(false);
 			});
 	}
 
-	static _$getBtnSkip ({comp = null, opts, doClose}) {
-		return !opts.isSkippable ? null : $(`<button class="btn btn-default ml-3">Skip</button>`)
-			.click(evt => {
+	static _getBtnSkip ({comp = null, opts, doClose}) {
+		return !opts.isSkippable ? null : ee`<button class="ve-btn ve-btn-default ml-3">Skip</button>`
+			.onn("click", evt => {
 				evt.stopPropagation();
 				doClose(VeCt.SYM_UI_SKIP);
 			});
 	}
+
+	/* -------------------------------------------- */
+
+	static GenericButtonInfo = class {
+		constructor (
+			{
+				text,
+				clazzIcon,
+				isPrimary,
+				isSmall,
+				isRemember,
+				value,
+			},
+		) {
+			this._text = text;
+			this._clazzIcon = clazzIcon;
+			this._isPrimary = isPrimary;
+			this._isSmall = isSmall;
+			this._isRemember = isRemember;
+			this._value = value;
+		}
+
+		get isPrimary () { return !!this._isPrimary; }
+
+		getBtn ({doClose, fnRemember, isGlobal, storageKey}) {
+			if (this._isRemember && !storageKey && !fnRemember) throw new Error(`No "storageKey" or "fnRemember" provided for button with saveable value!`);
+
+			return ee`<button class="ve-btn ${this._isPrimary ? "ve-btn-primary" : "ve-btn-default"} ${this._isSmall ? "ve-btn-sm" : ""} ve-flex-v-center mr-3">
+				<span class="${this._clazzIcon} mr-2"></span><span>${this._text}</span>
+			</button>`
+				.onn("click", evt => {
+					evt.stopPropagation();
+					doClose(true, this._value);
+
+					if (!this._isRemember) return;
+
+					if (fnRemember) {
+						fnRemember(this._value);
+					} else {
+						isGlobal
+							? StorageUtil.pSet(storageKey, true)
+							: StorageUtil.pSetForPage(storageKey, true);
+					}
+				});
+		}
+	};
+
+	static async pGetUserGenericButton (
+		{
+			title,
+			buttons,
+			textSkip,
+			htmlDescription,
+			eleDescription,
+			storageKey,
+			isGlobal,
+			fnRemember,
+			isSkippable,
+			isIgnoreRemembered,
+		},
+	) {
+		if (storageKey && !isIgnoreRemembered) {
+			const prev = await (isGlobal ? StorageUtil.pGet(storageKey) : StorageUtil.pGetForPage(storageKey));
+			if (prev != null) return prev;
+		}
+
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+			title: title || "Choose",
+			isMinHeight0: true,
+		});
+
+		const btns = buttons.map(btnInfo => btnInfo.getBtn({doClose, fnRemember, isGlobal, storageKey}));
+
+		const btnSkip = !isSkippable
+			? null
+			: ee`<button class="ve-btn ve-btn-default ve-btn-sm ml-3"><span class="glyphicon glyphicon-forward"></span><span>${textSkip || "Skip"}</span></button>`
+				.onn("click", evt => {
+					evt.stopPropagation();
+					doClose(VeCt.SYM_UI_SKIP);
+				});
+
+		if (eleDescription?.length) ee`<div class="ve-flex w-100 mb-1">${eleDescription}</div>`.appendTo(eleModalInner);
+		else if (htmlDescription && htmlDescription.trim()) ee`<div class="ve-flex w-100 mb-1">${htmlDescription}</div>`.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right py-1 px-1">${btns}${btnSkip}</div>`.appendTo(eleModalInner);
+
+		if (doAutoResizeModal) doAutoResizeModal();
+
+		const ixPrimary = buttons.findIndex(btn => btn.isPrimary);
+		if (~ixPrimary) {
+			btns[ixPrimary].focuse();
+		}
+
+		// region Output
+		const [isDataEntered, out] = await pGetResolved();
+
+		if (typeof isDataEntered === "symbol") return isDataEntered;
+
+		if (!isDataEntered) return null;
+		if (out == null) throw new Error(`Callback must receive a value!`); // sense check
+		return out;
+		// endregion
+	}
+
+	/**
+	 * @param [title] Prompt title.
+	 * @param [textYesRemember] Text for "yes, and remember" button.
+	 * @param [textYes] Text for "yes" button.
+	 * @param [textNo] Text for "no" button.
+	 * @param [textSkip] Text for "skip" button.
+	 * @param [htmlDescription] Description HTML for the modal.
+	 * @param [eleDescription] Description element for the modal.
+	 * @param [storageKey] Storage key to use when "remember" options are passed.
+	 * @param [isGlobal] If the stored setting is global when "remember" options are passed.
+	 * @param [fnRemember] Custom function to run when saving the "yes and remember" option.
+	 * @param [isSkippable] If the prompt is skippable.
+	 * @param [isAlert] If this prompt is just a notification/alert.
+	 * @param [isIgnoreRemembered] If the remembered value should be ignored, in favour of re-prompting the user.
+	 * @return {Promise} A promise which resolves to true/false if the user chose, or null otherwise.
+	 */
+	static async pGetUserBoolean (
+		{
+			title,
+			textYesRemember,
+			textYes,
+			textNo,
+			textSkip,
+			htmlDescription,
+			eleDescription,
+			storageKey,
+			isGlobal,
+			fnRemember,
+			isSkippable,
+			isAlert,
+			isIgnoreRemembered,
+		},
+	) {
+		const buttons = [];
+
+		if (textYesRemember) {
+			buttons.push(
+				new this.GenericButtonInfo({
+					text: textYesRemember,
+					clazzIcon: "glyphicon glyphicon-ok",
+					isRemember: true,
+					isPrimary: true,
+					value: true,
+				}),
+			);
+		}
+
+		buttons.push(
+			new this.GenericButtonInfo({
+				text: textYes || "OK",
+				clazzIcon: "glyphicon glyphicon-ok",
+				isPrimary: true,
+				value: true,
+			}),
+		);
+
+		// TODO(Future) migrate usages to `pGetUserGenericButton` (or helper method)
+		if (!isAlert) {
+			buttons.push(
+				new this.GenericButtonInfo({
+					text: textNo || "Cancel",
+					clazzIcon: "glyphicon glyphicon-remove",
+					isSmall: true,
+					value: false,
+				}),
+			);
+		}
+
+		return this.pGetUserGenericButton({
+			title,
+			buttons,
+			textSkip,
+			htmlDescription,
+			eleDescription,
+			storageKey,
+			isGlobal,
+			fnRemember,
+			isSkippable,
+			isIgnoreRemembered,
+		});
+	}
+
+	/* -------------------------------------------- */
 
 	/**
 	 * @param opts Options.
@@ -2285,8 +2775,8 @@ class InputUiUtil {
 	 * @param opts.int If the value returned should be an integer.
 	 * @param opts.title Prompt title.
 	 * @param opts.default Default value.
-	 * @param [opts.$elePre] Element to add before the number input.
-	 * @param [opts.$elePost] Element to add after the number input.
+	 * @param [opts.elePre] Element to add before the number input.
+	 * @param [opts.elePost] Element to add after the number input.
 	 * @param [opts.isPermanent] If the prompt can only be closed by entering a number.
 	 * @param [opts.isSkippable] If the prompt is skippable.
 	 * @param [opts.storageKey_default] Storage key for a "default" value override using the user's last/previous input.
@@ -2302,9 +2792,9 @@ class InputUiUtil {
 			if (prev != null) defaultVal = prev;
 		}
 
-		const $iptNumber = $(`<input class="form-control mb-2 text-right" ${opts.min ? `min="${opts.min}"` : ""} ${opts.max ? `max="${opts.max}"` : ""}>`)
-			.keydown(evt => {
-				if (evt.key === "Escape") { $iptNumber.blur(); return; }
+		const iptNumber = ee`<input class="form-control mb-2 ve-text-right" ${opts.min ? `min="${opts.min}"` : ""} ${opts.max ? `max="${opts.max}"` : ""}>`
+			.onn("keydown", evt => {
+				if (evt.key === "Escape") { iptNumber.blure(); return; }
 
 				evt.stopPropagation();
 				if (evt.key === "Enter") {
@@ -2312,26 +2802,26 @@ class InputUiUtil {
 					doClose(true);
 				}
 			});
-		if (defaultVal !== undefined) $iptNumber.val(defaultVal);
+		if (defaultVal !== undefined) iptNumber.val(defaultVal);
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Enter a Number",
 			isMinHeight0: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		if (opts.$elePre) opts.$elePre.appendTo($modalInner);
-		$iptNumber.appendTo($modalInner);
-		if (opts.$elePost) opts.$elePost.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		if (opts.elePre) eleModalInner.appends(opts.elePre);
+		eleModalInner.appends(iptNumber);
+		if (opts.elePost) eleModalInner.appends(opts.elePost);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
-		$iptNumber.focus();
-		$iptNumber.select();
+		iptNumber.focuse();
+		iptNumber.selecte();
 
 		// region Output
 		const [isDataEntered] = await pGetResolved();
@@ -2339,9 +2829,9 @@ class InputUiUtil {
 		if (typeof isDataEntered === "symbol") return isDataEntered;
 
 		if (!isDataEntered) return null;
-		const outRaw = $iptNumber.val();
+		const outRaw = iptNumber.val();
 		if (!outRaw.trim()) return null;
-		let out = UiUtil.strToInt(outRaw);
+		let out = UiUtil.strToNumber(outRaw);
 		if (opts.min) out = Math.max(opts.min, out);
 		if (opts.max) out = Math.min(opts.max, out);
 		if (opts.int) out = Math.round(out);
@@ -2357,83 +2847,6 @@ class InputUiUtil {
 	}
 
 	/**
-	 * @param [opts] Options.
-	 * @param [opts.title] Prompt title.
-	 * @param [opts.textYesRemember] Text for "yes, and remember" button.
-	 * @param [opts.textYes] Text for "yes" button.
-	 * @param [opts.textNo] Text for "no" button.
-	 * @param [opts.textSkip] Text for "skip" button.
-	 * @param [opts.htmlDescription] Description HTML for the modal.
-	 * @param [opts.storageKey] Storage key to use when "remember" options are passed.
-	 * @param [opts.isGlobal] If the stored setting is global when "remember" options are passed.
-	 * @param [opts.fnRemember] Custom function to run when saving the "yes and remember" option.
-	 * @param [opts.isSkippable] If the prompt is skippable.
-	 * @param [opts.isAlert] If this prompt is just a notification/alert.
-	 * @return {Promise} A promise which resolves to true/false if the user chose, or null otherwise.
-	 */
-	static async pGetUserBoolean (opts) {
-		opts = opts || {};
-
-		if (opts.storageKey) {
-			const prev = await (opts.isGlobal ? StorageUtil.pGet(opts.storageKey) : StorageUtil.pGetForPage(opts.storageKey));
-			if (prev != null) return prev;
-		}
-
-		const $btnTrueRemember = opts.textYesRemember ? $(`<button class="btn btn-primary ve-flex-v-center mr-2"><span class="glyphicon glyphicon-ok mr-2"></span><span>${opts.textYesRemember}</span></button>`)
-			.click(() => {
-				doClose(true, true);
-				if (opts.fnRemember) {
-					opts.fnRemember(true);
-				} else {
-					opts.isGlobal
-						? StorageUtil.pSet(opts.storageKey, true)
-						: StorageUtil.pSetForPage(opts.storageKey, true);
-				}
-			}) : null;
-
-		const $btnTrue = $(`<button class="btn btn-primary ve-flex-v-center mr-3"><span class="glyphicon glyphicon-ok mr-2"></span><span>${opts.textYes || "OK"}</span></button>`)
-			.click(evt => {
-				evt.stopPropagation();
-				doClose(true, true);
-			});
-
-		const $btnFalse = opts.isAlert ? null : $(`<button class="btn btn-default btn-sm ve-flex-v-center"><span class="glyphicon glyphicon-remove mr-2"></span><span>${opts.textNo || "Cancel"}</span></button>`)
-			.click(evt => {
-				evt.stopPropagation();
-				doClose(true, false);
-			});
-
-		const $btnSkip = !opts.isSkippable ? null : $(`<button class="btn btn-default btn-sm ml-3"><span class="glyphicon glyphicon-forward"></span><span>${opts.textSkip || "Skip"}</span></button>`)
-			.click(evt => {
-				evt.stopPropagation();
-				doClose(VeCt.SYM_UI_SKIP);
-			});
-
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
-			title: opts.title || "Choose",
-			isMinHeight0: true,
-		});
-
-		if (opts.htmlDescription && opts.htmlDescription.trim()) $$`<div class="ve-flex w-100 mb-1">${opts.htmlDescription}</div>`.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right py-1 px-1">${$btnTrueRemember}${$btnTrue}${$btnFalse}${$btnSkip}</div>`.appendTo($modalInner);
-
-		if (doAutoResizeModal) doAutoResizeModal();
-
-		$btnTrue.focus();
-		$btnTrue.select();
-
-		// region Output
-		const [isDataEntered, out] = await pGetResolved();
-
-		if (typeof isDataEntered === "symbol") return isDataEntered;
-
-		if (!isDataEntered) return null;
-		if (out == null) throw new Error(`Callback must receive a value!`); // sanity check
-		return out;
-		// endregion
-	}
-
-	/**
 	 * @param opts Options.
 	 * @param opts.values Array of values.
 	 * @param [opts.placeholder] Placeholder text.
@@ -2441,7 +2854,7 @@ class InputUiUtil {
 	 * @param [opts.default] Default selected index.
 	 * @param [opts.fnDisplay] Function which takes a value and returns display text.
 	 * @param [opts.isResolveItem] True if the promise should resolve the item instead of the index.
-	 * @param [opts.$elePost] Element to add below the select box.
+	 * @param [opts.elePost] Element to add below the select box.
 	 * @param [opts.fnGetExtraState] Function which returns additional state from, generally, other elements in the modal.
 	 * @param [opts.isAllowNull] If an empty input should be treated as null.
 	 * @param [opts.isSkippable] If the prompt is skippable.
@@ -2450,8 +2863,8 @@ class InputUiUtil {
 	static async pGetUserEnum (opts) {
 		opts = opts || {};
 
-		const $selEnum = $(`<select class="form-control mb-2"><option value="-1" disabled>${opts.placeholder || "Select..."}</option></select>`)
-			.keydown(async evt => {
+		const selEnum = ee`<select class="form-control mb-2"><option value="-1" disabled>${opts.placeholder || "Select..."}</option></select>`
+			.onn("keydown", async evt => {
 				evt.stopPropagation();
 				if (evt.key === "Enter") {
 					evt.preventDefault();
@@ -2459,35 +2872,35 @@ class InputUiUtil {
 				}
 			});
 
-		if (opts.isAllowNull) $(`<option value="-1"></option>`).text(opts.fnDisplay ? opts.fnDisplay(null, -1) : "(None)").appendTo($selEnum);
+		if (opts.isAllowNull) ee`<option value="-1"></option>`.txt(opts.fnDisplay ? opts.fnDisplay(null, -1) : "(None)").appendTo(selEnum);
 
-		opts.values.forEach((v, i) => $(`<option value="${i}"></option>`).text(opts.fnDisplay ? opts.fnDisplay(v, i) : v).appendTo($selEnum));
-		if (opts.default != null) $selEnum.val(opts.default);
-		else $selEnum[0].selectedIndex = 0;
+		opts.values.forEach((v, i) => ee`<option value="${i}"></option>`.txt(opts.fnDisplay ? opts.fnDisplay(v, i) : v).appendTo(selEnum));
+		if (opts.default != null) selEnum.val(opts.default);
+		else selEnum[0].selectedIndex = 0;
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Select an Option",
 			isMinHeight0: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		$selEnum.appendTo($modalInner);
-		if (opts.$elePost) opts.$elePost.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		selEnum.appendTo(eleModalInner);
+		if (opts.elePost) opts.elePost.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
-		$selEnum.focus();
+		selEnum.focus();
 
 		// region Output
 		const [isDataEntered] = await pGetResolved();
 		if (typeof isDataEntered === "symbol") return isDataEntered;
 
 		if (!isDataEntered) return null;
-		const ix = Number($selEnum.val());
+		const ix = Number(selEnum.val());
 		if (!~ix) return null;
 		if (opts.fnGetExtraState) {
 			const out = {extraState: opts.fnGetExtraState()};
@@ -2541,36 +2954,37 @@ class InputUiUtil {
 			else title = `Choose At Most ${Parser.numberToText(opts.max).uppercaseFirst()}`;
 		}
 
-		const {$ele: $wrpList, $iptSearch, propIsAcceptable} = ComponentUiUtil.getMetaWrpMultipleChoice(comp, prop, opts);
-		$wrpList.addClass(`mb-1`);
+		const {ele: wrpList, iptSearch, propIsAcceptable} = ComponentUiUtil.getMetaWrpMultipleChoice(comp, prop, opts);
+		wrpList.addClass("mb-1");
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			...(opts.modalOpts || {}),
 			title,
 			isMinHeight0: true,
 			isUncappedHeight: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		const hkIsAcceptable = () => $btnOk.attr("disabled", !comp._state[propIsAcceptable]);
+		const hkIsAcceptable = () => btnOk.attr("disabled", !comp._state[propIsAcceptable]);
 		comp._addHookBase(propIsAcceptable, hkIsAcceptable);
 		hkIsAcceptable();
 
-		if (opts.htmlDescription) $modalInner.append(opts.htmlDescription);
-		if ($iptSearch) {
-			$$`<label class="mb-1">
-				${$iptSearch}
-			</label>`.appendTo($modalInner);
+		if (opts.htmlDescription) eleModalInner.appends(opts.htmlDescription);
+		if (iptSearch) {
+			ee`<label class="mb-1">
+				${iptSearch}
+			</label>`
+				.appendTo(eleModalInner);
 		}
-		$wrpList.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right no-shrink pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		wrpList.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right no-shrink pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
-		$wrpList.focus();
+		wrpList.focuse();
 
 		// region Output
 		const [isDataEntered] = await pGetResolved();
@@ -2598,7 +3012,7 @@ class InputUiUtil {
 	 * NOTE: designed to work with FontAwesome.
 	 *
 	 * @param opts Options.
-	 * @param opts.values Array of icon metadata. Items should be of the form: `{name: "<n>", iconClass: "<c>", buttonClass: "<cs>", buttonClassActive: "<cs>"}`
+	 * @param opts.values Array of icon metadata. Items should be of the form: `{name: "<n>", iconClass: "<c>", buttonClass: "<cs>", buttonClassesActive: "<cs>"}`
 	 * @param opts.title Prompt title.
 	 * @param opts.default Default selected index.
 	 * @param [opts.isSkippable] If the prompt is skippable.
@@ -2610,38 +3024,45 @@ class InputUiUtil {
 		let lastIx = opts.default != null ? opts.default : -1;
 		const onclicks = [];
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Select an Option",
 			isMinHeight0: true,
 		});
 
-		$$`<div class="ve-flex ve-flex-wrap ve-flex-h-center mb-2">${opts.values.map((v, i) => {
-			const $btn = $$`<div class="m-2 btn ${v.buttonClass || "btn-default"} ui__btn-xxl-square ve-flex-col ve-flex-h-center">
+		ee`<div class="ve-flex ve-flex-wrap ve-flex-h-center mb-2">${opts.values.map((v, i) => {
+			const buttonClassesActiveToggle = v.buttonClassesActive || ["active"];
+
+			const btn = ee`<div class="m-2 ve-btn ${v.buttonClass || "ve-btn-default"} ui__btn-xxl-square ve-flex-col ve-flex-h-center">
 					${v.iconClass ? `<div class="ui-icn__wrp-icon ${v.iconClass} mb-1"></div>` : ""}
 					${v.iconContent ? v.iconContent : ""}
 					<div class="whitespace-normal w-100">${v.name}</div>
 				</div>`
-				.click(() => {
+				.onn("click", () => {
 					lastIx = i;
 					onclicks.forEach(it => it());
-				})
-				.toggleClass(v.buttonClassActive || "active", opts.default === i);
-			if (v.buttonClassActive && opts.default === i) {
-				$btn.removeClass("btn-default").addClass(v.buttonClassActive);
+				});
+			buttonClassesActiveToggle
+				.forEach(clazz => btn.toggleClass(clazz, opts.default === i));
+
+			if (v.buttonClassesActive && opts.default === i) {
+				btn.removeClass("ve-btn-default");
+				buttonClassesActiveToggle
+					.forEach(clazz => btn.addClass(clazz));
 			}
 
 			onclicks.push(() => {
-				$btn.toggleClass(v.buttonClassActive || "active", lastIx === i);
-				if (v.buttonClassActive) $btn.toggleClass("btn-default", lastIx !== i);
+				buttonClassesActiveToggle
+					.forEach(clazz => btn.toggleClass(clazz, lastIx === i));
+				if (v.buttonClassesActive) btn.toggleClass("ve-btn-default", lastIx !== i);
 			});
-			return $btn;
-		})}</div>`.appendTo($modalInner);
+			return btn;
+		})}</div>`.appendTo(eleModalInner);
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		// region Output
 		const [isDataEntered] = await pGetResolved();
@@ -2655,14 +3076,16 @@ class InputUiUtil {
 	/**
 	 * @param [opts] Options.
 	 * @param [opts.title] Prompt title.
+	 * @param [opts.htmlDescription] Description HTML for the modal.
+	 * @param [opts.eleDescription] Description element for the modal.
 	 * @param [opts.default] Default value.
 	 * @param [opts.autocomplete] Array of autocomplete strings. REQUIRES INCLUSION OF THE TYPEAHEAD LIBRARY.
 	 * @param [opts.isCode] If the text is code.
 	 * @param [opts.isSkippable] If the prompt is skippable.
 	 * @param [opts.fnIsValid] A function which checks if the current input is valid, and prevents the user from
 	 *        submitting the value if it is.
-	 * @param [opts.$elePre] Element to add before the input.
-	 * @param [opts.$elePost] Element to add after the input.
+	 * @param [opts.elePre] Element to add before the input.
+	 * @param [opts.elePost] Element to add after the input.
 	 * @param [opts.cbPostRender] Callback to call after rendering the modal
 	 * @return {Promise<String>} A promise which resolves to the string if the user entered one, or null otherwise.
 	 */
@@ -2675,7 +3098,7 @@ class InputUiUtil {
 			isValid: true,
 		});
 
-		const $iptStr = ComponentUiUtil.$getIptStr(
+		const iptStr = ComponentUiUtil.getIptStr(
 			comp,
 			propValue,
 			{
@@ -2683,14 +3106,8 @@ class InputUiUtil {
 				autocomplete: opts.autocomplete,
 			},
 		)
-			.keydown(async evt => {
+			.onn("keydown", async evt => {
 				if (evt.key === "Escape") return; // Already handled
-
-				if (opts.autocomplete) {
-					// prevent double-binding the return key if we have autocomplete enabled
-					await MiscUtil.pDelay(17); // arbitrary delay to allow dropdown to render (~1000/60, i.e. 1 60 FPS frame)
-					if ($modalInner.find(`.typeahead.dropdown-menu`).is(":visible")) return;
-				}
 
 				evt.stopPropagation();
 				if (evt.key === "Enter") {
@@ -2698,41 +3115,44 @@ class InputUiUtil {
 					doClose(true);
 				}
 			});
-		if (opts.isCode) $iptStr.addClass("code");
+		if (opts.isCode) iptStr.addClass("code");
 
 		if (opts.fnIsValid) {
 			const hkText = () => comp._state.isValid = !comp._state.text.trim() || !!opts.fnIsValid(comp._state.text);
 			comp._addHookBase(propValue, hkText);
 			hkText();
 
-			const hkIsValid = () => $iptStr.toggleClass("form-control--error", !comp._state.isValid);
+			const hkIsValid = () => iptStr.toggleClass("form-control--error", !comp._state.isValid);
 			comp._addHookBase("isValid", hkIsValid);
 			hkIsValid();
 		}
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Enter Text",
 			isMinHeight0: true,
+			isWidth100: true,
 		});
 
-		const $btnOk = this._$getBtnOk({comp, opts, doClose});
-		const $btnCancel = this._$getBtnCancel({comp, opts, doClose});
-		const $btnSkip = this._$getBtnSkip({comp, opts, doClose});
+		const btnOk = this._getBtnOk({comp, opts, doClose});
+		const btnCancel = this._getBtnCancel({comp, opts, doClose});
+		const btnSkip = this._getBtnSkip({comp, opts, doClose});
 
-		if (opts.$elePre) opts.$elePre.appendTo($modalInner);
-		$iptStr.appendTo($modalInner);
-		if (opts.$elePost) opts.$elePost.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		if (opts.elePre) opts.elePre.appendTo(eleModalInner);
+		if (opts.eleDescription) ee`<div class="ve-flex w-100 mb-1">${opts.eleDescription}</div>`.appendTo(eleModalInner);
+		else if (opts.htmlDescription && opts.htmlDescription.trim()) ee`<div class="ve-flex w-100 mb-1">${opts.htmlDescription}</div>`.appendTo(eleModalInner);
+		iptStr.appendTo(eleModalInner);
+		if (opts.elePost) opts.elePost.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
-		$iptStr.focus();
-		$iptStr.select();
+		iptStr.focuse();
+		iptStr.selecte();
 
 		if (opts.cbPostRender) {
 			opts.cbPostRender({
 				comp,
-				$iptStr,
+				iptStr,
 				propValue,
 			});
 		}
@@ -2742,7 +3162,7 @@ class InputUiUtil {
 
 		if (typeof isDataEntered === "symbol") return isDataEntered;
 		if (!isDataEntered) return null;
-		const raw = $iptStr.val();
+		const raw = iptStr.val();
 		return raw;
 		// endregion
 	}
@@ -2760,33 +3180,33 @@ class InputUiUtil {
 	static async pGetUserText (opts) {
 		opts = opts || {};
 
-		const $iptStr = $(`<textarea class="form-control mb-2 resize-vertical w-100" ${opts.disabled ? "disabled" : ""}></textarea>`)
+		const iptStr = ee`<textarea class="form-control mb-2 resize-vertical w-100" ${opts.disabled ? "disabled" : ""}></textarea>`
 			.val(opts.default);
-		if (opts.isCode) $iptStr.addClass("code");
+		if (opts.isCode) iptStr.addClass("code");
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Enter Text",
 			isMinHeight0: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		$iptStr.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		iptStr.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
-		$iptStr.focus();
-		$iptStr.select();
+		iptStr.focuse();
+		iptStr.selecte();
 
 		// region Output
 		const [isDataEntered] = await pGetResolved();
 
 		if (typeof isDataEntered === "symbol") return isDataEntered;
 		if (!isDataEntered) return null;
-		const raw = $iptStr.val();
+		const raw = iptStr.val();
 		if (!raw.trim()) return null;
 		else return raw;
 		// endregion
@@ -2802,31 +3222,31 @@ class InputUiUtil {
 	static async pGetUserColor (opts) {
 		opts = opts || {};
 
-		const $iptRgb = $(`<input class="form-control mb-2" ${opts.default != null ? `value="${opts.default}"` : ""} type="color">`);
+		const iptRgb = ee`<input class="form-control mb-2" ${opts.default != null ? `value="${opts.default}"` : ""} type="color">`;
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Choose Color",
 			isMinHeight0: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		$iptRgb.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		iptRgb.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
-		$iptRgb.focus();
-		$iptRgb.select();
+		iptRgb.focuse();
+		iptRgb.selecte();
 
 		// region Output
 		const [isDataEntered] = await pGetResolved();
 
 		if (typeof isDataEntered === "symbol") return isDataEntered;
 		if (!isDataEntered) return null;
-		const raw = $iptRgb.val();
+		const raw = iptRgb.val();
 		if (!raw.trim()) return null;
 		else return raw;
 		// endregion
@@ -2858,31 +3278,46 @@ class InputUiUtil {
 		let active = false;
 		let curAngle = Math.min(DEG_CIRCLE, opts.default) || 0;
 
-		const $arm = $(`<div class="ui-dir__arm"></div>`);
-		const handleAngle = () => $arm.css({transform: `rotate(${curAngle + 180}deg)`});
+		const eleArm = ee`<div class="ui-dir__arm"></div>`;
+		const handleAngle = () => eleArm.css({transform: `rotate(${curAngle + 180}deg)`});
 		handleAngle();
 
-		const $pad = $$`<div class="ui-dir__face">${$arm}</div>`.on("mousedown touchstart", evt => {
-			active = true;
-			handleEvent(evt);
-		});
+		const elePad = ee`<div class="ui-dir__face">${eleArm}</div>`
+			.onn("mousedown", evt => {
+				active = true;
+				handleEvent(evt);
+			})
+			.onn("touchstart", evt => {
+				active = true;
+				handleEvent(evt);
+			});
 
-		const $document = $(document);
-		const evtId = `ui_user_dir_${CryptUtil.uid()}`;
-		$document.on(`mousemove.${evtId} touchmove${evtId}`, evt => {
+		const eleDocument = e_({ele: document});
+
+		const onDocumentMove = evt => {
 			handleEvent(evt);
-		}).on(`mouseup.${evtId} touchend${evtId} touchcancel${evtId}`, evt => {
+		};
+		eleDocument
+			.onn("mousemove", onDocumentMove)
+			.onn("touchmove", onDocumentMove);
+
+		const onDocumentUp = evt => {
 			evt.preventDefault();
 			evt.stopPropagation();
 			active = false;
-		});
+		};
+		eleDocument
+			.onn("mouseup", onDocumentUp)
+			.onn("touchend", onDocumentUp)
+			.onn("touchcancel", onDocumentUp);
+
 		const handleEvent = (evt) => {
 			if (!active) return;
 
 			const coords = [EventUtil.getClientX(evt), EventUtil.getClientY(evt)];
 
-			const {top, left} = $pad.offset();
-			const center = [left + ($pad.width() / 2), top + ($pad.height() / 2)];
+			const {top, left} = elePad.getBoundingClientRect().toJSON();
+			const center = [left + (elePad.outerWidthe() / 2), top + (elePad.outerHeighte() / 2)];
 			curAngle = getAngle(center, coords) + 90;
 			if (step !== DEG_CIRCLE) curAngle = Math.round(curAngle / stepDeg) * stepDeg;
 			else curAngle = Math.round(curAngle);
@@ -2892,58 +3327,58 @@ class InputUiUtil {
 		const BTN_STEP_SIZE = 26;
 		const BORDER_PAD = 16;
 		const CONTROLS_RADIUS = (92 + BTN_STEP_SIZE + BORDER_PAD) / 2;
-		const $padOuter = opts.stepButtons ? (() => {
+		const elePadOuter = opts.stepButtons ? (() => {
 			const steps = opts.stepButtons;
 			const SEG_ANGLE = 360 / steps.length;
 
-			const $btns = [];
+			const btns = [];
 
 			for (let i = 0; i < steps.length; ++i) {
 				const theta = (SEG_ANGLE * i * (Math.PI / 180)) - (1.5708); // offset by -90 degrees
 				const x = CONTROLS_RADIUS * Math.cos(theta);
 				const y = CONTROLS_RADIUS * Math.sin(theta);
-				$btns.push(
-					$(`<button class="btn btn-default btn-xxs absolute">${steps[i]}</button>`)
+				btns.push(
+					ee`<button class="ve-btn ve-btn-default ve-btn-xxs absolute">${steps[i]}</button>`
 						.css({
-							top: y + CONTROLS_RADIUS - (BTN_STEP_SIZE / 2),
-							left: x + CONTROLS_RADIUS - (BTN_STEP_SIZE / 2),
-							width: BTN_STEP_SIZE,
-							height: BTN_STEP_SIZE,
+							top: `${y + CONTROLS_RADIUS - (BTN_STEP_SIZE / 2)}px`,
+							left: `${x + CONTROLS_RADIUS - (BTN_STEP_SIZE / 2)}px`,
+							width: `${BTN_STEP_SIZE}px`,
+							height: `${BTN_STEP_SIZE}px`,
 							zIndex: 1002,
 						})
-						.click(() => {
+						.onn("click", () => {
 							curAngle = SEG_ANGLE * i;
 							handleAngle();
 						}),
 				);
 			}
 
-			const $wrpInner = $$`<div class="ve-flex-vh-center relative">${$btns}${$pad}</div>`
+			const wrpInner = ee`<div class="ve-flex-vh-center relative">${btns}${elePad}</div>`
 				.css({
-					width: CONTROLS_RADIUS * 2,
-					height: CONTROLS_RADIUS * 2,
+					width: `${CONTROLS_RADIUS * 2}px`,
+					height: `${CONTROLS_RADIUS * 2}px`,
 				});
 
-			return $$`<div class="ve-flex-vh-center">${$wrpInner}</div>`
+			return ee`<div class="ve-flex-vh-center">${wrpInner}</div>`
 				.css({
-					width: (CONTROLS_RADIUS * 2) + BTN_STEP_SIZE + BORDER_PAD,
-					height: (CONTROLS_RADIUS * 2) + BTN_STEP_SIZE + BORDER_PAD,
+					width: `${(CONTROLS_RADIUS * 2) + BTN_STEP_SIZE + BORDER_PAD}px`,
+					height: `${(CONTROLS_RADIUS * 2) + BTN_STEP_SIZE + BORDER_PAD}px`,
 				});
 		})() : null;
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Select Direction",
 			isMinHeight0: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		$$`<div class="ve-flex-vh-center mb-3">
-				${$padOuter || $pad}
-			</div>`.appendTo($modalInner);
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		ee`<div class="ve-flex-vh-center mb-3">
+				${elePadOuter || elePad}
+			</div>`.appendTo(eleModalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
@@ -2951,7 +3386,15 @@ class InputUiUtil {
 		const [isDataEntered] = await pGetResolved();
 
 		if (typeof isDataEntered === "symbol") return isDataEntered;
-		$document.off(`mousemove.${evtId} touchmove${evtId} mouseup.${evtId} touchend${evtId} touchcancel${evtId}`);
+
+		eleDocument
+			.off("mousemove", onDocumentMove)
+			.off("touchmove", onDocumentMove);
+		eleDocument
+			.off("mouseup", onDocumentUp)
+			.off("touchend", onDocumentUp)
+			.off("touchcancel", onDocumentUp);
+
 		if (!isDataEntered) return null;
 		if (curAngle < 0) curAngle += 360;
 		return curAngle; // TODO returning the step number is more useful if step is specified?
@@ -2974,51 +3417,51 @@ class InputUiUtil {
 			bonus: (opts.default && opts.default.bonus) || null,
 		});
 
-		comp.render = function ($parent) {
-			$parent.empty();
+		comp.render = function (eleParent) {
+			eleParent.empty();
 
-			const $iptNum = ComponentUiUtil.$getIptInt(this, "num", 0, {$ele: $(`<input class="form-control input-xs form-control--minimal text-center mr-1">`)})
-				.appendTo($parent)
-				.keydown(evt => {
-					if (evt.key === "Escape") { $iptNum.blur(); return; }
-					// return key
-					if (evt.which === 13) doClose(true);
+			const iptNum = ComponentUiUtil.getIptInt(this, "num", 0, {ele: ee`<input class="form-control input-xs form-control--minimal ve-text-center mr-1">`})
+				.appendTo(eleParent)
+				.onn("keydown", evt => {
+					if (evt.key === "Escape") { iptNum.blure(); return; }
+					if (evt.key === "Enter") doClose(true);
 					evt.stopPropagation();
 				});
-			const $selFaces = ComponentUiUtil.$getSelEnum(this, "faces", {values: Renderer.dice.DICE})
-				.addClass("mr-2").addClass("text-center").css("textAlignLast", "center");
+			const selFaces = ComponentUiUtil.getSelEnum(this, "faces", {values: Renderer.dice.DICE})
+				.addClass("mr-2")
+				.addClass("ve-text-center")
+				.css({"textAlignLast": "center"});
 
-			const $iptBonus = $(`<input class="form-control input-xs form-control--minimal text-center">`)
-				.change(() => this._state.bonus = UiUtil.strToInt($iptBonus.val(), null, {fallbackOnNaN: null}))
-				.keydown(evt => {
-					if (evt.key === "Escape") { $iptBonus.blur(); return; }
-					// return key
-					if (evt.which === 13) doClose(true);
+			const iptBonus = ee`<input class="form-control input-xs form-control--minimal ve-text-center">`
+				.onn("change", () => this._state.bonus = UiUtil.strToInt(iptBonus.val(), null, {fallbackOnNaN: null}))
+				.onn("keydown", evt => {
+					if (evt.key === "Escape") { iptBonus.blure(); return; }
+					if (evt.key === "Enter") doClose(true);
 					evt.stopPropagation();
 				});
-			const hook = () => $iptBonus.val(this._state.bonus != null ? UiUtil.intToBonus(this._state.bonus) : this._state.bonus);
+			const hook = () => iptBonus.val(this._state.bonus != null ? UiUtil.intToBonus(this._state.bonus) : this._state.bonus);
 			comp._addHookBase("bonus", hook);
 			hook();
 
-			$$`<div class="ve-flex-vh-center">${$iptNum}<div class="mr-1">d</div>${$selFaces}${$iptBonus}</div>`.appendTo($parent);
+			ee`<div class="ve-flex-vh-center">${iptNum}<div class="mr-1">d</div>${selFaces}${iptBonus}</div>`.appendTo(eleParent);
 		};
 
 		comp.getAsString = function () {
 			return `${this._state.num}d${this._state.faces}${this._state.bonus ? UiUtil.intToBonus(this._state.bonus) : ""}`;
 		};
 
-		const {$modalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
 			title: opts.title || "Enter Dice",
 			isMinHeight0: true,
 		});
 
-		const $btnOk = this._$getBtnOk({opts, doClose});
-		const $btnCancel = this._$getBtnCancel({opts, doClose});
-		const $btnSkip = this._$getBtnSkip({opts, doClose});
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
 
-		comp.render($modalInner);
+		comp.render(eleModalInner);
 
-		$$`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1 mt-2">${$btnOk}${$btnCancel}${$btnSkip}</div>`.appendTo($modalInner);
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1 mt-2">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
 
 		if (doAutoResizeModal) doAutoResizeModal();
 
@@ -3030,121 +3473,195 @@ class InputUiUtil {
 		return comp.getAsString();
 		// endregion
 	}
+
+	/**
+	 * @param [opts] Options.
+	 * @param [opts.title] Prompt title.
+	 * @param [opts.buttonText] Prompt title.
+	 * @param [opts.default] Default value.
+	 * @param [opts.disabled] If the text area is disabled.
+	 * @param [opts.isSkippable] If the prompt is skippable.
+	 * @return {Promise<String>} A promise which resolves to the CR string if the user entered one, or null otherwise.
+	 */
+	static async pGetUserScaleCr (opts = {}) {
+		const crDefault = opts.default || "1";
+
+		let slider;
+
+		const {eleModalInner, doClose, pGetResolved, doAutoResize: doAutoResizeModal} = await InputUiUtil._pGetShowModal({
+			title: opts.title || "Select Challenge Rating",
+			isMinHeight0: true,
+			cbClose: () => {
+				slider.destroy();
+			},
+		});
+
+		const cur = Parser.CRS.indexOf(crDefault);
+		if (!~cur) throw new Error(`Initial CR ${crDefault} was not valid!`);
+
+		const comp = BaseComponent.fromObject({
+			min: 0,
+			max: Parser.CRS.length - 1,
+			cur,
+		});
+		slider = new ComponentUiUtil.RangeSlider({
+			comp,
+			propMin: "min",
+			propMax: "max",
+			propCurMin: "cur",
+			fnDisplay: ix => Parser.CRS[ix],
+		});
+		ee`<div class="ve-flex-col w-640p">${slider.get()}</div>`.appendTo(eleModalInner);
+
+		const btnOk = this._getBtnOk({opts, doClose});
+		const btnCancel = this._getBtnCancel({opts, doClose});
+		const btnSkip = this._getBtnSkip({opts, doClose});
+
+		ee`<div class="ve-flex-v-center ve-flex-h-right pb-1 px-1">${btnOk}${btnCancel}${btnSkip}</div>`.appendTo(eleModalInner);
+
+		if (doAutoResizeModal) doAutoResizeModal();
+
+		// region Output
+		const [isDataEntered] = await pGetResolved();
+
+		if (typeof isDataEntered === "symbol") return isDataEntered;
+		if (!isDataEntered) return null;
+
+		return Parser.CRS[comp._state.cur];
+		// endregion
+	}
+
+	/**
+	 * Always returns an array of files, even in "single" mode.
+	 * @param {?boolean} isMultiple
+	 * @param {?Array<string>} expectedFileTypes
+	 * @param {?string} propVersion
+	 */
+	static pGetUserUploadJson (
+		{
+			isMultiple = false,
+			expectedFileTypes = null,
+			propVersion = "siteVersion",
+		} = {},
+	) {
+		return new Promise(resolve => {
+			const iptAdd = ee`<input type="file" ${isMultiple ? "multiple" : ""} class="ve-hidden" accept=".json">`
+				.onn("change", (evt) => {
+					const input = evt.target;
+
+					const reader = new FileReader();
+					let readIndex = 0;
+					const out = [];
+					const errs = [];
+
+					const msgExpectedTypes = expectedFileTypes != null
+						? expectedFileTypes.length
+							? `the expected file type was &quot;${expectedFileTypes.join("/")}&quot;`
+							: `no file type was expected`
+						: null;
+
+					reader.onload = async () => {
+						const name = input.files[readIndex - 1].name;
+						const text = reader.result;
+
+						try {
+							const json = JSON.parse(text);
+
+							const isSkipFile = expectedFileTypes != null
+								&& json.fileType
+								&& !expectedFileTypes.includes(json.fileType)
+								&& !(await InputUiUtil.pGetUserBoolean({
+									textYes: "Yes",
+									textNo: "Cancel",
+									title: "File Type Mismatch",
+									htmlDescription: `The file "${name}" has the type "${json.fileType}" when ${msgExpectedTypes}.<br>Are you sure you want to upload this file?`,
+								}));
+
+							if (!isSkipFile) {
+								delete json.fileType;
+								delete json[propVersion];
+
+								out.push({name, json});
+							}
+						} catch (e) {
+							errs.push({filename: name, message: e.message});
+						}
+
+						if (input.files[readIndex]) {
+							reader.readAsText(input.files[readIndex++]);
+							return;
+						}
+
+						resolve({
+							files: out,
+							errors: errs,
+							jsons: out.map(({json}) => json),
+						});
+					};
+
+					reader.readAsText(input.files[readIndex++]);
+				})
+				.appendTo(document.body);
+
+			iptAdd.click();
+		});
+	}
 }
 
 class DragReorderUiUtil {
 	/**
-	 * Create a draggable pad capable of re-ordering rendered components. This requires to components to have:
-	 *  - an `id` getter
-	 *  - a `pos` getter and setter
-	 *  - a `height` getter
-	 *
+	 * @param fnGetRow Function which returns a `row` element. Is a function instead of a value so it can be lazy-loaded later.
 	 * @param opts Options object.
-	 * @param opts.$parent The parent element containing the rendered components.
-	 * @param opts.componentsParent The object which has the array of components as a property.
-	 * @param opts.componentsProp The property name of the components array.
-	 * @param opts.componentId This component ID.
-	 * @param [opts.marginSide] The margin side; "r" or "l" (defaults to "l").
-	 */
-	static $getDragPad (opts) {
-		opts = opts || {};
-
-		const getComponentById = (id) => opts.componentsParent[opts.componentsProp].find(it => it.id === id);
-
-		const dragMeta = {};
-		const doDragCleanup = () => {
-			dragMeta.on = false;
-			dragMeta.$wrap.remove();
-			dragMeta.$dummies.forEach($d => $d.remove());
-			$(document.body).off(`mouseup.drag__stop`);
-		};
-
-		const doDragRender = () => {
-			if (dragMeta.on) doDragCleanup();
-
-			$(document.body).on(`mouseup.drag__stop`, () => {
-				if (dragMeta.on) doDragCleanup();
-			});
-
-			dragMeta.on = true;
-			dragMeta.$wrap = $(`<div class="ve-flex-col ui-drag__wrp-drag-block"></div>`).appendTo(opts.$parent);
-			dragMeta.$dummies = [];
-
-			const ids = opts.componentsParent[opts.componentsProp].map(it => it.id);
-
-			ids.forEach(id => {
-				const $dummy = $(`<div class="w-100 ${id === opts.componentId ? "ui-drag__wrp-drag-dummy--highlight" : "ui-drag__wrp-drag-dummy--lowlight"}"></div>`)
-					.height(getComponentById(id).height)
-					.mouseup(() => {
-						if (dragMeta.on) doDragCleanup();
-					})
-					.appendTo(dragMeta.$wrap);
-				dragMeta.$dummies.push($dummy);
-
-				if (id !== opts.componentId) { // on entering other areas, swap positions
-					$dummy.mouseenter(() => {
-						const cachedPos = getComponentById(id).pos;
-
-						getComponentById(id).pos = getComponentById(opts.componentId).pos;
-						getComponentById(opts.componentId).pos = cachedPos;
-
-						doDragRender();
-					});
-				}
-			});
-		};
-
-		return $(`<div class="m${opts.marginSide || "l"}-2 ui-drag__patch" title="Drag to Reorder">
-		<div class="ui-drag__patch-col"><div>&#8729</div><div>&#8729</div><div>&#8729</div></div>
-		<div class="ui-drag__patch-col"><div>&#8729</div><div>&#8729</div><div>&#8729</div></div>
-		</div>`).mousedown(() => doDragRender());
-	}
-
-	/**
-	 * @param $fnGetRow Function which returns a $row element. Is a function instead of a value so it can be lazy-loaded later.
-	 * @param opts Options object.
-	 * @param opts.$parent
+	 * @param opts.eleParent
 	 * @param opts.swapRowPositions
-	 * @param [opts.$children] An array of row elements.
-	 * @param [opts.$getChildren] Should return an array as described in the "$children" option.
+	 * @param [opts.elesChildren] An array of row elements.
+	 * @param [opts.getElesChildren] Should return an array as described in the "elesChildren" option.
+	 * @param [opts.fnOnDragComplete] A function to run when dragging is completed.
 	 */
-	static $getDragPadOpts ($fnGetRow, opts) {
-		if (!opts.$parent || !opts.swapRowPositions || (!opts.$children && !opts.$getChildren)) throw new Error("Missing required option(s)!");
+	static getDragPadOpts (fnGetRow, opts) {
+		if (!opts.eleParent || !opts.swapRowPositions || (!opts.elesChildren && !opts.getElesChildren)) throw new Error("Missing required option(s)!");
+
+		const eleBody = e_({ele: document.body});
 
 		const dragMeta = {};
 		const doDragCleanup = () => {
 			dragMeta.on = false;
-			dragMeta.$wrap.remove();
-			dragMeta.$dummies.forEach($d => $d.remove());
-			$(document.body).off(`mouseup.drag__stop`);
+			dragMeta.wrp.remove();
+			dragMeta.elesDummy.forEach(d => d.remove());
+			if (dragMeta.fnMouseUpBody) eleBody.off("mouseup", dragMeta.fnMouseUpBody);
+			if (opts.fnOnDragComplete) opts.fnOnDragComplete();
 		};
 
 		const doDragRender = () => {
 			if (dragMeta.on) doDragCleanup();
 
-			$(document.body).on(`mouseup.drag__stop`, () => {
-				if (dragMeta.on) doDragCleanup();
-			});
-
 			dragMeta.on = true;
-			dragMeta.$wrap = $(`<div class="ve-flex-col ui-drag__wrp-drag-block"></div>`).appendTo(opts.$parent);
-			dragMeta.$dummies = [];
+			dragMeta.wrp = ee`<div class="ve-flex-col ui-drag__wrp-drag-block"></div>`.appendTo(opts.eleParent);
+			dragMeta.elesDummy = [];
+			dragMeta.fnMouseUpBody = () => {
+				if (dragMeta.on) doDragCleanup();
+			};
 
-			const $children = opts.$getChildren ? opts.$getChildren() : opts.$children;
-			const ixRow = $children.indexOf($fnGetRow());
+			eleBody.onn(`mouseup`, dragMeta.fnMouseUpBody);
 
-			$children.forEach(($child, i) => {
-				const dimensions = {w: $child.outerWidth(true), h: $child.outerHeight(true)};
-				const $dummy = $(`<div class="${i === ixRow ? "ui-drag__wrp-drag-dummy--highlight" : "ui-drag__wrp-drag-dummy--lowlight"}"></div>`)
-					.width(dimensions.w).height(dimensions.h)
-					.mouseup(() => {
+			const elesChildren = (opts.getElesChildren ? opts.getElesChildren() : opts.elesChildren).map(ele => e_({ele}));
+			const ixRow = elesChildren.indexOf(fnGetRow());
+
+			elesChildren.forEach((child, i) => {
+				const dimensions = {w: child.outerWidthe(), h: child.outerHeighte()};
+				const eleDummy = ee`<div class="no-shrink ${i === ixRow ? "ui-drag__wrp-drag-dummy--highlight" : "ui-drag__wrp-drag-dummy--lowlight"}"></div>`
+					.css({
+						width: `${dimensions.w}px`,
+						height: `${dimensions.h}px`,
+					})
+					.onn("mouseup", () => {
 						if (dragMeta.on) doDragCleanup();
 					})
-					.appendTo(dragMeta.$wrap);
-				dragMeta.$dummies.push($dummy);
+					.appendTo(dragMeta.wrp);
+				dragMeta.elesDummy.push(eleDummy);
 
 				if (i !== ixRow) { // on entering other areas, swap positions
-					$dummy.mouseenter(() => {
+					eleDummy.onn("mouseenter", () => {
 						opts.swapRowPositions(i, ixRow);
 						doDragRender();
 					});
@@ -3152,192 +3669,29 @@ class DragReorderUiUtil {
 			});
 		};
 
-		return $(`<div class="mr-2 ui-drag__patch" title="Drag to Reorder">
+		return ee`<div class="mr-2 ui-drag__patch" title="Drag to Reorder">
 		<div class="ui-drag__patch-col"><div>&#8729</div><div>&#8729</div><div>&#8729</div></div>
 		<div class="ui-drag__patch-col"><div>&#8729</div><div>&#8729</div><div>&#8729</div></div>
-		</div>`).mousedown(() => doDragRender());
+		</div>`.onn("mousedown", () => doDragRender());
 	}
 
 	/**
-	 * @param $fnGetRow Function which returns a $row element. Is a function instead of a value so it can be lazy-loaded later.
-	 * @param $parent Parent elements to attach row elements to. Should have (e.g.) "relative" CSS positioning.
-	 * @param parent Parent component which has a pod decomposable as {swapRowPositions, <$children|$getChildren>}.
+	 * @param fnGetRow Function which returns a $row element. Is a function instead of a value so it can be lazy-loaded later.
+	 * @param eleParent Parent elements to attach row elements to. Should have (e.g.) "relative" CSS positioning.
+	 * @param parent Parent component which has a pod decomposable as {swapRowPositions, <elesChildren|getElesChildren>}.
 	 * @return jQuery
 	 */
-	static $getDragPad2 ($fnGetRow, $parent, parent) {
-		const {swapRowPositions, $children, $getChildren} = parent;
-		const nxtOpts = {$parent, swapRowPositions, $children, $getChildren};
-		return this.$getDragPadOpts($fnGetRow, nxtOpts);
+	static getDragPad2 (fnGetRow, eleParent, parent) {
+		const {swapRowPositions, elesChildren, getElesChildren} = parent;
+		const nxtOpts = {eleParent, swapRowPositions, elesChildren, getElesChildren};
+		return this.getDragPadOpts(fnGetRow, nxtOpts);
 	}
 }
 
-class SourceUiUtil {
-	static _getValidOptions (options) {
-		if (!options) throw new Error(`No options were specified!`);
-		if (!options.$parent || !options.cbConfirm || !options.cbConfirmExisting || !options.cbCancel) throw new Error(`Missing options!`);
-		options.mode = options.mode || "add";
-		return options;
-	}
-
-	/**
-	 * @param options Options object.
-	 * @param options.$parent Parent element.
-	 * @param options.cbConfirm Confirmation callback for inputting new sources.
-	 * @param options.cbConfirmExisting Confirmation callback for selecting existing sources.
-	 * @param options.cbCancel Cancellation callback.
-	 * @param options.mode (Optional) Mode to build in, "select", "edit" or "add". Defaults to "select".
-	 * @param options.source (Optional) Homebrew source object.
-	 * @param options.isRequired (Optional) True if a source must be selected.
-	 */
-	static render (options) {
-		options = SourceUiUtil._getValidOptions(options);
-		options.$parent.empty();
-		options.mode = options.mode || "select";
-
-		const isEditMode = options.mode === "edit";
-
-		let jsonDirty = false;
-		const $iptName = $(`<input class="form-control ui-source__ipt-named">`)
-			.keydown(evt => { if (evt.key === "Escape") $iptName.blur(); })
-			.change(() => {
-				if (!jsonDirty && !isEditMode) $iptJson.val($iptName.val().replace(/[^-_a-zA-Z]/g, ""));
-				$iptName.removeClass("form-control--error");
-			});
-		if (options.source) $iptName.val(options.source.full);
-		const $iptAbv = $(`<input class="form-control ui-source__ipt-named">`)
-			.keydown(evt => { if (evt.key === "Escape") $iptAbv.blur(); })
-			.change(() => {
-				$iptAbv.removeClass("form-control--error");
-			});
-		if (options.source) $iptAbv.val(options.source.abbreviation);
-		const $iptJson = $(`<input class="form-control ui-source__ipt-named" ${isEditMode ? "disabled" : ""}>`)
-			.keydown(evt => { if (evt.key === "Escape") $iptJson.blur(); })
-			.change(() => {
-				jsonDirty = true;
-				$iptJson.removeClass("form-control--error");
-			});
-		if (options.source) $iptJson.val(options.source.json);
-		const $iptUrl = $(`<input class="form-control ui-source__ipt-named">`)
-			.keydown(evt => { if (evt.key === "Escape") $iptUrl.blur(); });
-		if (options.source) $iptUrl.val(options.source.url);
-		const $iptAuthors = $(`<input class="form-control ui-source__ipt-named">`)
-			.keydown(evt => { if (evt.key === "Escape") $iptAuthors.blur(); });
-		if (options.source) $iptAuthors.val((options.source.authors || []).join(", "));
-		const $iptConverters = $(`<input class="form-control ui-source__ipt-named">`)
-			.keydown(evt => { if (evt.key === "Escape") $iptConverters.blur(); });
-		if (options.source) $iptConverters.val((options.source.convertedBy || []).join(", "));
-
-		const $btnOk = $(`<button class="btn btn-primary">OK</button>`)
-			.click(async () => {
-				let incomplete = false;
-				[$iptName, $iptAbv, $iptJson].forEach($ipt => {
-					const val = $ipt.val();
-					if (!val || !val.trim()) (incomplete = true) && $ipt.addClass("form-control--error");
-				});
-				if (incomplete) return;
-
-				const jsonVal = $iptJson.val().trim();
-				if (!isEditMode && BrewUtil2.hasSourceJson(jsonVal)) {
-					$iptJson.addClass("form-control--error");
-					JqueryUtil.doToast({content: `The JSON identifier "${jsonVal}" already exists!`, type: "danger"});
-					return;
-				}
-
-				const source = {
-					json: jsonVal,
-					abbreviation: $iptAbv.val().trim(),
-					full: $iptName.val().trim(),
-					url: $iptUrl.val().trim(),
-					authors: $iptAuthors.val().trim().split(",").map(it => it.trim()).filter(Boolean),
-					convertedBy: $iptConverters.val().trim().split(",").map(it => it.trim()).filter(Boolean),
-				};
-
-				await options.cbConfirm(source, options.mode !== "edit");
-			});
-
-		const $btnCancel = options.isRequired && !isEditMode
-			? null
-			: $(`<button class="btn btn-default ml-2">Cancel</button>`).click(() => options.cbCancel());
-
-		const $btnUseExisting = $(`<button class="btn btn-default">Use an Existing Source</button>`)
-			.click(() => {
-				$stageInitial.hideVe();
-				$stageExisting.showVe();
-
-				// cleanup
-				[$iptName, $iptAbv, $iptJson].forEach($ipt => $ipt.removeClass("form-control--error"));
-			});
-
-		const $stageInitial = $$`<div class="h-100 w-100 ve-flex-vh-center"><div class="ve-flex-col">
-			<h3 class="text-center">${isEditMode ? "Edit Homebrew Source" : "Add a Homebrew Source"}</h3>
-			<div class="ui-source__row mb-2"><div class="col-12 ve-flex-v-center">
-				<span class="mr-2 ui-source__name help" title="The name or title for the homebrew you wish to create. This could be the name of a book or PDF; for example, 'Monster Manual'">Title</span>
-				${$iptName}
-			</div></div>
-			<div class="ui-source__row mb-2"><div class="col-12 ve-flex-v-center">
-				<span class="mr-2 ui-source__name help" title="An abbreviated form of the title. This will be shown in lists on the site, and in the top-right corner of stat blocks or data entries; for example, 'MM'">Abbreviation</span>
-				${$iptAbv}
-			</div></div>
-			<div class="ui-source__row mb-2"><div class="col-12 ve-flex-v-center">
-				<span class="mr-2 ui-source__name help" title="This will be used to identify your homebrew universally, so should be unique to you and you alone">JSON Identifier</span>
-				${$iptJson}
-			</div></div>
-			<div class="ui-source__row mb-2"><div class="col-12 ve-flex-v-center">
-				<span class="mr-2 ui-source__name help" title="A link to the original homebrew, e.g. a GM Binder page">Source URL</span>
-				${$iptUrl}
-			</div></div>
-			<div class="ui-source__row mb-2"><div class="col-12 ve-flex-v-center">
-				<span class="mr-2 ui-source__name help" title="A comma-separated list of authors, e.g. 'John Doe, Joe Bloggs'">Author(s)</span>
-				${$iptAuthors}
-			</div></div>
-			<div class="ui-source__row mb-2"><div class="col-12 ve-flex-v-center">
-				<span class="mr-2 ui-source__name help" title="A comma-separated list of people who converted the homebrew to 5etools' format, e.g. 'John Doe, Joe Bloggs'">Converted By</span>
-				${$iptConverters}
-			</div></div>
-			<div class="text-center mb-2">${$btnOk}${$btnCancel}</div>
-
-			${!isEditMode && BrewUtil2.getMetaLookup("sources")?.length ? $$`<div class="ve-flex-vh-center mb-3 mt-3"><span class="ui-source__divider"></span>or<span class="ui-source__divider"></span></div>
-			<div class="ve-flex-vh-center">${$btnUseExisting}</div>` : ""}
-		</div></div>`.appendTo(options.$parent);
-
-		const $selExisting = $$`<select class="form-control input-sm">
-			<option disabled>Select</option>
-			${(BrewUtil2.getMetaLookup("sources") || []).sort((a, b) => SortUtil.ascSortLower(a.full, b.full)).map(s => `<option value="${s.json.escapeQuotes()}">${s.full.escapeQuotes()}</option>`)}
-		</select>`.change(() => $selExisting.removeClass("form-control--error"));
-		$selExisting[0].selectedIndex = 0;
-
-		const $btnConfirmExisting = $(`<button class="btn btn-default btn-sm">Confirm</button>`)
-			.click(async () => {
-				if ($selExisting[0].selectedIndex === 0) {
-					$selExisting.addClass("form-control--error");
-					return;
-				}
-
-				const sourceJson = $selExisting.val();
-				const source = BrewUtil2.sourceJsonToSource(sourceJson);
-				await options.cbConfirmExisting(source);
-
-				// cleanup
-				$selExisting[0].selectedIndex = 0;
-				$stageExisting.hideVe();
-				$stageInitial.showVe();
-			});
-
-		const $btnBackExisting = $(`<button class="btn btn-default btn-sm mr-2">Back</button>`)
-			.click(() => {
-				$selExisting[0].selectedIndex = 0;
-				$stageExisting.hideVe();
-				$stageInitial.showVe();
-			});
-
-		const $stageExisting = $$`<div class="h-100 w-100 ve-flex-vh-center ve-hidden"><div>
-			<h3 class="text-center">Select a Homebrew Source</h3>
-			<div class="mb-2"><div class="col-12 ve-flex-vh-center">${$selExisting}</div></div>
-			<div class="col-12 ve-flex-vh-center">${$btnBackExisting}${$btnConfirmExisting}</div>
-		</div></div>`.appendTo(options.$parent);
-	}
-}
-
+/**
+ * @mixin
+ * @param {typeof ProxyBase} Cls
+ */
 function MixinBaseComponent (Cls) {
 	class MixedBaseComponent extends Cls {
 		constructor (...args) {
@@ -3425,7 +3779,7 @@ function MixinBaseComponent (Cls) {
 		 * @param opts.prop The state property.
 		 * @param [opts.namespace] The render namespace.
 		 */
-		_getRenderedCollection (opts) {
+		_getRenderedCollection (opts = null) {
 			opts = opts || {};
 			const renderedLookupProp = opts.namespace ? `${opts.namespace}.${opts.prop}` : opts.prop;
 			return (this.__rendered[renderedLookupProp] = this.__rendered[renderedLookupProp] || {});
@@ -3447,49 +3801,64 @@ function MixinBaseComponent (Cls) {
 			opts = opts || {};
 
 			const rendered = this._getRenderedCollection(opts);
+			const entities = this._state[opts.prop] || [];
+			return this._renderCollection_doRender(rendered, entities, opts);
+		}
+
+		_renderCollection_doRender (rendered, entities, opts) {
+			opts = opts || {};
+
 			const toDelete = new Set(Object.keys(rendered));
 
-			(this._state[opts.prop] || []).forEach((it, i) => {
-				if (it.id == null) throw new Error(`Collection item did not have an ID!`);
-				const meta = rendered[it.id];
+			for (let i = 0; i < entities.length; ++i) {
+				const entity = entities[i];
 
-				toDelete.delete(it.id);
+				if (entity.id == null) throw new Error(`Collection item did not have an ID!`);
+				// N.B.: Meta can be an array, if one item maps to multiple renders (e.g. the same is shown in two places)
+				const meta = rendered[entity.id];
+
+				toDelete.delete(entity.id);
 				if (meta) {
 					if (opts.isDiffMode) {
-						// Hashing the stringified JSON relies on the property order remaining consistent, but this is fine
-						const nxtHash = CryptUtil.md5(JSON.stringify(it));
-						if (nxtHash !== meta.__hash) {
-							meta.__hash = nxtHash;
-						} else return;
+						const nxtHash = this._getCollectionEntityHash(entity);
+						if (nxtHash !== meta.__hash) meta.__hash = nxtHash;
+						else continue;
 					}
 
-					meta.data = it; // update any existing pointers
-					opts.fnUpdateExisting(meta, it, i);
+					meta.data = entity; // update any existing pointers
+					opts.fnUpdateExisting(meta, entity, i);
 				} else {
-					const meta = opts.fnGetNew(it, i);
+					const meta = opts.fnGetNew(entity, i);
 
 					// If the "get new" function returns null, skip rendering this entity
-					if (meta == null) return;
+					if (meta == null) continue;
 
-					meta.data = it;
-					if (!meta.$wrpRow && !meta.fmRemoveEles) throw new Error(`A "$wrpRow" or a "fmRemoveEles" property is required for deletes!`);
+					meta.data = entity; // update any existing pointers
+					// eslint-disable-next-line vet-jquery/jquery
+					if (!meta.wrpRow && !meta.$wrpRow && !meta.fnRemoveEles) throw new Error(`A "wrpRow", "$wrpRow", or a "fnRemoveEles" property is required for deletes!`);
 
-					if (opts.isDiffMode) meta.hash = CryptUtil.md5(JSON.stringify(it));
+					if (opts.isDiffMode) meta.__hash = this._getCollectionEntityHash(entity);
 
-					rendered[it.id] = meta;
+					rendered[entity.id] = meta;
 				}
-			});
+			}
+
+			const doRemoveElements = meta => {
+				if (meta.wrpRow) meta.wrpRow.remove();
+				// eslint-disable-next-line vet-jquery/jquery
+				if (meta.$wrpRow) meta.$wrpRow.remove();
+				if (meta.fnRemoveEles) meta.fnRemoveEles();
+			};
 
 			toDelete.forEach(id => {
 				const meta = rendered[id];
-				if (meta.$wrpRow) meta.$wrpRow.remove();
-				if (meta.fmRemoveEles) meta.fmRemoveEles();
+				doRemoveElements(meta);
 				delete rendered[id];
 				if (opts.fnDeleteExisting) opts.fnDeleteExisting(meta);
 			});
 
 			if (opts.fnReorderExisting) {
-				(this._state[opts.prop] || []).forEach((it, i) => {
+				entities.forEach((it, i) => {
 					const meta = rendered[it.id];
 					opts.fnReorderExisting(meta, it, i);
 				});
@@ -3514,7 +3883,7 @@ function MixinBaseComponent (Cls) {
 			opts = opts || {};
 
 			const rendered = this._getRenderedCollection(opts);
-			const entities = this._state[opts.prop];
+			const entities = this._state[opts.prop] || [];
 			return this._pRenderCollection_doRender(rendered, entities, opts);
 		}
 
@@ -3525,51 +3894,62 @@ function MixinBaseComponent (Cls) {
 
 			// Run the external functions in serial, to prevent element re-ordering
 			for (let i = 0; i < entities.length; ++i) {
-				const it = entities[i];
+				const entity = entities[i];
 
-				if (!it.id) throw new Error(`Collection item did not have an ID!`);
+				if (!entity.id) throw new Error(`Collection item did not have an ID!`);
 				// N.B.: Meta can be an array, if one item maps to multiple renders (e.g. the same is shown in two places)
-				const meta = rendered[it.id];
+				const meta = rendered[entity.id];
 
-				toDelete.delete(it.id);
+				toDelete.delete(entity.id);
 				if (meta) {
 					if (opts.isDiffMode) {
-						// Hashing the stringified JSON relies on the property order remaining consistent, but this is fine
-						const nxtHash = CryptUtil.md5(JSON.stringify(it));
+						const nxtHash = this._getCollectionEntityHash(entity);
 						if (nxtHash !== meta.__hash) meta.__hash = nxtHash;
 						else continue;
 					}
 
-					const nxtMeta = await opts.pFnUpdateExisting(meta, it);
+					const nxtMeta = await opts.pFnUpdateExisting(meta, entity);
 					// Overwrite the existing renders in multi-render mode
 					//    Otherwise, just ignore the result--single renders never modify their render
-					if (opts.isMultiRender) rendered[it.id] = nxtMeta;
+					if (opts.isMultiRender) rendered[entity.id] = nxtMeta;
 				} else {
-					const meta = await opts.pFnGetNew(it);
-					// If the generator decides there's nothing to render, skip this item
+					const meta = await opts.pFnGetNew(entity);
+
+					// If the "get new" function returns null, skip rendering this entity
 					if (meta == null) continue;
 
-					if (opts.isMultiRender && meta.some(it => !it.$wrpRow && !it.fmRemoveEles)) throw new Error(`A "$wrpRow" or a "fmRemoveEles" property is required for deletes!`);
-					if (!opts.isMultiRender && !meta.$wrpRow && !meta.fmRemoveEles) throw new Error(`A "$wrpRow" or a "fmRemoveEles" property is required for deletes!`);
+					// eslint-disable-next-line vet-jquery/jquery
+					if (!opts.isMultiRender && !meta.wrpRow && !meta.$wrpRow && !meta.fnRemoveEles) throw new Error(`A "wrpRow", "$wrpRow", or a "fnRemoveEles" property is required for deletes!`);
+					// eslint-disable-next-line vet-jquery/jquery
+					if (opts.isMultiRender && meta.some(it => !it.wrpRow && !it.$wrpRow && !it.fnRemoveEles)) throw new Error(`A "wrpRow", "$wrpRow", or a "fnRemoveEles" property is required for deletes!`);
 
-					if (opts.isDiffMode) meta.__hash = CryptUtil.md5(JSON.stringify(it));
+					if (opts.isDiffMode) meta.__hash = this._getCollectionEntityHash(entity);
 
-					rendered[it.id] = meta;
+					rendered[entity.id] = meta;
 				}
 			}
 
-			const doRemoveELements = meta => {
+			const doRemoveElements = meta => {
+				if (meta.wrpRow) meta.wrpRow.remove();
+				// eslint-disable-next-line vet-jquery/jquery
 				if (meta.$wrpRow) meta.$wrpRow.remove();
-				if (meta.fmRemoveEles) meta.fmRemoveEles();
+				if (meta.fnRemoveEles) meta.fnRemoveEles();
 			};
 
 			for (const id of toDelete) {
 				const meta = rendered[id];
-				if (opts.isMultiRender) meta.forEach(it => doRemoveELements(it));
-				else doRemoveELements(meta);
+				if (opts.isMultiRender) meta.forEach(it => doRemoveElements(it));
+				else doRemoveElements(meta);
 				if (opts.additionalCaches) opts.additionalCaches.forEach(it => delete it[id]);
 				delete rendered[id];
 				if (opts.pFnDeleteExisting) await opts.pFnDeleteExisting(meta);
+			}
+
+			if (opts.pFnReorderExisting) {
+				await entities.pSerialAwaitMap(async (it, i) => {
+					const meta = rendered[it.id];
+					await opts.pFnReorderExisting(meta, it, i);
+				});
 			}
 		}
 
@@ -3582,7 +3962,8 @@ function MixinBaseComponent (Cls) {
 		_detachCollection (prop, namespace = null) {
 			const renderedLookupProp = namespace ? `${namespace}.${prop}` : prop;
 			const rendered = (this.__rendered[renderedLookupProp] = this.__rendered[renderedLookupProp] || {});
-			Object.values(rendered).forEach(it => it.$wrpRow.detach());
+			// eslint-disable-next-line vet-jquery/jquery
+			Object.values(rendered).forEach(it => (it.wrpRow || it.$wrpRow).detach());
 		}
 
 		/**
@@ -3594,8 +3975,14 @@ function MixinBaseComponent (Cls) {
 		_resetCollectionRenders (prop, namespace = null) {
 			const renderedLookupProp = namespace ? `${namespace}.${prop}` : prop;
 			const rendered = (this.__rendered[renderedLookupProp] = this.__rendered[renderedLookupProp] || {});
-			Object.values(rendered).forEach(it => it.$wrpRow.remove());
+			// eslint-disable-next-line vet-jquery/jquery
+			Object.values(rendered).forEach(it => (it.wrpRow || it.$wrpRow).remove());
 			delete this.__rendered[renderedLookupProp];
+		}
+
+		_getCollectionEntityHash (ent) {
+			// Hashing the stringified JSON relies on the property order remaining consistent, but this is fine
+			return CryptUtil.md5(JSON.stringify(ent));
 		}
 
 		render () { throw new Error("Unimplemented!"); }
@@ -3604,26 +3991,19 @@ function MixinBaseComponent (Cls) {
 		getSaveableState () { return {...this.getBaseSaveableState()}; }
 		setStateFrom (toLoad, isOverwrite = false) { this.setBaseSaveableStateFrom(toLoad, isOverwrite); }
 
-		async _pLock (lockName) {
-			while (this.__locks[lockName]) await this.__locks[lockName].lock;
-			let unlock = null;
-			const lock = new Promise(resolve => unlock = resolve);
-			this.__locks[lockName] = {
-				lock,
-				unlock,
-			};
+		async _pLock (lockName, {lockToken = null, isDbg = false} = {}) {
+			this.__locks[lockName] ||= new VeLock({name: lockName, isDbg});
+			return this.__locks[lockName].pLock({token: lockToken});
 		}
 
 		async _pGate (lockName) {
-			while (this.__locks[lockName]) await this.__locks[lockName].lock;
+			await this._pLock(lockName);
+			this._unlock(lockName);
 		}
 
 		_unlock (lockName) {
-			const lockMeta = this.__locks[lockName];
-			if (lockMeta) {
-				delete this.__locks[lockName];
-				lockMeta.unlock();
-			}
+			if (!this.__locks[lockName]) return;
+			this.__locks[lockName].unlock();
 		}
 
 		async _pDoProxySetBase (prop, value) { return this._pDoProxySet("state", this.__state, prop, value); }
@@ -3675,6 +4055,7 @@ class BaseComponent extends MixinBaseComponent(ProxyBase) {}
 
 globalThis.BaseComponent = BaseComponent;
 
+/** @abstract */
 class RenderableCollectionBase {
 	/**
 	 * @param comp
@@ -3691,10 +4072,12 @@ class RenderableCollectionBase {
 		this._isDiffMode = opts.isDiffMode;
 	}
 
+	/** @abstract */
 	getNewRender (entity, i) {
 		throw new Error(`Unimplemented!`);
 	}
 
+	/** @abstract */
 	doUpdateExistingRender (renderedMeta, entity, i) {
 		throw new Error(`Unimplemented!`);
 	}
@@ -3729,6 +4112,165 @@ class RenderableCollectionBase {
 	}
 }
 
+globalThis.RenderableCollectionBase = RenderableCollectionBase;
+
+class _RenderableCollectionGenericRowsSyncAsyncUtils {
+	constructor ({comp, prop, wrpRows, namespace}) {
+		this._comp = comp;
+		this._prop = prop;
+		this._wrpRows = wrpRows;
+		this._namespace = namespace;
+	}
+
+	/* -------------------------------------------- */
+
+	_getCollectionItem (id) {
+		return this._comp._state[this._prop].find(it => it.id === id);
+	}
+
+	getNewRenderComp (entity, i) {
+		const comp = BaseComponent.fromObject(entity.entity, "*");
+		comp._addHookAll("state", () => {
+			this._getCollectionItem(entity.id).entity = comp.toObject("*");
+			this._comp._triggerCollectionUpdate(this._prop);
+		});
+		return comp;
+	}
+
+	doUpdateExistingRender (renderedMeta, entity, i) {
+		renderedMeta.comp._proxyAssignSimple("state", entity.entity, true);
+		if (!renderedMeta.wrpRow.parente() === this._wrpRows) renderedMeta.wrpRow.appendTo(this._wrpRows);
+	}
+
+	static _doSwapJqueryElements (eles, ixA, ixB) {
+		if (ixA === ixB) return;
+
+		if (ixA > ixB) [ixA, ixB] = [ixB, ixA];
+
+		const eleA = eles[ixA];
+		const eleB = eles[ixB];
+
+		const eleActive = document.activeElement;
+
+		eleA.insertAfter(eleB);
+		eleB.insertBeforee(eles[ixA + 1]);
+
+		if (eleActive) e_({ele: eleActive}).focuse();
+	}
+
+	doReorderExistingComponent (renderedMeta, entity, i) {
+		const ix = this._comp._state[this._prop].map(it => it.id).indexOf(entity.id);
+
+		if (!this._wrpRows.contains(renderedMeta.wrpRow)) this._wrpRows.appends(renderedMeta.wrpRow);
+
+		const rows = this._wrpRows.childrene();
+		const curIx = rows.indexOf(renderedMeta.wrpRow);
+
+		const isMove = curIx !== ix;
+		if (!isMove) return;
+
+		this.constructor._doSwapJqueryElements(rows, curIx, ix);
+	}
+
+	/* -------------------------------------------- */
+
+	getBtnDelete ({entity, title = "Delete"}) {
+		return ee`<button class="ve-btn ve-btn-xxs ve-btn-danger" title="${title.qq()}"><span class="glyphicon glyphicon-trash"></span></button>`
+			.onn("click", () => this.doDelete({entity}));
+	}
+
+	doDelete ({entity}) {
+		this._comp._state[this._prop] = this._comp._state[this._prop].filter(it => it?.id !== entity.id);
+	}
+
+	doDeleteMultiple ({entities}) {
+		const ids = new Set(entities.map(it => it.id));
+		this._comp._state[this._prop] = this._comp._state[this._prop].filter(it => !ids.has(it?.id));
+	}
+
+	/* -------------------------------------------- */
+
+	getPadDrag ({wrpRow}) {
+		return DragReorderUiUtil.getDragPadOpts(
+			() => wrpRow,
+			{
+				swapRowPositions: (ixA, ixB) => {
+					[this._comp._state[this._prop][ixA], this._comp._state[this._prop][ixB]] = [this._comp._state[this._prop][ixB], this._comp._state[this._prop][ixA]];
+					this._comp._triggerCollectionUpdate(this._prop);
+				},
+				getElesChildren: () => {
+					const rendered = this._comp._getRenderedCollection({prop: this._prop, namespace: this._namespace});
+					return this._comp._state[this._prop]
+						.map(it => rendered[it.id].wrpRow);
+				},
+				eleParent: this._wrpRows,
+			},
+		);
+	}
+}
+
+/** @abstract */
+class RenderableCollectionGenericRows extends RenderableCollectionBase {
+	/**
+	 * @param comp
+	 * @param prop
+	 * @param wrpRows
+	 * @param [opts]
+	 * @param [opts.namespace]
+	 * @param [opts.isDiffMode]
+	 */
+	constructor (comp, prop, wrpRows, opts) {
+		super(comp, prop, opts);
+		this._wrpRows = wrpRows;
+
+		this._utils = new _RenderableCollectionGenericRowsSyncAsyncUtils({
+			comp,
+			prop,
+			wrpRows: this._wrpRows,
+			namespace: opts?.namespace,
+		});
+	}
+
+	doUpdateExistingRender (renderedMeta, entity, i) {
+		return this._utils.doUpdateExistingRender(renderedMeta, entity, i);
+	}
+
+	doReorderExistingComponent (renderedMeta, entity, i) {
+		return this._utils.doReorderExistingComponent(renderedMeta, entity, i);
+	}
+
+	getNewRender (entity, i) {
+		const comp = this._utils.getNewRenderComp(entity, i);
+
+		const wrpRow = this._getWrpRow()
+			.appendTo(this._wrpRows);
+
+		const renderAdditional = this._populateRow({comp, wrpRow, entity});
+
+		return {
+			...(renderAdditional || {}),
+			id: entity.id,
+			comp,
+			wrpRow,
+		};
+	}
+
+	_getWrpRow () {
+		return ee`<div class="ve-flex-v-center w-100"></div>`;
+	}
+
+	/**
+	 * @abstract
+	 * @return {?object}
+	 */
+	_populateRow ({comp, wrpRow, entity}) {
+		throw new Error(`Unimplemented!`);
+	}
+}
+
+globalThis.RenderableCollectionGenericRows = RenderableCollectionGenericRows;
+
+/** @abstract */
 class RenderableCollectionAsyncBase {
 	/**
 	 * @param comp
@@ -3749,29 +4291,100 @@ class RenderableCollectionAsyncBase {
 		this._additionalCaches = opts.additionalCaches;
 	}
 
-	pGetNewRender (entity, i) {
+	/** @abstract */
+	async pGetNewRender (entity, i) {
 		throw new Error(`Unimplemented!`);
 	}
 
-	pDoUpdateExistingRender (renderedMeta, entity, i) {
+	/** @abstract */
+	async pDoUpdateExistingRender (renderedMeta, entity, i) {
 		throw new Error(`Unimplemented!`);
+	}
+
+	async pDoDeleteExistingRender (renderedMeta) {
+		// No-op
+	}
+
+	async pDoReorderExistingComponent (renderedMeta, entity, i) {
+		// No-op
 	}
 
 	/**
 	 * @param [opts] Temporary override options.
 	 * @param [opts.isDiffMode]
 	 */
-	render (opts) {
+	async pRender (opts) {
 		opts = opts || {};
-		this._comp._pRenderCollection({
+		return this._comp._pRenderCollection({
 			prop: this._prop,
-			fnUpdateExisting: (rendered, source, i) => this.pDoUpdateExistingRender(rendered, source, i),
-			fnGetNew: (entity, i) => this.pGetNewRender(entity, i),
+			pFnUpdateExisting: (rendered, source, i) => this.pDoUpdateExistingRender(rendered, source, i),
+			pFnGetNew: (entity, i) => this.pGetNewRender(entity, i),
+			pFnDeleteExisting: (rendered) => this.pDoDeleteExistingRender(rendered),
+			pFnReorderExisting: (rendered, ent, i) => this.pDoReorderExistingComponent(rendered, ent, i),
 			namespace: this._namespace,
 			isDiffMode: opts.isDiffMode != null ? opts.isDiffMode : this._isDiffMode,
 			isMultiRender: this._isMultiRender,
 			additionalCaches: this._additionalCaches,
 		});
+	}
+}
+
+globalThis.RenderableCollectionAsyncBase = RenderableCollectionAsyncBase;
+
+class RenderableCollectionAsyncGenericRows extends RenderableCollectionAsyncBase {
+	/**
+	 * @param comp
+	 * @param prop
+	 * @param wrpRows
+	 * @param [opts]
+	 * @param [opts.namespace]
+	 * @param [opts.isDiffMode]
+	 */
+	constructor (comp, prop, wrpRows, opts) {
+		super(comp, prop, opts);
+		this._wrpRows = wrpRows;
+
+		this._utils = new _RenderableCollectionGenericRowsSyncAsyncUtils({
+			comp,
+			prop,
+			wrpRows: this._wrpRows,
+			namespace: opts?.namespace,
+		});
+	}
+
+	pDoUpdateExistingRender (renderedMeta, entity, i) {
+		return this._utils.doUpdateExistingRender(renderedMeta, entity, i);
+	}
+
+	pDoReorderExistingComponent (renderedMeta, entity, i) {
+		return this._utils.doReorderExistingComponent(renderedMeta, entity, i);
+	}
+
+	async pGetNewRender (entity, i) {
+		const comp = this._utils.getNewRenderComp(entity, i);
+
+		const wrpRow = this._getWrpRow()
+			.appendTo(this._wrpRows);
+
+		const renderAdditional = await this._pPopulateRow({comp, wrpRow, entity});
+
+		return {
+			...(renderAdditional || {}),
+			id: entity.id,
+			comp,
+			wrpRow,
+		};
+	}
+
+	_getWrpRow () {
+		return ee`<div class="ve-flex-v-center w-100"></div>`;
+	}
+
+	/**
+	 * @return {?object}
+	 */
+	async _pPopulateRow ({comp, wrpRow, entity}) {
+		throw new Error(`Unimplemented!`);
 	}
 }
 
@@ -4053,16 +4666,68 @@ class ComponentUiUtil {
 		hooks[prop].push(hook);
 	}
 
-	static $getDisp (comp, prop, {html, $ele, fnGetText} = {}) {
-		$ele = ($ele || $(html || `<div></div>`));
+	static getDisp (comp, prop, {html, ele, fnGetText} = {}) {
+		ele = (ele || e_({outer: html || `<div></div>`}));
 
-		const hk = () => $ele.text(fnGetText ? fnGetText(comp._state[prop]) : comp._state[prop]);
+		const hk = () => ele.txt(fnGetText ? fnGetText(comp._state[prop]) : comp._state[prop]);
 		comp._addHookBase(prop, hk);
 		hk();
 
-		return $ele;
+		return ele;
 	}
 
+	/* eslint-disable vet-jquery/jquery */
+	static $getDisp (comp, prop, {html, $ele, fnGetText} = {}) {
+		return this.getDisp(comp, prop, {html, ele: $ele?.[0], fnGetText});
+	}
+	/* eslint-enable vet-jquery/jquery */
+
+	/**
+	 * @param component An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [fallbackEmpty] Fallback number if string is empty.
+	 * @param [opts] Options Object.
+	 * @param [opts.ele] Element to use.
+	 * @param [opts.html] HTML to convert to element to use.
+	 * @param [opts.max] Max allowed return value.
+	 * @param [opts.min] Min allowed return value.
+	 * @param [opts.offset] Offset to add to value displayed.
+	 * @param [opts.padLength] Number of digits to pad the number to.
+	 * @param [opts.fallbackOnNaN] Return value if not a number.
+	 * @param [opts.isAllowNull] If an empty input should be treated as null.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the checkbox.
+	 * @param [opts.hookTracker] Object in which to track hook.
+	 * @param [opts.decorationLeft] Decoration to be added to the left-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
+	 * @param [opts.decorationRight] Decoration to be added to the right-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
+	 * @return {HTMLElementExtended}
+	 */
+	static getIptInt (component, prop, fallbackEmpty = 0, opts) {
+		return ComponentUiUtil._getIptNumeric(component, prop, UiUtil.strToInt, fallbackEmpty, opts);
+	}
+
+	/**
+	 * @param component An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [fallbackEmpty] Fallback number if string is empty.
+	 * @param [opts] Options Object.
+	 * @param [opts.ele] Element to use.
+	 * @param [opts.html] HTML to convert to element to use.
+	 * @param [opts.max] Max allowed return value.
+	 * @param [opts.min] Min allowed return value.
+	 * @param [opts.offset] Offset to add to value displayed.
+	 * @param [opts.padLength] Number of digits to pad the number to.
+	 * @param [opts.fallbackOnNaN] Return value if not a number.
+	 * @param [opts.isAllowNull] If an empty input should be treated as null.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the checkbox.
+	 * @param [opts.decorationLeft] Decoration to be added to the left-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
+	 * @param [opts.decorationRight] Decoration to be added to the right-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
+	 * @return {HTMLElementExtended}
+	 */
+	static getIptNumber (component, prop, fallbackEmpty = 0, opts) {
+		return ComponentUiUtil._getIptNumeric(component, prop, UiUtil.strToNumber, fallbackEmpty, opts);
+	}
+
+	/* eslint-disable vet-jquery/jquery */
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
@@ -4080,12 +4745,22 @@ class ComponentUiUtil {
 	 * @param [opts.hookTracker] Object in which to track hook.
 	 * @param [opts.decorationLeft] Decoration to be added to the left-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
 	 * @param [opts.decorationRight] Decoration to be added to the right-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
-	 * @return {JQuery}
+	 * @return {jQuery}
 	 */
 	static $getIptInt (component, prop, fallbackEmpty = 0, opts) {
-		return ComponentUiUtil._$getIptNumeric(component, prop, UiUtil.strToInt, fallbackEmpty, opts);
-	}
+		if (opts?.$ele) opts.ele = opts.$ele[0];
 
+		const out = ComponentUiUtil._getIptNumeric(component, prop, UiUtil.strToInt, fallbackEmpty, opts);
+		if (!opts?.asMeta) return $(out);
+
+		out.$ipt = $(out.ipt);
+		out.$wrp = $(out.wrp);
+
+		return out;
+	}
+	/* eslint-enable vet-jquery/jquery */
+
+	/* eslint-disable vet-jquery/jquery */
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
@@ -4102,30 +4777,40 @@ class ComponentUiUtil {
 	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the checkbox.
 	 * @param [opts.decorationLeft] Decoration to be added to the left-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
 	 * @param [opts.decorationRight] Decoration to be added to the right-hand-side of the input. Can be `"ticker"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
-	 * @return {JQuery}
+	 * @return {jQuery}
 	 */
 	static $getIptNumber (component, prop, fallbackEmpty = 0, opts) {
-		return ComponentUiUtil._$getIptNumeric(component, prop, UiUtil.strToNumber, fallbackEmpty, opts);
-	}
+		if (opts?.$ele) opts.ele = opts.$ele[0];
 
-	static _$getIptNumeric (component, prop, fnConvert, fallbackEmpty = 0, opts) {
+		const out = ComponentUiUtil._getIptNumeric(component, prop, UiUtil.strToNumber, fallbackEmpty, opts);
+		if (!opts?.asMeta) return $(out);
+
+		out.$ipt = $(out.ipt);
+		out.$wrp = $(out.wrp);
+
+		return out;
+	}
+	/* eslint-enable vet-jquery/jquery */
+
+	static _getIptNumeric (component, prop, fnConvert, fallbackEmpty = 0, opts) {
 		opts = opts || {};
 		opts.offset = opts.offset || 0;
 
 		const setIptVal = () => {
 			if (opts.isAllowNull && component._state[prop] == null) {
-				return $ipt.val(null);
+				return ipt.val(null);
 			}
 
 			const num = (component._state[prop] || 0) + opts.offset;
 			const val = opts.padLength ? `${num}`.padStart(opts.padLength, "0") : num;
-			$ipt.val(val);
+			ipt.val(val);
 		};
 
-		const $ipt = (opts.$ele || $(opts.html || `<input class="form-control input-xs form-control--minimal text-right">`)).disableSpellcheck()
-			.keydown(evt => { if (evt.key === "Escape") $ipt.blur(); })
-			.change(() => {
-				const raw = $ipt.val().trim();
+		const ipt = (opts.ele ? e_({ele: opts.ele}) : e_({outer: opts.html || `<input class="form-control input-xs form-control--minimal ve-text-right">`}))
+			.disableSpellcheck()
+			.onn("keydown", evt => { if (evt.key === "Escape") ipt.blur(); })
+			.onn("change", () => {
+				const raw = ipt.val().trim();
 				const cur = component._state[prop];
 
 				if (opts.isAllowNull && !raw) return component._state[prop] = null;
@@ -4142,7 +4827,7 @@ class ComponentUiUtil {
 						let proc = raw;
 						proc = proc.slice(1).trim();
 						const mod = fnConvert(proc, fallbackEmpty, opts);
-						const full = `${cur}${mUnary[0]}${mod}`;
+						const full = `${cur ?? 0}${mUnary[0]}${mod}`;
 						component._state[prop] = fnConvert(full, fallbackEmpty, opts) - opts.offset;
 					} else {
 						component._state[prop] = fnConvert(raw, fallbackEmpty, opts) - opts.offset;
@@ -4162,10 +4847,59 @@ class ComponentUiUtil {
 		component._addHookBase(prop, hook);
 		hook();
 
-		if (opts.asMeta) return this._getIptDecoratedMeta(component, prop, $ipt, hook, opts);
-		else return $ipt;
+		if (opts.asMeta) return this._getIptDecoratedMeta(component, prop, ipt, hook, opts);
+		else return ipt;
 	}
 
+	/**
+	 * @param component An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [opts] Options Object.
+	 * @param [opts.ele] Element to use.
+	 * @param [opts.html] HTML to convert to element to use.
+	 * @param [opts.isNoTrim] If the text should not be trimmed.
+	 * @param [opts.isAllowNull] If null should be allowed (and preferred) for empty inputs
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the checkbox.
+	 * @param [opts.autocomplete] Array of autocomplete strings. REQUIRES INCLUSION OF THE TYPEAHEAD LIBRARY.
+	 * @param [opts.decorationLeft] Decoration to be added to the left-hand-side of the input. Can be `"search"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
+	 * @param [opts.decorationRight] Decoration to be added to the right-hand-side of the input. Can be `"search"` or `"clear"`. REQUIRES `asMeta` TO BE SET.
+	 * @param [opts.placeholder] Placeholder for the input.
+	 */
+	static getIptStr (component, prop, opts) {
+		opts = opts || {};
+
+		// Validate options
+		if ((opts.decorationLeft || opts.decorationRight) && !opts.asMeta) throw new Error(`Input must be created with "asMeta" option`);
+
+		const ipt = (opts.ele ? e_({ele: opts.ele}) : e_({outer: opts.html || `<input class="form-control input-xs form-control--minimal">`}))
+			.onn("keydown", evt => { if (evt.key === "Escape") ipt.blur(); })
+			.disableSpellcheck();
+		UiUtil.bindTypingEnd({
+			ipt,
+			fnKeyup: () => {
+				const nxtVal = opts.isNoTrim ? ipt.val() : ipt.val().trim();
+				component._state[prop] = opts.isAllowNull && !nxtVal ? null : nxtVal;
+			},
+		});
+
+		if (opts.placeholder) ipt.attr("placeholder", opts.placeholder);
+
+		if (opts.autocomplete && opts.autocomplete.length) ipt.typeahead(opts.autocomplete);
+		const hook = () => {
+			if (component._state[prop] == null) ipt.val(null);
+			else {
+				// If the only difference is start/end whitespace, leave it; otherwise, adding spaces is frustrating
+				if (ipt.val().trim() !== component._state[prop]) ipt.val(component._state[prop]);
+			}
+		};
+		component._addHookBase(prop, hook);
+		hook();
+
+		if (opts.asMeta) return this._getIptDecoratedMeta(component, prop, ipt, hook, opts);
+		else return ipt;
+	}
+
+	/* eslint-disable vet-jquery/jquery */
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
@@ -4181,70 +4915,55 @@ class ComponentUiUtil {
 	 * @param [opts.placeholder] Placeholder for the input.
 	 */
 	static $getIptStr (component, prop, opts) {
-		opts = opts || {};
+		if (opts?.$ele) opts.ele = opts.$ele[0];
 
-		// Validate options
-		if ((opts.decorationLeft || opts.decorationRight) && !opts.asMeta) throw new Error(`Input must be created with "asMeta" option`);
+		const out = ComponentUiUtil.getIptStr(component, prop, opts);
+		if (!opts?.asMeta) return $(out);
 
-		const $ipt = (opts.$ele || $(opts.html || `<input class="form-control input-xs form-control--minimal">`))
-			.keydown(evt => { if (evt.key === "Escape") $ipt.blur(); })
-			.disableSpellcheck();
-		UiUtil.bindTypingEnd({
-			$ipt,
-			fnKeyup: () => {
-				const nxtVal = opts.isNoTrim ? $ipt.val() : $ipt.val().trim();
-				component._state[prop] = opts.isAllowNull && !nxtVal ? null : nxtVal;
-			},
-		});
+		out.$ipt = $(out.ipt);
+		out.$wrp = $(out.wrp);
 
-		if (opts.placeholder) $ipt.attr("placeholder", opts.placeholder);
-
-		if (opts.autocomplete && opts.autocomplete.length) $ipt.typeahead({source: opts.autocomplete});
-		const hook = () => {
-			if (component._state[prop] == null) $ipt.val(null);
-			else {
-				// If the only difference is start/end whitespace, leave it; otherwise, adding spaces is frustrating
-				if ($ipt.val().trim() !== component._state[prop]) $ipt.val(component._state[prop]);
-			}
-		};
-		component._addHookBase(prop, hook);
-		hook();
-
-		if (opts.asMeta) return this._getIptDecoratedMeta(component, prop, $ipt, hook, opts);
-		else return $ipt;
+		return out;
 	}
+	/* eslint-enable vet-jquery/jquery */
 
-	static _getIptDecoratedMeta (component, prop, $ipt, hook, opts) {
-		const out = {$ipt, unhook: () => component._removeHookBase(prop, hook)};
+	static _getIptDecoratedMeta (component, prop, ipt, hook, opts) {
+		const out = {ipt, unhook: () => component._removeHookBase(prop, hook)};
 
 		if (opts.decorationLeft || opts.decorationRight) {
-			let $decorLeft;
-			let $decorRight;
+			let decorLeft;
+			let decorRight;
 
 			if (opts.decorationLeft) {
-				$ipt.addClass(`ui-ideco__ipt ui-ideco__ipt--left`);
-				$decorLeft = ComponentUiUtil._$getDecor(component, prop, $ipt, opts.decorationLeft, "left", opts);
+				ipt.addClass("ui-ideco__ipt").addClass("ui-ideco__ipt--left");
+				decorLeft = ComponentUiUtil._getEleDecor(component, prop, ipt, opts.decorationLeft, "left", opts);
 			}
 
 			if (opts.decorationRight) {
-				$ipt.addClass(`ui-ideco__ipt ui-ideco__ipt--right`);
-				$decorRight = ComponentUiUtil._$getDecor(component, prop, $ipt, opts.decorationRight, "right", opts);
+				ipt.addClass("ui-ideco__ipt").addClass("ui-ideco__ipt--right");
+				decorRight = ComponentUiUtil._getEleDecor(component, prop, ipt, opts.decorationRight, "right", opts);
 			}
 
-			out.$wrp = $$`<div class="relative w-100">${$ipt}${$decorLeft}${$decorRight}</div>`;
+			out.wrp = ee`<div class="relative w-100">${ipt}${decorLeft}${decorRight}</div>`;
 		}
 
 		return out;
 	}
 
-	static _$getDecor (component, prop, $ipt, decorType, side, opts) {
+	static _getEleDecor (component, prop, ipt, decorType, side, opts) {
 		switch (decorType) {
 			case "search": {
-				return $(`<div class="ui-ideco__wrp ui-ideco__wrp--${side} no-events ve-flex-vh-center"><span class="glyphicon glyphicon-search"></span></div>`);
+				return ee`<div class="ui-ideco__wrp ui-ideco__wrp--${side} no-events ve-flex-vh-center"><span class="glyphicon glyphicon-search"></span></div>`;
 			}
 			case "clear": {
-				return $(`<div class="ui-ideco__wrp ui-ideco__wrp--${side} ve-flex-vh-center clickable" title="Clear"><span class="glyphicon glyphicon-remove"></span></div>`)
-					.click(() => $ipt.val("").change().keydown().keyup());
+				return ee`<div class="ui-ideco__wrp ui-ideco__wrp--${side} ve-flex-vh-center clickable" title="Clear"><span class="glyphicon glyphicon-remove"></span></div>`
+					.onn("click", () => {
+						ipt
+							.val("")
+							.trigger("change")
+							.trigger("keydown")
+							.trigger("keyup");
+					});
 			}
 			case "ticker": {
 				const isValidValue = val => {
@@ -4257,22 +4976,28 @@ class ComponentUiUtil {
 					// TODO(future) this should be run first to evaluate any lingering expressions in the input, but it
 					//  breaks when the number is negative, as we need to add a "=" to the front of the input before
 					//  evaluating
-					// $ipt.change();
-					const nxt = component._state[prop] + delta;
+					// ipt.trigger("change");
+					const cur = isNaN(component._state[prop]) ? opts.fallbackOnNaN : component._state[prop];
+					const nxt = cur + delta;
 					if (!isValidValue(nxt)) return;
 					component._state[prop] = nxt;
-					$ipt.focus();
+					ipt.focus();
 				};
 
-				const $btnUp = $(`<button class="btn btn-default ui-ideco__btn-ticker bold no-select">+</button>`)
-					.click(() => handleClick(1));
+				const btnUp = ee`<button class="ve-btn ve-btn-default ui-ideco__btn-ticker p-0 bold no-select" title="Increase by 1 (SHIFT for 5)">+</button>`
+					.onn("click", evt => {
+						handleClick(evt.shiftKey ? 5 : 1);
+					});
 
-				const $btnDown = $(`<button class="btn btn-default ui-ideco__btn-ticker bold no-select">\u2012</button>`)
-					.click(() => handleClick(-1));
+				const btnDown = ee`<button class="ve-btn ve-btn-default ui-ideco__btn-ticker p-0 bold no-select" title="Decrease by 1 (SHIFT for 5)">\u2212</button>`
+					.onn("click", evt => {
+						handleClick(evt.shiftKey ? -5 : -1);
+					});
 
-				return $$`<div class="ui-ideco__wrp ui-ideco__wrp--${side} ve-flex-vh-center ve-flex-col">
-					${$btnUp}
-					${$btnDown}
+				// Reverse flex column to stack "+" button as higher z-index
+				return ee`<div class="ui-ideco__wrp ui-ideco__wrp--${side} ve-flex-vh-center ve-flex-col-reverse">
+					${btnDown}
+					${btnUp}
 				</div>`;
 			}
 			case "spacer": {
@@ -4286,38 +5011,54 @@ class ComponentUiUtil {
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
 	 * @param [opts] Options Object.
-	 * @param [opts.$ele] Element to use.
-	 * @return {$}
+	 * @param [opts.ele] Element to use.
+	 * @return {HTMLElementExtended}
 	 */
-	static $getIptEntries (component, prop, opts) {
+	static getIptEntries (component, prop, opts) {
 		opts = opts || {};
 
-		const $ipt = (opts.$ele || $(`<textarea class="form-control input-xs form-control--minimal resize-vertical"></textarea>`))
-			.keydown(evt => { if (evt.key === "Escape") $ipt.blur(); })
-			.change(() => component._state[prop] = UiUtil.getTextAsEntries($ipt.val().trim()));
-		const hook = () => $ipt.val(UiUtil.getEntriesAsText(component._state[prop]));
+		const ipt = (opts.ele || ee`<textarea class="form-control input-xs form-control--minimal resize-vertical"></textarea>`)
+			.onn("keydown", evt => { if (evt.key === "Escape") ipt.blur(); })
+			.onn("change", () => component._state[prop] = UiUtil.getTextAsEntries(ipt.val().trim()));
+		const hook = () => ipt.val(UiUtil.getEntriesAsText(component._state[prop]));
 		component._addHookBase(prop, hook);
 		hook();
-		return $ipt;
+		return ipt;
 	}
 
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
 	 * @param [opts] Options Object.
-	 * @param [opts.$ele] Element to use.
-	 * @return {JQuery}
+	 * @param [opts.ele] Element to use.
+	 * @param [opts.html] HTML to convert to element to use.
+	 * @return {HTMLElementExtended}
 	 */
-	static $getIptColor (component, prop, opts) {
+	static getIptColor (component, prop, opts) {
 		opts = opts || {};
 
-		const $ipt = (opts.$ele || $(`<input class="form-control input-xs form-control--minimal ui__ipt-color" type="color">`))
-			.change(() => component._state[prop] = $ipt.val());
-		const hook = () => $ipt.val(component._state[prop]);
+		const ipt = (opts.ele || e_({outer: opts.html || `<input class="form-control input-xs form-control--minimal ui__ipt-color" type="color">`}))
+			.onn("change", () => component._state[prop] = ipt.val());
+		const hook = () => ipt.val(component._state[prop]);
 		component._addHookBase(prop, hook);
 		hook();
-		return $ipt;
+		return ipt;
 	}
+
+	/* eslint-disable vet-jquery/jquery */
+	/**
+	 * @param component An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [opts] Options Object.
+	 * @param [opts.$ele] Element to use.
+	 * @param [opts.html] HTML to convert to element to use.
+	 * @return {jQuery}
+	 */
+	static $getIptColor (component, prop, opts) {
+		const ipt = this.getIptColor(component, prop, opts);
+		return $(ipt);
+	}
+	/* eslint-enable vet-jquery/jquery */
 
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
@@ -4349,7 +5090,7 @@ class ComponentUiUtil {
 		const btn = (ele ? e_({ele}) : e_({
 			ele: ele,
 			tag: "button",
-			clazz: "btn btn-xs btn-default",
+			clazz: "ve-btn ve-btn-xs ve-btn-default",
 			text: opts.text || "Toggle",
 		}))
 			.onClick(() => component[stateProp][prop] = !component[stateProp][prop])
@@ -4369,6 +5110,7 @@ class ComponentUiUtil {
 		return btn;
 	}
 
+	/* eslint-disable vet-jquery/jquery */
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
@@ -4384,7 +5126,7 @@ class ComponentUiUtil {
 	 * @param [opts.title]
 	 * @param [opts.activeTitle] Title to use when setting the button as "active."
 	 * @param [opts.inactiveTitle] Title to use when setting the button as "active."
-	 * @return {JQuery}
+	 * @return {jQuery}
 	 */
 	static $getBtnBool (component, prop, opts) {
 		const nxtOpts = {...opts};
@@ -4394,6 +5136,7 @@ class ComponentUiUtil {
 		}
 		return $(this.getBtnBool(component, prop, nxtOpts));
 	}
+	/* eslint-enable vet-jquery/jquery */
 
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
@@ -4401,12 +5144,13 @@ class ComponentUiUtil {
 	 * @param [opts] Options Object.
 	 * @param [opts.$ele] Element to use.
 	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the input.
-	 * @param [opts.displayNullAsIndeterminate]
+	 * @param [opts.isDisplayNullAsIndeterminate]
+	 * @param [opts.isTreatIndeterminateNullAsPositive]
 	 * @param [opts.stateName] State name.
 	 * @param [opts.stateProp] State prop.
-	 * @return {JQuery}
+	 * @return {(HTMLElementExtended | Object)}
 	 */
-	static $getCbBool (component, prop, opts) {
+	static getCbBool (component, prop, opts) {
 		opts = opts || {};
 
 		const stateName = opts.stateName || "state";
@@ -4419,21 +5163,437 @@ class ComponentUiUtil {
 				if (evt.key === "Escape") cb.blur();
 			},
 			change: () => {
+				if (opts.isTreatIndeterminateNullAsPositive && component[stateProp][prop] == null) {
+					component[stateProp][prop] = false;
+					return;
+				}
+
 				component[stateProp][prop] = cb.checked;
 			},
 		});
 
 		const hook = () => {
 			cb.checked = !!component[stateProp][prop];
-			if (opts.displayNullAsIndeterminate) cb.indeterminate = component[stateProp][prop] == null;
+			if (opts.isDisplayNullAsIndeterminate) cb.indeterminate = component[stateProp][prop] == null;
 		};
 		component._addHook(stateName, prop, hook);
 		hook();
 
-		const $cb = $(cb);
-
-		return opts.asMeta ? ({$cb, unhook: () => component._removeHook(stateName, prop, hook)}) : $cb;
+		return opts.asMeta
+			? ({
+				cb,
+				unhook: () => component._removeHook(stateName, prop, hook),
+			})
+			: cb;
 	}
+
+	/* eslint-disable vet-jquery/jquery */
+	/**
+	 * @param component An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [opts] Options Object.
+	 * @param [opts.$ele] Element to use.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the input.
+	 * @param [opts.isDisplayNullAsIndeterminate]
+	 * @param [opts.isTreatIndeterminateNullAsPositive]
+	 * @param [opts.stateName] State name.
+	 * @param [opts.stateProp] State prop.
+	 * @return {(jQuery | Object)}
+	 */
+	static $getCbBool (component, prop, opts) {
+		opts ||= {};
+		const out = this.getCbBool(component, prop, opts);
+		if (!opts.asMeta) return $(out);
+		return {...out, $cb: $(out.cb)};
+	}
+	/* eslint-enable vet-jquery/jquery */
+
+	/* -------------------------------------------- */
+
+	static _SearchableDropdownComponent = class extends BaseComponent {
+		static _RenderState = class {
+			iptDisplay;
+			iptSearch;
+			wrpChoices;
+			wrp;
+
+			constructor (
+				{
+					fnFilter = null,
+				},
+			) {
+				this.optionMetas = [];
+				this._fnFilter = fnFilter;
+			}
+
+			setFnFilter (fnFilter) {
+				this._fnFilter = fnFilter;
+			}
+
+			getAvailableOptionMetas () {
+				return this.optionMetas
+					.filter((optionMeta, ix) => this._fnFilter == null || this._fnFilter(optionMeta.value, ix));
+			}
+
+			getVisibleOptionMetas () {
+				return this.getAvailableOptionMetas()
+					.filter(optionMeta => optionMeta.isVisible);
+			}
+
+			doHandleSearchTerm (
+				{
+					searchTerm,
+				},
+			) {
+				this.optionMetas
+					.forEach((optionMeta, ix) => {
+						optionMeta.isVisible = optionMeta.searchTerm.includes(searchTerm);
+						optionMeta.ele.toggleVe(optionMeta.isVisible && (this._fnFilter == null || this._fnFilter(optionMeta.value, ix)));
+					});
+			}
+		};
+
+		static _getSearchString (str) {
+			if (str == null) return "";
+			return CleanUtil.getCleanString(str.trim().toLowerCase().replace(/\s+/g, " "));
+		}
+
+		constructor (
+			{
+				values,
+				fnFilter = null,
+				isDisabled = false,
+				isForceHideNull = false,
+
+				isMultiSelect = false,
+				isAllowNull = false,
+				fnDisplay = null,
+				displayNullAs = null,
+				fnGetAdditionalStyleClasses = null,
+			},
+		) {
+			super();
+
+			// TODO(Future) implement as required
+			//    consider making selection a single-item array and normalizing to always use "multi" logic
+			if (isMultiSelect) throw new Error("Unimplemented!");
+
+			this._isMultiSelect = isMultiSelect;
+			this._isAllowNull = isAllowNull;
+			this._fnDisplay = fnDisplay;
+			this._displayNullAs = displayNullAs;
+			this._fnGetAdditionalStyleClasses = fnGetAdditionalStyleClasses;
+
+			Object.assign(
+				this.__state,
+				{
+					values,
+					isDisabled,
+					isForceHideNull,
+
+					searchTerm: "",
+					pulse_fnFilter: false,
+				},
+			);
+
+			this._handleSearchChangeDebounced = MiscUtil.debounce(this._handleSearchChange.bind(this), 30);
+
+			this._rdState = new this.constructor._RenderState({fnFilter});
+		}
+
+		setSelected (val) {
+			if (val == null) {
+				if (!this._isAllowNull) throw new Error(`"null" is not a valid value! This is a bug!`);
+				this._state.selected = null;
+				return;
+			}
+
+			if (this._isMultiSelect && !(val instanceof Array)) throw new Error(`Expected array value! This is a bug!`);
+
+			this._state.selected = val;
+		}
+
+		addHookSelected (hk) {
+			this._addHookBase("selected", hk);
+		}
+
+		getSelected () {
+			return this._state.selected;
+		}
+
+		setFnFilter (fnFilter) {
+			this._rdState.setFnFilter(fnFilter);
+			this._state.pulse_fnFilter = !this._state.pulse_fnFilter;
+		}
+
+		setValues (nxtValues, {isResetOnMissing = false} = {}) {
+			this._state.values = nxtValues;
+
+			if (!isResetOnMissing) return;
+
+			if (this._isMultiSelect) return this._setValues_resetOnMissing_multi();
+			return this._setValues_resetOnMissing_single();
+		}
+
+		_setValues_resetOnMissing_single () {
+			if (this._state.selected == null) return;
+
+			if (this._state.values.includes(this._state.selected)) return;
+
+			if (this._isAllowNull) return this._state.selected = null;
+
+			const [availableOptionMetaFirst] = this._rdState.getAvailableOptionMetas();
+			this._state.selected = availableOptionMetaFirst?.value ?? null;
+		}
+
+		_setValues_resetOnMissing_multi () {
+			// TODO(Future) implement as required
+		}
+
+		_render_iptDisplay () {
+			const iptDisplay = ee`<input class="form-control input-xs form-control--minimal">`
+				.addClass("ui-sel2__ipt-display")
+				.attr("tabindex", "-1")
+				.onn("click", () => {
+					if (this._state.isDisabled) return;
+
+					this._rdState.iptSearch.focuse().selecte();
+				})
+				.disableSpellcheck();
+
+			this._addHookBase("selected", () => {
+				if (!this._isMultiSelect) {
+					iptDisplay
+						.toggleClass("italic", this._state.selected == null)
+						.toggleClass("ve-muted", this._state.selected == null);
+
+					if (this._state.selected == null) {
+						iptDisplay.val(this._displayNullAs || "\u2014");
+						return;
+					}
+
+					iptDisplay.val(this._fnDisplay ? this._fnDisplay(this._state.selected) : this._state.selected);
+				}
+
+				// TODO(Future) implement as required
+			})();
+
+			this._addHookBase("isDisabled", () => {
+				iptDisplay.prop("disabled", !!this._state.isDisabled);
+			})();
+
+			return iptDisplay;
+		}
+
+		_handleSearchChange () {
+			this._state.searchTerm = this.constructor._getSearchString(this._rdState.iptSearch.val());
+		}
+
+		_render_iptSearch () {
+			const iptSearch = ee`<input class="form-control input-xs form-control--minimal">`
+				.addClass("absolute")
+				.addClass("ui-sel2__ipt-search")
+				.onn("keydown", evt => {
+					if (this._state.isDisabled) return;
+
+					switch (evt.key) {
+						case "Escape": evt.stopPropagation(); return iptSearch.blure();
+
+						case "ArrowDown": {
+							evt.preventDefault();
+							const visibleMetaOptions = this._rdState.getVisibleOptionMetas();
+							if (!visibleMetaOptions.length) return;
+
+							const [visibleMetaOptionFirst] = visibleMetaOptions;
+
+							visibleMetaOptionFirst.ele.focuse();
+							break;
+						}
+
+						case "Enter":
+						case "Tab": {
+							const visibleMetaOptions = this._rdState.getVisibleOptionMetas();
+							if (!visibleMetaOptions.length) return;
+
+							const [visibleMetaOptionFirst] = visibleMetaOptions;
+
+							this._addToSelection(visibleMetaOptionFirst.value);
+
+							iptSearch.blure();
+							break;
+						}
+
+						default: this._handleSearchChangeDebounced();
+					}
+				})
+				.onn("change", () => this._handleSearchChangeDebounced())
+				.onn("click", () => {
+					if (this._state.isDisabled) return;
+
+					iptSearch.focuse().selecte();
+				})
+				.disableSpellcheck();
+
+			this._addHookBase("isDisabled", () => {
+				iptSearch.prop("disabled", !!this._state.isDisabled);
+			})();
+
+			return iptSearch;
+		}
+
+		_render_wrp ({iptDisplay, iptSearch}) {
+			const wrpChoices = ee`<div class="absolute ui-sel2__wrp-options ve-overflow-y-scroll"></div>`;
+
+			const wrp = ee`<div class="ve-flex relative ui-sel2__wrp w-100">
+				${iptDisplay}
+				${iptSearch}
+				${wrpChoices}
+				<div class="ui-sel2__disp-arrow absolute no-events bold"><span class="glyphicon glyphicon-menu-down"></span></div>
+			</div>`;
+
+			return {
+				wrpChoices,
+				wrp,
+			};
+		}
+
+		_render_values () {
+			this._addHookBase("values", (prop, values, prevValues) => {
+				if (prop && CollectionUtil.deepEquals(values, prevValues)) return;
+
+				this._rdState.optionMetas
+					.forEach(metaOption => {
+						metaOption.ele.remove();
+					});
+
+				const procValues = this._isAllowNull
+					? [null, ...this._state.values]
+					: [...this._state.values];
+
+				this._rdState.optionMetas = procValues
+					.map((v, i) => {
+						const display = v == null ? (this._displayNullAs || "\u2014") : this._fnDisplay ? this._fnDisplay(v) : v;
+						const additionalStyleClasses = this._fnGetAdditionalStyleClasses ? this._fnGetAdditionalStyleClasses(v) : null;
+
+						const ele = ee`<div class="ve-flex-v-center py-1 px-1 clickable ui-sel2__disp-option ${v == null ? `italic` : ""} ${additionalStyleClasses ? additionalStyleClasses.join(" ") : ""}" tabindex="0">${display}</div>`
+							.onn("click", () => {
+								if (this._state.isDisabled) return;
+
+								this._addToSelection(v);
+
+								document.activeElement.blur();
+
+								// Temporarily remove pointer events from the dropdown, so it collapses thanks to its :hover CSS
+								this._rdState.wrp.addClass("no-events");
+								setTimeout(() => this._rdState.wrp.removeClass("no-events"), 50);
+							})
+							.onn("keydown", evt => {
+								if (this._state.isDisabled) return;
+
+								switch (evt.key) {
+									case "Escape": evt.stopPropagation(); return ele.blur();
+
+									case "ArrowDown": {
+										evt.preventDefault();
+
+										const visibleMetaOptions = this._rdState.getVisibleOptionMetas();
+										if (!visibleMetaOptions.length) return;
+
+										const ixCur = visibleMetaOptions.indexOf(out);
+										const nxt = visibleMetaOptions[ixCur + 1];
+										if (nxt) nxt.ele.focuse();
+										break;
+									}
+
+									case "ArrowUp": {
+										evt.preventDefault();
+
+										const visibleMetaOptions = this._rdState.getVisibleOptionMetas();
+										if (!visibleMetaOptions.length) return;
+
+										const ixCur = visibleMetaOptions.indexOf(out);
+										const prev = visibleMetaOptions[ixCur - 1];
+										if (prev) return prev.ele.focuse();
+										this._rdState.iptSearch.focuse();
+										break;
+									}
+
+									case "Enter":
+									case "Tab": {
+										this._addToSelection(v);
+
+										ele.blur();
+										break;
+									}
+								}
+							})
+							.appendTo(this._rdState.wrpChoices);
+
+						const out = {
+							value: v,
+							isVisible: true,
+							searchTerm: this.constructor._getSearchString(display),
+							ele,
+						};
+						return out;
+					});
+
+				this._state.pulse_fnFilter = !this._state.pulse_fnFilter;
+			})();
+
+			this._addHookBase("selected", () => {
+				if (!this._isMultiSelect) {
+					this._rdState.optionMetas
+						.forEach(it => it.ele.removeClass("active"));
+
+					const optionMetaActive = this._rdState.optionMetas
+						.find(optionMeta => MiscUtil.isNearStrictlyEqual(optionMeta.value, this._state.selected));
+					if (optionMetaActive) optionMetaActive.ele.addClass("active");
+				}
+
+				// TODO(Future) implement as required
+			})();
+
+			this._addHookBase("searchTerm", () => {
+				this._rdState.doHandleSearchTerm({searchTerm: this._state.searchTerm});
+			})();
+
+			this._addHookBase("pulse_fnFilter", () => {
+				this._rdState.doHandleSearchTerm({searchTerm: this._state.searchTerm});
+			})();
+		}
+
+		_addToSelection (val) {
+			if (!this._isMultiSelect) {
+				this._state.selected = val;
+			}
+
+			// TODO(Future) implement as required
+		}
+
+		render () {
+			this._rdState.iptDisplay = this._render_iptDisplay();
+			this._rdState.iptSearch = this._render_iptSearch();
+
+			(
+				{
+					wrpChoices: this._rdState.wrpChoices,
+					wrp: this._rdState.wrp,
+				} = this._render_wrp({
+					iptDisplay: this._rdState.iptDisplay,
+					iptSearch: this._rdState.iptSearch,
+				})
+			);
+
+			this._render_values();
+
+			return {
+				wrp: this._rdState.wrp,
+				iptDisplay: this._rdState.iptDisplay,
+				iptSearch: this._rdState.iptSearch,
+			};
+		}
+	};
 
 	/**
 	 * A select2-style dropdown.
@@ -4441,187 +5601,147 @@ class ComponentUiUtil {
 	 * @param prop Component to hook on.
 	 * @param opts Options Object.
 	 * @param opts.values Values to display.
-	 * @param [opts.isHiddenPerValue]
-	 * @param [opts.$ele] Element to use.
-	 * @param [opts.html] HTML to convert to element to use.
+	 * @param [opts.fnFilter]
 	 * @param [opts.isAllowNull] If null is allowed.
 	 * @param [opts.fnDisplay] Value display function.
 	 * @param [opts.displayNullAs] If null values are allowed, display them as this string.
 	 * @param [opts.fnGetAdditionalStyleClasses] Function which converts an item into CSS classes.
 	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the select.
 	 * @param [opts.isDisabled] If the selector should be display-only
-	 * @return {JQuery}
+	 * @return {HTMLElementExtended}
 	 */
-	static $getSelSearchable (comp, prop, opts) {
-		opts = opts || {};
+	static getSelSearchable (
+		comp,
+		prop,
+		{
+			values,
+			fnFilter,
+			isAllowNull,
+			fnDisplay,
+			displayNullAs,
+			fnGetAdditionalStyleClasses,
+			asMeta,
+			isDisabled,
+		} = {},
+	) {
+		const selComp = new this._SearchableDropdownComponent({
+			values,
+			isDisabled,
+			fnFilter,
 
-		const $iptDisplay = (opts.$ele || $(opts.html || `<input class="form-control input-xs form-control--minimal">`))
-			.addClass("ui-sel2__ipt-display")
-			.attr("tabindex", "-1")
-			.click(() => {
-				if (opts.isDisabled) return;
-				$iptSearch.focus().select();
-			})
-			.prop("disabled", !!opts.isDisabled)
-			.disableSpellcheck();
-
-		const handleSearchChange = () => {
-			const cleanTerm = this._$getSelSearchable_getSearchString($iptSearch.val());
-			metaOptions.forEach(it => {
-				it.isVisible = it.searchTerm.includes(cleanTerm);
-				it.$ele.toggleVe(it.isVisible && !it.isForceHidden);
-			});
-		};
-		const handleSearchChangeDebounced = MiscUtil.debounce(handleSearchChange, 30);
-
-		const $iptSearch = (opts.$ele || $(opts.html || `<input class="form-control input-xs form-control--minimal">`))
-			.addClass("absolute ui-sel2__ipt-search")
-			.keydown(evt => {
-				if (opts.isDisabled) return;
-
-				switch (evt.key) {
-					case "Escape": evt.stopPropagation(); return $iptSearch.blur();
-
-					case "ArrowDown": {
-						evt.preventDefault();
-						const visibleMetaOptions = metaOptions.filter(it => it.isVisible && !it.isForceHidden);
-						if (!visibleMetaOptions.length) return;
-						visibleMetaOptions[0].$ele.focus();
-						break;
-					}
-
-					case "Enter":
-					case "Tab": {
-						const visibleMetaOptions = metaOptions.filter(it => it.isVisible && !it.isForceHidden);
-						if (!visibleMetaOptions.length) return;
-						comp._state[prop] = visibleMetaOptions[0].value;
-						$iptSearch.blur();
-						break;
-					}
-
-					default: handleSearchChangeDebounced();
-				}
-			})
-			.change(() => handleSearchChangeDebounced())
-			.click(() => {
-				if (opts.isDisabled) return;
-				$iptSearch.focus().select();
-			})
-			.prop("disabled", !!opts.isDisabled)
-			.disableSpellcheck();
-
-		const $wrpChoices = $(`<div class="absolute ui-sel2__wrp-options overflow-y-scroll"></div>`);
-
-		const $wrp = $$`<div class="ve-flex relative ui-sel2__wrp w-100">
-			${$iptDisplay}
-			${$iptSearch}
-			${$wrpChoices}
-			<div class="ui-sel2__disp-arrow absolute no-events bold"><span class="glyphicon glyphicon-menu-down"></span></div>
-		</div>`;
-
-		const procValues = opts.isAllowNull ? [null, ...opts.values] : opts.values;
-		const metaOptions = procValues.map((v, i) => {
-			const display = v == null ? (opts.displayNullAs || "\u2014") : opts.fnDisplay ? opts.fnDisplay(v) : v;
-			const additionalStyleClasses = opts.fnGetAdditionalStyleClasses ? opts.fnGetAdditionalStyleClasses(v) : null;
-
-			const $ele = $(`<div class="ve-flex-v-center py-1 px-1 clickable ui-sel2__disp-option ${v == null ? `italic` : ""} ${additionalStyleClasses ? additionalStyleClasses.join(" ") : ""}" tabindex="0">${display}</div>`)
-				.click(() => {
-					if (opts.isDisabled) return;
-
-					comp._state[prop] = v;
-					$(document.activeElement).blur();
-					// Temporarily remove pointer events from the dropdown, so it collapses thanks to its :hover CSS
-					$wrp.addClass("no-events");
-					setTimeout(() => $wrp.removeClass("no-events"), 50);
-				})
-				.keydown(evt => {
-					if (opts.isDisabled) return;
-
-					switch (evt.key) {
-						case "Escape": evt.stopPropagation(); return $ele.blur();
-
-						case "ArrowDown": {
-							evt.preventDefault();
-							const visibleMetaOptions = metaOptions.filter(it => it.isVisible && !it.isForceHidden);
-							if (!visibleMetaOptions.length) return;
-							const ixCur = visibleMetaOptions.indexOf(out);
-							const nxt = visibleMetaOptions[ixCur + 1];
-							if (nxt) nxt.$ele.focus();
-							break;
-						}
-
-						case "ArrowUp": {
-							evt.preventDefault();
-							const visibleMetaOptions = metaOptions.filter(it => it.isVisible && !it.isForceHidden);
-							if (!visibleMetaOptions.length) return;
-							const ixCur = visibleMetaOptions.indexOf(out);
-							const prev = visibleMetaOptions[ixCur - 1];
-							if (prev) return prev.$ele.focus();
-							$iptSearch.focus();
-							break;
-						}
-
-						case "Enter": {
-							comp._state[prop] = v;
-							$ele.blur();
-							break;
-						}
-					}
-				})
-				.appendTo($wrpChoices);
-
-			const isForceHidden = opts.isHiddenPerValue && !!(opts.isAllowNull ? opts.isHiddenPerValue[i - 1] : opts.isHiddenPerValue[i]);
-			if (isForceHidden) $ele.hideVe();
-
-			const out = {
-				value: v,
-				isVisible: true,
-				isForceHidden,
-				searchTerm: this._$getSelSearchable_getSearchString(display),
-				$ele,
-			};
-			return out;
+			isAllowNull,
+			fnDisplay,
+			displayNullAs,
+			fnGetAdditionalStyleClasses,
 		});
 
-		const fnUpdateHidden = (isHiddenPerValue, isHideNull = false) => {
-			let metaOptions_ = metaOptions;
+		const hk = () => selComp.setSelected(comp._state[prop]);
+		comp._addHookBase(prop, hk)();
 
-			if (opts.isAllowNull) {
-				metaOptions_[0].isForceHidden = isHideNull;
-				metaOptions_ = metaOptions_.slice(1);
+		selComp.addHookSelected(() => comp._state[prop] = selComp.getSelected());
+
+		const {wrp, iptDisplay, iptSearch} = selComp.render();
+
+		return asMeta
+			? ({
+				wrp,
+				unhook: () => comp._removeHookBase(prop, hk),
+				iptDisplay,
+				iptSearch,
+				setFnFilter: selComp.setFnFilter.bind(selComp),
+				setValues: selComp.setValues.bind(selComp),
+			})
+			: wrp;
+	}
+
+	/* eslint-disable vet-jquery/jquery */
+	/**
+	 * A select2-style dropdown.
+	 * @param comp An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param opts Options Object.
+	 * @param opts.values Values to display.
+	 * @param [opts.fnFilter]
+	 * @param [opts.isAllowNull] If null is allowed.
+	 * @param [opts.fnDisplay] Value display function.
+	 * @param [opts.displayNullAs] If null values are allowed, display them as this string.
+	 * @param [opts.fnGetAdditionalStyleClasses] Function which converts an item into CSS classes.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the select.
+	 * @param [opts.isDisabled] If the selector should be display-only
+	 * @return {jQuery}
+	 */
+	static $getSelSearchable (
+		comp,
+		prop,
+		{
+			values,
+			fnFilter,
+			isAllowNull,
+			fnDisplay,
+			displayNullAs,
+			fnGetAdditionalStyleClasses,
+			asMeta,
+			isDisabled,
+		} = {},
+	) {
+		const out = ComponentUiUtil.getSelSearchable(
+			comp,
+			prop,
+			{
+				values,
+				fnFilter,
+				isAllowNull,
+				fnDisplay,
+				displayNullAs,
+				fnGetAdditionalStyleClasses,
+				asMeta,
+				isDisabled,
+			},
+		);
+		if (!asMeta) return $(out);
+		return {
+			...out,
+			$wrp: $(out.wrp),
+			$iptDisplay: $(out.iptDisplay),
+			$iptSearch: $(out.iptSearch),
+		};
+	}
+	/* eslint-enable vet-jquery/jquery */
+
+	/* -------------------------------------------- */
+
+	// If the new value list doesn't contain our current value, reset our current value
+	static _getSel_setValues_handleResetOnMissing (
+		{
+			component,
+			_propProxy,
+			prop,
+			isResetOnMissing,
+			nxtValues,
+			isSetIndexes,
+			isAllowNull,
+		},
+	) {
+		if (!isResetOnMissing) return;
+
+		if (component[_propProxy][prop] == null) return;
+
+		if (isSetIndexes) {
+			if (component[_propProxy][prop] >= 0 && component[_propProxy][prop] < nxtValues.length) {
+				if (isAllowNull) return component[_propProxy][prop] = null;
+				return component[_propProxy][prop] = 0;
 			}
 
-			metaOptions_.forEach((it, i) => it.isForceHidden = !!isHiddenPerValue[i]);
-			handleSearchChange();
-		};
+			return;
+		}
 
-		const hk = () => {
-			if (comp._state[prop] == null) $iptDisplay.addClass("italic").addClass("ve-muted").val(opts.displayNullAs || "\u2014");
-			else $iptDisplay.removeClass("italic").removeClass("ve-muted").val(opts.fnDisplay ? opts.fnDisplay(comp._state[prop]) : comp._state[prop]);
-
-			metaOptions.forEach(it => it.$ele.removeClass("active"));
-			const metaActive = metaOptions.find(it => it.value == null ? comp._state[prop] == null : it.value === comp._state[prop]);
-			if (metaActive) metaActive.$ele.addClass("active");
-		};
-		comp._addHookBase(prop, hk);
-		hk();
-
-		return opts.asMeta
-			? ({
-				$wrp,
-				unhook: () => comp._removeHookBase(prop, hk),
-				$iptDisplay,
-				$iptSearch,
-				fnUpdateHidden,
-			})
-			: $wrp;
+		if (!nxtValues.includes(component[_propProxy][prop])) {
+			if (isAllowNull) return component[_propProxy][prop] = null;
+			return component[_propProxy][prop] = nxtValues[0];
+		}
 	}
 
-	static _$getSelSearchable_getSearchString (str) {
-		if (str == null) return "";
-		return str.trim().toLowerCase().replace(/\s+/g, " ");
-	}
-
+	/* eslint-disable vet-jquery/jquery */
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
 	 * @param prop Component to hook on.
@@ -4636,53 +5756,115 @@ class ComponentUiUtil {
 	 * @param [opts.propProxy] Proxy prop.
 	 * @param [opts.isSetIndexes] If the index of the selected item should be set as state, rather than the item itself.
 	 */
-	static $getSelEnum (component, prop, {values, $ele, html, isAllowNull, fnDisplay, displayNullAs, asMeta, propProxy = "state", isSetIndexes = false} = {}) {
+	static $getSelEnum (
+		component,
+		prop,
+		{
+			values,
+			$ele,
+			html,
+			isAllowNull,
+			fnDisplay,
+			displayNullAs,
+			asMeta,
+			propProxy = "state",
+			isSetIndexes = false,
+		} = {},
+	) {
+		const out = this.getSelEnum(
+			component,
+			prop,
+			{
+				values,
+				ele: $ele?.[0],
+				html,
+				isAllowNull,
+				fnDisplay,
+				displayNullAs,
+				asMeta,
+				propProxy,
+				isSetIndexes,
+			},
+		);
+		if (!asMeta) return $(out);
+		return {
+			...out,
+			$sel: $(out.sel),
+		};
+	}
+	/* eslint-enable vet-jquery/jquery */
+
+	/**
+	 * @param component An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param opts Options Object.
+	 * @param opts.values Values to display.
+	 * @param [opts.ele] Element to use.
+	 * @param [opts.html] HTML to convert to element to use.
+	 * @param [opts.isAllowNull] If null is allowed.
+	 * @param [opts.fnDisplay] Value display function.
+	 * @param [opts.displayNullAs] If null values are allowed, display them as this string.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the select.
+	 * @param [opts.propProxy] Proxy prop.
+	 * @param [opts.isSetIndexes] If the index of the selected item should be set as state, rather than the item itself.
+	 */
+	static getSelEnum (
+		component,
+		prop,
+		{
+			values,
+			ele,
+			html,
+			isAllowNull,
+			fnDisplay,
+			displayNullAs,
+			asMeta,
+			propProxy = "state",
+			isSetIndexes = false,
+		} = {},
+	) {
 		const _propProxy = `_${propProxy}`;
 
 		let values_;
 
-		let $sel = $ele || (html ? $(html) : null);
-		// Use native API, if we can, for performance
-		if (!$sel) { const sel = document.createElement("select"); sel.className = "form-control input-xs"; $sel = $(sel); }
+		const sel = ele
+			|| (html ? e_({outer: html}) : null)
+			|| e_({tag: "select", clazz: "form-control input-xs"});
 
-		$sel.change(() => {
-			const ix = Number($sel.val());
-			if (~ix) return void (component[_propProxy][prop] = isSetIndexes ? ix : values_[ix]);
+		sel
+			.onn("change", () => {
+				const ix = Number(sel.val());
+				if (~ix) return void (component[_propProxy][prop] = isSetIndexes ? ix : values_[ix]);
 
-			if (isAllowNull) return void (component[_propProxy][prop] = null);
-			component[_propProxy][prop] = isSetIndexes ? 0 : values_[0];
-		});
-
-		// If the new value list doesn't contain our current value, reset our current value
-		const setValues_handleResetOnMissing = ({isResetOnMissing, nxtValues}) => {
-			if (!isResetOnMissing) return;
-
-			if (component[_propProxy][prop] == null) return;
-
-			if (isSetIndexes) {
-				if (component[_propProxy][prop] >= 0 && component[_propProxy][prop] < nxtValues.length) {
-					if (isAllowNull) return component[_propProxy][prop] = null;
-					return component[_propProxy][prop] = 0;
-				}
-
-				return;
-			}
-
-			if (!nxtValues.includes(component[_propProxy][prop])) {
-				if (isAllowNull) return component[_propProxy][prop] = null;
-				return component[_propProxy][prop] = nxtValues[0];
-			}
-		};
+				if (isAllowNull) return void (component[_propProxy][prop] = null);
+				component[_propProxy][prop] = isSetIndexes ? 0 : values_[0];
+			});
 
 		const setValues = (nxtValues, {isResetOnMissing = false, isForce = false} = {}) => {
 			if (!isForce && CollectionUtil.deepEquals(values_, nxtValues)) return;
 			values_ = nxtValues;
-			$sel.empty();
-			// Use native API for performance
-			if (isAllowNull) { const opt = document.createElement("option"); opt.value = "-1"; opt.text = displayNullAs || "\u2014"; $sel.append(opt); }
-			values_.forEach((it, i) => { const opt = document.createElement("option"); opt.value = `${i}`; opt.text = fnDisplay ? fnDisplay(it) : it; $sel.append(opt); });
+			sel.empty();
 
-			setValues_handleResetOnMissing({isResetOnMissing, nxtValues});
+			let htmlOptions = "";
+
+			if (isAllowNull) htmlOptions += `<option value="-1">${`${displayNullAs || "\u2014"}`.qq()}</option>`;
+
+			values_
+				.forEach((it, i) => {
+					htmlOptions += `<option value="${i}">${`${fnDisplay ? fnDisplay(it) : it}`.qq()}</option>`;
+				});
+
+			sel.html(htmlOptions);
+
+			this._getSel_setValues_handleResetOnMissing({
+				component,
+				_propProxy,
+				prop,
+				isResetOnMissing,
+				nxtValues,
+				isSetIndexes,
+				isAllowNull,
+			});
 
 			hook();
 		};
@@ -4690,118 +5872,437 @@ class ComponentUiUtil {
 		const hook = () => {
 			if (isSetIndexes) {
 				const ix = component[_propProxy][prop] == null ? -1 : component[_propProxy][prop];
-				$sel.val(`${ix}`);
+				sel.val(`${ix}`);
 				return;
 			}
 
 			const searchFor = component[_propProxy][prop] === undefined ? null : component[_propProxy][prop];
 			// Null handling is done in change handler
 			const ix = values_.indexOf(searchFor);
-			$sel.val(`${ix}`);
+			sel.val(`${ix}`);
 		};
 		component._addHookBase(prop, hook);
 
 		setValues(values);
 
-		if (!asMeta) return $sel;
+		if (!asMeta) return sel;
 
 		return {
-			$sel,
+			sel,
 			unhook: () => component._removeHookBase(prop, hook),
 			setValues,
 		};
 	}
 
-	/**
-	 * @param component An instance of a class which extends BaseComponent.
-	 * @param prop Component to hook on.
-	 * @param opts Options Object.
-	 * @param opts.values Values to display.
-	 * @param [opts.fnDisplay] Value display function.
-	 */
-	static $getPickEnum (component, prop, opts) {
-		return this._$getPickEnumOrString(component, prop, opts);
-	}
+	/* -------------------------------------------- */
 
-	/**
-	 * @param component An instance of a class which extends BaseComponent.
-	 * @param prop Component to hook on.
-	 * @param [opts] Options Object.
-	 * @param [opts.values] Values to display.
-	 * @param [opts.isCaseInsensitive] If the values should be case insensitive.
-	 */
-	static $getPickString (component, prop, opts) {
-		return this._$getPickEnumOrString(component, prop, {...opts, isFreeText: true});
-	}
+	static _PickerDisplayComponent = class extends BaseComponent {
+		static _RenderState = class {
+			constructor () {
+				this._btnsRemove = [];
+			}
 
-	/**
-	 * @param component An instance of a class which extends BaseComponent.
-	 * @param prop Component to hook on.
-	 * @param opts Options Object.
-	 * @param [opts.values] Values to display.
-	 * @param [opts.fnDisplay] Value display function.
-	 * @param [opts.isFreeText] If the picker should accept free text.
-	 * @param [opts.isCaseInsensitive] If the picker should accept free text.
-	 */
-	static _$getPickEnumOrString (component, prop, opts) {
-		opts = opts || {};
+			reset (parent) {
+				parent.empty();
+				this._btnsRemove.splice(0, this._btnsRemove.length);
+			}
 
-		const getSubcompValues = () => {
-			const initialValuesArray = (opts.values || []).concat(opts.isFreeText ? MiscUtil.copyFast((component._state[prop] || [])) : []);
-			const initialValsCompWith = opts.isCaseInsensitive ? component._state[prop].map(it => it.toLowerCase()) : component._state[prop];
-			return initialValuesArray
-				.map(v => opts.isCaseInsensitive ? v.toLowerCase() : v)
-				.mergeMap(v => ({[v]: component._state[prop] && initialValsCompWith.includes(v)}));
+			trackBtnRemove (btnRemove) {
+				this._btnsRemove.push(btnRemove);
+			}
+
+			setIsDisabled (val) {
+				val = !!val;
+
+				this._btnsRemove
+					.forEach(btnRemove => btnRemove.prop("disabled", val));
+			}
 		};
 
-		const initialVals = getSubcompValues();
+		constructor (
+			{
+				compParent,
+				propParent,
+				values = null,
+				isCaseInsensitive = false,
+				wrpPills,
+				fnGetTitlePill = null,
+				fnGetElePill = null,
+			} = {},
+		) {
+			super();
 
-		let $btnAdd;
-		if (opts.isFreeText) {
-			$btnAdd = $(`<button class="btn btn-xxs btn-default ui-pick__btn-add ml-auto">+</button>`)
-				.click(async () => {
-					const input = await InputUiUtil.pGetUserString();
-					if (input == null || input === VeCt.SYM_UI_SKIP) return;
-					const inputClean = opts.isCaseInsensitive ? input.trim().toLowerCase() : input.trim();
-					pickComp.getPod().set(inputClean, true);
-				});
-		} else {
-			const menu = ContextUtil.getMenu(opts.values.map(it => new ContextUtil.Action(
-				opts.fnDisplay ? opts.fnDisplay(it) : it,
-				() => pickComp.getPod().set(it, true),
-			)));
+			this._compParent = compParent;
+			this._propParent = propParent;
+			this._values = values;
+			this._isCaseInsensitive = isCaseInsensitive;
+			this._wrpPills = wrpPills;
+			this._fnGetElePill = fnGetElePill;
+			this._fnGetTitlePill = fnGetTitlePill;
 
-			$btnAdd = $(`<button class="btn btn-xxs btn-default ui-pick__btn-add">+</button>`)
-				.click(evt => ContextUtil.pOpenMenu(evt, menu));
+			Object.assign(this.__state, this._getSubcompValues());
+
+			this.__meta = {
+				isDisabled: false,
+			};
+			this._meta = this._getProxy("meta", this.__meta);
+
+			this._rdState = new this.constructor._RenderState();
 		}
 
-		const pickComp = BaseComponent.fromObject(initialVals);
-		pickComp.render = function ($parent) {
-			$parent.empty();
+		_getSubcompValues ({isIgnoreUnknown = false} = {}) {
+			const initialValuesArray = [
+				...(this._values || []),
+				...(
+					isIgnoreUnknown
+						? []
+						: (this._compParent._state[this._propParent] || [])
+				),
+			]
+				.map(v => this._isCaseInsensitive ? v.toLowerCase() : v);
+
+			const initialValsCompWith = this._isCaseInsensitive
+				? this._compParent._state[this._propParent].map(it => it.toLowerCase())
+				: this._compParent._state[this._propParent];
+
+			return initialValuesArray
+				.mergeMap(v => ({[v]: this._compParent._state[this._propParent] && initialValsCompWith.includes(v)}));
+		}
+
+		init () {
+			this._addHook("meta", "isDisabled", () => {
+				this._rdState.setIsDisabled(this._meta.isDisabled);
+			})();
+
+			this._addHookAll("state", () => {
+				this.render();
+			});
+			this.render();
+		}
+
+		setIsDisabled (val) {
+			val = !!val;
+			this._meta.isDisabled = val;
+		}
+
+		addValue (v) {
+			if (this._isCaseInsensitive) v = v.toLowerCase();
+			this._state[v] = true;
+		}
+
+		setValues (nxtValues, {isResetOnMissing = false} = {}) {
+			this._values = [
+				...(nxtValues || []),
+			];
+
+			if (!isResetOnMissing) return;
+
+			this._proxyAssignSimple("state", this._getSubcompValues({isIgnoreUnknown: isResetOnMissing}), true);
+		}
+
+		render () {
+			this._rdState.reset(this._wrpPills);
 
 			Object.entries(this._state).forEach(([k, v]) => {
 				if (v === false) return;
 
-				const $btnRemove = $(`<button class="btn btn-danger ui-pick__btn-remove text-center">×</button>`)
-					.click(() => this._state[k] = false);
-				const txt = `${opts.fnDisplay ? opts.fnDisplay(k) : k}`;
-				$$`<div class="ve-flex mx-1 mb-1 ui-pick__disp-pill max-w-100 min-w-0"><div class="px-1 ui-pick__disp-text ve-flex-v-center text-clip-ellipsis" title="${txt.qq()}">${txt}</div>${$btnRemove}</div>`.appendTo($parent);
+				const btnRemove = ee`<button class="ve-btn ve-btn-danger ui-pick__btn-remove ve-text-center">×</button>`
+					.onn("click", () => this._state[k] = false)
+					.prop("disabled", !!this._meta.isDisabled);
+
+				this._rdState.trackBtnRemove(btnRemove);
+
+				const titlePill = this._fnGetTitlePill ? this._fnGetTitlePill(k) : k;
+				const elePill = this._fnGetElePill ? this._fnGetElePill(k) : k;
+				ee`<div class="ve-flex mx-1 mb-1 ui-pick__disp-pill max-w-100 min-w-0">
+					<div class="px-1 ui-pick__disp-text ve-flex-v-center text-clip-ellipsis no-select" title="${titlePill.qq()}">
+						${elePill}
+					</div>
+					${btnRemove}
+				</div>`
+					.appendTo(this._wrpPills);
 			});
+		}
+
+		bindParent (
+			{
+				elesDisable = null,
+			},
+		) {
+			this._addHookAll("state", () => {
+				this._compParent._state[this._propParent] = Object.keys(this._state).filter(k => this._state[k]);
+			});
+
+			this._addHook("meta", "isDisabled", () => {
+				if (!elesDisable?.length) return;
+
+				elesDisable.forEach(eleDisable => eleDisable.prop("disabled", !!this._meta.isDisabled));
+			})();
+
+			const hkParent = () => this._proxyAssignSimple("state", this._getSubcompValues(), true);
+			this._compParent._addHookBase(this._propParent, hkParent);
+
+			return {hkParent};
+		}
+	};
+
+	static _getPickPillDisplay (
+		{
+			comp,
+			prop,
+			values = null,
+			isCaseInsensitive = false,
+			fnGetElePill = null,
+			fnGetTitlePill = null,
+		},
+	) {
+		const wrpPills = ee`<div class="ve-flex ve-flex-wrap max-w-100 min-w-0"></div>`;
+
+		const pickComp = new this._PickerDisplayComponent({
+			compParent: comp,
+			propParent: prop,
+			values,
+			isCaseInsensitive,
+			wrpPills,
+			fnGetElePill,
+			fnGetTitlePill,
+		});
+		pickComp.init();
+
+		return {
+			wrpPills,
+			setIsDisabled: pickComp.setIsDisabled.bind(pickComp),
+			addValue: pickComp.addValue.bind(pickComp),
+			bindParent: pickComp.bindParent.bind(pickComp),
+			unbindParent: ({hk}) => {
+				comp._removeHookBase(prop, hk);
+			},
+			setValues: pickComp.setValues.bind(pickComp),
+		};
+	}
+
+	/* -------------------------------------------- */
+
+	/**
+	 * @param comp An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param opts Options Object.
+	 * @param opts.values Values to display.
+	 * @param [opts.fnGetElePill] Value display function.
+	 * @param [opts.fnGetTitlePill] Value display function.
+	 * @param [opts.fnGetTextContextAction] Value display function.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and elements.
+	 */
+	static getPickEnum (comp, prop, opts) {
+		opts = opts || {};
+
+		let values = opts.values;
+
+		const getMenu = () => {
+			return ContextUtil.getMenu(
+				values.map(val => new ContextUtil.Action(
+					opts.fnGetTextContextAction ? opts.fnGetTextContextAction(val) : val,
+					() => addValue(val),
+				)),
+			);
 		};
 
-		const $wrpPills = $(`<div class="ve-flex ve-flex-wrap max-w-100 min-w-0"></div>`);
-		const $wrp = $$`<div class="ve-flex-v-center w-100">${$btnAdd}${$wrpPills}</div>`;
-		pickComp._addHookAll("state", () => {
-			component._state[prop] = Object.keys(pickComp._state).filter(k => pickComp._state[k]);
-			pickComp.render($wrpPills);
+		let menu = getMenu();
+
+		const btnAdd = ee`<button class="ve-btn ve-btn-xxs ve-btn-default ui-pick__btn-add ve-flex-vh-center">+</button>`
+			.onn("click", evt => ContextUtil.pOpenMenu(evt, menu));
+
+		const {
+			wrpPills,
+			setIsDisabled,
+			addValue,
+			bindParent,
+			unbindParent,
+			setValues: setValuesPickDisplay,
+		} = this._getPickPillDisplay({
+			comp,
+			prop,
+			values: opts.values,
+			fnGetElePill: opts.fnGetElePill,
+			fnGetTitlePill: opts.fnGetTitlePill,
 		});
-		pickComp.render($wrpPills);
 
-		const hkParent = () => pickComp._proxyAssignSimple("state", getSubcompValues(), true);
-		component._addHookBase(prop, hkParent);
+		const wrp = ee`<div class="ve-flex-v-center w-100 ui-pick__wrp-btns">${btnAdd}${wrpPills}</div>`;
 
-		return $wrp;
+		const {hkParent} = bindParent({comp, prop, elesDisable: [btnAdd]});
+
+		const setValues = (nxtValues, ...rest) => {
+			setValuesPickDisplay(nxtValues, ...rest);
+
+			if (menu) ContextUtil.deleteMenu(menu);
+			values = nxtValues;
+			menu = getMenu();
+		};
+
+		if (!opts.asMeta) return wrp;
+
+		return {
+			wrp,
+			unhook: () => unbindParent({comp, prop, hk: hkParent}),
+			fnToggleDisabled: isDisabled => {
+				setIsDisabled(isDisabled);
+			},
+			setValues,
+		};
 	}
+
+	/**
+	 * @param comp An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [opts] Options Object.
+	 * @param [opts.fnGetElePill] Value display function.
+	 * @param [opts.fnGetTitlePill] Value display function.
+	 * @param [opts.fnGetTextContextAction] Value display function.
+	 * @param [opts.isCaseInsensitive] If the values should be case insensitive.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and elements.
+	 */
+	static getPickString (comp, prop, opts) {
+		opts = opts || {};
+
+		const btnAdd = ee`<button class="ve-btn ve-btn-xxs ve-btn-default ui-pick__btn-add ve-flex-vh-center">+</button>`
+			.onn("click", async () => {
+				const input = await InputUiUtil.pGetUserString();
+				if (input == null || input === VeCt.SYM_UI_SKIP) return;
+				const inputClean = opts.isCaseInsensitive ? input.trim().toLowerCase() : input.trim();
+				addValue(inputClean);
+			});
+
+		const {
+			wrpPills,
+			setIsDisabled,
+			addValue,
+			bindParent,
+			unbindParent,
+		} = this._getPickPillDisplay({
+			comp,
+			prop,
+			isCaseInsensitive: opts.isCaseInsensitive,
+			fnGetElePill: opts.fnGetElePill,
+			fnGetTitlePill: opts.fnGetTitlePill,
+		});
+
+		const wrp = ee`<div class="ve-flex-v-center w-100">${btnAdd}${wrpPills}</div>`;
+
+		const {hkParent} = bindParent({comp, prop, elesDisable: [btnAdd]});
+
+		if (!opts.asMeta) return wrp;
+
+		return {
+			wrp,
+			unhook: () => unbindParent({comp, prop, hk: hkParent}),
+			fnToggleDisabled: isDisabled => {
+				setIsDisabled(isDisabled);
+			},
+		};
+	}
+
+	/**
+	 * @param comp An instance of a class which extends BaseComponent.
+	 * @param prop Component to hook on.
+	 * @param [opts] Options Object.
+	 * @param [opts.fnGetElePill] Value display function.
+	 * @param [opts.fnGetTitlePill] Value display function.
+	 * @param [opts.fnOnDrop] Function triggered on drag-drop.
+	 * @param [opts.isCaseInsensitive] If the values should be case insensitive.
+	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and elements.
+	 */
+	static getPickString2 (
+		comp,
+		prop,
+		{
+			fnGetElePill = null,
+			fnGetTitlePill = null,
+			fnOnDrop = null,
+			isCaseInsensitive = false,
+			asMeta = false,
+			placeholderInput = null,
+			additionalStyleClassesInput = null,
+		},
+	) {
+		const {
+			wrpPills,
+			setIsDisabled,
+			addValue,
+			bindParent,
+			unbindParent,
+		} = this._getPickPillDisplay({
+			comp,
+			prop,
+			isCaseInsensitive,
+			fnGetElePill,
+			fnGetTitlePill,
+		});
+
+		const addInputValue = () => {
+			const val = iptText.val().trim();
+
+			if (!val) return;
+
+			addValue(val);
+
+			iptText.val("");
+		};
+
+		const iptText = ee`<input class="form-control form-control--minimal input-xs ${additionalStyleClassesInput || ""}" type="text">`
+			.disableSpellcheck()
+			.placeholdere(placeholderInput)
+			.onn("keydown", evt => {
+				switch (evt.key) {
+					case "Escape": return iptText.blure();
+					case "Enter": return addInputValue();
+				}
+			});
+
+		const btnAdd = ee`<button class="ve-btn ve-btn-xs ve-btn-default ve-self-flex-stretch"><span class="glyphicon glyphicon-plus"></span></button>`
+			.onn("click", () => {
+				addInputValue();
+			});
+
+		const wrp = ee`<div class="ve-flex-col w-100">
+			${wrpPills.addClass("mb-1").addClass("ve-flex-h-right")}
+			<div class="ve-flex-v-center w-100 input-group">
+				${iptText}
+				${btnAdd}
+			</div>
+		</div>`;
+
+		if (fnOnDrop) {
+			wrp.onn("drop", evt => {
+				evt = evt.originalEvent;
+
+				fnOnDrop({
+					evt,
+					addValue,
+				});
+			});
+		}
+
+		const {hkParent} = bindParent({
+			comp,
+			prop,
+			elesDisable: [
+				iptText,
+				btnAdd,
+			],
+		});
+
+		if (!asMeta) return wrp;
+
+		return {
+			wrp,
+			unhook: () => unbindParent({comp, prop, hk: hkParent}),
+			fnToggleDisabled: isDisabled => {
+				setIsDisabled(isDisabled);
+			},
+		};
+	}
+
+	/* -------------------------------------------- */
 
 	/**
 	 * @param component An instance of a class which extends BaseComponent.
@@ -4812,41 +6313,40 @@ class ComponentUiUtil {
 	 * @param [opts.isDisallowNull] True if null is not an allowed value.
 	 * @param [opts.asMeta] If a meta-object should be returned containing the hook and the wrapper.
 	 * @param [opts.isIndent] If the checkboxes should be indented.
-	 * @return {JQuery}
+	 * @return {jQuery}
 	 */
-	static $getCbsEnum (component, prop, opts) {
+	static getCbsEnum (component, prop, opts) {
 		opts = opts || {};
 
-		const $wrp = $(`<div class="ve-flex-col w-100"></div>`);
-		const metas = opts.values.map(it => {
-			const $cb = $(`<input type="checkbox">`)
-				.keydown(evt => {
-					if (evt.key === "Escape") $cb.blur();
+		const wrp = ee`<div class="ve-flex-col w-100"></div>`;
+		const metas = opts.values.map(value => {
+			const cb = ee`<input type="checkbox">`
+				.onn("keydown", evt => {
+					if (evt.key === "Escape") cb.blure();
 				})
-				.change(() => {
-					let didUpdate = false;
-					const ix = (component._state[prop] || []).indexOf(it);
-					if (~ix) component._state[prop].splice(ix, 1);
-					else {
-						if (component._state[prop]) component._state[prop].push(it);
-						else {
-							didUpdate = true;
-							component._state[prop] = [it];
-						}
-					}
-					if (!didUpdate) component._state[prop] = [...component._state[prop]];
+				.onn("change", () => {
+					const stateNxt = [...(component._state[prop] || [])];
+					const ix = stateNxt.indexOf(value);
+					if (~ix) stateNxt.splice(ix, 1);
+					else stateNxt.push(value);
+					component._state[prop] = stateNxt;
 				});
 
-			$$`<label class="split-v-center my-1 stripe-odd ${opts.isIndent ? "ml-4" : ""}"><div class="no-wrap ve-flex-v-center">${opts.fnDisplay ? opts.fnDisplay(it) : it}</div>${$cb}</label>`.appendTo($wrp);
+			ee`<label class="split-v-center my-1 stripe-odd ${opts.isIndent ? "ml-4" : ""}"><div class="no-wrap ve-flex-v-center">${opts.fnDisplay ? opts.fnDisplay(value) : value}</div>${cb}</label>`.appendTo(wrp);
 
-			return {$cb, value: it};
+			return {cb, value};
 		});
 
-		const hook = () => metas.forEach(meta => meta.$cb.prop("checked", component._state[prop] && component._state[prop].includes(meta.value)));
+		const hook = () => metas.forEach(meta => meta.cb.prop("checked", component._state[prop] && component._state[prop].includes(meta.value)));
 		component._addHookBase(prop, hook);
 		hook();
 
-		return opts.asMeta ? {$wrp, unhook: () => component._removeHookBase(prop, hook)} : $wrp;
+		return opts.asMeta
+			? {
+				wrp,
+				unhook: () => component._removeHookBase(prop, hook),
+			}
+			: wrp;
 	}
 
 	// region Multi Choice
@@ -4874,9 +6374,9 @@ class ComponentUiUtil {
 		this._getMetaWrpMultipleChoice_doValidateOptions(opts);
 
 		const rowMetas = [];
-		const $eles = [];
+		const eles = [];
 		const ixsSelectionOrder = [];
-		const $elesSearchable = {};
+		const elesSearchable = {};
 
 		const propIsAcceptable = this.getMetaWrpMultipleChoice_getPropIsAcceptable(prop);
 		const propPulse = this.getMetaWrpMultipleChoice_getPropPulse(prop);
@@ -4892,25 +6392,25 @@ class ComponentUiUtil {
 
 		let ixValue = 0;
 		valueGroups.forEach((group, i) => {
-			if (i !== 0) $eles.push($(`<hr class="w-100 hr-2 hr--dotted">`));
+			if (i !== 0) eles.push(ee`<hr class="w-100 hr-2 hr--dotted">`);
 
 			if (group.name) {
-				const $wrpName = $$`<div class="split-v-center py-1">
+				const wrpName = ee`<div class="split-v-center py-1">
 					<div class="ve-flex-v-center"><span class="mr-2">‒</span><span>${group.name}</span></div>
 					${opts.valueGroupSplitControlsLookup?.[group.name]}
 				</div>`;
-				$eles.push($wrpName);
+				eles.push(wrpName);
 			}
 
-			if (group.text) $eles.push($(`<div class="ve-flex-v-center py-1"><div class="ml-1 mr-3"></div><i>${group.text}</i></div>`));
+			if (group.text) eles.push(ee`<div class="ve-flex-v-center py-1"><div class="ml-1 mr-3"></div><i>${group.text}</i></div>`);
 
-			group.values.forEach(v => {
+			group.values.forEach(value => {
 				const ixValueFrozen = ixValue;
 
 				const propIsActive = this.getMetaWrpMultipleChoice_getPropIsActive(prop, ixValueFrozen);
 				const propIsRequired = this.getMetaWrpMultipleChoice_getPropIsRequired(prop, ixValueFrozen);
 
-				const isHardRequired = (opts.required && opts.required.includes(v))
+				const isHardRequired = (opts.required && opts.required.includes(value))
 					|| (opts.ixsRequired && opts.ixsRequired.includes(ixValueFrozen));
 				const isRequired = isHardRequired || comp._state[propIsRequired];
 
@@ -4918,9 +6418,9 @@ class ComponentUiUtil {
 				if (comp._state[propIsActive] && !comp._state[propIsRequired]) ixsSelectionOrder.push(ixValueFrozen);
 
 				let hk;
-				const $cb = isRequired
-					? $(`<input type="checkbox" disabled checked title="This option is required.">`)
-					: ComponentUiUtil.$getCbBool(comp, propIsActive);
+				const cb = isRequired
+					? ee`<input type="checkbox" disabled checked title="This option is required.">`
+					: ComponentUiUtil.getCbBool(comp, propIsActive);
 
 				if (isRequired) comp._state[propIsActive] = true;
 
@@ -4967,27 +6467,29 @@ class ComponentUiUtil {
 					hk();
 				}
 
-				const displayValue = opts.fnDisplay ? opts.fnDisplay(v, ixValueFrozen) : v;
+				const displayValue = opts.fnDisplay ? opts.fnDisplay(value, ixValueFrozen) : value;
 
 				rowMetas.push({
-					$cb,
+					cb: cb,
+					// eslint-disable-next-line vet-jquery/jquery
+					$cb: $(cb),
 					displayValue,
-					value: v,
+					value: value,
 					propIsActive,
 					unhook: () => {
 						if (hk) comp._removeHookBase(propIsActive, hk);
 					},
 				});
 
-				const $ele = $$`<label class="ve-flex-v-center py-1 stripe-even">
-					<div class="col-1 ve-flex-vh-center">${$cb}</div>
-					<div class="col-11 ve-flex-v-center">${displayValue}</div>
+				const ele = ee`<label class="ve-flex-v-center py-1 stripe-even">
+					<div class="ve-col-1 ve-flex-vh-center">${cb}</div>
+					<div class="ve-col-11 ve-flex-v-center">${displayValue}</div>
 				</label>`;
-				$eles.push($ele);
+				eles.push(ele);
 
 				if (opts.isSearchable) {
-					const searchText = `${opts.fnGetSearchText ? opts.fnGetSearchText(v, ixValueFrozen) : v}`.toLowerCase().trim();
-					($elesSearchable[searchText] = $elesSearchable[searchText] || []).push($ele);
+					const searchText = `${opts.fnGetSearchText ? opts.fnGetSearchText(value, ixValueFrozen) : value}`.toLowerCase().trim();
+					(elesSearchable[searchText] = elesSearchable[searchText] || []).push(ele);
 				}
 
 				ixValue++;
@@ -5000,35 +6502,44 @@ class ComponentUiUtil {
 
 		comp.__state[propIxMax] = ixValue;
 
-		let $iptSearch;
+		let iptSearch;
 		if (opts.isSearchable) {
 			const compSub = BaseComponent.fromObject({search: ""});
-			$iptSearch = ComponentUiUtil.$getIptStr(compSub, "search");
+			iptSearch = ComponentUiUtil.getIptStr(compSub, "search");
 			const hkSearch = () => {
 				const cleanSearch = compSub._state.search.trim().toLowerCase();
 				if (!cleanSearch) {
-					Object.values($elesSearchable).forEach($eles => $eles.forEach($ele => $ele.removeClass("ve-hidden")));
+					Object.values(elesSearchable).forEach(eles => eles.forEach(ele => ele.removeClass("ve-hidden")));
 					return;
 				}
 
-				Object.entries($elesSearchable)
-					.forEach(([searchText, $eles]) => $eles.forEach($ele => $ele.toggleVe(searchText.includes(cleanSearch))));
+				Object.entries(elesSearchable)
+					.forEach(([searchText, eles]) => eles.forEach(ele => ele.toggleVe(searchText.includes(cleanSearch))));
 			};
 			compSub._addHookBase("search", hkSearch);
 			hkSearch();
 		}
 
+		const ele = ee`<div class="ve-flex-col w-100 ve-overflow-y-auto min-h-40p">${eles}</div>`;
+
 		// Always return this as a "meta" object
 		const unhook = () => rowMetas.forEach(it => it.unhook());
 		return {
-			$ele: $$`<div class="ve-flex-col w-100 overflow-y-auto">${$eles}</div>`,
-			$iptSearch,
+			ele: ele,
+			// eslint-disable-next-line vet-jquery/jquery
+			$ele: $(ele),
+			iptSearch,
+			// eslint-disable-next-line vet-jquery/jquery
+			$iptSearch: iptSearch ? $(iptSearch) : null,
 			rowMetas, // Return this to allow for creating custom UI
 			propIsAcceptable,
 			propPulse,
 			unhook,
-			cleanup: () => {
+			cleanup: ({isRetainState = false} = {}) => {
 				unhook();
+
+				if (isRetainState) return;
+
 				// This will trigger a final "pulse"
 				Object.keys(comp._state)
 					.filter(it => it.startsWith(`${prop}__`))
@@ -5088,35 +6599,34 @@ class ComponentUiUtil {
 	 * @param [opts.fnDisplayTooltip]
 	 * @param [opts.sparseValues]
 	 */
-	static $getSliderRange (comp, opts) {
+	static getSliderRange (comp, opts) {
 		opts = opts || {};
 		const slider = new ComponentUiUtil.RangeSlider({comp, ...opts});
-		return slider.$get();
+		return slider.get();
 	}
 
-	static $getSliderNumber (
+	static getSliderNumber (
 		comp,
 		prop,
 		{
 			min,
 			max,
 			step,
-			$ele,
+			ele,
 			asMeta,
 		} = {},
 	) {
-		const $slider = ($ele || $(`<input type="range">`))
-			.change(() => comp._state[prop] = Number($slider.val()));
+		const slider = (ele || ee`<input type="range">`)
+			.onn("input", () => comp._state[prop] = Number(slider.val()));
 
-		if (min != null) $slider.attr("min", min);
-		if (max != null) $slider.attr("max", max);
-		if (step != null) $slider.attr("step", step);
+		if (min != null) slider.attr("min", min);
+		if (max != null) slider.attr("max", max);
+		if (step != null) slider.attr("step", step);
 
-		const hk = () => $slider.val(comp._state[prop]);
-		comp._addHookBase(prop, hk);
+		const hk = comp._addHookBase(prop, () => slider.val(comp._state[prop]));
 		hk();
 
-		return asMeta ? ({$slider, unhook: () => comp._removeHookBase(prop, hk)}) : $slider;
+		return asMeta ? ({slider, unhook: () => comp._removeHookBase(prop, hk)}) : slider;
 	}
 }
 ComponentUiUtil.RangeSlider = class {
@@ -5169,11 +6679,6 @@ ComponentUiUtil.RangeSlider = class {
 		this._dragMeta = null;
 	}
 
-	$get () {
-		const out = this.get();
-		return $(out);
-	}
-
 	get () {
 		this.constructor._init();
 		this.constructor._ALL_SLIDERS.add(this);
@@ -5202,17 +6707,19 @@ ComponentUiUtil.RangeSlider = class {
 			].filter(Boolean),
 		});
 
+		const onDownWrpTrack = evt => {
+			const thumb = this._getClosestThumb(evt);
+			this._handleMouseDown(evt, thumb);
+		};
 		const wrpTrack = e_({
 			tag: "div",
 			clazz: `ve-flex-v-center w-100 h-100 ui-slidr__wrp-track clickable`,
-			mousedown: evt => {
-				const thumb = this._getClosestThumb(evt);
-				this._handleMouseDown(evt, thumb);
-			},
 			children: [
 				this._dispTrackOuter,
 			],
-		});
+		})
+			.onn("mousedown", evt => onDownWrpTrack(evt))
+			.onn("touchstart", evt => onDownWrpTrack(evt));
 
 		const wrpTop = e_({
 			tag: "div",
@@ -5226,14 +6733,16 @@ ComponentUiUtil.RangeSlider = class {
 		// endregion
 
 		// region Bottom part
+		const onDownWrpPips = evt => {
+			const thumb = this._getClosestThumb(evt);
+			this._handleMouseDown(evt, thumb);
+		};
 		const wrpPips = e_({
 			tag: "div",
 			clazz: `w-100 ve-flex relative clickable h-100 ui-slidr__wrp-pips`,
-			mousedown: evt => {
-				const thumb = this._getClosestThumb(evt);
-				this._handleMouseDown(evt, thumb);
-			},
-		});
+		})
+			.onn("mousedown", evt => onDownWrpPips(evt))
+			.onn("touchstart", evt => onDownWrpPips(evt));
 
 		const wrpBottom = e_({
 			tag: "div",
@@ -5328,7 +6837,7 @@ ComponentUiUtil.RangeSlider = class {
 
 		const wrp = e_({
 			tag: "div",
-			clazz: "ve-flex-col w-100 ui-slidr__wrp",
+			clazz: "ve-flex-col w-100 ui-slidr__wrp ve-touch-action-none",
 			children: [
 				wrpTop,
 				wrpBottom,
@@ -5346,7 +6855,7 @@ ComponentUiUtil.RangeSlider = class {
 	_getDispValue ({isVisible, side}) {
 		return e_({
 			tag: "div",
-			clazz: `overflow-hidden ui-slidr__disp-value no-shrink no-grow ve-flex-vh-center bold no-select ${isVisible ? `ui-slidr__disp-value--visible` : ""} ui-slidr__disp-value--${side}`,
+			clazz: `ve-overflow-hidden ui-slidr__disp-value no-shrink no-grow no-wrap ve-flex-vh-center bold no-select ${isVisible ? `ui-slidr__disp-value--visible` : ""} ui-slidr__disp-value--${side}`,
 		});
 	}
 
@@ -5360,7 +6869,7 @@ ComponentUiUtil.RangeSlider = class {
 	_getThumb () {
 		const thumb = e_({
 			tag: "div",
-			clazz: "ui-slidr__thumb absolute clickable",
+			clazz: "ui-slidr__thumb absolute clickable ve-touch-action-none",
 			mousedown: evt => this._handleMouseDown(evt, thumb),
 		}).attr("draggable", true);
 
@@ -5539,17 +7048,24 @@ ComponentUiUtil.RangeSlider = class {
 
 	static _init () {
 		if (this._isInit) return;
-		document.addEventListener("mousemove", evt => {
+
+		const onMove = evt => {
 			for (const slider of this._ALL_SLIDERS) {
 				slider._handleMouseMove(evt);
 			}
-		});
+		};
 
-		document.addEventListener("mouseup", evt => {
+		const onUp = evt => {
 			for (const slider of this._ALL_SLIDERS) {
 				slider._handleMouseUp(evt);
 			}
-		});
+		};
+
+		document.addEventListener("mousemove", onMove);
+		document.addEventListener("touchmove", onMove);
+
+		document.addEventListener("mouseup", onUp);
+		document.addEventListener("touchend", onUp);
 	}
 };
 ComponentUiUtil.RangeSlider._isInit = false;
@@ -5602,7 +7118,5 @@ globalThis.SearchUiUtil = SearchUiUtil;
 globalThis.SearchWidget = SearchWidget;
 globalThis.InputUiUtil = InputUiUtil;
 globalThis.DragReorderUiUtil = DragReorderUiUtil;
-globalThis.SourceUiUtil = SourceUiUtil;
 globalThis.BaseComponent = BaseComponent;
 globalThis.ComponentUiUtil = ComponentUiUtil;
-globalThis.RenderableCollectionBase = RenderableCollectionBase;

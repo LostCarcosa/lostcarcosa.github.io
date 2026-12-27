@@ -72,13 +72,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The archaic casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 22}):"
 					],
 					"will": [
-						"{@spell detect magic}",
-						"{@spell divination}",
-						"{@spell sending}"
+						"{@spell detect magic|MOD}",
+						"{@spell divination|MOD}",
+						"{@spell sending|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -190,6 +191,14 @@
 			"conditionInflictSpell": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -288,6 +297,10 @@
 				"blinded",
 				"charmed"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -366,15 +379,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Beledros casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability:"
 					],
 					"daily": {
 						"1e": [
-							"{@spell greater restoration}",
+							"{@spell greater restoration|MOD}",
 							"{@spell mass cure wounds}",
 							"{@spell plant growth}",
-							"{@spell revivify}",
+							"{@spell revivify|MOD}",
 							"{@spell speak with dead}"
 						]
 					},
@@ -483,6 +497,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -561,6 +578,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -627,6 +647,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The archivist casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability:"
 					],
@@ -764,7 +785,7 @@
 					"name": "Pact of Pain",
 					"entries": [
 						"Using a 10-minute ritual, the daemogoth can forge a magical bond with a willing creature it touches throughout the ritual. The creature becomes bound by the pact until it dies, the daemogoth dies, or the pact is broken by any effect that can remove a curse.",
-						"The daemogoth chooses one spell from the necromancy or enchantment school that is 3rd level or lower. The bound creature can cast that spell using this pact, requiring no material components and using Intelligence as the spellcasting ability. When it casts the spell, the creature takes 7 ({@damage 2d6}) psychic damage, which can't break the creature's concentration on a spell. Once the bound creature casts the spell in this way, it can't do so again until it finishes a long rest."
+						"The daemogoth chooses one spell from the {@filter necromancy or enchantment school that is 3rd level or lower|spells|level=0;1;2;3|school=N;E}. The bound creature can cast that spell using this pact, requiring no material components and using Intelligence as the spellcasting ability. When it casts the spell, the creature takes 7 ({@damage 2d6}) psychic damage, which can't break the creature's {@status concentration} on a spell. Once the bound creature casts the spell in this way, it can't do so again until it finishes a long rest."
 					]
 				}
 			],
@@ -804,10 +825,14 @@
 				"Y"
 			],
 			"miscTags": [
+				"CUR",
 				"RCH"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -885,8 +910,8 @@
 				{
 					"name": "Pact of Suffering",
 					"entries": [
-						"Using a 10-minute long ritual, the titan can forge a magical bond with a willing creature it touches throughout the ritual. The creature becomes bound by the pact until it dies, the titan dies, or the pact is broken by a {@spell wish} spell.",
-						"The titan chooses one spell from the necromancy or enchantment school that is 8th level or lower. The bound creature can cast that spell using this pact, requiring no material components and using Intelligence as the spellcasting ability. When it casts the spell, the creature takes 21 ({@damage 6d6}) psychic damage, which can't break the creature's concentration on a spell. Once the bound creature casts the spell in this way, it can't do so again until it finishes a long rest."
+						"Using a 10-minute long ritual, the titan can forge a magical bond with a willing creature it touches throughout the ritual. The creature becomes bound by the pact until it dies, the titan dies, or the pact is broken by a {@spell wish|MOD} spell.",
+						"The titan chooses one spell from the {@filter necromancy or enchantment school that is 8th level or lower|spells|level=0;1;2;3;4;5;6;7;8|school=N;E}. The bound creature can cast that spell using this pact, requiring no material components and using Intelligence as the spellcasting ability. When it casts the spell, the creature takes 21 ({@damage 6d6}) psychic damage, which can't break the creature's {@status concentration} on a spell. Once the bound creature casts the spell in this way, it can't do so again until it finishes a long rest."
 					]
 				}
 			],
@@ -956,6 +981,10 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -987,6 +1016,9 @@
 			"speed": {
 				"walk": 30
 			},
+			"initiative": {
+				"advantageMode": "adv"
+			},
 			"str": 8,
 			"dex": 12,
 			"con": 13,
@@ -1001,6 +1033,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The student casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 11}):"
 					],
@@ -1010,7 +1043,7 @@
 					],
 					"daily": {
 						"1": [
-							"{@spell detect magic}"
+							"{@spell detect magic|MOD}"
 						]
 					},
 					"ability": "int",
@@ -1209,6 +1242,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Galazeth casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 23}):"
 					],
@@ -1253,7 +1287,7 @@
 				{
 					"name": "Dancing Elements Breath {@recharge 5}",
 					"entries": [
-						"Galazeth exhales a blast of flames and ice in a 90-foot cone. Each creature in that area must make a {@dc 22} Dexterity saving throw, gaining no benefit from cover (other than total cover) and taking 38 ({@damage 7d10}) fire damage and 38 ({@damage 7d10}) cold damage on a failed save, or half as much damage on a successful one."
+						"Galazeth exhales a blast of flames and ice in a 90-foot cone. Each creature in that area must make a {@dc 22} Dexterity saving throw, gaining no benefit from cover (other than {@quickref Cover||3||total cover}) and taking 38 ({@damage 7d10}) fire damage and 38 ({@damage 7d10}) cold damage on a failed save, or half as much damage on a successful one."
 					]
 				}
 			],
@@ -1312,6 +1346,13 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1362,7 +1403,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the groff is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the groff move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the groff isn't an ordinary moss-covered bog patch."
+						"If the groff is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the groff move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the groff isn't an ordinary moss-covered bog patch."
 					]
 				},
 				{
@@ -1410,6 +1451,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1495,7 +1539,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the inkling takes the Hide action."
+						"While in dim light or darkness, the inkling takes the {@action Hide} action."
 					]
 				}
 			],
@@ -1517,6 +1561,9 @@
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1572,16 +1619,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 12}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell light}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell comprehend languages}",
+							"{@spell comprehend languages|MOD}",
 							"{@spell locate object}",
 							"{@spell mage armor}"
 						]
@@ -1625,6 +1673,12 @@
 			],
 			"miscTags": [
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1680,16 +1734,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The pledgemage casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell light}"
 					],
 					"daily": {
 						"2e": [
-							"{@spell comprehend languages}",
+							"{@spell comprehend languages|MOD}",
 							"{@spell locate object}"
 						],
 						"1e": [
@@ -1759,6 +1814,13 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -1814,13 +1876,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability:"
 					],
 					"will": [
-						"{@spell comprehend languages}",
+						"{@spell comprehend languages|MOD}",
 						"{@spell dancing lights}",
-						"{@spell guidance}"
+						"{@spell guidance|MOD}"
 					],
 					"daily": {
 						"2e": [
@@ -1845,7 +1908,7 @@
 				{
 					"name": "Multiattack",
 					"entries": [
-						"The professor makes two Spectral Scroll attacks. It can also use Weight of History, if available."
+						"The professor makes two Spectral Scroll attacks. It can also use Weight of {@skill History}, if available."
 					]
 				},
 				{
@@ -1880,6 +1943,10 @@
 			"conditionInflict": [
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1939,12 +2006,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
-						"{@spell comprehend languages}",
-						"{@spell guidance}",
+						"{@spell comprehend languages|MOD}",
+						"{@spell guidance|MOD}",
 						"{@spell light}"
 					],
 					"daily": {
@@ -1983,7 +2051,7 @@
 				{
 					"name": "Force Barrier {@recharge 5}",
 					"entries": [
-						"The professor magically creates a wall of translucent, golden force within 90 feet of itself. The wall lasts for 1 minute or until the professor uses this action again. The barrier can be a vertical or horizontal plane up to 30 feet on a side or a 10-foot-radius hemispherical dome with a floor. The wall provides total cover. It has AC 17, 30 hit points, and immunity to poison and psychic damage."
+						"The professor magically creates a wall of translucent, golden force within 90 feet of itself. The wall lasts for 1 minute or until the professor uses this action again. The barrier can be a vertical or horizontal plane up to 30 feet on a side or a 10-foot-radius hemispherical dome with a floor. The wall provides {@quickref Cover||3||total cover}. It has AC 17, 30 hit points, and immunity to poison and psychic damage."
 					]
 				}
 			],
@@ -2017,6 +2085,12 @@
 			],
 			"conditionInflict": [
 				"restrained"
+			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2171,12 +2245,17 @@
 				"grappled",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Murgaxor",
+			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "SCC",
 			"page": 180,
@@ -2248,13 +2327,13 @@
 				{
 					"name": "Oriq Mask",
 					"entries": [
-						"Murgaxor wears an Oriq mask. While wearing the mask, Murgaxor can't be targeted by any divination magic or perceived through magical scrying sensors, and he adds double his proficiency bonus to Charisma (Deception) checks (included above)."
+						"Murgaxor wears an Oriq mask. While wearing the mask, Murgaxor can't be targeted by any divination magic or perceived through magical scrying sensors, and he adds double his proficiency bonus to Charisma ({@skill Deception}) checks (included above)."
 					]
 				},
 				{
 					"name": "Sanguine Sense",
 					"entries": [
-						"While Murgaxor isn't {@condition blinded}, he can see any creature that isn't an Undead or a Construct within 60 feet of himself, even through total cover, heavily obscured areas, invisibility, or any other phenomena that would prevent sight."
+						"While Murgaxor isn't {@condition blinded}, he can see any creature that isn't an Undead or a Construct within 60 feet of himself, even through {@quickref Cover||3||total cover}, heavily obscured areas, invisibility, or any other phenomena that would prevent sight."
 					]
 				}
 			],
@@ -2302,6 +2381,12 @@
 			],
 			"conditionInflict": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2371,22 +2456,23 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Oracle casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 18}):"
 					],
 					"will": [
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"2e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell mage armor}",
 							"{@spell remove curse}",
-							"{@spell sending}"
+							"{@spell sending|MOD}"
 						],
 						"1e": [
 							"{@spell power word stun}",
-							"{@spell scrying} (as an action)",
+							"{@spell scrying|MOD} (as an action)",
 							"{@spell wall of force}"
 						]
 					},
@@ -2470,6 +2556,15 @@
 			"conditionInflictSpell": [
 				"stunned"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"constitution",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2545,13 +2640,13 @@
 				{
 					"name": "Oriq Mask",
 					"entries": [
-						"The blood mage wears an Oriq mask. While wearing the mask, the blood mage can't be targeted by any divination magic or perceived through magical scrying sensors, and it adds double its proficiency bonus to Charisma (Deception) checks (included above)."
+						"The blood mage wears an Oriq mask. While wearing the mask, the blood mage can't be targeted by any divination magic or perceived through magical scrying sensors, and it adds double its proficiency bonus to Charisma ({@skill Deception}) checks (included above)."
 					]
 				},
 				{
 					"name": "Sanguine Sense",
 					"entries": [
-						"While the blood mage isn't {@condition blinded}, it can see any creature that isn't an Undead or a Construct within 60 feet of itself, even through total cover, heavily obscured areas, invisibility, or any other phenomena that would prevent sight."
+						"While the blood mage isn't {@condition blinded}, it can see any creature that isn't an Undead or a Construct within 60 feet of itself, even through {@quickref Cover||3||total cover}, heavily obscured areas, invisibility, or any other phenomena that would prevent sight."
 					]
 				}
 			],
@@ -2591,6 +2686,9 @@
 			],
 			"conditionInflict": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2661,6 +2759,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The recruiter casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -2670,10 +2769,10 @@
 					],
 					"daily": {
 						"1": [
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						],
 						"2": [
-							"{@spell charm person}"
+							"{@spell charm person|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -2690,7 +2789,7 @@
 				{
 					"name": "Oriq Mask",
 					"entries": [
-						"The recruiter wears an Oriq mask. While wearing the mask, the recruiter can't be targeted by any divination magic or perceived through magical scrying sensors, and it adds double its proficiency bonus to Charisma (Deception) checks (included above)."
+						"The recruiter wears an Oriq mask. While wearing the mask, the recruiter can't be targeted by any divination magic or perceived through magical scrying sensors, and it adds double its proficiency bonus to Charisma ({@skill Deception}) checks (included above)."
 					]
 				}
 			],
@@ -2723,6 +2822,9 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2857,6 +2959,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 12}):"
 					],
@@ -2904,6 +3007,12 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2959,6 +3068,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The pledgemage casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -3034,6 +3144,13 @@
 				"prone",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -3095,6 +3212,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -3158,6 +3276,12 @@
 				"AOE",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -3218,6 +3342,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -3226,7 +3351,7 @@
 					],
 					"daily": {
 						"1": [
-							"{@spell wall of ice}"
+							"{@spell wall of ice|MOD}"
 						],
 						"2e": [
 							"{@spell control water}",
@@ -3289,6 +3414,14 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -3342,11 +3475,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 12}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell mage hand}"
 					],
 					"daily": {
@@ -3385,6 +3519,9 @@
 			],
 			"spellcastingTags": [
 				"O"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3440,11 +3577,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The pledgemage casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell mage hand}"
 					],
 					"daily": {
@@ -3499,6 +3637,12 @@
 			],
 			"miscTags": [
 				"AOE"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3559,11 +3703,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell mage hand}",
 						"{@spell mending} (as an action)"
 					],
@@ -3573,7 +3718,7 @@
 							"{@spell dimension door}",
 							"{@spell mage armor}",
 							"{@spell plant growth}",
-							"{@spell polymorph}"
+							"{@spell polymorph|MOD}"
 						]
 					},
 					"ability": "int",
@@ -3590,7 +3735,7 @@
 				{
 					"name": "Spatial Blade",
 					"entries": [
-						"{@atk ms,rs} {@hit 7} to hit (the target can't benefit from cover less than total cover), reach 5 ft. or range 120 ft., one target. {@h}13 ({@damage 2d8 + 4}) force damage, or 22 ({@damage 4d8 + 4}) force damage if the professor is Large or larger, and the professor can push the target horizontally up to 10 feet away."
+						"{@atk ms,rs} {@hit 7} to hit (the target can't benefit from cover less than {@quickref Cover||3||total cover}), reach 5 ft. or range 120 ft., one target. {@h}13 ({@damage 2d8 + 4}) force damage, or 22 ({@damage 4d8 + 4}) force damage if the professor is Large or larger, and the professor can push the target horizontally up to 10 feet away."
 					]
 				}
 			],
@@ -3637,6 +3782,9 @@
 			],
 			"spellcastingTags": [
 				"O"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3701,11 +3849,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell mage hand}",
 						"{@spell minor illusion}"
 					],
@@ -3714,7 +3863,7 @@
 							"{@spell mage armor}",
 							"{@spell major image}",
 							"{@spell mirage arcane} (as an action)",
-							"{@spell Rary's telepathic bond}"
+							"{@spell Telepathic Bond|MOD}"
 						]
 					},
 					"ability": "int",
@@ -3765,6 +3914,9 @@
 			"conditionInflict": [
 				"charmed",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"intelligence"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3925,7 +4077,8 @@
 			],
 			"traitTags": [
 				"Damage Absorption",
-				"Siege Monster"
+				"Siege Monster",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B"
@@ -3944,6 +4097,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3997,6 +4153,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"B"
 			],
@@ -4075,16 +4232,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Shadrix casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 23}):"
 					],
 					"daily": {
 						"1e": [
 							"{@spell darkness}",
-							"{@spell daylight}",
+							"{@spell illuminate|MOD}",
 							"{@spell hypnotic pattern}",
-							"{@spell sending}",
-							"{@spell suggestion}"
+							"{@spell sending|MOD}",
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -4180,6 +4338,12 @@
 				"charmed",
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4234,6 +4398,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 12}):"
 					],
@@ -4280,6 +4445,9 @@
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4336,6 +4504,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The pledgemage casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -4395,6 +4564,12 @@
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4456,6 +4631,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -4468,7 +4644,7 @@
 							"{@spell bless}",
 							"{@spell command}",
 							"{@spell cure wounds}",
-							"{@spell daylight}",
+							"{@spell illuminate|MOD}",
 							"{@spell mage armor}"
 						],
 						"1e": [
@@ -4514,6 +4690,12 @@
 				"charmed",
 				"incapacitated",
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4577,6 +4759,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -4645,6 +4828,13 @@
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4727,6 +4917,9 @@
 			"miscTags": [
 				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4864,6 +5057,9 @@
 			"conditionInflict": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4941,16 +5137,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Tanazir casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 24}):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell divination}",
+							"{@spell divination|MOD}",
 							"{@spell enlarge/reduce}",
 							"{@spell mirage arcane} (as an action)",
-							"{@spell polymorph}",
-							"{@spell scrying} (as an action)",
+							"{@spell polymorph|MOD}",
+							"{@spell scrying|MOD} (as an action)",
 							"{@spell seeming}"
 						]
 					},
@@ -5048,6 +5245,15 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5119,13 +5325,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Velomachus casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability:"
 					],
 					"daily": {
 						"1e": [
 							"{@spell contact other plane} (as an action, contacting a long-dead spirit)",
-							"{@spell divination}",
+							"{@spell divination|MOD}",
 							"{@spell move earth}",
 							"{@spell wall of force}"
 						]
@@ -5221,6 +5428,12 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5280,16 +5493,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell druidcraft}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell pass without trace}"
+							"{@spell pass without trace|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -5345,6 +5559,9 @@
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5411,17 +5628,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell druidcraft}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell death ward}",
-							"{@spell pass without trace}",
+							"{@spell death ward|MOD}",
+							"{@spell pass without trace|MOD}",
 							"{@spell speak with plants}"
 						]
 					},
@@ -5486,6 +5704,9 @@
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5552,12 +5773,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
 						"{@spell druidcraft}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -5619,6 +5841,12 @@
 			"conditionInflictSpell": [
 				"blinded",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5687,21 +5915,22 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The professor casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell druidcraft}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell greater restoration}",
+							"{@spell greater restoration|MOD}",
 							"{@spell lesser restoration}",
 							"{@spell mass cure wounds}",
-							"{@spell pass without trace}",
+							"{@spell pass without trace|MOD}",
 							"{@spell plant growth}",
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -5745,11 +5974,15 @@
 			"miscTags": [
 				"RCH"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Y'demi",
+			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "SCC",
 			"page": 172,
@@ -5820,13 +6053,13 @@
 				{
 					"name": "Oriq Mask",
 					"entries": [
-						"Y'demi wears an Oriq mask. While wearing the mask, Y'demi can't be targeted by any divination magic or perceived through magical scrying sensors, and she adds double her proficiency bonus to Charisma (Deception) checks (included above)."
+						"Y'demi wears an Oriq mask. While wearing the mask, Y'demi can't be targeted by any divination magic or perceived through magical scrying sensors, and she adds double her proficiency bonus to Charisma ({@skill Deception}) checks (included above)."
 					]
 				},
 				{
 					"name": "Sanguine Sense",
 					"entries": [
-						"While Y'demi isn't {@condition blinded}, she can see any creature that isn't an Undead or a Construct within 60 feet of itself, even through total cover, heavily obscured areas, invisibility, or any other phenomena that would prevent sight."
+						"While Y'demi isn't {@condition blinded}, she can see any creature that isn't an Undead or a Construct within 60 feet of itself, even through {@quickref Cover||3||total cover}, heavily obscured areas, invisibility, or any other phenomena that would prevent sight."
 					]
 				}
 			],
@@ -5854,10 +6087,11 @@
 				{
 					"name": "Sanguine Tentacles (1/Day)",
 					"entries": [
-						"The blood in the copper basin disappears as tentacles of congealed blood fill a 10-foot cube centered at a point on the ground that Y'demi can see within 15 feet of her. The effect lasts for 1 minute, during which time that area is {@quickref difficult terrain||3}. Any creature entering that area for the first time on a turn or starting its turn there must succeed on a {@dc 13} Dexterity saving throw or be {@condition restrained} by the tentacles. A creature that starts its turn {@condition restrained} by the tentacles takes 10 ({@damage 3d6}) bludgeoning damage. A creature {@condition restrained} by the tentacles can use its action to make either a {@dc 13} Strength (Athletics) check or a {@dc 13} Dexterity (Acrobatics) check, ending the {@condition restrained} condition on itself on a success."
+						"The blood in the copper basin disappears as tentacles of congealed blood fill a 10-foot cube centered at a point on the ground that Y'demi can see within 15 feet of her. The effect lasts for 1 minute, during which time that area is {@quickref difficult terrain||3}. Any creature entering that area for the first time on a turn or starting its turn there must succeed on a {@dc 13} Dexterity saving throw or be {@condition restrained} by the tentacles. A creature that starts its turn {@condition restrained} by the tentacles takes 10 ({@damage 3d6}) bludgeoning damage. A creature {@condition restrained} by the tentacles can use its action to make either a {@dc 13} Strength ({@skill Athletics}) check or a {@dc 13} Dexterity ({@skill Acrobatics}) check, ending the {@condition restrained} condition on itself on a success."
 					]
 				}
 			],
+			"tokenCustom": true,
 			"actionTags": [
 				"Multiattack"
 			],
@@ -5876,6 +6110,10 @@
 			"conditionInflict": [
 				"incapacitated",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true

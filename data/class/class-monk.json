@@ -1120,7 +1120,7 @@
 			"classSource": "PHB",
 			"level": 7,
 			"entries": [
-				"At 7th level, your instinctive agility lets you dodge out of the way of certain area effects, such as a blue dragon's lightning breath or a {@spell fireball} spell. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
+				"At 7th level, your instinctive agility lets you dodge out of the way of certain area effects, such as a blue dragon's lightning breath or a {@spell fireball|MOD} spell. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
 			]
 		},
 		{
@@ -1181,7 +1181,7 @@
 			"classSource": "PHB",
 			"level": 10,
 			"entries": [
-				"At 10th level, your ability to catch projectiles expands to allow you to deflect even magical attacks. When you are hit by a ranged spell attack, or the spell {@spell magic missile}, you can use your reaction to deflect or redirect the magical energy. When you do so, the damage you take from the attack is reduced by {@dice 1d10} + your Dexterity modifier + your monk level.",
+				"At 10th level, your ability to catch projectiles expands to allow you to deflect even magical attacks. When you are hit by a ranged spell attack, or the spell {@spell magic missile|MOD}, you can use your reaction to deflect or redirect the magical energy. When you do so, the damage you take from the attack is reduced by {@dice 1d10} + your Dexterity modifier + your monk level.",
 				"If you reduce the damage to 0, you can absorb the magical energy as part of the same reaction, empowering your melee strikes. Until the end of your next turn, your unarmed strikes deal one additional die of damage of the same type as the triggering damage."
 			]
 		},
@@ -1813,7 +1813,7 @@
 			"level": 3,
 			"header": 1,
 			"entries": [
-				"You can use your ki to duplicate the effects of certain spells. As an action, you can spend 2 ki points to cast {@spell darkness}, {@spell darkvision}, {@spell pass without trace}, or {@spell silence}, without providing material components. Additionally, you gain the {@spell minor illusion} cantrip if you don't already know it."
+				"You can use your ki to duplicate the effects of certain spells. As an action, you can spend 2 ki points to cast {@spell darkness}, {@spell darkvision|MOD}, {@spell pass without trace|MOD}, or {@spell silence}, without providing material components. Additionally, you gain the {@spell minor illusion} cantrip if you don't already know it."
 			]
 		},
 		{
@@ -2588,7 +2588,7 @@
 			"level": 17,
 			"header": 2,
 			"entries": [
-				"You can use your inner radiance to blind creatures. As an action, you can touch a creature and spend 5 ki points to flood them with overwhelming light. The creature must make a Constitution saving throw. On a success, they take 10d10 radiant damage. On a failure, they are {@condition blinded} as divine light sears into their eyes. This blindness lasts until cured by the {@spell greater restoration} spell or similar magic.",
+				"You can use your inner radiance to blind creatures. As an action, you can touch a creature and spend 5 ki points to flood them with overwhelming light. The creature must make a Constitution saving throw. On a success, they take 10d10 radiant damage. On a failure, they are {@condition blinded} as divine light sears into their eyes. This blindness lasts until cured by the {@spell greater restoration|MOD} spell or similar magic.",
 				"Regardless of whether they succeed or fail on the saving throw, a creature then becomes immune to further uses of this ability for 24 hours."
 			]
 		},

@@ -1,5 +1,10 @@
 {
 	"_meta": {
+		"dependencies": {
+			"monster": [
+				"MM"
+			]
+		},
 		"otherSources": {
 			"monster": {
 				"MM": "DIP",
@@ -73,18 +78,19 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The anchorite's innate spellcasting ability is Wisdom (spell save {@dc 12}). It can innately cast the following spells, requiring no material components:"
 					],
 					"daily": {
 						"3": [
-							"{@spell thunderwave} ({@dice 2d8} damage)"
+							"{@spell thunderwave|MOD} ({@damage 2d8} damage)"
 						],
 						"1e": [
-							"{@spell augury}",
+							"{@spell augury|MOD}",
 							"{@spell bless}",
-							"{@spell lightning bolt} ({@dice 8d6} damage)",
-							"{@spell revivify}"
+							"{@spell lightning bolt} ({@damage 8d6} damage)",
+							"{@spell revivify|MOD}"
 						]
 					},
 					"ability": "wis"
@@ -135,6 +141,10 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -142,6 +152,7 @@
 		{
 			"name": "Don-Jon Raskin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "DIP",
 			"page": 56,
 			"size": [
@@ -220,6 +231,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"sling|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -232,6 +247,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW",
@@ -244,6 +260,7 @@
 		{
 			"name": "Falcon the Hunter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "DIP",
 			"page": 56,
 			"size": [
@@ -304,7 +321,7 @@
 				{
 					"name": "Sharpshooter",
 					"entries": [
-						"Falcon's ranged weapon attacks ignore half cover and three-quarters cover."
+						"Falcon's ranged weapon attacks ignore {@quickref Cover||3||half cover} and {@quickref Cover||3||three-quarters cover}."
 					]
 				}
 			],
@@ -328,6 +345,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -339,6 +360,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -350,6 +372,7 @@
 		{
 			"name": "Gorthok the Thunder Boar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "DIP",
 			"page": 58,
 			"size": [
@@ -451,6 +474,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -509,6 +535,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The gnome is a 2nd-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
@@ -523,9 +550,9 @@
 						"1": {
 							"slots": 3,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile} (see \"Actions\" below)",
+								"{@spell magic missile|MOD} (see \"Actions\" below)",
 								"{@spell shield}"
 							]
 						}
@@ -575,6 +602,18 @@
 			],
 			"hasToken": true,
 			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Skeletal Riding Horse",
+			"source": "DIP",
+			"page": 21,
+			"_copy": {
+				"name": "Riding Horse",
+				"source": "MM"
+			},
+			"type": "undead",
+			"hasToken": true,
 			"hasFluffImages": true
 		}
 	]

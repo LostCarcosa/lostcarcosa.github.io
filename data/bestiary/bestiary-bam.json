@@ -47,18 +47,19 @@
 			"languages": [
 				"Aartuk"
 			],
-			"cr": "2",
+			"cr": "3",
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The aartuk casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability (spell save {@dc 12}):"
 					],
 					"daily": {
 						"1e": [
 							"{@spell calm emotions}",
-							"{@spell detect magic}",
-							"{@spell sending}"
+							"{@spell detect magic|MOD}",
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -124,6 +125,12 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -182,12 +189,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The aartuk casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability:"
 					],
 					"daily": {
 						"1e": [
-							"{@spell revivify}",
+							"{@spell revivify|MOD}",
 							"{@spell speak with plants}"
 						]
 					},
@@ -259,6 +267,9 @@
 			],
 			"conditionInflict": [
 				"grappled"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -368,6 +379,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -379,6 +393,9 @@
 			"otherSources": [
 				{
 					"source": "LoX"
+				},
+				{
+					"source": "VEoR"
 				}
 			],
 			"size": [
@@ -488,7 +505,7 @@
 				{
 					"name": "Phase (3/Day)",
 					"entries": [
-						"The dragon becomes partially incorporeal for as long as it maintains concentration on the effect (as if concentrating on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
+						"The dragon becomes partially incorporeal for as long as it maintains {@status concentration} on the effect (as if {@status concentration||concentrating} on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
 					]
 				}
 			],
@@ -508,12 +525,13 @@
 				}
 			],
 			"legendaryGroup": {
-				"name": "Adult Lunar Dragon",
+				"name": "Lunar Dragon",
 				"source": "BAM"
 			},
 			"dragonAge": "adult",
 			"traitTags": [
 				"Legendary Resistances",
+				"Tunneler",
 				"Unusual Nature"
 			],
 			"senseTags": [
@@ -536,6 +554,9 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -674,7 +695,12 @@
 					]
 				}
 			],
+			"legendaryGroup": {
+				"name": "Solar Dragon",
+				"source": "BAM"
+			},
 			"dragonAge": "adult",
+			"tokenCustom": true,
 			"traitTags": [
 				"Flyby",
 				"Legendary Resistances",
@@ -704,8 +730,13 @@
 			"conditionInflict": [
 				"blinded"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ancient Lunar Dragon",
@@ -818,7 +849,7 @@
 				{
 					"name": "Phase (3/Day)",
 					"entries": [
-						"The dragon becomes partially incorporeal for as long as it maintains concentration on the effect (as if concentrating on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
+						"The dragon becomes partially incorporeal for as long as it maintains {@status concentration} on the effect (as if {@status concentration||concentrating} on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
 					]
 				}
 			],
@@ -843,12 +874,13 @@
 				}
 			],
 			"legendaryGroup": {
-				"name": "Ancient Lunar Dragon",
+				"name": "Lunar Dragon",
 				"source": "BAM"
 			},
 			"dragonAge": "ancient",
 			"traitTags": [
 				"Legendary Resistances",
+				"Tunneler",
 				"Unusual Nature"
 			],
 			"senseTags": [
@@ -874,6 +906,10 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1013,6 +1049,10 @@
 					]
 				}
 			],
+			"legendaryGroup": {
+				"name": "Solar Dragon",
+				"source": "BAM"
+			},
 			"dragonAge": "ancient",
 			"traitTags": [
 				"Flyby",
@@ -1042,6 +1082,10 @@
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1114,14 +1158,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The elf casts one of the following spells, using Intelligence as the spellcasting ability:"
 					],
 					"daily": {
 						"1e": [
 							"{@spell fly}",
-							"{@spell mislead}",
-							"{@spell sending}"
+							"{@spell mislead|MOD}",
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "int",
@@ -1138,7 +1183,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"The elf wears a suit of elven chain."
+						"The elf wears a suit of {@item elven chain}."
 					]
 				},
 				{
@@ -1182,6 +1227,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Unusual Nature"
@@ -1206,12 +1254,16 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"blinded",
 				"deafened",
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1279,6 +1331,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The elf casts the following spell, using Wisdom as the spellcasting ability:"
 					],
@@ -1325,6 +1378,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Unusual Nature"
@@ -1349,6 +1406,7 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1447,6 +1505,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Unusual Nature"
@@ -1467,6 +1528,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -1537,6 +1599,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The elf casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 16}):"
 					],
@@ -1546,8 +1609,8 @@
 							"{@spell hold person}"
 						],
 						"1e": [
-							"{@spell divination}",
-							"{@spell sending}",
+							"{@spell divination|MOD}",
+							"{@spell sending|MOD}",
 							"{@spell word of recall}"
 						]
 					},
@@ -1597,6 +1660,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Unusual Nature"
@@ -1620,10 +1686,17 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1718,6 +1791,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Unusual Nature"
@@ -1739,6 +1816,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1898,6 +1976,9 @@
 				"MW",
 				"RW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1985,6 +2066,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2011,7 +2095,7 @@
 					"ac": 18,
 					"from": [
 						"natural armor",
-						"{@spell intellect fortress|tce}"
+						"intellect fortress"
 					]
 				}
 			],
@@ -2048,12 +2132,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The braxat casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 14}):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell compulsion}",
+							"{@spell compulsion|MOD}",
 							"{@spell fear}"
 						]
 					},
@@ -2093,9 +2178,12 @@
 				{
 					"name": "Psionic Shield (3/Day)",
 					"entries": [
-						"When the braxat would be hit by an attack roll or a {@spell magic missile} spell that originates from a source the braxat can see, the braxat can create an {@condition invisible} barrier of magical force around itself that lasts until the start of its next turn. This barrier gives the braxat a +5 bonus to AC, including against the triggering attack, and prevents {@spell magic missile} spells from damaging it."
+						"When the braxat would be hit by an attack roll or a {@spell magic missile|MOD} spell that originates from a source the braxat can see, the braxat can create an {@condition invisible} barrier of magical force around itself that lasts until the start of its next turn. This barrier gives the braxat a +5 bonus to AC, including against the triggering attack, and prevents {@spell magic missile|MOD} spells from damaging it."
 					]
 				}
+			],
+			"attachedItems": [
+				"greatclub|phb"
 			],
 			"senseTags": [
 				"D"
@@ -2117,11 +2205,18 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflictSpell": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2183,7 +2278,7 @@
 					"name": "Swallowing Bite",
 					"entries": [
 						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}11 ({@damage 2d6 + 4}) piercing damage. If the target is a Medium or smaller creature, it must succeed on a {@dc 13} Dexterity saving throw or be swallowed by the scavver. The scavver can have one creature swallowed at a time.",
-						"A swallowed creature is {@condition blinded} and {@condition restrained}, has total cover against attacks and other effects outside the scavver, and takes 13 ({@damage 3d8}) poison damage at the start of each of the scavver's turns from the poisonous gas in the scavver's gullet.",
+						"A swallowed creature is {@condition blinded} and {@condition restrained}, has {@quickref Cover||3||total cover} against attacks and other effects outside the scavver, and takes 13 ({@damage 3d8}) poison damage at the start of each of the scavver's turns from the poisonous gas in the scavver's gullet.",
 						"If the scavver takes 15 damage or more on a single turn from a creature inside it, the scavver must succeed on a {@dc 20} Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls {@condition prone} in a space within 10 feet of the scavver. If the scavver dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 10 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -2207,6 +2302,10 @@
 			"conditionInflict": [
 				"blinded",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2255,14 +2354,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The chwinga casts one of the following spells, requiring no material or verbal components and using Charisma as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell druidcraft}",
-						"{@spell guidance}",
-						"{@spell pass without trace}",
-						"{@spell resistance}"
+						"{@spell guidance|MOD}",
+						"{@spell pass without trace|MOD}",
+						"{@spell resistance|MOD}"
 					],
 					"ability": "cha",
 					"displayAs": "action"
@@ -2313,6 +2413,11 @@
 			"name": "Cosmic Horror",
 			"source": "BAM",
 			"page": 18,
+			"otherSources": [
+				{
+					"source": "VEoR"
+				}
+			],
 			"size": [
 				"G"
 			],
@@ -2456,6 +2561,10 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2512,6 +2621,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dohwar casts the following spell, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 11}):"
 					],
@@ -2552,6 +2662,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2681,6 +2794,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2689,6 +2805,11 @@
 			"name": "Eye Monger",
 			"source": "BAM",
 			"page": 21,
+			"otherSources": [
+				{
+					"source": "VEoR"
+				}
+			],
 			"size": [
 				"L"
 			],
@@ -2743,7 +2864,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the eye monger is motionless and has its eye and mouth closed at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the eye monger move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the eye monger is animate."
+						"If the eye monger is motionless and has its eye and mouth closed at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the eye monger move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the eye monger is animate."
 					]
 				},
 				{
@@ -2757,7 +2878,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage, and if the target is a Medium or smaller creature, it must succeed on a {@dc 18} Dexterity saving throw or be swallowed by the eye monger and deposited in the eye monger's gullet (see Antimagic Gullet). The eye monger can swallow one creature at a time. A swallowed creature is {@condition blinded} and {@condition restrained}, has total cover against attacks and other effects originating outside the eye monger, and takes 35 ({@damage 10d6}) acid damage at the start of each of its turns.",
+						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage, and if the target is a Medium or smaller creature, it must succeed on a {@dc 18} Dexterity saving throw or be swallowed by the eye monger and deposited in the eye monger's gullet (see Antimagic Gullet). The eye monger can swallow one creature at a time. A swallowed creature is {@condition blinded} and {@condition restrained}, has {@quickref Cover||3||total cover} against attacks and other effects originating outside the eye monger, and takes 35 ({@damage 10d6}) acid damage at the start of each of its turns.",
 						"If the eye monger takes 25 damage or more on a single turn from a creature inside its gullet, the eye monger regurgitates the swallowed creature, which falls {@condition prone} in a space within 10 feet of the eye monger. If the eye monger dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 10 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -2787,6 +2908,9 @@
 				"blinded",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2795,6 +2919,11 @@
 			"name": "Feyr",
 			"source": "BAM",
 			"page": 22,
+			"otherSources": [
+				{
+					"source": "BMT"
+				}
+			],
 			"size": [
 				"L"
 			],
@@ -2909,6 +3038,9 @@
 				"frightened",
 				"grappled"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3012,6 +3144,9 @@
 				"grappled",
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3073,7 +3208,7 @@
 					"source": "LoX"
 				},
 				{
-					"source": "SJA"
+					"source": "SjA"
 				}
 			],
 			"size": [
@@ -3145,6 +3280,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb",
+				"musket|dmg"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3158,8 +3297,12 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3263,6 +3406,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"musket|dmg"
+			],
 			"traitTags": [
 				"Siege Monster"
 			],
@@ -3280,11 +3427,16 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3393,6 +3545,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -3406,6 +3561,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
 			],
@@ -3475,6 +3631,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -3484,7 +3641,7 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell telekinesis}"
 						]
 					},
@@ -3520,6 +3677,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3536,10 +3696,15 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3604,6 +3769,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -3613,14 +3779,14 @@
 					],
 					"daily": {
 						"2e": [
-							"{@spell detect magic}",
+							"{@spell detect magic|MOD}",
 							"{@spell invisibility} (self only)",
 							"{@spell mage armor} (self only)",
 							"{@spell tongues}"
 						],
 						"1e": [
 							"{@spell contact other plane} (as an action)",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell telekinesis}"
 						]
 					},
@@ -3669,6 +3835,11 @@
 			"conditionInflictSpell": [
 				"invisible",
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"intelligence"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3731,6 +3902,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The githyanki casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability (spell save {@dc 16}):"
 					],
@@ -3742,12 +3914,12 @@
 					"daily": {
 						"2e": [
 							"{@spell invisibility} (self only)",
-							"{@spell pass without trace} (self only)"
+							"{@spell pass without trace|MOD} (self only)"
 						],
 						"1e": [
-							"{@spell dominate monster}",
+							"{@spell dominate monster|MOD}",
 							"{@spell forcecage}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell telekinesis}"
 						]
 					},
@@ -3805,6 +3977,11 @@
 				"charmed",
 				"invisible",
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3971,7 +4148,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"The hadozee takes the Disengage or Hide action."
+						"The hadozee takes the {@action Disengage} or {@action Hide} action."
 					]
 				}
 			],
@@ -3983,6 +4160,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"musket|dmg",
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3993,6 +4174,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
 			],
@@ -4071,6 +4253,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -4078,6 +4263,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -4090,6 +4276,11 @@
 			"name": "Hadozee Warrior",
 			"source": "BAM",
 			"page": 29,
+			"otherSources": [
+				{
+					"source": "LoX"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -4176,6 +4367,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"light crossbow|phb",
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4186,6 +4381,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -4292,6 +4488,10 @@
 				"incapacitated",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4382,6 +4582,9 @@
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4474,12 +4677,13 @@
 				{
 					"name": "Phase (2/Day)",
 					"entries": [
-						"The dragon becomes partially incorporeal for as long as it maintains concentration on the effect (as if concentrating on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
+						"The dragon becomes partially incorporeal for as long as it maintains {@status concentration} on the effect (as if {@status concentration||concentrating} on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
 					]
 				}
 			],
 			"dragonAge": "wyrmling",
 			"traitTags": [
+				"Tunneler",
 				"Unusual Nature"
 			],
 			"senseTags": [
@@ -4498,6 +4702,9 @@
 			"miscTags": [
 				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4600,6 +4807,10 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4663,11 +4874,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mercane casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell light}"
 					],
 					"daily": {
@@ -4728,6 +4940,12 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4866,6 +5084,9 @@
 				"MW",
 				"RW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4920,19 +5141,20 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The neh-thalggu casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 11}). It must have consumed the requisite number of brains to cast the spell, as indicated:"
 					],
 					"daily": {
 						"1e": [
-							"{@spell arms of Hadar} (1 brain)",
-							"{@spell detect magic} (2 brains)",
-							"{@spell magic missile} (3 brains)",
-							"{@spell Tenser's floating disk} (4 brains)",
+							"{@spell arms of Hadar|MOD} (1 brain)",
+							"{@spell detect magic|MOD} (2 brains)",
+							"{@spell magic missile|MOD} (3 brains)",
+							"{@spell Floating Disk|MOD} (4 brains)",
 							"{@spell darkness} (5 brains)",
 							"{@spell hold person} (6 brains)",
 							"{@spell invisibility} (7 brains)",
-							"{@spell spider climb} (8 brains)",
+							"{@spell spider climb|MOD} (8 brains)",
 							"{@spell fear} (9 brains)",
 							"{@spell hypnotic pattern} (10 brains)",
 							"{@spell major image} (11 brains)",
@@ -5025,6 +5247,14 @@
 				"incapacitated",
 				"invisible",
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5119,6 +5349,9 @@
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5236,6 +5469,9 @@
 			"conditionInflict": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -5304,6 +5540,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The neogi casts one of the following spells, using Charisma as the spellcasting ability:"
 					],
@@ -5408,6 +5645,10 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -5415,6 +5656,11 @@
 			"name": "Night Scavver",
 			"source": "BAM",
 			"page": 49,
+			"otherSources": [
+				{
+					"source": "VEoR"
+				}
+			],
 			"size": [
 				"H"
 			],
@@ -5598,6 +5844,11 @@
 			"name": "Plasmoid Explorer",
 			"source": "BAM",
 			"page": 43,
+			"otherSources": [
+				{
+					"source": "LoX"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -5671,6 +5922,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Amorphous",
 				"Hold Breath"
@@ -5689,6 +5943,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5776,7 +6031,7 @@
 				{
 					"name": "Spear",
 					"entries": [
-						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}6 ({@dice 1d6 + 3}) piercing damage, or 7 ({@damage 1d8 + 3}) piercing damage when used with two hands to make a melee attack."
+						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage, or 7 ({@damage 1d8 + 3}) piercing damage when used with two hands to make a melee attack."
 					]
 				},
 				{
@@ -5785,6 +6040,10 @@
 						"{@atk rw} {@hit 4} to hit, range 30/90 ft., one target. {@h}7 ({@damage 1d10 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"pistol|dmg",
+				"spear|phb"
 			],
 			"traitTags": [
 				"Amorphous",
@@ -5804,6 +6063,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5870,12 +6130,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The psurlon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"daily": {
 						"1": [
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						],
 						"2e": [
 							"{@spell disguise self}",
@@ -5941,6 +6202,12 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6005,6 +6272,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The psurlon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 16}):"
 					],
@@ -6015,7 +6283,7 @@
 						],
 						"1e": [
 							"{@spell dimension door}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "int",
@@ -6095,6 +6363,12 @@
 			"conditionInflict": [
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6153,12 +6427,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The psurlon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"daily": {
 						"1": [
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						],
 						"2": [
 							"{@spell mage armor} (self only)"
@@ -6190,6 +6465,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"DS",
 				"TP"
@@ -6202,9 +6481,16 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6272,6 +6558,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The reigar casts one of the following spells, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 18}):"
 					],
@@ -6286,8 +6573,8 @@
 							"{@spell phantasmal force}"
 						],
 						"1e": [
-							"{@spell mass suggestion}",
-							"{@spell sending}"
+							"{@spell mass suggestion|MOD}",
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -6310,7 +6597,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"The reigar wears a talarith."
+						"The reigar wears a {@item talarith|BAM}."
 					]
 				}
 			],
@@ -6340,6 +6627,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"trident|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -6364,9 +6654,15 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6499,6 +6795,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6554,6 +6853,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The clown casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability:"
 					],
@@ -6565,7 +6865,7 @@
 					"daily": {
 						"1e": [
 							"{@spell mirror image}",
-							"{@spell spider climb}"
+							"{@spell spider climb|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -6604,7 +6904,7 @@
 				{
 					"name": "Phantasmal Form (3/Day)",
 					"entries": [
-						"The clown veils itself and everything it is wearing and carrying in an illusion that makes it look like some other creature of its size or smaller (such as a child) or an object small enough to fit in the clown's space (such as a floating balloon). Maintaining this effect requires the clown's concentration (as if concentrating on a spell), and the illusion fails to hold up to physical inspection. As an action, a creature that can see the clown's illusory form can make a {@dc 15} Wisdom (Insight) check, piercing the illusion and discerning the clown's true form on a success."
+						"The clown veils itself and everything it is wearing and carrying in an illusion that makes it look like some other creature of its size or smaller (such as a child) or an object small enough to fit in the clown's space (such as a floating balloon). Maintaining this effect requires the clown's {@status concentration} (as if {@status concentration||concentrating} on a spell), and the illusion fails to hold up to physical inspection. As an action, a creature that can see the clown's illusory form can make a {@dc 15} Wisdom ({@skill Insight}) check, piercing the illusion and discerning the clown's true form on a success."
 					]
 				}
 			],
@@ -6628,6 +6928,10 @@
 			],
 			"conditionInflict": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6713,6 +7017,9 @@
 				"paralyzed",
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6777,6 +7084,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"traitTags": [
 				"Flyby"
 			],
@@ -6850,7 +7158,7 @@
 				{
 					"name": "Escape",
 					"entries": [
-						"The hamster takes the Dash or Disengage action."
+						"The hamster takes the {@action Dash} or {@action Disengage} action."
 					]
 				}
 			],
@@ -6865,6 +7173,9 @@
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6924,6 +7235,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"traitTags": [
 				"Flyby",
 				"Hold Breath"
@@ -7016,7 +7328,7 @@
 					"ac": 16,
 					"from": [
 						"natural armor",
-						"{@spell intellect fortress|tce}"
+						"intellect fortress"
 					]
 				}
 			],
@@ -7055,6 +7367,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ssurran casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability:"
 					],
@@ -7126,6 +7439,9 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7219,6 +7535,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -7235,9 +7554,13 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7382,6 +7705,10 @@
 			"conditionInflict": [
 				"blinded",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7579,7 +7906,7 @@
 				{
 					"name": "Chameleon Carapace",
 					"entries": [
-						"The thri-kreen changes the color of its carapace to match the color and texture of its surroundings, gaining advantage on Dexterity (Stealth) checks it makes to hide in those surroundings."
+						"The thri-kreen changes the color of its carapace to match the color and texture of its surroundings, gaining advantage on Dexterity ({@skill Stealth}) checks it makes to hide in those surroundings."
 					]
 				},
 				{
@@ -7673,11 +8000,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The thri-kreen casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability:"
 					],
 					"will": [
-						"{@spell levitate} (self only)",
+						"{@spell levitate|MOD} (self only)",
 						"{@spell mage hand} (the hand is invisible)"
 					],
 					"daily": {
@@ -7720,7 +8048,7 @@
 				{
 					"name": "Chameleon Carapace",
 					"entries": [
-						"The thri-kreen changes the color of its carapace to match the color and texture of its surroundings, gaining advantage on Dexterity (Stealth) checks it makes to hide in those surroundings."
+						"The thri-kreen changes the color of its carapace to match the color and texture of its surroundings, gaining advantage on Dexterity ({@skill Stealth}) checks it makes to hide in those surroundings."
 					]
 				}
 			],
@@ -7747,6 +8075,12 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7846,6 +8180,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"light crossbow|phb"
+			],
 			"traitTags": [
 				"Spider Climb",
 				"Unusual Nature"
@@ -7863,6 +8200,9 @@
 			"miscTags": [
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7969,7 +8309,7 @@
 				{
 					"name": "Ship Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"A ship upon which the captain stands, along with all creatures and objects aboard it, becomes {@condition invisible} to creatures not aboard the ship. The captain must concentrate on this magical effect to maintain it (as if concentrating on a spell), and it lasts for up to 1 hour. The effect ends if the captain leaves the ship."
+						"A ship upon which the captain stands, along with all creatures and objects aboard it, becomes {@condition invisible} to creatures not aboard the ship. The captain must concentrate on this magical effect to maintain it (as if {@status concentration||concentrating} on a spell), and it lasts for up to 1 hour. The effect ends if the captain leaves the ship."
 					]
 				}
 			],
@@ -7980,6 +8320,9 @@
 						"The captain halves the damage that it takes from an attack that hits it. The captain must be able to see the attacker."
 					]
 				}
+			],
+			"attachedItems": [
+				"heavy crossbow|phb"
 			],
 			"traitTags": [
 				"Spider Climb",
@@ -7998,6 +8341,9 @@
 			"miscTags": [
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8069,12 +8415,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mage casts one of the following spells, using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"will": [
 						"{@spell mage hand}",
-						"{@spell message}"
+						"{@spell message|MOD}"
 					],
 					"daily": {
 						"1": [
@@ -8128,6 +8475,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Spider Climb",
 				"Unusual Nature"
@@ -8154,6 +8502,12 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8218,7 +8572,7 @@
 					"name": "Swallowing Bite",
 					"entries": [
 						"{@atk mw} {@hit 10} to hit, reach 10 ft., one target. {@h}45 ({@damage 6d12 + 6}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 16} Dexterity saving throw or be swallowed by the scavver. The scavver can have one creature swallowed at a time.",
-						"A swallowed creature is {@condition blinded} and {@condition restrained}, has total cover against attacks and other effects outside the scavver, and takes 11 ({@damage 2d10}) acid damage at the start of each of the scavver's turns from the digestive juices in the scavver's gullet.",
+						"A swallowed creature is {@condition blinded} and {@condition restrained}, has {@quickref Cover||3||total cover} against attacks and other effects outside the scavver, and takes 11 ({@damage 2d10}) acid damage at the start of each of the scavver's turns from the digestive juices in the scavver's gullet.",
 						"If the scavver takes 25 damage or more on a single turn from a creature inside it, the scavver must succeed on a {@dc 20} Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls {@condition prone} in a space within 10 feet of the scavver. If the scavver dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 10 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -8252,6 +8606,11 @@
 				"blinded",
 				"frightened",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8356,12 +8715,13 @@
 				{
 					"name": "Phase (2/Day)",
 					"entries": [
-						"The dragon becomes partially incorporeal for as long as it maintains concentration on the effect (as if concentrating on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
+						"The dragon becomes partially incorporeal for as long as it maintains {@status concentration} on the effect (as if {@status concentration||concentrating} on a spell). While partially incorporeal, the dragon has resistance to bludgeoning, piercing, and slashing damage."
 					]
 				}
 			],
 			"dragonAge": "young",
 			"traitTags": [
+				"Tunneler",
 				"Unusual Nature"
 			],
 			"senseTags": [
@@ -8383,6 +8743,9 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8495,6 +8858,7 @@
 				}
 			],
 			"dragonAge": "young",
+			"tokenCustom": true,
 			"traitTags": [
 				"Flyby",
 				"Unusual Nature"
@@ -8519,8 +8883,12 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Zodar",
@@ -8593,6 +8961,23 @@
 				"see Disembodied Voice below"
 			],
 			"cr": "16",
+			"spellcasting": [
+				{
+					"name": "Wish",
+					"type": "spellcasting",
+					"headerEntries": [
+						"The zodar casts the {@spell wish|MOD} spell, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 17}). After casting this spell, the zodar turns to dust and is destroyed."
+					],
+					"will": [
+						{
+							"entry": "{@spell wish|MOD}",
+							"hidden": true
+						}
+					],
+					"ability": "cha",
+					"displayAs": "action"
+				}
+			],
 			"trait": [
 				{
 					"name": "Disembodied Voice",
@@ -8637,12 +9022,6 @@
 					"entries": [
 						"The zodar magically warps space around one creature it can see within 60 feet of itself. The target must make a {@dc 21} Constitution saving throw. On a failed save, the target takes 22 ({@damage 4d10}) force damage, and the zodar teleports it, along with any equipment it's wearing or carrying, up to 60 feet to an unoccupied space that the zodar can see and that can support the target. On a successful save, the target takes half as much damage and isn't teleported."
 					]
-				},
-				{
-					"name": "Wish",
-					"entries": [
-						"The zodar casts the {@spell wish} spell, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 17}). After casting this spell, the zodar turns to dust and is destroyed."
-					]
 				}
 			],
 			"traitTags": [
@@ -8660,6 +9039,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,

@@ -84,6 +84,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 18}):"
 					],
@@ -91,9 +92,9 @@
 						"1e": [
 							"{@spell blink}",
 							"{@spell control water}",
-							"{@spell dispel magic}",
-							"{@spell protection from evil and good}",
-							"{@spell sending}"
+							"{@spell dispel magic|MOD}",
+							"{@spell protection from extraplanar beings|MOD}",
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "int",
@@ -297,6 +298,17 @@
 			"conditionInflictLegendary": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -378,17 +390,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 16}):"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell guidance}"
+						"{@spell guidance|MOD}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell command}",
-							"{@spell divination}",
+							"{@spell divination|MOD}",
 							"{@spell hypnotic pattern}",
 							"{@spell lesser restoration}"
 						]
@@ -593,6 +606,17 @@
 				"incapacitated",
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -601,6 +625,9 @@
 			"name": "Adult Deep Dragon",
 			"source": "FTD",
 			"page": 174,
+			"reprintedAs": [
+				"Adult Deep Dragon|FRAiF"
+			],
 			"size": [
 				"H"
 			],
@@ -872,6 +899,15 @@
 			"conditionInflictLegendary": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -953,6 +989,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 17}):"
 					],
@@ -963,7 +1000,7 @@
 					"daily": {
 						"1e": [
 							"{@spell detect thoughts}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell invisibility}",
 							"{@spell major image}"
 						]
@@ -1143,7 +1180,8 @@
 			],
 			"dragonAge": "adult",
 			"traitTags": [
-				"Legendary Resistances"
+				"Legendary Resistances",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -1178,6 +1216,17 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence"
+			],
+			"savingThrowForcedLegendary": [
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1249,6 +1298,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 19}):"
 					],
@@ -1259,7 +1309,7 @@
 						"1e": [
 							"{@spell calm emotions}",
 							"{@spell invisibility}",
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -1457,6 +1507,20 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"charisma",
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1542,6 +1606,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 17}):"
 					],
@@ -1729,7 +1794,8 @@
 			"dragonAge": "adult",
 			"traitTags": [
 				"Legendary Resistances",
-				"Spider Climb"
+				"Spider Climb",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -1777,6 +1843,17 @@
 				"paralyzed",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1858,6 +1935,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 17}):"
 					],
@@ -2072,6 +2150,17 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2156,13 +2245,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell protection from evil and good}",
-							"{@spell Tenser's floating disk}",
+							"{@spell protection from extraplanar beings|MOD}",
+							"{@spell Floating Disk|MOD}",
 							"{@spell unseen servant}"
 						]
 					},
@@ -2296,6 +2386,9 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2380,16 +2473,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The greatwyrm casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 26}, {@hit 18} to hit with spell attack):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell forcecage}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell reverse gravity}",
-							"{@spell time stop}"
+							"{@spell time stop|MOD}"
 						]
 					},
 					"ability": "int",
@@ -2569,6 +2663,7 @@
 				}
 			],
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -2603,6 +2698,15 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2691,6 +2795,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 23}, {@hit 15} to hit with spell attacks):"
 					],
@@ -2698,12 +2803,12 @@
 						"1e": [
 							"{@spell blink}",
 							"{@spell control water}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell freedom of movement}",
 							"{@spell globe of invulnerability}",
-							"{@spell plane shift}",
-							"{@spell protection from evil and good}",
-							"{@spell sending}"
+							"{@spell plane shift|MOD}",
+							"{@spell protection from extraplanar beings|MOD}",
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "int",
@@ -2907,6 +3012,18 @@
 			"conditionInflictLegendary": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2988,18 +3105,19 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 19}):"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell guidance}"
+						"{@spell guidance|MOD}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell command}",
-							"{@spell divination}",
-							"{@spell greater restoration}",
+							"{@spell divination|MOD}",
+							"{@spell greater restoration|MOD}",
 							"{@spell hypnotic pattern}",
 							"{@spell invisibility}"
 						]
@@ -3205,6 +3323,17 @@
 				"invisible",
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3213,6 +3342,9 @@
 			"name": "Ancient Deep Dragon",
 			"source": "FTD",
 			"page": 173,
+			"reprintedAs": [
+				"Ancient Deep Dragon|FRAiF"
+			],
 			"size": [
 				"G"
 			],
@@ -3484,6 +3616,15 @@
 			"conditionInflictLegendary": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3552,7 +3693,7 @@
 				{
 					"name": "Amphibious",
 					"entries": [
-						"The dragon turtle can breathe air and water"
+						"The dragon turtle can breathe air and water."
 					]
 				},
 				{
@@ -3761,6 +3902,14 @@
 			"conditionInflictLegendary": [
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3842,6 +3991,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 20}):"
 					],
@@ -3852,10 +4002,10 @@
 					"daily": {
 						"1e": [
 							"{@spell detect thoughts}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell etherealness}",
 							"{@spell major image}",
-							"{@spell mislead}"
+							"{@spell mislead|MOD}"
 						]
 					},
 					"ability": "int",
@@ -4033,7 +4183,8 @@
 			],
 			"dragonAge": "ancient",
 			"traitTags": [
-				"Legendary Resistances"
+				"Legendary Resistances",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -4073,6 +4224,17 @@
 				"blinded",
 				"deafened",
 				"invisible"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence"
+			],
+			"savingThrowForcedLegendary": [
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4140,6 +4302,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 23}):"
 					],
@@ -4149,9 +4312,9 @@
 					"daily": {
 						"2e": [
 							"{@spell calm emotions}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell invisibility}",
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -4345,6 +4508,20 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"charisma",
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4430,6 +4607,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 20}):"
 					],
@@ -4618,7 +4796,8 @@
 			"dragonAge": "ancient",
 			"traitTags": [
 				"Legendary Resistances",
-				"Spider Climb"
+				"Spider Climb",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -4667,6 +4846,17 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4675,6 +4865,11 @@
 			"name": "Ancient Sea Serpent",
 			"source": "FTD",
 			"page": 219,
+			"otherSources": [
+				{
+					"source": "FRAiF"
+				}
+			],
 			"size": [
 				"G"
 			],
@@ -4823,6 +5018,10 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4903,6 +5102,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 19}):"
 					],
@@ -5118,6 +5318,17 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5251,6 +5462,9 @@
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5479,6 +5693,11 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5604,7 +5823,7 @@
 				{
 					"name": "Tail",
 					"entries": [
-						"{@atk mw} {@hit 19} to hit, reach 15 ft., one target. {@h}23 ({@dice 2d12 + 10}) bludgeoning damage. If the target is a creature, it must succeed on a {@dc 27} Strength saving throw or be knocked {@condition prone}."
+						"{@atk mw} {@hit 19} to hit, reach 15 ft., one target. {@h}23 ({@damage 2d12 + 10}) bludgeoning damage. If the target is a creature, it must succeed on a {@dc 27} Strength saving throw or be knocked {@condition prone}."
 					]
 				},
 				{
@@ -5676,6 +5895,12 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5928,6 +6153,7 @@
 			],
 			"dragonCastingColor": "black",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -5952,6 +6178,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -5959,6 +6186,10 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6234,6 +6465,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -6241,6 +6473,10 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6522,6 +6758,7 @@
 			],
 			"dragonCastingColor": "brass",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -6557,6 +6794,11 @@
 				"prone",
 				"restrained",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6838,6 +7080,7 @@
 			],
 			"dragonCastingColor": "bronze",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -6873,6 +7116,11 @@
 				"prone",
 				"restrained",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -7154,6 +7402,7 @@
 			],
 			"dragonCastingColor": "copper",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -7189,6 +7438,11 @@
 				"prone",
 				"restrained",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -7266,12 +7520,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell guidance}"
+						"{@spell guidance|MOD}"
 					],
 					"ability": "int",
 					"displayAs": "action"
@@ -7400,6 +7655,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -7484,16 +7742,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The greatwyrm casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 26}, {@hit 18} to hit with spell attack):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell forcecage}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell reverse gravity}",
-							"{@spell time stop}"
+							"{@spell time stop|MOD}"
 						]
 					},
 					"ability": "int",
@@ -7673,6 +7932,7 @@
 				}
 			],
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -7708,6 +7968,15 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -7715,6 +7984,9 @@
 			"name": "Deep Dragon Wyrmling",
 			"source": "FTD",
 			"page": 175,
+			"reprintedAs": [
+				"Deep Dragon Wyrmling|FRAiF"
+			],
 			"size": [
 				"M"
 			],
@@ -7905,6 +8177,9 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8013,6 +8288,9 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8125,6 +8403,10 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8198,6 +8480,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Death Burst"
 			],
@@ -8216,11 +8501,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8309,6 +8598,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"traitTags": [
 				"Death Burst"
 			],
@@ -8329,6 +8621,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -8336,6 +8629,10 @@
 			"conditionInflict": [
 				"paralyzed",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8390,6 +8687,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The draconian casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 12}):"
 					],
@@ -8438,6 +8736,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"trident|phb"
+			],
 			"traitTags": [
 				"Death Burst"
 			],
@@ -8461,12 +8762,19 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8527,6 +8835,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The draconian casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -8538,7 +8847,7 @@
 						"2e": [
 							"{@spell dimension door}",
 							"{@spell disguise self}",
-							"{@spell sending}"
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -8623,6 +8932,10 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8721,6 +9034,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The shard casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 20}):"
 					],
@@ -8811,7 +9125,7 @@
 				{
 					"name": "Commanding Thought (Costs 2 Actions)",
 					"entries": [
-						"The shard targets a creature it can see within 30 feet of it. The target must succeed on a {@dc 20} Wisdom saving throw or be {@condition charmed} until the end of its next turn. While {@condition charmed} in this way, the target becomes the shard's puppet, acting and moving in accordance with its telepathic commands. While under the shard's control, the target can take only the Attack (shard chooses the target) or Dash action on its turn."
+						"The shard targets a creature it can see within 30 feet of it. The target must succeed on a {@dc 20} Wisdom saving throw or be {@condition charmed} until the end of its next turn. While {@condition charmed} in this way, the target becomes the shard's puppet, acting and moving in accordance with its telepathic commands. While under the shard's control, the target can take only the Attack (shard chooses the target) or {@action Dash} action on its turn."
 					]
 				}
 			],
@@ -8852,6 +9166,13 @@
 				"invisible",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8860,6 +9181,9 @@
 			"name": "Draconic Spirit",
 			"source": "FTD",
 			"page": 21,
+			"reprintedAs": [
+				"Draconic Spirit|XPHB"
+			],
 			"summonedBySpell": "Summon Draconic Spirit|FTD",
 			"summonedBySpellLevel": 5,
 			"size": [
@@ -8959,6 +9283,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"B",
 				"D"
@@ -8978,7 +9303,42 @@
 				"MW",
 				"RCH"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"_versions": [
+				{
+					"name": "Draconic Spirit (Chromatic)",
+					"source": "FTD",
+					"resist": [
+						"acid",
+						"cold",
+						"fire",
+						"lightning",
+						"poison"
+					]
+				},
+				{
+					"name": "Draconic Spirit (Gem)",
+					"source": "FTD",
+					"resist": [
+						"force",
+						"necrotic",
+						"psychic",
+						"radiant",
+						"thunder"
+					]
+				},
+				{
+					"name": "Draconic Spirit (Metallic)",
+					"source": "FTD",
+					"resist": [
+						"acid",
+						"cold",
+						"fire",
+						"lightning",
+						"poison"
+					]
+				}
+			]
 		},
 		{
 			"name": "Dragon Blessed",
@@ -9033,6 +9393,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The blessed casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -9045,7 +9406,7 @@
 							"{@spell enhance ability}",
 							"{@spell flame strike}",
 							"{@spell mass cure wounds}",
-							"{@spell revivify}",
+							"{@spell revivify|MOD}",
 							"{@spell tongues}"
 						]
 					},
@@ -9073,6 +9434,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"mace|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -9093,7 +9457,11 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9159,7 +9527,7 @@
 				{
 					"name": "Handaxe",
 					"entries": [
-						"{@atk mw,rw} {@hit 6} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}7 ({@damage 1d6 + 4}) slashing damage. Hit or Miss: The handaxe magically returns to the chosen's hand immediately after a ranged attack."
+						"{@atk mw,rw} {@hit 6} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}7 ({@damage 1d6 + 4}) slashing damage. {@hom}The handaxe magically returns to the chosen's hand immediately after a ranged attack."
 					]
 				},
 				{
@@ -9177,6 +9545,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"handaxe|phb",
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -9189,6 +9561,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -9254,6 +9627,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The speaker casts one of the following spells, using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -9263,9 +9637,9 @@
 					"daily": {
 						"1e": [
 							"{@spell calm emotions}",
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell command}",
-							"{@spell comprehend languages}"
+							"{@spell comprehend languages|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -9314,6 +9688,10 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9489,6 +9867,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -9614,6 +9995,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -9699,7 +10083,7 @@
 				{
 					"name": "Pinion",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage. If the target is a Medium or smaller creature, it is pinned beneath the bony pinion and {@condition restrained}. The golem has two pinions, each of which can restrain one target. If a creature is {@condition restrained} by one of the pinions, the golem can't attack with it. Any creature {@condition restrained} by a pinion can free itself at the start of its turn with a successful {@dc 17} Strength (Athletics) check."
+						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage. If the target is a Medium or smaller creature, it is pinned beneath the bony pinion and {@condition restrained}. The golem has two pinions, each of which can restrain one target. If a creature is {@condition restrained} by one of the pinions, the golem can't attack with it. Any creature {@condition restrained} by a pinion can free itself at the start of its turn with a successful {@dc 17} Strength ({@skill Athletics}) check."
 					]
 				},
 				{
@@ -9742,6 +10126,10 @@
 				"frightened",
 				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9837,6 +10225,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -9854,10 +10245,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9927,12 +10323,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragonborn casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 15}, {@hit 7} to hit with spell attacks):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell Bigby's hand}",
+							"{@spell Arcane Hand|MOD}",
 							"{@spell hypnotic pattern}",
 							"{@spell telekinesis}"
 						]
@@ -10007,6 +10404,12 @@
 				"charmed",
 				"incapacitated",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10094,6 +10497,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -10111,10 +10517,14 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10242,6 +10652,10 @@
 				"poisoned",
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -10316,6 +10730,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatclub|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -10331,8 +10748,12 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10435,6 +10856,7 @@
 			"name": "Drake Companion",
 			"source": "FTD",
 			"page": 15,
+			"summonedByClass": "Ranger|PHB",
 			"size": [
 				"S"
 			],
@@ -10485,7 +10907,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} +3 plus PB to hit, reach 5 ft., one target. {@h}{@dice 1d6} plus PB piercing damage."
+						"{@atk mw} {@hit 3} plus PB to hit, reach 5 ft., one target. {@h}{@damage 1d6} plus PB piercing damage."
 					]
 				}
 			],
@@ -10568,7 +10990,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the egg hunter is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the egg hunter move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the egg hunter is animate. Dragons have disadvantage on this check."
+						"If the egg hunter is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the egg hunter move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the egg hunter is animate. Dragons have disadvantage on this check."
 					]
 				}
 			],
@@ -10620,6 +11042,9 @@
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10701,7 +11126,7 @@
 				{
 					"name": "Rapid Movement",
 					"entries": [
-						"The egg hunter takes the Dash or Disengage action."
+						"The egg hunter takes the {@action Dash} or {@action Disengage} action."
 					]
 				}
 			],
@@ -10841,7 +11266,7 @@
 					"entries": [
 						"The dragon exhales brine in a 120-foot line that is 15 feet wide. Each creature in that area must make a {@dc 22} Constitution saving throw, taking 55 ({@damage 10d10}) psychic damage on a failed save, or half as much damage on a successful one. On a success or failure, if the creature isn't a Construct or an Undead, it becomes infested with illithid tadpoles.",
 						"While infested, the creature takes 16 ({@damage 3d10}) psychic damage at the start of each of its turns. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself after it succeeds on three of these saves. If the creature is targeted by magic that ends a curse or restores 40 hit points or more, the tadpoles infesting the creature are killed instantly, ending the effect on the creature.",
-						"If a Humanoid is reduced to 0 hit points while infested, the creature is stable but remains {@condition unconscious} for {@dice 6d12} hours. When the period of unconsciousness ends, the creature transforms into a {@creature mind flayer} (see the Monster Manual) with all its hit points. Casting a {@spell wish} spell on the {@condition unconscious} creature rids it of the infestation and prevents it from turning into a mind flayer."
+						"If a Humanoid is reduced to 0 hit points while infested, the creature is stable but remains {@condition unconscious} for {@dice 6d12} hours. When the period of unconsciousness ends, the creature transforms into a {@creature mind flayer} (see the Monster Manual) with all its hit points. Casting a {@spell wish|MOD} spell on the {@condition unconscious} creature rids it of the infestation and prevents it from turning into a mind flayer."
 					]
 				}
 			],
@@ -10855,7 +11280,7 @@
 				{
 					"name": "Shatter Concentration (Costs 2 Actions)",
 					"entries": [
-						"The dragon targets a creature it is grappling. The target's concentration on a spell it has cast or an ability it is maintaining ends, and the target takes 19 ({@damage 3d12}) psychic damage."
+						"The dragon targets a creature it is grappling. The target's {@status concentration} on a spell it has cast or an ability it is maintaining ends, and the target takes 19 ({@damage 3d12}) psychic damage."
 					]
 				}
 			],
@@ -10889,6 +11314,9 @@
 			],
 			"conditionInflict": [
 				"grappled"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10967,6 +11395,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 12}):"
 					],
@@ -11086,6 +11515,9 @@
 				}
 			],
 			"dragonAge": "wyrmling",
+			"traitTags": [
+				"Tunneler"
+			],
 			"senseTags": [
 				"B",
 				"D"
@@ -11108,6 +11540,9 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"intelligence"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -11193,16 +11628,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The greatwyrm casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 26}, {@hit 18} to hit with spell attack):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell forcecage}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell reverse gravity}",
-							"{@spell time stop}"
+							"{@spell time stop|MOD}"
 						]
 					},
 					"ability": "int",
@@ -11382,6 +11818,7 @@
 				}
 			],
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -11416,6 +11853,15 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -11585,6 +12031,11 @@
 				"incapacitated",
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -11741,6 +12192,10 @@
 			"conditionInflict": [
 				"poisoned",
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -11900,6 +12355,9 @@
 				"frightened",
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -11942,6 +12400,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"damageTags": [
 				"P"
 			],
@@ -12235,6 +12694,7 @@
 			],
 			"dragonCastingColor": "gold",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -12270,6 +12730,11 @@
 				"prone",
 				"restrained",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -12521,6 +12986,7 @@
 			],
 			"dragonCastingColor": "green",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -12545,6 +13011,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -12552,6 +13019,10 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -12614,7 +13085,7 @@
 				{
 					"name": "False Appearance (Hoard Form Only)",
 					"entries": [
-						"If the mimic is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the mimic move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the mimic is animate."
+						"If the mimic is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the mimic move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the mimic is animate."
 					]
 				}
 			],
@@ -12679,6 +13150,9 @@
 				"grappled",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -12727,7 +13201,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the scarab is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the scarab move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the scarab is animate."
+						"If the scarab is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the scarab move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the scarab is animate."
 					]
 				}
 			],
@@ -12743,7 +13217,7 @@
 				{
 					"name": "Scale Dust (1/Day)",
 					"entries": [
-						"The scarab releases magical glittering dust from its wings. Each creature within 5 feet of the scarab must succeed on a {@dc 13} Dexterity saving throw or be outlined in blue light for 10 minutes. While outlined in this way, a creature sheds dim light in a 10-foot radius and can't benefit from being {@condition invisible}. In addition, every Dragon within 1 mile of the creature becomes aware of it and can unerringly track the creature. Casting {@spell dispel magic} on the creature ends the effect on it."
+						"The scarab releases magical glittering dust from its wings. Each creature within 5 feet of the scarab must succeed on a {@dc 13} Dexterity saving throw or be outlined in blue light for 10 minutes. While outlined in this way, a creature sheds dim light in a 10-foot radius and can't benefit from being {@condition invisible}. In addition, every Dragon within 1 mile of the creature becomes aware of it and can unerringly track the creature. Casting {@spell dispel magic|MOD} on the creature ends the effect on it."
 					]
 				}
 			],
@@ -12760,6 +13234,9 @@
 			"miscTags": [
 				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -12929,12 +13406,21 @@
 			"conditionInflict": [
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Liondrake",
+			"alias": [
+				"Dragonne"
+			],
 			"source": "FTD",
 			"page": 207,
 			"size": [
@@ -13024,6 +13510,10 @@
 				"frightened",
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -13143,6 +13633,9 @@
 				"charmed",
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -13253,6 +13746,9 @@
 			"conditionInflict": [
 				"charmed",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -13446,6 +13942,10 @@
 			],
 			"conditionInflict": [
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -13730,6 +14230,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -13737,6 +14238,10 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -13819,13 +14324,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability:"
 					],
 					"daily": {
 						"1e": [
 							"{@spell alarm}",
-							"{@spell Tenser's floating disk}"
+							"{@spell Floating Disk|MOD}"
 						]
 					},
 					"ability": "int",
@@ -13947,7 +14453,8 @@
 			],
 			"dragonAge": "wyrmling",
 			"traitTags": [
-				"Spider Climb"
+				"Spider Climb",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -13973,6 +14480,9 @@
 			],
 			"conditionInflict": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14058,16 +14568,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The greatwyrm casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 26}, {@hit 18} to hit with spell attack):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell forcecage}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell reverse gravity}",
-							"{@spell time stop}"
+							"{@spell time stop|MOD}"
 						]
 					},
 					"ability": "int",
@@ -14281,6 +14792,15 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14599,6 +15119,11 @@
 				"restrained",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -14665,7 +15190,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the swarm is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the swarm move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the swarm is animate."
+						"If the swarm is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the swarm move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the swarm is animate."
 					]
 				},
 				{
@@ -14687,7 +15212,7 @@
 				{
 					"name": "Scale Dust (1/Day)",
 					"entries": [
-						"The swarm releases magical glittering dust from its wings. Each creature within 10 feet of the swarm must succeed on a {@dc 13} Dexterity saving throw or be outlined in blue light for 10 minutes. While outlined in this way, a creature sheds dim light in a 10-foot radius and can't benefit from being {@condition invisible}. In addition, every Dragon within 1 mile of the creature becomes aware of it and can unerringly track the creature. Casting {@spell dispel magic} on the creature ends the effect on it."
+						"The swarm releases magical glittering dust from its wings. Each creature within 10 feet of the swarm must succeed on a {@dc 13} Dexterity saving throw or be outlined in blue light for 10 minutes. While outlined in this way, a creature sheds dim light in a 10-foot radius and can't benefit from being {@condition invisible}. In addition, every Dragon within 1 mile of the creature becomes aware of it and can unerringly track the creature. Casting {@spell dispel magic|MOD} on the creature ends the effect on it."
 					]
 				}
 			],
@@ -14704,6 +15229,9 @@
 			"miscTags": [
 				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -14780,6 +15308,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 12}):"
 					],
@@ -14917,6 +15446,12 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -15001,16 +15536,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The greatwyrm casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 26}, {@hit 18} to hit with spell attack):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell forcecage}",
-							"{@spell plane shift}",
+							"{@spell plane shift|MOD}",
 							"{@spell reverse gravity}",
-							"{@spell time stop}"
+							"{@spell time stop|MOD}"
 						]
 					},
 					"ability": "int",
@@ -15190,6 +15726,7 @@
 				}
 			],
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -15224,6 +15761,15 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"intelligence",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -15475,6 +16021,7 @@
 			],
 			"dragonCastingColor": "white",
 			"dragonAge": "greatwyrm",
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Unusual Nature"
@@ -15499,6 +16046,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -15506,6 +16054,10 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -15591,15 +16143,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 16}):"
 					],
 					"daily": {
 						"1e": [
 							"{@spell blink}",
-							"{@spell dispel magic}",
-							"{@spell protection from evil and good}",
-							"{@spell sending}"
+							"{@spell dispel magic|MOD}",
+							"{@spell protection from extraplanar beings|MOD}",
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "int",
@@ -15748,6 +16301,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -15826,12 +16382,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 16}):"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell guidance}"
+						"{@spell guidance|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -15985,6 +16542,12 @@
 				"charmed",
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -15993,6 +16556,9 @@
 			"name": "Young Deep Dragon",
 			"source": "FTD",
 			"page": 175,
+			"reprintedAs": [
+				"Young Deep Dragon|FRAiF"
+			],
 			"size": [
 				"L"
 			],
@@ -16204,6 +16770,9 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -16395,6 +16964,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -16472,6 +17044,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -16610,6 +17183,9 @@
 				}
 			],
 			"dragonAge": "young",
+			"traitTags": [
+				"Tunneler"
+			],
 			"senseTags": [
 				"B",
 				"SD"
@@ -16638,6 +17214,12 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -16705,6 +17287,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -16863,6 +17446,14 @@
 			"conditionInflict": [
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -16945,6 +17536,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -17086,7 +17678,8 @@
 			],
 			"dragonAge": "young",
 			"traitTags": [
-				"Spider Climb"
+				"Spider Climb",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -17124,6 +17717,12 @@
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -17260,6 +17859,10 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -17337,6 +17940,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dragon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -17491,6 +18095,12 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,

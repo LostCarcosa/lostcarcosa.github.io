@@ -11,7 +11,7 @@
 				{
 					"known": {
 						"3": [
-							"knock",
+							"knock|mod",
 							"locate object"
 						],
 						"5": [
@@ -24,7 +24,7 @@
 						],
 						"9": [
 							"destructive wave",
-							"legend lore"
+							"legend lore|mod"
 						]
 					}
 				}
@@ -61,7 +61,7 @@
 				{
 					"known": {
 						"3": [
-							"knock",
+							"knock|mod",
 							"locate object"
 						],
 						"5": [
@@ -74,7 +74,7 @@
 						],
 						"9": [
 							"destructive wave",
-							"legend lore"
+							"legend lore|mod"
 						]
 					}
 				}
@@ -115,12 +115,12 @@
 							"ray of enfeeblement"
 						],
 						"5": [
-							"revivify",
+							"revivify|mod",
 							"vampiric touch"
 						],
 						"7": [
 							"blight",
-							"greater restoration"
+							"greater restoration|mod"
 						],
 						"9": [
 							"antilife shell",
@@ -169,7 +169,7 @@
 			"isGainAtNextFeatureLevel": true,
 			"entries": [
 				"{@i Level 1+ Mage of Lorehold Feature}",
-				"You learn the cantrip {@spell sacred flame} and the 1st-level spell {@spell comprehend languages}. You learn additional spells when you reach certain levels in this class, as shown on the Lorehold Spells table.",
+				"You learn the cantrip {@spell sacred flame|MOD} and the 1st-level spell {@spell comprehend languages|MOD}. You learn additional spells when you reach certain levels in this class, as shown on the Lorehold Spells table.",
 				"Each of these spells counts as a class spell for you, but it doesn't count against the number of spells you know. If you are a wizard, you can add these spells to your spellbook upon learning them, without expending any gold, and prepare them as normal.",
 				{
 					"type": "table",
@@ -185,7 +185,7 @@
 					"rows": [
 						[
 							"3rd",
-							"{@spell knock}, {@spell locate object}"
+							"{@spell knock|MOD}, {@spell locate object}"
 						],
 						[
 							"5th",
@@ -197,7 +197,7 @@
 						],
 						[
 							"9th",
-							"{@spell destructive wave}, {@spell legend lore}"
+							"{@spell destructive wave}, {@spell legend lore|MOD}"
 						]
 					]
 				}
@@ -579,7 +579,7 @@
 						],
 						[
 							"5th",
-							"{@spell aura of vitality}, {@spell haste}"
+							"{@spell aura of vitality|MOD}, {@spell haste}"
 						],
 						[
 							"7th",
@@ -656,7 +656,7 @@
 			"isGainAtNextFeatureLevel": true,
 			"entries": [
 				"{@i Level 1+ Mage of Silverquill Feature}",
-				"You learn one cantrip of your choice, either {@spell sacred flame} or {@spell vicious mockery}. It doesn't count against the number of cantrips you know, and it is added to your class spell list if it isn't there already.",
+				"You learn one cantrip of your choice, either {@spell sacred flame|MOD} or {@spell vicious mockery|MOD}. It doesn't count against the number of cantrips you know, and it is added to your class spell list if it isn't there already.",
 				"Additionally, you gain proficiency in your choice of two of the following skills: {@skill Deception}, {@skill Intimidation}, {@skill Performance}, {@skill Persuasion}, or {@skill Insight}."
 			]
 		},
@@ -887,11 +887,11 @@
 						],
 						[
 							"5th",
-							"{@spell revivify}, {@spell vampiric touch}"
+							"{@spell revivify|MOD}, {@spell vampiric touch}"
 						],
 						[
 							"7th",
-							"{@spell blight}, {@spell greater restoration}"
+							"{@spell blight}, {@spell greater restoration|MOD}"
 						],
 						[
 							"9th",

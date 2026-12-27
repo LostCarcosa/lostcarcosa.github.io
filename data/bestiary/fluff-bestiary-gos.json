@@ -20,6 +20,16 @@
 						}
 					]
 				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/MOT/Amphisbaena.webp"
+					},
+					"credit": "Alex Horley-Orlandelli"
+				}
 			]
 		},
 		{
@@ -67,6 +77,20 @@
 			]
 		},
 		{
+			"name": "Captain Xendros",
+			"source": "GoS",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/GoS/004-01-04.webp"
+					},
+					"credit": "Leesha Hannigan"
+				}
+			]
+		},
+		{
 			"name": "Drowned Ascetic",
 			"source": "GoS",
 			"entries": [
@@ -87,7 +111,7 @@
 									"name": "Bluerot",
 									"entries": [
 										"This disease targets humanoids. While afflicted with bluerot, a victim grows grotesque blue boils on their face and back. This disease is carried by undead (including the drowned ones in Tammeraut's Fate), and victims most often acquire it through wounds caused by infected creatures. The disease's boils manifest in {@dice 1d4} hours, causing the victim's Constitution and Charisma scores to decrease by {@dice 1d4} each, to a minimum of 3. This is quickly followed by a fever and tingling in the extremities. An infected creature is vulnerable to radiant damage and gains the ability to breathe underwater.",
-										"At the end of each long rest, an infected creature makes a DC 12 Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
+										"At the end of each long rest, an infected creature makes a {@dc 12} Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
 									]
 								}
 							]
@@ -100,8 +124,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Drowned One.jpg"
-					}
+						"path": "bestiary/GoS/Drowned One.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -126,7 +151,7 @@
 									"name": "Bluerot",
 									"entries": [
 										"This disease targets humanoids. While afflicted with bluerot, a victim grows grotesque blue boils on their face and back. This disease is carried by undead (including the drowned ones in Tammeraut's Fate), and victims most often acquire it through wounds caused by infected creatures. The disease's boils manifest in {@dice 1d4} hours, causing the victim's Constitution and Charisma scores to decrease by {@dice 1d4} each, to a minimum of 3. This is quickly followed by a fever and tingling in the extremities. An infected creature is vulnerable to radiant damage and gains the ability to breathe underwater.",
-										"At the end of each long rest, an infected creature makes a DC 12 Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
+										"At the end of each long rest, an infected creature makes a {@dc 12} Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
 									]
 								}
 							]
@@ -139,8 +164,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Drowned One.jpg"
-					}
+						"path": "bestiary/GoS/Drowned One.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -165,7 +191,7 @@
 									"name": "Bluerot",
 									"entries": [
 										"This disease targets humanoids. While afflicted with bluerot, a victim grows grotesque blue boils on their face and back. This disease is carried by undead (including the drowned ones in Tammeraut's Fate), and victims most often acquire it through wounds caused by infected creatures. The disease's boils manifest in {@dice 1d4} hours, causing the victim's Constitution and Charisma scores to decrease by {@dice 1d4} each, to a minimum of 3. This is quickly followed by a fever and tingling in the extremities. An infected creature is vulnerable to radiant damage and gains the ability to breathe underwater.",
-										"At the end of each long rest, an infected creature makes a DC 12 Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
+										"At the end of each long rest, an infected creature makes a {@dc 12} Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
 									]
 								}
 							]
@@ -178,8 +204,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Drowned One.jpg"
-					}
+						"path": "bestiary/GoS/Drowned One.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -204,7 +231,7 @@
 									"name": "Bluerot",
 									"entries": [
 										"This disease targets humanoids. While afflicted with bluerot, a victim grows grotesque blue boils on their face and back. This disease is carried by undead (including the drowned ones in Tammeraut's Fate), and victims most often acquire it through wounds caused by infected creatures. The disease's boils manifest in {@dice 1d4} hours, causing the victim's Constitution and Charisma scores to decrease by {@dice 1d4} each, to a minimum of 3. This is quickly followed by a fever and tingling in the extremities. An infected creature is vulnerable to radiant damage and gains the ability to breathe underwater.",
-										"At the end of each long rest, an infected creature makes a DC 12 Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
+										"At the end of each long rest, an infected creature makes a {@dc 12} Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
 									]
 								}
 							]
@@ -217,8 +244,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Drowned One.jpg"
-					}
+						"path": "bestiary/GoS/Drowned One.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -314,8 +342,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Juvenile Kraken.jpg"
-					}
+						"path": "bestiary/GoS/Juvenile Kraken.webp"
+					},
+					"credit": "Joachim Barrum"
 				}
 			]
 		},
@@ -345,8 +374,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Koalinth.jpg"
-					}
+						"path": "bestiary/GoS/Koalinth.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -376,8 +406,23 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Koalinth Sergeant.jpg"
-					}
+						"path": "bestiary/GoS/Koalinth Sergeant.webp"
+					},
+					"credit": "Olga Drebas"
+				}
+			]
+		},
+		{
+			"name": "Krell Grohlg",
+			"source": "GoS",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/GoS/034-04-04-unholy-shrine-p92.webp"
+					},
+					"credit": "Sam Keiser"
 				}
 			]
 		},
@@ -474,7 +519,8 @@
 					"href": {
 						"type": "internal",
 						"path": "bestiary/GoS/Lizardfolk Render.webp"
-					}
+					},
+					"credit": "Scott Murphy"
 				}
 			]
 		},
@@ -548,8 +594,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Locathah.jpg"
-					}
+						"path": "bestiary/GoS/Locathah.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -579,8 +626,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Locathah.jpg"
-					}
+						"path": "bestiary/GoS/Locathah.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -593,7 +641,8 @@
 					"href": {
 						"type": "internal",
 						"path": "bestiary/GoS/Master Refrum.webp"
-					}
+					},
+					"credit": "Joachim Barrum"
 				}
 			]
 		},
@@ -689,8 +738,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Monstrous Peryton.jpg"
-					}
+						"path": "bestiary/GoS/Monstrous Peryton.webp"
+					},
+					"credit": "Eric Belisle"
 				}
 			]
 		},
@@ -720,8 +770,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Mr. Dory.jpg"
-					}
+						"path": "bestiary/GoS/Mr. Dory.webp"
+					},
+					"credit": "Joachim Barrum"
 				}
 			]
 		},
@@ -870,7 +921,7 @@
 								{
 									"type": "entries",
 									"entries": [
-										"A cunning veteran of countless campaigns, the sahuagin blademaster decorates its armor with the bones of its defeated foes. As demonstrated in The Final Enemy, sahuagin blademasters often serve as officers in the sa huagin army."
+										"A cunning veteran of countless campaigns, the sahuagin blademaster decorates its armor with the bones of its defeated foes. As demonstrated in The Final Enemy, sahuagin blademasters often serve as officers in the sahuagin army."
 									]
 								}
 							]
@@ -1042,7 +1093,8 @@
 					"href": {
 						"type": "internal",
 						"path": "bestiary/GoS/Sauriv.webp"
-					}
+					},
+					"credit": "Olga Drebas"
 				}
 			]
 		},
@@ -1094,8 +1146,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Skeletal Alchemist.jpg"
-					}
+						"path": "bestiary/GoS/Skeletal Alchemist.webp"
+					},
+					"credit": "Leesha Hannigan"
 				}
 			]
 		},
@@ -1169,8 +1222,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Skum.jpg"
-					}
+						"path": "bestiary/GoS/Skum.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -1200,8 +1254,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/GoS/Thousand Teeth.jpg"
-					}
+						"path": "bestiary/GoS/Thousand Teeth.webp"
+					},
+					"credit": "Leesha Hannigan"
 				}
 			]
 		},

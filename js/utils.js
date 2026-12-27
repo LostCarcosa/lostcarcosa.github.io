@@ -2,8 +2,7 @@
 
 // in deployment, `IS_DEPLOYED = "<version number>";` should be set below.
 globalThis.IS_DEPLOYED = undefined;
-globalThis.VERSION_NUMBER = /* 5ETOOLS_VERSION__OPEN */"1.175.2"/* 5ETOOLS_VERSION__CLOSE */;
-globalThis.DEPLOYED_STATIC_ROOT = ""; // "https://static.5etools.com/"; // FIXME re-enable this when we have a CDN again
+globalThis.VERSION_NUMBER = /* 5ETOOLS_VERSION__OPEN */"2.24.1"/* 5ETOOLS_VERSION__CLOSE */;
 globalThis.DEPLOYED_IMG_ROOT = undefined;
 // for the roll20 script to set
 globalThis.IS_VTT = false;
@@ -27,6 +26,7 @@ globalThis.VeCt = {
 	HASH_SCALED_CLASS_SUMMON: "scaledclasssummon",
 
 	FILTER_BOX_SUB_HASH_SEARCH_PREFIX: "fbsr",
+	FILTER_BOX_SUB_HASH_FLAG_IS_PRESERVE_EXISTING: "fbpe",
 
 	JSON_PRERELEASE_INDEX: `prerelease/index.json`,
 	JSON_BREW_INDEX: `homebrew/index.json`,
@@ -52,10 +52,11 @@ globalThis.VeCt = {
 
 	SYM_UTIL_TIMEOUT: Symbol("timeout"),
 
-	LOC_ORIGIN_CANCER: "https://5e.tools",
+	LOC_HOSTNAME_CANCER: "5e.tools",
 
-	URL_BREW: `https://github.com/LostCarcosa/carcosa-homebrew-repo`,
-	URL_ROOT_BREW: `https://raw.githubusercontent.com/LostCarcosa/carcosa-homebrew-repo/master/`, // N.b. must end with a slash
+	URL_BREW: `https://github.com/TheGiddyLimit/homebrew`,
+	URL_ROOT_BREW: `https://raw.githubusercontent.com/TheGiddyLimit/homebrew/master/`, // N.b. must end with a slash
+	URL_ROOT_BREW_IMG: `https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/`, // N.b. must end with a slash
 	URL_PRERELEASE: `https://github.com/TheGiddyLimit/unearthed-arcana`,
 	URL_ROOT_PRERELEASE: `https://raw.githubusercontent.com/TheGiddyLimit/unearthed-arcana/master/`, // As above
 
@@ -67,7 +68,6 @@ globalThis.VeCt = {
 	SPELL_LEVEL_MAX: 9,
 	LEVEL_MAX: 20,
 
-	ENTDATA_TABLE_INCLUDE: "tableInclude",
 	ENTDATA_ITEM_MERGED_ENTRY_TAG: "item__mergedEntryTag",
 
 	DRAG_TYPE_IMPORT: "ve-Import",
@@ -92,42 +92,7 @@ String.prototype.lowercaseFirst = String.prototype.lowercaseFirst || function ()
 };
 
 String.prototype.toTitleCase = String.prototype.toTitleCase || function () {
-	let str = this.replace(/([^\W_]+[^-\u2014\s/]*) */g, m0 => m0.charAt(0).toUpperCase() + m0.substr(1).toLowerCase());
-
-	// Require space surrounded, as title-case requires a full word on either side
-	StrUtil._TITLE_LOWER_WORDS_RE = StrUtil._TITLE_LOWER_WORDS_RE || StrUtil.TITLE_LOWER_WORDS.map(it => new RegExp(`\\s${it}\\s`, "gi"));
-	StrUtil._TITLE_UPPER_WORDS_RE = StrUtil._TITLE_UPPER_WORDS_RE || StrUtil.TITLE_UPPER_WORDS.map(it => new RegExp(`\\b${it}\\b`, "g"));
-	StrUtil._TITLE_UPPER_WORDS_PLURAL_RE = StrUtil._TITLE_UPPER_WORDS_PLURAL_RE || StrUtil.TITLE_UPPER_WORDS.map(it => new RegExp(`\\b${it}s\\b`, "g"));
-
-	const len = StrUtil.TITLE_LOWER_WORDS.length;
-	for (let i = 0; i < len; i++) {
-		str = str.replace(
-			StrUtil._TITLE_LOWER_WORDS_RE[i],
-			txt => txt.toLowerCase(),
-		);
-	}
-
-	const len1 = StrUtil.TITLE_UPPER_WORDS.length;
-	for (let i = 0; i < len1; i++) {
-		str = str.replace(
-			StrUtil._TITLE_UPPER_WORDS_RE[i],
-			StrUtil.TITLE_UPPER_WORDS[i].toUpperCase(),
-		);
-	}
-
-	for (let i = 0; i < len1; i++) {
-		str = str.replace(
-			StrUtil._TITLE_UPPER_WORDS_PLURAL_RE[i],
-			`${StrUtil.TITLE_UPPER_WORDS[i].toUpperCase()}s`,
-		);
-	}
-
-	str = str
-		.split(/([;:?!.])/g)
-		.map(pt => pt.replace(/^(\s*)([^\s])/, (...m) => `${m[1]}${m[2].toUpperCase()}`))
-		.join("");
-
-	return str;
+	return StrUtil.toTitleCase(this);
 };
 
 String.prototype.toSentenceCase = String.prototype.toSentenceCase || function () {
@@ -154,8 +119,16 @@ String.prototype.toCamelCase = String.prototype.toCamelCase || function () {
 	}).join("");
 };
 
+String.prototype.toSingle = String.prototype.toSingle || function () {
+	return StrUtil.toSingle(this);
+};
+
+String.prototype.toPlural = String.prototype.toPlural || function () {
+	return StrUtil.toPlural(this);
+};
+
 String.prototype.escapeQuotes = String.prototype.escapeQuotes || function () {
-	return this.replace(/'/g, `&apos;`).replace(/"/g, `&quot;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+	return this.replace(/&/g, `&amp;`).replace(/'/g, `&apos;`).replace(/"/g, `&quot;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
 };
 
 String.prototype.qq = String.prototype.qq || function () {
@@ -163,7 +136,7 @@ String.prototype.qq = String.prototype.qq || function () {
 };
 
 String.prototype.unescapeQuotes = String.prototype.unescapeQuotes || function () {
-	return this.replace(/&apos;/g, `'`).replace(/&quot;/g, `"`).replace(/&lt;/g, `<`).replace(/&gt;/g, `>`);
+	return this.replace(/&apos;/g, `'`).replace(/&quot;/g, `"`).replace(/&lt;/g, `<`).replace(/&gt;/g, `>`).replace(/&amp;/g, `&`);
 };
 
 String.prototype.uq = String.prototype.uq || function () {
@@ -259,6 +232,10 @@ String.prototype.trimAnyChar = String.prototype.trimAnyChar || function (chars) 
 	return (start > 0 || end < this.length) ? this.substring(start, end) : this;
 };
 
+String.prototype.countSubstring = String.prototype.countSubstring || function (term) {
+	return (this.match(new RegExp(term.escapeRegexp(), "g")) || []).length;
+};
+
 Array.prototype.joinConjunct || Object.defineProperty(Array.prototype, "joinConjunct", {
 	enumerable: false,
 	writable: true,
@@ -278,23 +255,57 @@ Array.prototype.joinConjunct || Object.defineProperty(Array.prototype, "joinConj
 	},
 });
 
-globalThis.StrUtil = {
-	COMMAS_NOT_IN_PARENTHESES_REGEX: /,\s?(?![^(]*\))/g,
-	COMMA_SPACE_NOT_IN_PARENTHESES_REGEX: /, (?![^(]*\))/g,
+globalThis.StrUtil = class {
+	static COMMAS_NOT_IN_PARENTHESES_REGEX = /,\s?(?![^(]*\))/g;
+	static COMMA_SPACE_NOT_IN_PARENTHESES_REGEX = /, (?![^(]*\))/g;
+	static SEMICOLON_SPACE_NOT_IN_PARENTHESES_REGEX = /; (?![^(]*\))/g;
 
-	uppercaseFirst: function (string) {
+	static uppercaseFirst (string) {
 		return string.uppercaseFirst();
-	},
+	}
+
+	/* -------------------------------------------- */
+
 	// Certain minor words should be left lowercase unless they are the first or last words in the string
-	TITLE_LOWER_WORDS: ["a", "an", "the", "and", "but", "or", "for", "nor", "as", "at", "by", "for", "from", "in", "into", "near", "of", "on", "onto", "to", "with", "over", "von"],
+	static TITLE_LOWER_WORDS = ["a", "an", "the", "and", "but", "or", "for", "nor", "as", "at", "by", "for", "from", "in", "into", "near", "of", "on", "onto", "to", "with", "over", "von", "between", "per", "beyond", "among"];
 	// Certain words such as initialisms or acronyms should be left uppercase
-	TITLE_UPPER_WORDS: ["Id", "Tv", "Dm", "Ok", "Npc", "Pc", "Tpk", "Wip"],
+	static TITLE_UPPER_WORDS = ["Id", "Tv", "Dm", "Ok", "Npc", "Pc", "Tpk", "Wip", "Dc", "D&d", "Ac", "Hp"];
+	static TITLE_UPPER_WORDS_PLURAL = ["Ids", "Tvs", "Dms", "Oks", "Npcs", "Pcs", "Tpks", "Wips", "Dcs"]; // (Manually pluralize, to avoid infinite loop)
 
-	padNumber: (n, len, padder) => {
+	static _TITLE_RE_INITIAL = /(?<!{[@=])(\b\w+[^-\u2014\s/|]*) */g;
+	static _TITLE_RE_COMPOUND_LOWER = /([a-z]-(?:Like|Kreen|Toa))/g;
+	static _TITLE_RE_POST_PUNCT = /([;:?!.])(\s*)(\S)/g;
+
+	static _TITLE_LOWER_WORDS_RE = null;
+	static _TITLE_UPPER_WORDS_RE = null;
+	static _TITLE_UPPER_WORDS_PLURAL_RE = null;
+
+	static _toTitleCase_init () {
+		// Require space surrounded, as title-case requires a full word on either side
+		this._TITLE_LOWER_WORDS_RE ??= RegExp(`\\s(${this.TITLE_LOWER_WORDS.join("|")})(?=\\s)`, "gi");
+		this._TITLE_UPPER_WORDS_RE ??= RegExp(`\\b(${this.TITLE_UPPER_WORDS.join("|")})\\b`, "g");
+		this._TITLE_UPPER_WORDS_PLURAL_RE ??= RegExp(`\\b(${this.TITLE_UPPER_WORDS_PLURAL.join("|")})\\b`, "g");
+	}
+
+	static toTitleCase (str) {
+		this._toTitleCase_init();
+
+		return str
+			.replace(this._TITLE_RE_INITIAL, m0 => m0.charAt(0).toUpperCase() + m0.substring(1).toLowerCase())
+			.replace(this._TITLE_LOWER_WORDS_RE, m0 => m0.toLowerCase())
+			.replace(this._TITLE_UPPER_WORDS_RE, m0 => m0.toUpperCase())
+			.replace(this._TITLE_UPPER_WORDS_PLURAL_RE, m0 => `${m0.slice(0, -1).toUpperCase()}${m0.slice(-1).toLowerCase()}`)
+			.replace(this._TITLE_RE_COMPOUND_LOWER, m0 => m0.toLowerCase())
+			.replace(this._TITLE_RE_POST_PUNCT, (_, m1, m2, m3) => `${m1}${m2}${m3.toUpperCase()}`);
+	}
+
+	/* -------------------------------------------- */
+
+	static padNumber (n, len, padder) {
 		return String(n).padStart(len, padder);
-	},
+	}
 
-	elipsisTruncate (str, atLeastPre = 5, atLeastSuff = 0, maxLen = 20) {
+	static elipsisTruncate (str, atLeastPre = 5, atLeastSuff = 0, maxLen = 20) {
 		if (maxLen >= str.length) return str;
 
 		maxLen = Math.max(atLeastPre + atLeastSuff + 3, maxLen);
@@ -308,10 +319,127 @@ globalThis.StrUtil = {
 		if (remain < 0) out += "...";
 		out += str.substring(str.length - atLeastSuff, str.length);
 		return out;
-	},
+	}
 
-	toTitleCase (str) { return str.toTitleCase(); },
-	qq (str) { return (str = str || "").qq(); },
+	/* -------------------------------------------- */
+
+	static qq (str) { return (str = str || "").qq(); }
+
+	static getNextDuplicateName (str) {
+		if (str == null) return null;
+
+		// Get the root name without trailing numbers, e.g. "Goblin (2)" -> "Goblin"
+		const m = /^(?<name>.*?) \((?<ordinal>\d+)\)$/.exec(str.trim());
+		if (!m) return `${str} (1)`;
+		return `${m.groups.name} (${Number(m.groups.ordinal) + 1})`;
+	}
+
+	/* -------------------------------------------- */
+
+	// See e.g.:
+	//  - https://www.dmsguild.com/product/267467/DMs-Guild-Creator-Resource--Style-Guide-Resources
+	//    (House Style Guide; Forgotten Realms Style Guide)
+	static _IRREGULAR_PLURAL_WORDS = {
+		"aarakocra": "aarakocra",
+		"cactus": "cacti",
+		"child": "children",
+		"dao": "dao",
+		"die": "dice",
+		"djinni": "djinn",
+		"drow": "drow",
+		"duergar": "duergar",
+		"dwarf": "dwarves",
+		"efreeti": "efreet",
+		"el'tael": "el'tael",
+		"eladrin": "eladrin",
+		"elf": "elves",
+		"erinyes": "erinyes",
+		"fey": "fey",
+		"foot": "feet",
+		"foulspawn": "foulspawn",
+		"genasi": "genasi",
+		"goose": "geese",
+		"incubus": "incubi",
+		"ki": "ki",
+		"kenku": "kenku",
+		"larva": "larvae",
+		"lizardfolk": "lizardfolk",
+		"man": "men",
+		"merfolk": "merfolk",
+		"merrow": "merrow",
+		"mouse": "mice",
+		"oni": "oni",
+		"ox": "oxen",
+		"person": "people",
+		"sahuagin": "sahuagin",
+		"sheep": "sheep",
+		"slaad": "slaadi",
+		"succubus": "succubi",
+		"svirfneblin": "svirfneblin",
+		"tael": "tael",
+		"thri-kreen": "thri-kreen",
+		"tooth": "teeth",
+		"undead": "undead",
+		"wolf": "wolves",
+		"woman": "women",
+		"xorn": "xorn",
+		"yuan-ti": "yuan-ti",
+	};
+
+	static _IRREGULAR_SINGLE_WORDS = {
+		...Object.fromEntries(Object.entries(this._IRREGULAR_PLURAL_WORDS).map(([k, v]) => [v, k])),
+	};
+
+	static _IRREGULAR_SINGLE_PATTERNS = [
+		[/(axe)s$/i, "$1"],
+	];
+
+	static toSingle (str) {
+		if (this._IRREGULAR_SINGLE_WORDS[str.toLowerCase()]) return this._getMatchedCase(str, this._IRREGULAR_SINGLE_WORDS[str.toLowerCase()]);
+		const single = this._IRREGULAR_SINGLE_PATTERNS
+			.first(([re, repl]) => {
+				if (re.test(str)) return str.replace(re, repl);
+			});
+		if (single) return single;
+
+		if (/(s|x|z|ch|sh)es$/i.test(str)) return str.slice(0, -2);
+		if (/[bcdfghjklmnpqrstvwxyz]ies$/i.test(str)) return `${str.slice(0, -3)}y`;
+		return str.replace(/s$/i, "");
+	}
+
+	static toPlural (str) {
+		let plural;
+		if (this._IRREGULAR_PLURAL_WORDS[str.toLowerCase()]) plural = this._IRREGULAR_PLURAL_WORDS[str.toLowerCase()];
+		else if (/(s|x|z|ch|sh)$/i.test(str)) plural = `${str}es`;
+		else if (/[bcdfghjklmnpqrstvwxyz]y$/i.test(str)) plural = str.replace(/y$/i, "ies");
+		else plural = `${str}s`;
+
+		return this._getMatchedCase(str, plural);
+	}
+
+	static _getMatchedCase (strOriginal, strOther) {
+		if (strOriginal.toLowerCase() === strOriginal) return strOther;
+		if (strOriginal.toUpperCase() === strOriginal) return strOther.toUpperCase();
+		if (strOriginal.toTitleCase() === strOriginal) return strOther.toTitleCase();
+		return strOther;
+	}
+};
+
+Number.prototype.toLocaleStringVe = Number.prototype.toLocaleStringVe || function () {
+	return NumberUtil._NUMBER_FORMATTER.format(this);
+};
+
+globalThis.NumberUtil = class {
+	static _NUMBER_FORMATTER = new Intl.NumberFormat(undefined, {maximumFractionDigits: 5});
+
+	static toFixedNumber (num, toFixed) {
+		if (num == null || isNaN(num)) return num;
+
+		num = Number(num);
+		if (!num) return num;
+
+		return Number(num.toFixed(toFixed));
+	}
 };
 
 globalThis.CleanUtil = {
@@ -364,8 +492,10 @@ CleanUtil.SHARED_REPLACEMENTS = {
 	"’": "'",
 	"‘": "'",
 	"": "'",
+	"\u02BC": "'",
 	"…": "...",
-	"\u200B": ``, // zero-width space
+	"\u200B": "", // zero-width space
+	"\u2002": " ", // em space
 	"ﬀ": "ff",
 	"ﬃ": "ffi",
 	"ﬄ": "ffl",
@@ -382,12 +512,15 @@ CleanUtil.SHARED_REPLACEMENTS = {
 	"ﬅ": "ft",
 	"“": `"`,
 	"”": `"`,
+	"\u201a": ",",
 };
 CleanUtil.STR_REPLACEMENTS = {
 	"—": "\\u2014",
 	"–": "\\u2013",
+	"‑": "\\u2011",
 	"−": "\\u2212",
 	" ": "\\u00A0",
+	" ": "\\u2007",
 };
 CleanUtil.SHARED_REPLACEMENTS_REGEX = new RegExp(Object.keys(CleanUtil.SHARED_REPLACEMENTS).join("|"), "g");
 CleanUtil.STR_REPLACEMENTS_REGEX = new RegExp(Object.keys(CleanUtil.STR_REPLACEMENTS).join("|"), "g");
@@ -396,95 +529,163 @@ CleanUtil._ELLIPSIS_COLLAPSE_REGEX = /\s*(\.\s*\.\s*\.)/g;
 CleanUtil._DASH_COLLAPSE_REGEX = /[ ]*([\u2014\u2013])[ ]*/g;
 
 // SOURCES =============================================================================================================
-globalThis.SourceUtil = {
-	ADV_BOOK_GROUPS: [
+globalThis.SourceUtil = class {
+	static ADV_BOOK_GROUPS = [
 		{group: "core", displayName: "Core"},
 		{group: "supplement", displayName: "Supplements"},
 		{group: "setting", displayName: "Settings"},
+		{group: "setting-alt", displayName: "Additional Settings"},
 		{group: "supplement-alt", displayName: "Extras"},
+		{group: "organized-play", displayName: "Organized Play"},
 		{group: "prerelease", displayName: "Prerelease"},
 		{group: "homebrew", displayName: "Homebrew"},
 		{group: "screen", displayName: "Screens"},
+		{group: "recipe", displayName: "Recipes"},
 		{group: "other", displayName: "Miscellaneous"},
-	],
+	];
 
-	_subclassReprintLookup: {},
-	async pInitSubclassReprintLookup () {
+	static _subclassReprintLookup = {};
+	static async pInitSubclassReprintLookup () {
 		SourceUtil._subclassReprintLookup = await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/generated/gendata-subclass-lookup.json`);
-	},
+	}
 
-	isSubclassReprinted (className, classSource, subclassShortName, subclassSource) {
+	static isSubclassReprinted (className, classSource, subclassShortName, subclassSource) {
 		const fromLookup = MiscUtil.get(SourceUtil._subclassReprintLookup, classSource, className, subclassSource, subclassShortName);
 		return fromLookup ? fromLookup.isReprinted : false;
-	},
+	}
+
+	static isKnownSource (source) {
+		return SourceUtil.isSiteSource(source)
+			|| (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source))
+			|| (typeof BrewUtil2 !== "undefined" && BrewUtil2.hasSourceJson(source));
+	}
 
 	/** I.e., not homebrew. */
-	isSiteSource (source) { return !!Parser.SOURCE_JSON_TO_FULL[source]; },
+	static isSiteSource (source) { return !!Parser.SOURCE_JSON_TO_FULL[source]; }
 
-	isAdventure (source) {
+	static isAdventure (source) {
 		if (source instanceof FilterItem) source = source.item;
 		return Parser.SOURCES_ADVENTURES.has(source);
-	},
+	}
 
-	isCoreOrSupplement (source) {
+	static isCoreOrSupplement (source) {
 		if (source instanceof FilterItem) source = source.item;
 		return Parser.SOURCES_CORE_SUPPLEMENTS.has(source);
-	},
+	}
 
-	isNonstandardSource (source) {
+	static isNonstandardSource (source) {
 		if (source == null) return false;
 		return (
 			(typeof BrewUtil2 === "undefined" || !BrewUtil2.hasSourceJson(source))
 				&& SourceUtil.isNonstandardSourceWotc(source)
 		)
 			|| SourceUtil.isPrereleaseSource(source);
-	},
+	}
+
+	static isPartneredSourceWotc (source) {
+		if (source == null) return false;
+		if (Parser.SOURCES_PARTNERED_WOTC.has(source)) return true;
+		if (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source)) return !!PrereleaseUtil.sourceJsonToSource(source).partnered;
+		if (typeof BrewUtil2 !== "undefined" && BrewUtil2.hasSourceJson(source)) return !!BrewUtil2.sourceJsonToSource(source).partnered;
+		return false;
+	}
+
+	static isLegacySourceWotc (source) {
+		if (source == null) return false;
+		return Parser.SOURCES_LEGACY_WOTC.has(source);
+	}
 
 	// TODO(Future) remove this in favor of simply checking existence in `PrereleaseUtil`
 	// TODO(Future) cleanup uses of `PrereleaseUtil.hasSourceJson` to match
-	isPrereleaseSource (source) {
+	static isPrereleaseSource (source) {
 		if (source == null) return false;
 		if (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source)) return true;
 		return source.startsWith(Parser.SRC_UA_PREFIX)
 			|| source.startsWith(Parser.SRC_UA_ONE_PREFIX);
-	},
+	}
 
-	isNonstandardSourceWotc (source) {
-		return source.startsWith(Parser.SRC_UA_PREFIX) || source.startsWith(Parser.SRC_UA_ONE_PREFIX) || source.startsWith(Parser.SRC_PS_PREFIX) || source.startsWith(Parser.SRC_AL_PREFIX) || source.startsWith(Parser.SRC_MCVX_PREFIX) || Parser.SOURCES_NON_STANDARD_WOTC.has(source);
-	},
+	static isNonstandardSourceWotc (source) {
+		return SourceUtil.isPrereleaseSource(source)
+			|| source.startsWith(Parser.SRC_PS_PREFIX)
+			|| source.startsWith(Parser.SRC_AL_PREFIX)
+			|| source.startsWith(Parser.SRC_MCVX_PREFIX)
+			|| Parser.SOURCES_NON_STANDARD_WOTC.has(source);
+	}
 
-	getFilterGroup (source) {
+	static _CLASSIC_THRESHOLD_TIMESTAMP = null;
+
+	static isClassicSource (source) {
+		if (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source)) return PrereleaseUtil.isClassicSource(source);
+		if (typeof BrewUtil2 !== "undefined" && BrewUtil2.hasSourceJson(source)) return BrewUtil2.isClassicSource(source);
+
+		this._CLASSIC_THRESHOLD_TIMESTAMP ||= new Date(Parser.sourceJsonToDate(Parser.SRC_XPHB));
+		return new Date(Parser.sourceJsonToDate(source)) < this._CLASSIC_THRESHOLD_TIMESTAMP;
+	}
+
+	static FILTER_GROUP_STANDARD = 0;
+	static FILTER_GROUP_PARTNERED = 1;
+	static FILTER_GROUP_NON_STANDARD = 2;
+	static FILTER_GROUP_PRERELEASE = 3;
+	static FILTER_GROUP_HOMEBREW = 4;
+
+	static getFilterGroup (source) {
 		if (source instanceof FilterItem) source = source.item;
-		if (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source)) return 1;
-		if (typeof BrewUtil2 !== "undefined" && BrewUtil2.hasSourceJson(source)) return 2;
-		return Number(SourceUtil.isNonstandardSource(source));
-	},
+		if (SourceUtil.isPartneredSourceWotc(source)) return SourceUtil.FILTER_GROUP_PARTNERED;
+		if (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source)) return SourceUtil.FILTER_GROUP_PRERELEASE;
+		if (typeof BrewUtil2 !== "undefined" && BrewUtil2.hasSourceJson(source)) return SourceUtil.FILTER_GROUP_HOMEBREW;
+		if (SourceUtil.isNonstandardSourceWotc(source)) return SourceUtil.FILTER_GROUP_NON_STANDARD;
+		return SourceUtil.FILTER_GROUP_STANDARD;
+	}
 
-	getAdventureBookSourceHref (source, page) {
+	static getFilterGroupName (group) {
+		switch (group) {
+			case SourceUtil.FILTER_GROUP_NON_STANDARD: return "Other";
+			case SourceUtil.FILTER_GROUP_PRERELEASE: return "Prerelease";
+			case SourceUtil.FILTER_GROUP_HOMEBREW: return "Homebrew";
+			case SourceUtil.FILTER_GROUP_PARTNERED: return "Partnered";
+			case SourceUtil.FILTER_GROUP_STANDARD: return null;
+			default: throw new Error(`Unhandled source filter group "${group}"`);
+		}
+	}
+
+	static getAdventureBookSourceHref (source, page) {
 		if (!source) return null;
 		source = source.toLowerCase();
 
-		// TODO this could be made to work with homebrew
-		let docPage, mappedSource;
-		if (Parser.SOURCES_AVAILABLE_DOCS_BOOK[source]) {
-			docPage = UrlUtil.PG_BOOK;
-			mappedSource = Parser.SOURCES_AVAILABLE_DOCS_BOOK[source];
-		} else if (Parser.SOURCES_AVAILABLE_DOCS_ADVENTURE[source]) {
-			docPage = UrlUtil.PG_ADVENTURE;
-			mappedSource = Parser.SOURCES_AVAILABLE_DOCS_ADVENTURE[source];
-		}
-		if (!docPage) return null;
+		const meta = this._getAdventureBookSourceHref_fromSite({source})
+			|| this._getAdventureBookSourceHref_fromPrerelease({source})
+			|| this._getAdventureBookSourceHref_fromBrew({source});
+		if (!meta) return;
 
-		mappedSource = mappedSource.toLowerCase();
+		const {docPage, mappedSource} = meta;
 
 		return `${docPage}#${[mappedSource, page ? `page:${page}` : null].filter(Boolean).join(HASH_PART_SEP)}`;
-	},
+	}
 
-	getEntitySource (it) { return it.source || it.inherits?.source; },
+	static _getAdventureBookSourceHref_fromSite ({source}) {
+		if (Parser.SOURCES_AVAILABLE_DOCS_BOOK[source]) return {docPage: UrlUtil.PG_BOOK, mappedSource: Parser.SOURCES_AVAILABLE_DOCS_BOOK[source]};
+		if (Parser.SOURCES_AVAILABLE_DOCS_ADVENTURE[source]) return {docPage: UrlUtil.PG_ADVENTURE, mappedSource: Parser.SOURCES_AVAILABLE_DOCS_ADVENTURE[source]};
+		return null;
+	}
+
+	static _getAdventureBookSourceHref_fromPrerelease ({source}) { return this._getAdventureBookSourceHref_fromPrereleaseBrew({source, brewUtil: PrereleaseUtil}); }
+	static _getAdventureBookSourceHref_fromBrew ({source}) { return this._getAdventureBookSourceHref_fromPrereleaseBrew({source, brewUtil: BrewUtil2}); }
+
+	static _getAdventureBookSourceHref_fromPrereleaseBrew ({source, brewUtil}) {
+		const contentsAdventure = (brewUtil.getBrewProcessedFromCache("adventure") || []).filter(ent => ent.source.toLowerCase() === source);
+		const contentsBook = (brewUtil.getBrewProcessedFromCache("book") || []).filter(ent => ent.source.toLowerCase() === source);
+
+		// If there exists more than one adventure/book for this source, do not assume a mapping from source -> ID
+		if ((contentsAdventure.length + contentsBook.length) !== 1) return null;
+
+		return {docPage: contentsAdventure.length ? UrlUtil.PG_ADVENTURE : UrlUtil.PG_BOOK, mappedSource: Parser.sourceJsonToJson(source)};
+	}
+
+	static getEntitySource (it) { return it.source || it.inherits?.source; }
 };
 
 // CURRENCY ============================================================================================================
-globalThis.CurrencyUtil = {
+globalThis.CurrencyUtil = class {
 	/**
 	 * Convert 10 gold -> 1 platinum, etc.
 	 * @param obj Object of the form {cp: 123, sp: 456, ...} (values optional)
@@ -495,7 +696,7 @@ globalThis.CurrencyUtil = {
 	 * @param [opts.isPopulateAllValues] If all currency properties should be be populated, even if no currency of that
 	 * type is being returned (i.e. zero out unused coins).
 	 */
-	doSimplifyCoins (obj, opts) {
+	static doSimplifyCoins (obj, opts) {
 		opts = opts || {};
 
 		const conversionTable = opts.currencyConversionTable || Parser.getCurrencyConversionTable(opts.currencyConversionId);
@@ -575,23 +776,23 @@ globalThis.CurrencyUtil = {
 		if (opts.isPopulateAllValues) normalized.forEach(coinMeta => obj[coinMeta.coin] = obj[coinMeta.coin] || 0);
 
 		return obj;
-	},
+	}
 
 	/**
 	 * Convert a collection of coins into an equivalent value in copper.
 	 * @param obj Object of the form {cp: 123, sp: 456, ...} (values optional)
 	 */
-	getAsCopper (obj) {
+	static getAsCopper (obj) {
 		return Parser.FULL_CURRENCY_CONVERSION_TABLE
 			.map(currencyMeta => (obj[currencyMeta.coin] || 0) * (1 / currencyMeta.mult))
 			.reduce((a, b) => a + b, 0);
-	},
+	}
 
 	/**
 	 * Convert a collection of coins into an equivalent number of coins of the highest denomination.
 	 * @param obj Object of the form {cp: 123, sp: 456, ...} (values optional)
 	 */
-	getAsSingleCurrency (obj) {
+	static getAsSingleCurrency (obj) {
 		const simplified = CurrencyUtil.doSimplifyCoins({...obj});
 
 		if (Object.keys(simplified).length === 1) return simplified;
@@ -610,7 +811,24 @@ globalThis.CurrencyUtil = {
 			});
 
 		return out;
-	},
+	}
+
+	static getCombinedCurrency (currencyA, currencyB) {
+		const out = {};
+
+		[currencyA, currencyB]
+			.forEach(currency => {
+				Object.entries(currency)
+					.forEach(([coin, cnt]) => {
+						if (cnt == null) return;
+						if (isNaN(cnt)) throw new Error(`Unexpected non-numerical value "${JSON.stringify(cnt)}" for currency key "${coin}"`);
+
+						out[coin] = (out[coin] || 0) + cnt;
+					});
+			});
+
+		return out;
+	}
 };
 
 // CONVENIENCE/ELEMENTS ================================================================================================
@@ -621,66 +839,131 @@ Math.seed = Math.seed || function (s) {
 	};
 };
 
-globalThis.JqueryUtil = {
-	_isEnhancementsInit: false,
-	initEnhancements () {
-		if (JqueryUtil._isEnhancementsInit) return;
-		JqueryUtil._isEnhancementsInit = true;
-
-		JqueryUtil.addSelectors();
-
+class TemplateUtil {
+	static initJquery () {
 		/**
 		 * Template strings which can contain jQuery objects.
 		 * Usage: $$`<div>Press this button: ${$btn}</div>`
-		 * @return JQuery
+		 * or:    $$($ele)`<div>Press this button: ${$btn}</div>`
+		 * @return {jQuery}
 		 */
-		window.$$ = function (parts, ...args) {
-			if (parts instanceof jQuery || parts instanceof HTMLElement) {
+		globalThis.$$ = (parts, ...args) => {
+			if (parts instanceof jQuery || parts instanceof Node) {
 				return (...passed) => {
 					const parts2 = [...passed[0]];
 					const args2 = passed.slice(1);
 					parts2[0] = `<div>${parts2[0]}`;
-					parts2.last(`${parts2.last()}</div>`);
+					parts2.last(`${parts2.at(-1)}</div>`);
 
+					const eleParts = parts instanceof jQuery ? parts[0] : parts;
 					const $temp = $$(parts2, ...args2);
-					$temp.children().each((i, e) => $(e).appendTo(parts));
-					return parts;
+					$temp.children().each((i, e) => eleParts.appendChild(e));
+					return $(eleParts);
 				};
-			} else {
-				const $eles = [];
-				let ixArg = 0;
+			}
 
-				const handleArg = (arg) => {
-					if (arg instanceof $) {
-						$eles.push(arg);
-						return `<${arg.tag()} data-r="true"></${arg.tag()}>`;
-					} else if (arg instanceof HTMLElement) {
-						return handleArg($(arg));
-					} else return arg;
+			// Note that passing in a jQuery collection of multiple elements is not supported
+			const partsNxt = parts instanceof jQuery ? parts[0] : parts;
+			const argsNxt = args
+				.map(arg => {
+					if (arg instanceof Array) return arg.flatMap(argSub => argSub instanceof jQuery ? argSub.get() : argSub);
+					return arg instanceof jQuery ? arg.get() : arg;
+				});
+			const ele = ee(partsNxt, ...argsNxt);
+			if (ele?.nodeType === Node.DOCUMENT_FRAGMENT_NODE) return $([...ele.children]);
+			return $(ele);
+		};
+	}
+
+	/* -------------------------------------------- */
+
+	static initVanilla () {
+		/**
+		 * Template strings which can contain DOM elements.
+		 * Usage: ee`<div>Press this button: ${ve-btn}</div>`
+		 * or:    ee(ele)`<div>Press this button: ${ve-btn}</div>`
+		 * @return {HTMLElementExtended}
+		 */
+		globalThis.ee = (parts, ...args) => {
+			// eslint-disable-next-line vet-jquery/jquery
+			if (parts instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+			// eslint-disable-next-line vet-jquery/jquery
+			if (args?.some(arg => arg instanceof $)) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+			if (parts instanceof Node) {
+				return (...passed) => {
+					const parts2 = [...passed[0]];
+					const args2 = passed.slice(1);
+					parts2[0] = `<div>${parts2[0]}`;
+					parts2.last(`${parts2.at(-1)}</div>`);
+
+					const eleTmp = ee(parts2, ...args2);
+					Array.from(eleTmp.childNodes).forEach(node => parts.appendChild(node));
+
+					return e_({ele: parts});
 				};
+			}
 
-				const raw = parts.reduce((html, p) => {
+			const eles = [];
+			let ixArg = 0;
+
+			const raw = parts
+				.reduce((html, p, ix) => {
+					// Initial `.reduce` `ix` is 1
+					if (ix === 1) html = html.trimStart();
+					// ...and final `ix` is actually-final-index + 1
+					if (ix === parts.length) html = html.trimEnd();
+
 					const myIxArg = ixArg++;
 					if (args[myIxArg] == null) return `${html}${p}`;
-					if (args[myIxArg] instanceof Array) return `${html}${args[myIxArg].map(arg => handleArg(arg)).join("")}${p}`;
-					else return `${html}${handleArg(args[myIxArg])}${p}`;
+					if (args[myIxArg] instanceof Array) return `${html}${args[myIxArg].map(arg => TemplateUtil._ee_handleArg(eles, arg)).join("")}${p}`;
+					else return `${html}${TemplateUtil._ee_handleArg(eles, args[myIxArg])}${p}`;
 				});
-				const $res = $(raw);
 
-				if ($res.length === 1) {
-					if ($res.attr("data-r") === "true") return $eles[0];
-					else $res.find(`[data-r=true]`).replaceWith(i => $eles[i]);
-				} else {
-					// Handle case where user has passed in a bunch of elements with no outer wrapper
-					const $tmp = $(`<div></div>`);
-					$tmp.append($res);
-					$tmp.find(`[data-r=true]`).replaceWith(i => $eles[i]);
-					return $tmp.children();
-				}
+			const eleTmpTemplate = document.createElement("template");
+			eleTmpTemplate.innerHTML = raw.trim();
+			const {content: eleTmp} = eleTmpTemplate;
 
-				return $res;
-			}
+			if (!eleTmp.children.length) throw new Error(`Failed to create HTML element(s) from "${raw}"!`);
+
+			Array.from(eleTmp.querySelectorAll(`[data-r="true"]`))
+				.forEach((node, i) => node.replaceWith(eles[i]));
+
+			const childNodes = Array.from(eleTmp.childNodes);
+			childNodes.forEach(node => document.adoptNode(node));
+
+			// If the caller has passed in a single element, return it
+			if (childNodes.length === 1) return e_({ele: childNodes[0]});
+
+			// If the caller has passed in multiple elements with no wrapper, return a fragment
+			const fragment = document.createDocumentFragment();
+			childNodes
+				.forEach(childNode => fragment.appendChild(e_({ele: childNode})));
+			return fragment;
 		};
+	}
+
+	static _ee_handleArg (eles, arg) {
+		if (arg instanceof Node) {
+			eles.push(arg);
+			return `<${arg.tagName} data-r="true"></${arg.tagName}>`;
+		}
+
+		return arg;
+	}
+}
+
+globalThis.TemplateUtil = TemplateUtil;
+
+globalThis.JqueryUtil = class {
+	static _isEnhancementsInit = false;
+	static initEnhancements () {
+		if (JqueryUtil._isEnhancementsInit) return;
+		JqueryUtil._isEnhancementsInit = true;
+
+		TemplateUtil.initVanilla();
+		TemplateUtil.initJquery();
 
 		$.fn.extend({
 			// avoid setting input type to "search" as it visually offsets the contents of the input
@@ -704,12 +987,6 @@ globalThis.JqueryUtil = {
 				return this;
 			},
 
-			blurOnEsc: function () {
-				return this.keydown(evt => {
-					if (evt.which === 27) this.blur(); // escape
-				});
-			},
-
 			hideVe: function () { return this.addClass("ve-hidden"); },
 			showVe: function () { return this.removeClass("ve-hidden"); },
 			toggleVe: function (val) {
@@ -717,90 +994,56 @@ globalThis.JqueryUtil = {
 				else return this.toggleClass("ve-hidden", !val);
 			},
 		});
+	}
 
-		$.event.special.destroyed = {
-			remove: function (o) {
-				if (o.handler) o.handler();
-			},
-		};
-	},
+	static showCopiedEffect ($_ele, {text = "Copied!", isBubble = false} = {}) {
+		const ele = $_ele instanceof $ ? $_ele[0] : $_ele;
 
-	addSelectors () {
-		// Add a selector to match exact text (case insensitive) to jQuery's arsenal
-		//   Note that the search text should be `trim().toLowerCase()`'d before being passed in
-		$.expr[":"].textEquals = (el, i, m) => $(el).text().toLowerCase().trim() === m[3].unescapeQuotes();
+		const {top, left, width} = ele.getBoundingClientRect();
 
-		// Add a selector to match contained text (case insensitive)
-		$.expr[":"].containsInsensitive = (el, i, m) => {
-			const searchText = m[3];
-			const textNode = $(el).contents().filter((i, e) => e.nodeType === 3)[0];
-			if (!textNode) return false;
-			const match = textNode.nodeValue.toLowerCase().trim().match(`${searchText.toLowerCase().trim().escapeRegexp()}`);
-			return match && match.length > 0;
-		};
-	},
-
-	showCopiedEffect (eleOr$Ele, text = "Copied!", bubble) {
-		const $ele = eleOr$Ele instanceof $ ? eleOr$Ele : $(eleOr$Ele);
-
-		const top = $(window).scrollTop();
-		const pos = $ele.offset();
-
-		const animationOptions = {
-			top: "-=8",
-			opacity: 0,
-		};
-		if (bubble) {
-			animationOptions.left = `${Math.random() > 0.5 ? "-" : "+"}=${~~(Math.random() * 17)}`;
-		}
 		const seed = Math.random();
-		const duration = bubble ? 250 + seed * 200 : 250;
-		const offsetY = bubble ? 16 : 0;
+		const duration = isBubble ? 250 + seed * 200 : 250;
 
-		const $dispCopied = $(`<div class="clp__disp-copied ve-flex-vh-center py-2 px-4"></div>`);
-		$dispCopied
+		const dispCopied = ee`<div class="clp__disp-copied ve-flex-vh-center"></div>`;
+		dispCopied
 			.html(text)
 			.css({
-				top: (pos.top - 24) + offsetY - top,
-				left: pos.left + ($ele.width() / 2),
+				top: `${(top - 14)}px`,
+				left: `${left + (width / 2)}px`,
+				animationDuration: `${duration}ms`,
 			})
-			.appendTo(document.body)
-			.animate(
-				animationOptions,
-				{
-					duration,
-					complete: () => $dispCopied.remove(),
-					progress: (_, progress) => { // progress is 0..1
-						if (bubble) {
-							const diffProgress = 0.5 - progress;
-							animationOptions.top = `${diffProgress > 0 ? "-" : "+"}=40`;
-							$dispCopied.css("transform", `rotate(${seed > 0.5 ? "-" : ""}${seed * 500 * progress}deg)`);
-						}
-					},
-				},
-			);
-	},
-
-	_dropdownInit: false,
-	bindDropdownButton ($ele) {
-		if (!JqueryUtil._dropdownInit) {
-			JqueryUtil._dropdownInit = true;
-			document.addEventListener("click", () => [...document.querySelectorAll(`.open`)].filter(ele => !(ele.className || "").split(" ").includes(`dropdown--navbar`)).forEach(ele => ele.classList.remove("open")));
+			.appendTo(document.body);
+		if (isBubble) {
+			dispCopied
+				.addClass(`clp__disp-copied--bubble`)
+				.addClass(`clp__disp-copied--bubble-variant-${RollerUtil.randomise(5)}`);
+		} else {
+			dispCopied.addClass(`clp__disp-copied--basic`);
 		}
-		$ele.click(() => setTimeout(() => $ele.parent().addClass("open"), 1)); // defer to allow the above to complete
-	},
 
-	_ACTIVE_TOAST: [],
+		setTimeout(() => dispCopied.remove(), duration);
+	}
+
+	static _WRP_TOAST = null;
+	static _ACTIVE_TOAST = [];
 	/**
-	 * @param {{content: jQuery|string, type?: string, autoHideTime?: number} | string} options The options for the toast.
-	 * @param {(jQuery|string)} options.content Toast contents. Supports jQuery objects.
+	 * @param {{content: jQuery|string|HTMLElementExtended, type?: string, autoHideTime?: boolean} | string} options The options for the toast.
+	 * @param {(jQuery|string|HTMLElementExtended)} options.content Toast contents. Supports jQuery objects.
 	 * @param {string} options.type Toast type. Can be any Bootstrap alert type ("success", "info", "warning", or "danger").
 	 * @param {number} options.autoHideTime The time in ms before the toast will be automatically hidden.
 	 * Defaults to 5000 ms.
 	 * @param {boolean} options.isAutoHide
 	 */
-	doToast (options) {
+	static doToast (options) {
 		if (typeof window === "undefined") return;
+
+		if (JqueryUtil._WRP_TOAST == null) {
+			JqueryUtil._WRP_TOAST = e_({
+				tag: "div",
+				clazz: "toast__container no-events w-100 ve-overflow-y-hidden ve-flex-col",
+			});
+			document.body.appendChild(JqueryUtil._WRP_TOAST);
+		}
 
 		if (typeof options === "string") {
 			options = {
@@ -815,10 +1058,7 @@ globalThis.JqueryUtil = {
 
 		const eleToast = e_({
 			tag: "div",
-			clazz: `toast toast--type-${options.type}`,
-			data: {
-				pos: 0,
-			},
+			clazz: `toast toast--type-${options.type} events-initial relative my-2 mx-auto`,
 			children: [
 				e_({
 					tag: "div",
@@ -833,7 +1073,8 @@ globalThis.JqueryUtil = {
 					children: [
 						e_({
 							tag: "button",
-							clazz: "btn toast__btn-close",
+							clazz: "ve-btn toast__btn-close",
+							title: "Close (CTRL to Close All)",
 							children: [
 								e_({
 									tag: "span",
@@ -849,78 +1090,189 @@ globalThis.JqueryUtil = {
 			},
 			click: evt => {
 				evt.preventDefault();
-				JqueryUtil._doToastCleanup(eleToast);
+				JqueryUtil._doToastCleanup(toastMeta);
 
-				// Close all on SHIFT-click
-				if (!evt.shiftKey) return;
-				[...JqueryUtil._ACTIVE_TOAST].forEach(eleToast => JqueryUtil._doToastCleanup(eleToast));
+				// Close all on CTRL-click
+				if (!EventUtil.isCtrlMetaKey(evt)) return;
+				[...JqueryUtil._ACTIVE_TOAST].forEach(toastMeta => JqueryUtil._doToastCleanup(toastMeta));
 			},
 		});
 
-		eleToast.prependTo(document.body);
+		// FIXME(future) this could be smoother; when stacking multiple tooltips, the incoming tooltip bumps old tooltips
+		//   down instantly (should be animated).
+		//   See e.g.:
+		//   `[...new Array(10)].forEach((_, i) => MiscUtil.pDelay(i * 50).then(() => JqueryUtil.doToast(`test ${i}`)))`
+		eleToast.prependTo(JqueryUtil._WRP_TOAST);
 
-		setTimeout(() => eleToast.addClass(`toast--animate`), 5);
-		if (options.isAutoHide) {
-			setTimeout(() => {
-				JqueryUtil._doToastCleanup(eleToast);
-			}, options.autoHideTime);
-		}
+		const toastMeta = {isAutoHide: !!options.isAutoHide, eleToast};
+		JqueryUtil._ACTIVE_TOAST.push(toastMeta);
 
-		if (JqueryUtil._ACTIVE_TOAST.length) {
-			JqueryUtil._ACTIVE_TOAST.forEach(eleToastOld => {
-				const pos = eleToastOld.dataset["pos"];
-				eleToastOld.dataset["pos"] = pos + 1;
-				if (pos === 2) JqueryUtil._doToastCleanup(eleToastOld);
+		AnimationUtil.pRecomputeStyles()
+			.then(() => {
+				eleToast.addClass(`toast--animate`);
+
+				if (options.isAutoHide) {
+					setTimeout(() => {
+						JqueryUtil._doToastCleanup(toastMeta);
+					}, options.autoHideTime);
+				}
+
+				if (JqueryUtil._ACTIVE_TOAST.length >= 3) {
+					JqueryUtil._ACTIVE_TOAST
+						.filter(({isAutoHide}) => !isAutoHide)
+						.forEach(toastMeta => {
+							JqueryUtil._doToastCleanup(toastMeta);
+						});
+				}
 			});
-		}
+	}
 
-		JqueryUtil._ACTIVE_TOAST.push(eleToast);
-	},
+	static _doToastCleanup (toastMeta) {
+		toastMeta.eleToast.removeClass("toast--animate");
+		JqueryUtil._ACTIVE_TOAST.splice(JqueryUtil._ACTIVE_TOAST.indexOf(toastMeta), 1);
+		setTimeout(() => toastMeta.eleToast.parentElement && toastMeta.eleToast.remove(), 85);
+	}
 
-	_doToastCleanup (eleToast) {
-		eleToast.removeClass("toast--animate");
-		setTimeout(() => eleToast.parentElement && document.body.removeChild(eleToast), 85);
-		JqueryUtil._ACTIVE_TOAST.splice(JqueryUtil._ACTIVE_TOAST.indexOf(eleToast), 1);
-	},
-
-	isMobile () {
+	static isMobile () {
 		if (navigator?.userAgentData?.mobile) return true;
 		// Equivalent to `$width-screen-sm`
 		return window.matchMedia("(max-width: 768px)").matches;
-	},
+	}
 };
 
 if (typeof window !== "undefined") window.addEventListener("load", JqueryUtil.initEnhancements);
 
-globalThis.ElementUtil = {
-	getOrModify ({
-		tag,
-		clazz,
-		style,
-		click,
-		contextmenu,
-		change,
-		mousedown,
-		mouseup,
-		mousemove,
-		keydown,
-		html,
-		text,
-		txt,
-		ele,
-		children,
-		outer,
+class ElementUtil {
+	static _ATTRS_NO_FALSY = new Set([
+		"checked",
+		"disabled",
+		"readonly",
+	]);
 
-		id,
-		name,
-		title,
-		val,
-		href,
-		type,
-		attrs,
-		data,
-	}) {
-		ele = ele || (outer ? (new DOMParser()).parseFromString(outer, "text/html").body.childNodes[0] : document.createElement(tag));
+	/**
+	 * @typedef {HTMLElement} HTMLElementExtended
+	 * @extends {HTMLElement}
+	 *
+	 * @property {function(string): ?HTMLElementExtended} find
+	 * @property {function(string): Array<HTMLElementExtended>} findAll
+	 * @property {function(string=): ?HTMLElementExtended} prev
+	 * @property {function(): Array<HTMLElementExtended>} prevAll
+	 * @property {function(string=): ?HTMLElementExtended} next
+	 * @property {function(): Array<HTMLElementExtended>} nextAll
+	 *
+	 * @property {function(HTMLElement|string): HTMLElementExtended} appends
+	 * @property {function(HTMLElement|string): HTMLElementExtended} prepends
+	 * @property {function(HTMLElement): HTMLElementExtended} appendTo
+	 * @property {function(HTMLElement): HTMLElementExtended} prependTo
+	 * @property {function(HTMLElement|string): HTMLElementExtended} aftere
+	 * @property {function(HTMLElement): HTMLElementExtended} insertAfter
+	 * @property {function(HTMLElement|string): HTMLElementExtended} beforee
+	 * @property {function(HTMLElement|string): HTMLElementExtended} insertBeforee
+	 *
+	 * @property {function(string): HTMLElementExtended} addClass
+	 * @property {function(string): HTMLElementExtended} removeClass
+	 * @property {function(string, ?boolean): HTMLElementExtended} toggleClass
+	 * @property {function(string): boolean} hasClass
+	 *
+	 * @property {function(): HTMLElementExtended} showVe
+	 * @property {function(): HTMLElementExtended} hideVe
+	 * @property {function(?boolean): HTMLElementExtended} toggleVe
+	 *
+	 * @property {function(): HTMLElementExtended} empty
+	 * @property {function(): HTMLElementExtended} detach
+	 *
+	 * @property {function(string, string=): HTMLElementExtended} attr
+	 * @property {function(string, *=): HTMLElementExtended} prop
+	 * @property {function(*=): *} val
+	 *
+	 * @property {function(string=): (HTMLElementExtended|string)} html
+	 * @property {function(string=): (HTMLElementExtended|string)} txt
+	 *
+	 * @property {function(?string): HTMLElementExtended} tooltip
+	 * @property {function(?string): HTMLElementExtended} placeholdere
+	 * @property {function(): HTMLElementExtended} disableSpellcheck
+	 * @property {function(Array<string>): HTMLElementExtended} typeahead
+	 *
+	 * @property {function(object): HTMLElementExtended} css
+	 *
+	 * @property {function(string, function, object=): HTMLElementExtended} onn
+	 * @property {function(function): HTMLElementExtended} onClick
+	 * @property {function(function): HTMLElementExtended} onContextmenu
+	 * @property {function(function): HTMLElementExtended} onChange
+	 * @property {function(function): HTMLElementExtended} onKeydown
+	 * @property {function(function): HTMLElementExtended} onKeyup
+	 *
+	 * @property {function(string): HTMLElementExtended} trigger
+	 *
+	 * @property {function(string=): HTMLElementExtended} first
+	 * @property {function(string): HTMLElementExtended} closeste
+	 * @property {function(string): Array<HTMLElementExtended>} childrene
+	 * @property {function(string): Array<HTMLElementExtended>} siblings
+	 * @property {function(): HTMLElementExtended} parente
+	 *
+	 * @property {function(): number} outerWidthe
+	 * @property {function(): number} outerHeighte
+	 *
+	 * @property {function(): HTMLElementExtended} focuse
+	 * @property {function(): HTMLElementExtended} selecte
+	 * @property {function(): HTMLElementExtended} blure
+	 *
+	 * @property {function(?number): HTMLElementExtended} scrollTope
+	 *
+	 * @property {function(string): boolean} is
+	 *
+	 * @return {HTMLElementExtended}
+	 */
+	static getOrModify (opts) {
+		if (!opts) return null;
+		if (opts instanceof Element) opts = {ele: opts};
+
+		const {
+			tag,
+			clazz,
+			style,
+			click,
+			contextmenu,
+			change,
+			mousedown,
+			mouseup,
+			mousemove,
+			pointerdown,
+			pointerup,
+			keydown,
+			html,
+			/** @deprecated */
+			text,
+			txt,
+			children,
+			outer,
+
+			id,
+			name,
+			title,
+			val,
+			href,
+			type,
+			tabindex,
+			value,
+			placeholder,
+			attrs,
+			data,
+		} = opts;
+		let {
+			ele,
+		} = opts;
+
+		const metaEle = ElementUtil._getOrModify_getEle({
+			ele,
+			outer,
+			tag,
+			id,
+		});
+		ele = metaEle.ele;
+
+		// TODO(Future) remove `text` option
+		const _txt = txt ?? text;
 
 		if (clazz) ele.className = clazz;
 		if (style) ele.setAttribute("style", style);
@@ -930,163 +1282,561 @@ globalThis.ElementUtil = {
 		if (mousedown) ele.addEventListener("mousedown", mousedown);
 		if (mouseup) ele.addEventListener("mouseup", mouseup);
 		if (mousemove) ele.addEventListener("mousemove", mousemove);
+		if (pointerdown) ele.addEventListener("pointerdown", pointerdown);
+		if (pointerup) ele.addEventListener("pointerup", pointerup);
 		if (keydown) ele.addEventListener("keydown", keydown);
 		if (html != null) ele.innerHTML = html;
-		if (text != null || txt != null) ele.textContent = text;
-		if (id != null) ele.setAttribute("id", id);
+		if (_txt != null) {
+			if (ele instanceof HTMLOptionElement) ele.text = _txt;
+			else ele.textContent = _txt;
+		}
+		if (id != null && metaEle.isSetId) ele.setAttribute("id", id);
 		if (name != null) ele.setAttribute("name", name);
 		if (title != null) ele.setAttribute("title", title);
 		if (href != null) ele.setAttribute("href", href);
 		if (val != null) ele.setAttribute("value", val);
 		if (type != null) ele.setAttribute("type", type);
-		if (attrs != null) { for (const k in attrs) { if (attrs[k] === undefined) continue; ele.setAttribute(k, attrs[k]); } }
+		if (tabindex != null) ele.setAttribute("tabindex", tabindex);
+		if (value != null) ele.setAttribute("value", value);
+		if (placeholder != null) ele.setAttribute("placeholder", placeholder);
+
+		if (attrs != null) {
+			for (const k in attrs) {
+				if (attrs[k] === undefined) continue;
+				if (!attrs[k] && ElementUtil._ATTRS_NO_FALSY.has(k)) continue;
+				ele.setAttribute(k, attrs[k]);
+			}
+		}
+
 		if (data != null) { for (const k in data) { if (data[k] === undefined) continue; ele.dataset[k] = data[k]; } }
+
 		if (children) for (let i = 0, len = children.length; i < len; ++i) if (children[i] != null) ele.append(children[i]);
 
+		ele.find = ele.find || ElementUtil._find.bind(ele);
+		ele.findAll = ele.findAll || ElementUtil._findAll.bind(ele);
+		ele.prev = ele.prev || ElementUtil._prev.bind(ele);
+		ele.prevAll = ele.prevAll || ElementUtil._prevAll.bind(ele);
+		ele.next = ele.next || ElementUtil._next.bind(ele);
+		ele.nextAll = ele.nextAll || ElementUtil._nextAll.bind(ele);
 		ele.appends = ele.appends || ElementUtil._appends.bind(ele);
+		ele.prepends = ele.prepends || ElementUtil._prepends.bind(ele);
 		ele.appendTo = ele.appendTo || ElementUtil._appendTo.bind(ele);
 		ele.prependTo = ele.prependTo || ElementUtil._prependTo.bind(ele);
+		ele.aftere = ele.aftere || ElementUtil._aftere.bind(ele);
+		ele.insertAfter = ele.insertAfter || ElementUtil._insertAfter.bind(ele);
+		ele.beforee = ele.beforee || ElementUtil._beforee.bind(ele);
+		ele.insertBeforee = ele.insertBeforee || ElementUtil._insertBeforee.bind(ele);
 		ele.addClass = ele.addClass || ElementUtil._addClass.bind(ele);
 		ele.removeClass = ele.removeClass || ElementUtil._removeClass.bind(ele);
 		ele.toggleClass = ele.toggleClass || ElementUtil._toggleClass.bind(ele);
+		ele.hasClass = ele.hasClass || ElementUtil._hasClass.bind(ele);
 		ele.showVe = ele.showVe || ElementUtil._showVe.bind(ele);
 		ele.hideVe = ele.hideVe || ElementUtil._hideVe.bind(ele);
 		ele.toggleVe = ele.toggleVe || ElementUtil._toggleVe.bind(ele);
 		ele.empty = ele.empty || ElementUtil._empty.bind(ele);
 		ele.detach = ele.detach || ElementUtil._detach.bind(ele);
 		ele.attr = ele.attr || ElementUtil._attr.bind(ele);
+		ele.prop = ele.prop || ElementUtil._prop.bind(ele);
 		ele.val = ele.val || ElementUtil._val.bind(ele);
 		ele.html = ele.html || ElementUtil._html.bind(ele);
 		ele.txt = ele.txt || ElementUtil._txt.bind(ele);
 		ele.tooltip = ele.tooltip || ElementUtil._tooltip.bind(ele);
-		ele.onClick = ele.onClick || ElementUtil._onClick.bind(ele);
-		ele.onContextmenu = ele.onContextmenu || ElementUtil._onContextmenu.bind(ele);
-		ele.onChange = ele.onChange || ElementUtil._onChange.bind(ele);
+		ele.placeholdere = ele.placeholdere || ElementUtil._placeholdere.bind(ele);
+		ele.disableSpellcheck = ele.disableSpellcheck || ElementUtil._disableSpellcheck.bind(ele);
+		ele.typeahead = ele.typeahead || ElementUtil._typeahead.bind(ele);
+		ele.css = ele.css || ElementUtil._css.bind(ele);
+		ele.onn = ele.onn || ElementUtil._onX.bind(ele);
+		ele.off = ele.off || ElementUtil._offX.bind(ele);
+		ele.onClick = ele.onClick || ElementUtil._onX.bind(ele, "click");
+		ele.onContextmenu = ele.onContextmenu || ElementUtil._onX.bind(ele, "contextmenu");
+		ele.onChange = ele.onChange || ElementUtil._onX.bind(ele, "change");
+		ele.onKeydown = ele.onKeydown || ElementUtil._onX.bind(ele, "keydown");
+		ele.onKeyup = ele.onKeyup || ElementUtil._onX.bind(ele, "keyup");
+		ele.trigger = ele.trigger || ElementUtil._trigger.bind(ele);
+		ele.first = ele.first || ElementUtil._first.bind(ele);
+		ele.closeste = ele.closeste || ElementUtil._closeste.bind(ele);
+		ele.childrene = ele.childrene || ElementUtil._childrene.bind(ele);
+		ele.siblings = ele.siblings || ElementUtil._siblings.bind(ele);
+		ele.parente = ele.parente || ElementUtil._parente.bind(ele);
+		ele.outerWidthe = ele.outerWidthe || ElementUtil._outerWidthe.bind(ele);
+		ele.outerHeighte = ele.outerHeighte || ElementUtil._outerHeighte.bind(ele);
+		ele.focuse = ele.focuse || ElementUtil._focuse.bind(ele);
+		ele.selecte = ele.selecte || ElementUtil._selecte.bind(ele);
+		ele.blure = ele.blure || ElementUtil._blure.bind(ele);
+		ele.scrollTope = ele.scrollTope || ElementUtil._scrollTope.bind(ele);
+		ele.is = ele.is || ElementUtil._is.bind(ele);
 
 		return ele;
-	},
+	}
 
-	_appends (child) {
+	static _getOrModify_getEle (
+		{
+			ele,
+			outer,
+			tag,
+			id,
+		},
+	) {
+		if (ele) return {ele, isSetId: true};
+		if (outer) return {ele: (new DOMParser()).parseFromString(outer, "text/html").body.childNodes[0], isSetId: true};
+		if (tag) return {ele: document.createElement(tag), isSetId: true};
+		if (id) {
+			const eleId = document.getElementById(id);
+			if (!eleId) throw new Error(`Could not find element with ID "${id}"`);
+			return {ele: eleId, isSetId: false};
+		}
+		throw new Error(`Could not find or create element!`);
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _find (selector) {
+		const eles = ElementUtil.getBySelectorMulti(selector, this);
+		if (!eles.length) return null;
+		if (eles.length > 1) throw new Error(`Single-select "find" found multiple elements! Consider using "findAll" instead`);
+		return eles[0];
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _findAll (selector) {
+		return ElementUtil.getBySelectorMulti(selector, this);
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _prev (selector) {
+		let prv = this.previousElementSibling;
+		if (selector != null) while (prv && !prv.matches(selector)) prv = prv.previousElementSibling;
+		return prv ? e_({ele: prv}) : null;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _prevAll () {
+		const out = [];
+		let tmp = this;
+		while (tmp.previousElementSibling) {
+			out.push(e_({ele: tmp.previousElementSibling}));
+			tmp = tmp.previousElementSibling;
+		}
+		return out;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _next (selector) {
+		let nxt = this.nextElementSibling;
+		if (selector != null) while (nxt && !nxt.matches(selector)) nxt = nxt.nextElementSibling;
+		return nxt ? e_({ele: nxt}) : null;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _nextAll () {
+		const out = [];
+		let tmp = this;
+		while (tmp.nextElementSibling) {
+			out.push(e_({ele: tmp.nextElementSibling}));
+			tmp = tmp.nextElementSibling;
+		}
+		return out;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _appends (child) {
+		if (typeof child === "string") child = ee`${child}`;
+
+		// eslint-disable-next-line vet-jquery/jquery
+		if (child instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
 		this.appendChild(child);
 		return this;
-	},
+	}
 
-	_appendTo (parent) {
+	/** @this {HTMLElementExtended} */
+	static _prepends (child) {
+		if (typeof child === "string") child = ee`${child}`;
+
+		// eslint-disable-next-line vet-jquery/jquery
+		if (child instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		this.prepend(child);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _appendTo (parent) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (parent instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
 		parent.appendChild(this);
 		return this;
-	},
+	}
 
-	_prependTo (parent) {
+	/** @this {HTMLElementExtended} */
+	static _prependTo (parent) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (parent instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
 		parent.prepend(this);
 		return this;
-	},
+	}
 
-	_addClass (clazz) {
+	/** @this {HTMLElementExtended} */
+	static _aftere (other) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (other instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		if (typeof other === "string") other = ee`${other}`;
+		this.after(other);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _insertAfter (parent) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (parent instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		parent.after(this);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _beforee (other) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (other instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		if (typeof other === "string") other = ee`${other}`;
+		this.before(other);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _insertBeforee (parent) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (parent instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		parent.before(this);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _addClass (clazz) {
 		this.classList.add(clazz);
 		return this;
-	},
+	}
 
-	_removeClass (clazz) {
+	/** @this {HTMLElementExtended} */
+	static _removeClass (clazz) {
 		this.classList.remove(clazz);
 		return this;
-	},
+	}
 
-	_toggleClass (clazz, isActive) {
+	/** @this {HTMLElementExtended} */
+	static _toggleClass (clazz, isActive) {
 		if (isActive == null) this.classList.toggle(clazz);
 		else if (isActive) this.classList.add(clazz);
 		else this.classList.remove(clazz);
 		return this;
-	},
+	}
 
-	_showVe () {
+	/** @this {HTMLElementExtended} */
+	static _hasClass (clazz) {
+		return this.classList.contains(clazz);
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _showVe () {
 		this.classList.remove("ve-hidden");
 		return this;
-	},
+	}
 
-	_hideVe () {
+	/** @this {HTMLElementExtended} */
+	static _hideVe () {
 		this.classList.add("ve-hidden");
 		return this;
-	},
+	}
 
-	_toggleVe (isActive) {
+	/** @this {HTMLElementExtended} */
+	static _toggleVe (isActive) {
 		this.toggleClass("ve-hidden", isActive == null ? isActive : !isActive);
 		return this;
-	},
+	}
 
-	_empty () {
+	/** @this {HTMLElementExtended} */
+	static _empty () {
 		this.innerHTML = "";
 		return this;
-	},
+	}
 
-	_detach () {
+	/** @this {HTMLElementExtended} */
+	static _detach () {
 		if (this.parentElement) this.parentElement.removeChild(this);
 		return this;
-	},
+	}
 
-	_attr (name, value) {
-		this.setAttribute(name, value);
+	/** @this {HTMLElementExtended} */
+	static _attr (name, value) {
+		if (value === undefined) return this.getAttribute(name);
+		if (!value && ElementUtil._ATTRS_NO_FALSY.has(name)) this.removeAttribute(name);
+		else this.setAttribute(name, value);
 		return this;
-	},
+	}
 
-	_html (html) {
+	/** @this {HTMLElementExtended} */
+	static _prop (name, value) {
+		if (value === undefined) return this[name];
+		this[name] = value;
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _html (html) {
 		if (html === undefined) return this.innerHTML;
 		this.innerHTML = html;
 		return this;
-	},
+	}
 
-	_txt (txt) {
+	/** @this {HTMLElementExtended} */
+	static _txt (txt) {
 		if (txt === undefined) return this.innerText;
 		this.innerText = txt;
 		return this;
-	},
+	}
 
-	_tooltip (title) {
+	/** @this {HTMLElementExtended} */
+	static _tooltip (title) {
+		if (title === undefined) return this.getAttribute("title");
 		return this.attr("title", title);
-	},
+	}
 
-	_onClick (fn) { return ElementUtil._onX(this, "click", fn); },
-	_onContextmenu (fn) { return ElementUtil._onX(this, "contextmenu", fn); },
-	_onChange (fn) { return ElementUtil._onX(this, "change", fn); },
+	/** @this {HTMLElementExtended} */
+	static _placeholdere (placeholder) {
+		if (placeholder === undefined) return this.getAttribute("placeholder");
+		return this.attr("placeholder", placeholder);
+	}
 
-	_onX (ele, evtName, fn) { ele.addEventListener(evtName, fn); return ele; },
+	/** @this {HTMLElementExtended} */
+	static _disableSpellcheck () {
+		// avoid setting input type to "search" as it visually offsets the contents of the input
+		return this
+			.attr("autocomplete", "new-password")
+			.attr("autocapitalize", "off")
+			.attr("spellcheck", "false");
+	}
 
-	_val (val) {
-		if (val !== undefined) {
+	/** @this {HTMLElementExtended} */
+	static _typeahead (values) {
+		const id = CryptUtil.md5(JSON.stringify(values));
+
+		if (!document.getElementById(id)) {
+			ee`<datalist id="${id}">${values.map(val => `<option value="${val.qq()}"></option>`).join("")}</datalist>`
+				.appendTo(document.body);
+		}
+
+		return this
+			.attr("list", id);
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _css (keyOrObj, val) {
+		if (typeof keyOrObj === "string") {
+			if (val === undefined) return this.style[keyOrObj];
+			this.style[keyOrObj] = val;
+			return this;
+		}
+		Object.entries(keyOrObj)
+			.forEach(([k, v]) => this.style[k] = v);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _onX (evtName, fn, opts) {
+		((this._veListeners ||= {})[evtName] ||= []).push({fn, opts});
+
+		if (opts) this.addEventListener(evtName, fn, opts);
+		else this.addEventListener(evtName, fn);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _offX (evtName, fn, opts) {
+		if (!fn) {
+			(this._veListeners?.[evtName] || [])
+				.forEach(({fn, opts}) => {
+					this.removeEventListener(evtName, fn);
+					if (opts) this.removeEventListener(evtName, fn, opts);
+					else this.removeEventListener(evtName, fn);
+				});
+			return this;
+		}
+
+		if (this._veListeners?.[evtName]) this._veListeners[evtName] = this._veListeners[evtName].filter(({fn: fn_, opts: opts_}) => fn_ === fn && MiscUtil.isNearStrictlyEqual(opts_?.capture, opts?.capture));
+		this.removeEventListener(evtName, fn);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _trigger (evtOrEvtName) {
+		const evt = evtOrEvtName instanceof Event ? evtOrEvtName : new Event(evtOrEvtName);
+		this.dispatchEvent(evt);
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _val (...args) {
+		if (!args.length) {
 			switch (this.tagName) {
-				case "SELECT": {
-					let selectedIndexNxt = -1;
-					for (let i = 0, len = this.options.length; i < len; ++i) {
-						if (this.options[i]?.value === val) { selectedIndexNxt = i; break; }
-					}
-					this.selectedIndex = selectedIndexNxt;
-					return this;
-				}
+				case "SELECT": return this.options[this.selectedIndex]?.value;
 
-				default: {
-					this.value = val;
-					return this;
-				}
+				default: return this.value;
 			}
 		}
 
-		switch (this.tagName) {
-			case "SELECT": return this.options[this.selectedIndex]?.value;
+		const [val, {isSetAttribute = false} = {}] = args;
 
-			default: return this.value;
+		switch (this.tagName) {
+			case "SELECT": {
+				let selectedIndexNxt = -1;
+				for (let i = 0, len = this.options.length; i < len; ++i) {
+					if (this.options[i]?.value === val) {
+						selectedIndexNxt = i;
+						if (isSetAttribute) this.options[i].setAttribute("selected", "selected");
+						break;
+					}
+				}
+				this.selectedIndex = selectedIndexNxt;
+				return this;
+			}
+
+			default: {
+				if (val === undefined) this.value = null;
+				else this.value = val;
+				return this;
+			}
 		}
-	},
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _first (selector) {
+		if (selector == null) {
+			return this.firstElementChild ? e_({ele: this.firstElementChild}) : this.firstElementChild;
+		}
+		const child = this.querySelector(selector);
+		if (!child) return child;
+		return e_({ele: child});
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _closeste (selector) {
+		const ancestor = this.closest(selector);
+		if (!ancestor) return ancestor;
+		return e_({ele: ancestor});
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _childrene (selector) {
+		if (!selector) return [...this.children].map(child => e_({ele: child}));
+		return em(selector, this);
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _siblings (selector) {
+		if (!selector) {
+			return [...this.parentNode.children]
+				.filter(ele => ele !== this)
+				.map(ele => e_({ele: ele}));
+		}
+
+		return [...this.parentNode.querySelectorAll(`:scope > ${selector}`)]
+			.filter(ele => ele !== this)
+			.map(ele => e_({ele: ele}));
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _parente (selector) {
+		if (selector) throw new Error(`.parente "select" argument is not supported!`);
+		return this.parentElement ? e_({ele: this.parentElement}) : null;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _outerWidthe () { return this.getBoundingClientRect().width; }
+
+	/** @this {HTMLElementExtended} */
+	static _outerHeighte () { return this.getBoundingClientRect().height; }
+
+	/** @this {HTMLElementExtended} */
+	static _focuse () {
+		this.focus();
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _selecte () {
+		this.select();
+		return this;
+	}
+
+	/** @this {HTMLElementExtended} */
+	static _blure () {
+		this.blur();
+		return this;
+	}
+
+	/* -------------------------------------------- */
+
+	/** @this {HTMLElementExtended} */
+	static _scrollTope (val) {
+		if (val === undefined) return this.scrollTop;
+		this.scrollTop = val;
+		return this;
+	}
+
+	/* -------------------------------------------- */
+
+	/** @this {HTMLElementExtended} */
+	static _is (nodeTypeOrEle) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (nodeTypeOrEle instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		if (typeof nodeTypeOrEle === "string") return this.nodeName.toLowerCase() === nodeTypeOrEle.toLowerCase();
+
+		return nodeTypeOrEle === this;
+	}
+
+	/* -------------------------------------------- */
+
+	/**
+	 * @return {?HTMLElementExtended}
+	 */
+	static getBySelector (selector, parent) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (parent instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		const ele = (parent || document).querySelector(selector);
+		if (!ele) return null;
+		return e_({ele});
+	}
+
+	/**
+	 * @return {Array<HTMLElementExtended>}
+	 */
+	static getBySelectorMulti (selector, parent) {
+		// eslint-disable-next-line vet-jquery/jquery
+		if (parent instanceof $) throw new Error(`Unhandled jQuery instance!`); // TODO(jquery) migrate
+
+		return [...(parent || document).querySelectorAll(selector)]
+			.map(ele => e_({ele}));
+	}
+
+	/* -------------------------------------------- */
 
 	// region "Static"
-	getIndexPathToParent (parent, child) {
-		if (!parent.contains(child)) return null;
+	static getIndexPathToParent (parent, child) {
+		if (!parent.contains(child)) return null; // Should never occur
 
 		const path = [];
 
 		while (child !== parent) {
-			if (!child.parentElement) return null;
+			if (!child.parentElement) return null; // Should never occur
 
 			const ix = [...child.parentElement.children].indexOf(child);
-			if (!~ix) return null;
+			if (!~ix) return null; // Should never occur
 
 			path.push(ix);
 
@@ -1094,20 +1844,76 @@ globalThis.ElementUtil = {
 		}
 
 		return path.reverse();
-	},
+	}
 
-	getChildByIndexPath (parent, indexPath) {
+	static getChildByIndexPath (parent, indexPath) {
 		for (let i = 0; i < indexPath.length; ++i) {
 			const ix = indexPath[i];
 			parent = parent.children[ix];
 			if (!parent) return null;
 		}
 		return parent;
-	},
-	// endregion
-};
+	}
 
-if (typeof window !== "undefined") window.e_ = ElementUtil.getOrModify;
+	static _IFRAME_SANDBOX_ATTRIBUTES = [
+		"allow-forms",
+		"allow-modals",
+		"allow-orientation-lock",
+		"allow-pointer-lock",
+		"allow-popups",
+		"allow-popups-to-escape-sandbox",
+		"allow-presentation",
+		"allow-same-origin",
+		"allow-scripts",
+		"allow-top-navigation-by-user-activation",
+
+		// Prevent top-level navigation
+		// "allow-top-navigation",
+	];
+
+	static getIframeSandboxAttribute ({url, isAllowPdf = false} = {}) {
+		if (!url || !isAllowPdf) return this._getIframeSandboxAttribute();
+
+		// Allow "PDFs" (approximately detected by ".pdf" in the filename; this is not intended
+		//   as a security feature) if explicitly requested. Sandbox attributes otherwise block
+		//   these in e.g. Chrome.
+		// See: https://github.com/whatwg/html/issues/3958
+
+		let parsedUrl;
+		try {
+			parsedUrl = new URL(url);
+		} catch (e) {
+			return this._getIframeSandboxAttribute();
+		}
+
+		if (/\.pdf$/i.test(parsedUrl.pathName)) return this._getIframeSandboxAttribute();
+		return "";
+	}
+
+	static _getIframeSandboxAttribute () {
+		return `sandbox="${this._IFRAME_SANDBOX_ATTRIBUTES.join(" ")}"`;
+	}
+	// endregion
+}
+
+globalThis.ElementUtil = ElementUtil;
+
+if (typeof window !== "undefined") {
+	/**
+	 * @return {HTMLElementExtended}
+	 */
+	window.e_ = ElementUtil.getOrModify.bind(ElementUtil);
+
+	/**
+	 * @return {HTMLElementExtended}
+	 */
+	window.es = ElementUtil.getBySelector.bind(ElementUtil);
+
+	/**
+	 * @return {Array<HTMLElementExtended>}
+	 */
+	window.em = ElementUtil.getBySelectorMulti.bind(ElementUtil);
+}
 
 globalThis.ObjUtil = {
 	async pForEachDeep (source, pCallback, options = {depth: Infinity, callEachLevel: false}) {
@@ -1128,12 +1934,13 @@ globalThis.ObjUtil = {
 	},
 };
 
-// TODO refactor other misc utils into this
-globalThis.MiscUtil = {
-	COLOR_HEALTHY: "#00bb20",
-	COLOR_HURT: "#c5ca00",
-	COLOR_BLOODIED: "#f7a100",
-	COLOR_DEFEATED: "#cc0000",
+// TODO refactor specific utils out of this
+globalThis.MiscUtil = class {
+	static COLOR_HEALTHY = "#00bb20";
+	static COLOR_HURT = "#c5ca00";
+	static COLOR_BLOODIED = "#f7a100";
+	static COLOR_DEFEATED = "#cc0000";
+	static COLOR_DEAD = "#9b1d20";
 
 	/**
 	 * @param obj
@@ -1141,12 +1948,12 @@ globalThis.MiscUtil = {
 	 * @param isPreserveUndefinedValueKeys Otherwise, drops the keys of `undefined` values
 	 * (e.g. `{a: undefined}` -> `{}`).
 	 */
-	copy (obj, {isSafe = false, isPreserveUndefinedValueKeys = false} = {}) {
+	static copy (obj, {isSafe = false, isPreserveUndefinedValueKeys = false} = {}) {
 		if (isSafe && obj === undefined) return undefined; // Generally use "unsafe," as this helps identify bugs.
 		return JSON.parse(JSON.stringify(obj));
-	},
+	}
 
-	copyFast (obj) {
+	static copyFast (obj) {
 		if ((typeof obj !== "object") || obj == null) return obj;
 
 		if (obj instanceof Array) return obj.map(MiscUtil.copyFast);
@@ -1154,9 +1961,9 @@ globalThis.MiscUtil = {
 		const cpy = {};
 		for (const k of Object.keys(obj)) cpy[k] = MiscUtil.copyFast(obj[k]);
 		return cpy;
-	},
+	}
 
-	async pCopyTextToClipboard (text) {
+	static async pCopyTextToClipboard (text) {
 		function doCompatibilityCopy () {
 			const $iptTemp = $(`<textarea class="clp__wrp-temp"></textarea>`)
 				.appendTo(document.body)
@@ -1166,35 +1973,60 @@ globalThis.MiscUtil = {
 			$iptTemp.remove();
 		}
 
-		if (navigator && navigator.permissions) {
-			try {
-				const access = await navigator.permissions.query({name: "clipboard-write"});
-				if (access.state === "granted" || access.state === "prompt") {
-					await navigator.clipboard.writeText(text);
-				} else doCompatibilityCopy();
-			} catch (e) { doCompatibilityCopy(); }
-		} else doCompatibilityCopy();
-	},
+		try {
+			await navigator.clipboard.writeText(text);
+		} catch (e) {
+			doCompatibilityCopy();
+		}
+	}
 
-	checkProperty (object, ...path) {
+	static async pCopyBlobToClipboard (blob) {
+		// https://developer.mozilla.org/en-US/docs/Web/API/ClipboardItem#browser_compatibility
+		// TODO(Future) remove when Firefox moves feature from Nightly -> Main
+		if (typeof ClipboardItem === "undefined") {
+			JqueryUtil.doToast({
+				type: "danger",
+				content: `Could not access clipboard! If you are on Firefox, visit <code>about:config</code> and enable </code><code>dom.events.asyncClipboard.clipboardItem</code>.`,
+				isAutoHide: false,
+			});
+			return;
+		}
+
+		try {
+			await navigator.clipboard.write([
+				new ClipboardItem({[blob.type]: blob}),
+			]);
+			return true;
+		} catch (e) {
+			if (e.message.includes("Document is not focused")) {
+				JqueryUtil.doToast({type: "danger", content: `Please focus the window first!`});
+				return false;
+			}
+
+			JqueryUtil.doToast({type: "danger", content: `Failed to copy! ${VeCt.STR_SEE_CONSOLE}`});
+			throw e;
+		}
+	}
+
+	static checkProperty (object, ...path) {
 		for (let i = 0; i < path.length; ++i) {
 			object = object[path[i]];
 			if (object == null) return false;
 		}
 		return true;
-	},
+	}
 
-	get (object, ...path) {
-		if (object == null) return null;
+	static get (object, ...path) {
+		if (object == null) return object;
 		for (let i = 0; i < path.length; ++i) {
 			object = object[path[i]];
 			if (object == null) return object;
 		}
 		return object;
-	},
+	}
 
-	set (object, ...pathAndVal) {
-		if (object == null) return null;
+	static set (object, ...pathAndVal) {
+		if (object == null) return object;
 
 		const val = pathAndVal.pop();
 		if (!pathAndVal.length) return null;
@@ -1207,30 +2039,31 @@ globalThis.MiscUtil = {
 		}
 
 		return val;
-	},
+	}
 
-	getOrSet (object, ...pathAndVal) {
+	static getOrSet (object, ...pathAndVal) {
 		if (pathAndVal.length < 2) return null;
 		const existing = MiscUtil.get(object, ...pathAndVal.slice(0, -1));
-		return existing || MiscUtil.set(object, ...pathAndVal);
-	},
+		if (existing != null) return existing;
+		return MiscUtil.set(object, ...pathAndVal);
+	}
 
-	getThenSetCopy (object1, object2, ...path) {
+	static getThenSetCopy (object1, object2, ...path) {
 		const val = MiscUtil.get(object1, ...path);
 		return MiscUtil.set(object2, ...path, MiscUtil.copyFast(val, {isSafe: true}));
-	},
+	}
 
-	delete (object, ...path) {
+	static delete (object, ...path) {
 		if (object == null) return object;
 		for (let i = 0; i < path.length - 1; ++i) {
 			object = object[path[i]];
 			if (object == null) return object;
 		}
-		return delete object[path.last()];
-	},
+		return delete object[path.at(-1)];
+	}
 
 	/** Delete a prop from a nested object, then all now-empty objects backwards from that point. */
-	deleteObjectPath (object, ...path) {
+	static deleteObjectPath (object, ...path) {
 		const stack = [object];
 
 		if (object == null) return object;
@@ -1239,16 +2072,16 @@ globalThis.MiscUtil = {
 			stack.push(object);
 			if (object === undefined) return object;
 		}
-		const out = delete object[path.last()];
+		const out = delete object[path.at(-1)];
 
 		for (let i = path.length - 1; i > 0; --i) {
 			if (!Object.keys(stack[i]).length) delete stack[i - 1][path[i - 1]];
 		}
 
 		return out;
-	},
+	}
 
-	merge (obj1, obj2) {
+	static merge (obj1, obj2) {
 		obj2 = MiscUtil.copyFast(obj2);
 
 		Object.entries(obj2)
@@ -1272,21 +2105,57 @@ globalThis.MiscUtil = {
 			});
 
 		return obj1;
-	},
+	}
+
+	static expand (obj) {
+		if (!obj) return obj;
+		if (Array.isArray(obj)) return obj.map(it => MiscUtil.expand(it));
+		if (typeof obj !== "object") return obj;
+		const out = {};
+		Object.entries(obj)
+			.forEach(([k, v]) => MiscUtil.setComposite(out, k, MiscUtil.expand(v)));
+		return out;
+	}
+
+	static flatten (obj) {
+		if (!obj) return obj;
+		if (Array.isArray(obj)) return obj.map(it => MiscUtil.flatten(it));
+		if (typeof obj !== "object") return obj;
+		if (!Object.keys(obj).length) return obj;
+
+		const out = {};
+		Object.entries(obj)
+			.forEach(([k, v]) => {
+				if (v == null || typeof v !== "object" || !Object.keys(v).length) return out[k] = v;
+				if (Array.isArray(v)) return out[k] = v.map(it => MiscUtil.flatten(it));
+
+				Object.entries(MiscUtil.flatten(v))
+					.forEach(([k2, v2]) => {
+						out[`${k}.${k2}`] = v2;
+					});
+			});
+		return out;
+	}
+
+	static setComposite (obj, path, val) {
+		if (!path) return val;
+		const parts = path.split(".");
+		return MiscUtil.set(obj, ...parts, val);
+	}
 
 	/**
 	 * @deprecated
 	 */
-	mix: (superclass) => new MiscUtil._MixinBuilder(superclass),
-	_MixinBuilder: function (superclass) {
+	static mix = (superclass) => new MiscUtil._MixinBuilder(superclass);
+	static _MixinBuilder = function (superclass) {
 		this.superclass = superclass;
 
 		this.with = function (...mixins) {
 			return mixins.reduce((c, mixin) => mixin(c), this.superclass);
 		};
-	},
+	};
 
-	clearSelection () {
+	static clearSelection () {
 		if (document.getSelection) {
 			document.getSelection().removeAllRanges();
 			document.getSelection().addRange(document.createRange());
@@ -1300,9 +2169,9 @@ globalThis.MiscUtil = {
 		} else if (document.selection) {
 			document.selection.empty();
 		}
-	},
+	}
 
-	randomColor () {
+	static randomColor () {
 		let r; let g; let b;
 		const h = RollerUtil.randomise(30, 0) / 30;
 		const i = ~~(h * 6);
@@ -1317,16 +2186,16 @@ globalThis.MiscUtil = {
 			case 5: r = 1; g = 0; b = q; break;
 		}
 		return `#${`00${(~~(r * 255)).toString(16)}`.slice(-2)}${`00${(~~(g * 255)).toString(16)}`.slice(-2)}${`00${(~~(b * 255)).toString(16)}`.slice(-2)}`;
-	},
+	}
 
 	/**
 	 * @param hex Original hex color.
 	 * @param [opts] Options object.
-	 * @param [opts.bw] True if the color should be returnes as black/white depending on contrast ratio.
+	 * @param [opts.bw] True if the color should be returned as black/white depending on contrast ratio.
 	 * @param [opts.dark] Color to return if a "dark" color would contrast best.
 	 * @param [opts.light] Color to return if a "light" color would contrast best.
 	 */
-	invertColor (hex, opts) {
+	static invertColor (hex, opts) {
 		opts = opts || {};
 
 		hex = hex.slice(1); // remove #
@@ -1342,18 +2211,18 @@ globalThis.MiscUtil = {
 
 		r = (255 - r).toString(16); g = (255 - g).toString(16); b = (255 - b).toString(16);
 		return `#${[r, g, b].map(it => it.padStart(2, "0")).join("")}`;
-	},
+	}
 
-	scrollPageTop () {
+	static scrollPageTop () {
 		document.body.scrollTop = document.documentElement.scrollTop = 0;
-	},
+	}
 
-	expEval (str) {
+	static expEval (str) {
 		// eslint-disable-next-line no-new-func
 		return new Function(`return ${str.replace(/[^-()\d/*+.]/g, "")}`)();
-	},
+	}
 
-	parseNumberRange (input, min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER) {
+	static parseNumberRange (input, min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER) {
 		if (!input || !input.trim()) return null;
 
 		const errInvalid = input => { throw new Error(`Could not parse range input "${input}"`); };
@@ -1397,32 +2266,13 @@ globalThis.MiscUtil = {
 		}
 
 		return out;
-	},
+	}
 
-	findCommonPrefix (strArr, {isRespectWordBoundaries} = {}) {
+	static findCommonPrefix (strArr, {isRespectWordBoundaries} = {}) {
+		if (!strArr?.length) return "";
+
 		if (isRespectWordBoundaries) {
-			let prefixTks = null;
-			strArr
-				.map(str => str.split(" "))
-				.forEach(tks => {
-					if (prefixTks == null) {
-						prefixTks = tks;
-						return;
-					}
-
-					const minLen = Math.min(tks.length, prefixTks.length);
-					for (let i = 0; i < minLen; ++i) {
-						const cp = prefixTks[i];
-						const cs = tks[i];
-						if (cp !== cs) {
-							prefixTks = prefixTks.slice(0, i);
-							break;
-						}
-					}
-				});
-
-			if (!prefixTks.length) return "";
-			return `${prefixTks.join(" ")} `;
+			return MiscUtil._findCommonPrefixSuffixWords({strArr});
 		}
 
 		let prefix = null;
@@ -1443,18 +2293,65 @@ globalThis.MiscUtil = {
 			}
 		});
 		return prefix;
-	},
+	}
+
+	static findCommonSuffix (strArr, {isRespectWordBoundaries} = {}) {
+		if (!isRespectWordBoundaries) throw new Error(`Unimplemented!`);
+
+		if (!strArr?.length) return "";
+
+		return MiscUtil._findCommonPrefixSuffixWords({strArr, isSuffix: true});
+	}
+
+	static _findCommonPrefixSuffixWords ({strArr, isSuffix}) {
+		let prefixTks = null;
+		let lenMax = -1;
+
+		strArr
+			.map(str => {
+				lenMax = Math.max(lenMax, str.length);
+				return str.split(" ");
+			})
+			.forEach(tks => {
+				if (isSuffix) tks.reverse();
+
+				if (prefixTks == null) return prefixTks = [...tks];
+
+				const minLen = Math.min(tks.length, prefixTks.length);
+				while (prefixTks.length > minLen) prefixTks.pop();
+
+				for (let i = 0; i < minLen; ++i) {
+					const cp = prefixTks[i];
+					const cs = tks[i];
+					if (cp !== cs) {
+						prefixTks = prefixTks.slice(0, i);
+						break;
+					}
+				}
+			});
+
+		if (isSuffix) prefixTks.reverse();
+
+		if (!prefixTks.length) return "";
+
+		const out = prefixTks.join(" ");
+		if (out.length === lenMax) return out;
+
+		return isSuffix
+			? ` ${prefixTks.join(" ")}`
+			: `${prefixTks.join(" ")} `;
+	}
 
 	/**
 	 * @param fgHexTarget Target/resultant color for the foreground item
 	 * @param fgOpacity Desired foreground transparency (0-1 inclusive)
 	 * @param bgHex Background color
 	 */
-	calculateBlendedColor (fgHexTarget, fgOpacity, bgHex) {
+	static calculateBlendedColor (fgHexTarget, fgOpacity, bgHex) {
 		const fgDcTarget = CryptUtil.hex2Dec(fgHexTarget);
 		const bgDc = CryptUtil.hex2Dec(bgHex);
 		return ((fgDcTarget - ((1 - fgOpacity) * bgDc)) / fgOpacity).toString(16);
-	},
+	}
 
 	/**
 	 * Borrowed from lodash.
@@ -1464,7 +2361,7 @@ globalThis.MiscUtil = {
 	 * @param options Options object.
 	 * @return {Function} The debounced function.
 	 */
-	debounce (func, wait, options) {
+	static debounce (func, wait, options) {
 		let lastArgs; let lastThis; let maxWait; let result; let timerId; let lastCallTime; let lastInvokeTime = 0; let leading = false; let maxing = false; let trailing = true;
 
 		wait = Number(wait) || 0;
@@ -1549,10 +2446,10 @@ globalThis.MiscUtil = {
 		debounced.cancel = cancel;
 		debounced.flush = flush;
 		return debounced;
-	},
+	}
 
 	// from lodash
-	throttle (func, wait, options) {
+	static throttle (func, wait, options) {
 		let leading = true; let trailing = true;
 
 		if (typeof options === "object") {
@@ -1561,13 +2458,318 @@ globalThis.MiscUtil = {
 		}
 
 		return this.debounce(func, wait, {leading, maxWait: wait, trailing});
-	},
+	}
 
-	pDelay (msecs, resolveAs) {
+	static pDelay (msecs, resolveAs) {
 		return new Promise(resolve => setTimeout(() => resolve(resolveAs), msecs));
-	},
+	}
 
-	GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST: new Set(["caption", "type", "colLabels", "name", "colStyles", "style", "shortName", "subclassShortName", "id", "path"]),
+	static GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST = new Set(["caption", "type", "colLabels", "colLabelRows", "name", "colStyles", "style", "shortName", "subclassShortName", "id", "path", "source"]);
+
+	/**
+	 * @abstract
+	 */
+	static _WalkerBase = class {
+		/**
+		 * @param [opts]
+		 * @param [opts.keyBlocklist]
+		 * @param [opts.isAllowDeleteObjects] If returning `undefined` from an object handler should be treated as a delete.
+		 * @param [opts.isAllowDeleteArrays] If returning `undefined` from an array handler should be treated as a delete.
+		 * @param [opts.isAllowDeleteBooleans] (Unimplemented) // TODO
+		 * @param [opts.isAllowDeleteNumbers] (Unimplemented) // TODO
+		 * @param [opts.isAllowDeleteStrings] (Unimplemented) // TODO
+		 * @param [opts.isDepthFirst] If array/object recursion should occur before array/object primitive handling.
+		 * @param [opts.isNoModification] If the walker should not attempt to modify the data.
+		 * @param [opts.isBreakOnReturn] If the walker should fast-exist on any handler returning a value.
+		 */
+		constructor (
+			{
+				keyBlocklist,
+				isAllowDeleteObjects,
+				isAllowDeleteArrays,
+				isAllowDeleteBooleans,
+				isAllowDeleteNumbers,
+				isAllowDeleteStrings,
+				isDepthFirst,
+				isNoModification,
+				isBreakOnReturn,
+			} = {},
+		) {
+			this._keyBlocklist = keyBlocklist || new Set();
+			this._isAllowDeleteObjects = isAllowDeleteObjects;
+			this._isAllowDeleteArrays = isAllowDeleteArrays;
+			this._isAllowDeleteBooleans = isAllowDeleteBooleans;
+			this._isAllowDeleteNumbers = isAllowDeleteNumbers;
+			this._isAllowDeleteStrings = isAllowDeleteStrings;
+			this._isDepthFirst = isDepthFirst;
+			this._isNoModification = isNoModification;
+			this._isBreakOnReturn = isBreakOnReturn;
+
+			if (isBreakOnReturn && !isNoModification) throw new Error(`"isBreakOnReturn" may only be used in "isNoModification" mode!`);
+		}
+	};
+
+	static _WalkerSync = class extends this._WalkerBase {
+		_applyHandlers ({handlers, obj, lastKey, stack}) {
+			handlers = handlers instanceof Array ? handlers : [handlers];
+			const didBreak = handlers.some(h => {
+				const out = h(obj, lastKey, stack);
+				if (this._isBreakOnReturn && out) return true;
+				if (!this._isNoModification) obj = out;
+			});
+			if (didBreak) return VeCt.SYM_WALKER_BREAK;
+			return obj;
+		}
+
+		_runHandlers ({handlers, obj, lastKey, stack}) {
+			handlers = handlers instanceof Array ? handlers : [handlers];
+			handlers.forEach(h => h(obj, lastKey, stack));
+		}
+
+		_doObjectRecurse (obj, primitiveHandlers, stack) {
+			for (const k of Object.keys(obj)) {
+				if (this._keyBlocklist.has(k)) continue;
+
+				const out = this.walk(obj[k], primitiveHandlers, k, stack);
+				if (out === VeCt.SYM_WALKER_BREAK) return VeCt.SYM_WALKER_BREAK;
+				if (!this._isNoModification) obj[k] = out;
+			}
+		}
+
+		_getMappedPrimitive (obj, primitiveHandlers, lastKey, stack, prop, propPre, propPost) {
+			if (primitiveHandlers[propPre]) this._runHandlers({handlers: primitiveHandlers[propPre], obj, lastKey, stack});
+			if (primitiveHandlers[prop]) {
+				const out = this._applyHandlers({handlers: primitiveHandlers[prop], obj, lastKey, stack});
+				if (out === VeCt.SYM_WALKER_BREAK) return out;
+				if (!this._isNoModification) obj = out;
+			}
+			if (primitiveHandlers[propPost]) this._runHandlers({handlers: primitiveHandlers[propPost], obj, lastKey, stack});
+			return obj;
+		}
+
+		_getMappedArray (obj, primitiveHandlers, lastKey, stack) {
+			if (primitiveHandlers.preArray) this._runHandlers({handlers: primitiveHandlers.preArray, obj, lastKey, stack});
+			if (this._isDepthFirst) {
+				if (stack) stack.push(obj);
+				const out = new Array(obj.length);
+				for (let i = 0, len = out.length; i < len; ++i) {
+					out[i] = this.walk(obj[i], primitiveHandlers, lastKey, stack);
+					if (out[i] === VeCt.SYM_WALKER_BREAK) return out[i];
+				}
+				if (!this._isNoModification) obj = out;
+				if (stack) stack.pop();
+
+				if (primitiveHandlers.array) {
+					const out = this._applyHandlers({handlers: primitiveHandlers.array, obj, lastKey, stack});
+					if (out === VeCt.SYM_WALKER_BREAK) return out;
+					if (!this._isNoModification) obj = out;
+				}
+				if (obj == null) {
+					if (!this._isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
+				}
+			} else {
+				if (primitiveHandlers.array) {
+					const out = this._applyHandlers({handlers: primitiveHandlers.array, obj, lastKey, stack});
+					if (out === VeCt.SYM_WALKER_BREAK) return out;
+					if (!this._isNoModification) obj = out;
+				}
+				if (obj != null) {
+					const out = new Array(obj.length);
+					for (let i = 0, len = out.length; i < len; ++i) {
+						if (stack) stack.push(obj);
+						out[i] = this.walk(obj[i], primitiveHandlers, lastKey, stack);
+						if (stack) stack.pop();
+						if (out[i] === VeCt.SYM_WALKER_BREAK) return out[i];
+					}
+					if (!this._isNoModification) obj = out;
+				} else {
+					if (!this._isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
+				}
+			}
+			if (primitiveHandlers.postArray) this._runHandlers({handlers: primitiveHandlers.postArray, obj, lastKey, stack});
+			return obj;
+		}
+
+		_getMappedObject (obj, primitiveHandlers, lastKey, stack) {
+			if (primitiveHandlers.preObject) this._runHandlers({handlers: primitiveHandlers.preObject, obj, lastKey, stack});
+			if (this._isDepthFirst) {
+				if (stack) stack.push(obj);
+				const flag = this._doObjectRecurse(obj, primitiveHandlers, stack);
+				if (stack) stack.pop();
+				if (flag === VeCt.SYM_WALKER_BREAK) return flag;
+
+				if (primitiveHandlers.object) {
+					const out = this._applyHandlers({handlers: primitiveHandlers.object, obj, lastKey, stack});
+					if (out === VeCt.SYM_WALKER_BREAK) return out;
+					if (!this._isNoModification) obj = out;
+				}
+				if (obj == null) {
+					if (!this._isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
+				}
+			} else {
+				if (primitiveHandlers.object) {
+					const out = this._applyHandlers({handlers: primitiveHandlers.object, obj, lastKey, stack});
+					if (out === VeCt.SYM_WALKER_BREAK) return out;
+					if (!this._isNoModification) obj = out;
+				}
+				if (obj == null) {
+					if (!this._isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
+				} else {
+					if (stack) stack.push(obj);
+					const flag = this._doObjectRecurse(obj, primitiveHandlers, stack);
+					if (stack) stack.pop();
+					if (flag === VeCt.SYM_WALKER_BREAK) return flag;
+				}
+			}
+			if (primitiveHandlers.postObject) this._runHandlers({handlers: primitiveHandlers.postObject, obj, lastKey, stack});
+			return obj;
+		}
+
+		walk (obj, primitiveHandlers, lastKey, stack) {
+			if (obj === null) return this._getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "null", "preNull", "postNull");
+
+			switch (typeof obj) {
+				case "undefined": return this._getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "undefined", "preUndefined", "postUndefined");
+				case "boolean": return this._getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "boolean", "preBoolean", "postBoolean");
+				case "number": return this._getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "number", "preNumber", "postNumber");
+				case "string": return this._getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "string", "preString", "postString");
+				case "object": {
+					if (obj instanceof Array) return this._getMappedArray(obj, primitiveHandlers, lastKey, stack);
+					return this._getMappedObject(obj, primitiveHandlers, lastKey, stack);
+				}
+				default: throw new Error(`Unhandled type "${typeof obj}"`);
+			}
+		}
+	};
+
+	// TODO refresh to match sync version
+	static _WalkerAsync = class extends this._WalkerBase {
+		async _pApplyHandlers ({handlers, obj, lastKey, stack}) {
+			handlers = handlers instanceof Array ? handlers : [handlers];
+			await handlers.pSerialAwaitMap(async pH => {
+				const out = await pH(obj, lastKey, stack);
+				if (!this._isNoModification) obj = out;
+			});
+			return obj;
+		}
+
+		async _pRunHandlers ({handlers, obj, lastKey, stack}) {
+			handlers = handlers instanceof Array ? handlers : [handlers];
+			await handlers.pSerialAwaitMap(pH => pH(obj, lastKey, stack));
+		}
+
+		async pWalk (obj, primitiveHandlers, lastKey, stack) {
+			if (obj == null) {
+				if (primitiveHandlers.null) return this._pApplyHandlers({handlers: primitiveHandlers.null, obj, lastKey, stack});
+				return obj;
+			}
+
+			const pDoObjectRecurse = async () => {
+				await Object.keys(obj).pSerialAwaitMap(async k => {
+					const v = obj[k];
+					if (this._keyBlocklist.has(k)) return;
+					const out = await this.pWalk(v, primitiveHandlers, k, stack);
+					if (!this._isNoModification) obj[k] = out;
+				});
+			};
+
+			const to = typeof obj;
+			switch (to) {
+				case undefined:
+					if (primitiveHandlers.preUndefined) await this._pRunHandlers({handlers: primitiveHandlers.preUndefined, obj, lastKey, stack});
+					if (primitiveHandlers.undefined) {
+						const out = await this._pApplyHandlers({handlers: primitiveHandlers.undefined, obj, lastKey, stack});
+						if (!this._isNoModification) obj = out;
+					}
+					if (primitiveHandlers.postUndefined) await this._pRunHandlers({handlers: primitiveHandlers.postUndefined, obj, lastKey, stack});
+					return obj;
+				case "boolean":
+					if (primitiveHandlers.preBoolean) await this._pRunHandlers({handlers: primitiveHandlers.preBoolean, obj, lastKey, stack});
+					if (primitiveHandlers.boolean) {
+						const out = await this._pApplyHandlers({handlers: primitiveHandlers.boolean, obj, lastKey, stack});
+						if (!this._isNoModification) obj = out;
+					}
+					if (primitiveHandlers.postBoolean) await this._pRunHandlers({handlers: primitiveHandlers.postBoolean, obj, lastKey, stack});
+					return obj;
+				case "number":
+					if (primitiveHandlers.preNumber) await this._pRunHandlers({handlers: primitiveHandlers.preNumber, obj, lastKey, stack});
+					if (primitiveHandlers.number) {
+						const out = await this._pApplyHandlers({handlers: primitiveHandlers.number, obj, lastKey, stack});
+						if (!this._isNoModification) obj = out;
+					}
+					if (primitiveHandlers.postNumber) await this._pRunHandlers({handlers: primitiveHandlers.postNumber, obj, lastKey, stack});
+					return obj;
+				case "string":
+					if (primitiveHandlers.preString) await this._pRunHandlers({handlers: primitiveHandlers.preString, obj, lastKey, stack});
+					if (primitiveHandlers.string) {
+						const out = await this._pApplyHandlers({handlers: primitiveHandlers.string, obj, lastKey, stack});
+						if (!this._isNoModification) obj = out;
+					}
+					if (primitiveHandlers.postString) await this._pRunHandlers({handlers: primitiveHandlers.postString, obj, lastKey, stack});
+					return obj;
+				case "object": {
+					if (obj instanceof Array) {
+						if (primitiveHandlers.preArray) await this._pRunHandlers({handlers: primitiveHandlers.preArray, obj, lastKey, stack});
+						if (this._isDepthFirst) {
+							if (stack) stack.push(obj);
+							const out = await obj.pSerialAwaitMap(it => this.pWalk(it, primitiveHandlers, lastKey, stack));
+							if (!this._isNoModification) obj = out;
+							if (stack) stack.pop();
+
+							if (primitiveHandlers.array) {
+								const out = await this._pApplyHandlers({handlers: primitiveHandlers.array, obj, lastKey, stack});
+								if (!this._isNoModification) obj = out;
+							}
+							if (obj == null) {
+								if (!this._isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
+							}
+						} else {
+							if (primitiveHandlers.array) {
+								const out = await this._pApplyHandlers({handlers: primitiveHandlers.array, obj, lastKey, stack});
+								if (!this._isNoModification) obj = out;
+							}
+							if (obj != null) {
+								const out = await obj.pSerialAwaitMap(it => this.pWalk(it, primitiveHandlers, lastKey, stack));
+								if (!this._isNoModification) obj = out;
+							} else {
+								if (!this._isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
+							}
+						}
+						if (primitiveHandlers.postArray) await this._pRunHandlers({handlers: primitiveHandlers.postArray, obj, lastKey, stack});
+						return obj;
+					} else {
+						if (primitiveHandlers.preObject) await this._pRunHandlers({handlers: primitiveHandlers.preObject, obj, lastKey, stack});
+						if (this._isDepthFirst) {
+							if (stack) stack.push(obj);
+							await pDoObjectRecurse();
+							if (stack) stack.pop();
+
+							if (primitiveHandlers.object) {
+								const out = await this._pApplyHandlers({handlers: primitiveHandlers.object, obj, lastKey, stack});
+								if (!this._isNoModification) obj = out;
+							}
+							if (obj == null) {
+								if (!this._isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
+							}
+						} else {
+							if (primitiveHandlers.object) {
+								const out = await this._pApplyHandlers({handlers: primitiveHandlers.object, obj, lastKey, stack});
+								if (!this._isNoModification) obj = out;
+							}
+							if (obj == null) {
+								if (!this._isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
+							} else {
+								await pDoObjectRecurse();
+							}
+						}
+						if (primitiveHandlers.postObject) await this._pRunHandlers({handlers: primitiveHandlers.postObject, obj, lastKey, stack});
+						return obj;
+					}
+				}
+				default: throw new Error(`Unhandled type "${to}"`);
+			}
+		}
+	};
 
 	/**
 	 * @param [opts]
@@ -1581,145 +2783,10 @@ globalThis.MiscUtil = {
 	 * @param [opts.isNoModification] If the walker should not attempt to modify the data.
 	 * @param [opts.isBreakOnReturn] If the walker should fast-exist on any handler returning a value.
 	 */
-	getWalker (opts) {
-		opts = opts || {};
-
-		if (opts.isBreakOnReturn && !opts.isNoModification) throw new Error(`"isBreakOnReturn" may only be used in "isNoModification" mode!`);
-
-		const keyBlocklist = opts.keyBlocklist || new Set();
-
-		const getMappedPrimitive = (obj, primitiveHandlers, lastKey, stack, prop, propPre, propPost) => {
-			if (primitiveHandlers[propPre]) MiscUtil._getWalker_runHandlers({handlers: primitiveHandlers[propPre], obj, lastKey, stack});
-			if (primitiveHandlers[prop]) {
-				const out = MiscUtil._getWalker_applyHandlers({opts, handlers: primitiveHandlers[prop], obj, lastKey, stack});
-				if (out === VeCt.SYM_WALKER_BREAK) return out;
-				if (!opts.isNoModification) obj = out;
-			}
-			if (primitiveHandlers[propPost]) MiscUtil._getWalker_runHandlers({handlers: primitiveHandlers[propPost], obj, lastKey, stack});
-			return obj;
-		};
-
-		const doObjectRecurse = (obj, primitiveHandlers, stack) => {
-			for (const k of Object.keys(obj)) {
-				if (keyBlocklist.has(k)) continue;
-
-				const out = fn(obj[k], primitiveHandlers, k, stack);
-				if (out === VeCt.SYM_WALKER_BREAK) return VeCt.SYM_WALKER_BREAK;
-				if (!opts.isNoModification) obj[k] = out;
-			}
-		};
-
-		const fn = (obj, primitiveHandlers, lastKey, stack) => {
-			if (obj === null) return getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "null", "preNull", "postNull");
-
-			switch (typeof obj) {
-				case "undefined": return getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "undefined", "preUndefined", "postUndefined");
-				case "boolean": return getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "boolean", "preBoolean", "postBoolean");
-				case "number": return getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "number", "preNumber", "postNumber");
-				case "string": return getMappedPrimitive(obj, primitiveHandlers, lastKey, stack, "string", "preString", "postString");
-				case "object": {
-					// region Array
-					if (obj instanceof Array) {
-						if (primitiveHandlers.preArray) MiscUtil._getWalker_runHandlers({handlers: primitiveHandlers.preArray, obj, lastKey, stack});
-						if (opts.isDepthFirst) {
-							if (stack) stack.push(obj);
-							const out = new Array(obj.length);
-							for (let i = 0, len = out.length; i < len; ++i) {
-								out[i] = fn(obj[i], primitiveHandlers, lastKey, stack);
-								if (out[i] === VeCt.SYM_WALKER_BREAK) return out[i];
-							}
-							if (!opts.isNoModification) obj = out;
-							if (stack) stack.pop();
-
-							if (primitiveHandlers.array) {
-								const out = MiscUtil._getWalker_applyHandlers({opts, handlers: primitiveHandlers.array, obj, lastKey, stack});
-								if (out === VeCt.SYM_WALKER_BREAK) return out;
-								if (!opts.isNoModification) obj = out;
-							}
-							if (obj == null) {
-								if (!opts.isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
-							}
-						} else {
-							if (primitiveHandlers.array) {
-								const out = MiscUtil._getWalker_applyHandlers({opts, handlers: primitiveHandlers.array, obj, lastKey, stack});
-								if (out === VeCt.SYM_WALKER_BREAK) return out;
-								if (!opts.isNoModification) obj = out;
-							}
-							if (obj != null) {
-								const out = new Array(obj.length);
-								for (let i = 0, len = out.length; i < len; ++i) {
-									if (stack) stack.push(obj);
-									out[i] = fn(obj[i], primitiveHandlers, lastKey, stack);
-									if (stack) stack.pop();
-									if (out[i] === VeCt.SYM_WALKER_BREAK) return out[i];
-								}
-								if (!opts.isNoModification) obj = out;
-							} else {
-								if (!opts.isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
-							}
-						}
-						if (primitiveHandlers.postArray) MiscUtil._getWalker_runHandlers({handlers: primitiveHandlers.postArray, obj, lastKey, stack});
-						return obj;
-					}
-					// endregion
-
-					// region Object
-					if (primitiveHandlers.preObject) MiscUtil._getWalker_runHandlers({handlers: primitiveHandlers.preObject, obj, lastKey, stack});
-					if (opts.isDepthFirst) {
-						if (stack) stack.push(obj);
-						const flag = doObjectRecurse(obj, primitiveHandlers, stack);
-						if (stack) stack.pop();
-						if (flag === VeCt.SYM_WALKER_BREAK) return flag;
-
-						if (primitiveHandlers.object) {
-							const out = MiscUtil._getWalker_applyHandlers({opts, handlers: primitiveHandlers.object, obj, lastKey, stack});
-							if (out === VeCt.SYM_WALKER_BREAK) return out;
-							if (!opts.isNoModification) obj = out;
-						}
-						if (obj == null) {
-							if (!opts.isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
-						}
-					} else {
-						if (primitiveHandlers.object) {
-							const out = MiscUtil._getWalker_applyHandlers({opts, handlers: primitiveHandlers.object, obj, lastKey, stack});
-							if (out === VeCt.SYM_WALKER_BREAK) return out;
-							if (!opts.isNoModification) obj = out;
-						}
-						if (obj == null) {
-							if (!opts.isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
-						} else {
-							if (stack) stack.push(obj);
-							const flag = doObjectRecurse(obj, primitiveHandlers, stack);
-							if (stack) stack.pop();
-							if (flag === VeCt.SYM_WALKER_BREAK) return flag;
-						}
-					}
-					if (primitiveHandlers.postObject) MiscUtil._getWalker_runHandlers({handlers: primitiveHandlers.postObject, obj, lastKey, stack});
-					return obj;
-					// endregion
-				}
-				default: throw new Error(`Unhandled type "${typeof obj}"`);
-			}
-		};
-
-		return {walk: fn};
-	},
-
-	_getWalker_applyHandlers ({opts, handlers, obj, lastKey, stack}) {
-		handlers = handlers instanceof Array ? handlers : [handlers];
-		const didBreak = handlers.some(h => {
-			const out = h(obj, lastKey, stack);
-			if (opts.isBreakOnReturn && out) return true;
-			if (!opts.isNoModification) obj = out;
-		});
-		if (didBreak) return VeCt.SYM_WALKER_BREAK;
-		return obj;
-	},
-
-	_getWalker_runHandlers ({handlers, obj, lastKey, stack}) {
-		handlers = handlers instanceof Array ? handlers : [handlers];
-		handlers.forEach(h => h(obj, lastKey, stack));
-	},
+	static getWalker (opts) {
+		opts ||= {};
+		return new MiscUtil._WalkerSync(opts);
+	}
 
 	/**
 	 * TODO refresh to match sync version
@@ -1733,152 +2800,47 @@ globalThis.MiscUtil = {
 	 * @param [opts.isDepthFirst] If array/object recursion should occur before array/object primitive handling.
 	 * @param [opts.isNoModification] If the walker should not attempt to modify the data.
 	 */
-	getAsyncWalker (opts) {
-		opts = opts || {};
-		const keyBlocklist = opts.keyBlocklist || new Set();
+	static getAsyncWalker (opts) {
+		opts ||= {};
+		return new MiscUtil._WalkerAsync(opts);
+	}
 
-		const pFn = async (obj, primitiveHandlers, lastKey, stack) => {
-			if (obj == null) {
-				if (primitiveHandlers.null) return MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.null, obj, lastKey, stack});
-				return obj;
-			}
-
-			const pDoObjectRecurse = async () => {
-				await Object.keys(obj).pSerialAwaitMap(async k => {
-					const v = obj[k];
-					if (keyBlocklist.has(k)) return;
-					const out = await pFn(v, primitiveHandlers, k, stack);
-					if (!opts.isNoModification) obj[k] = out;
-				});
-			};
-
-			const to = typeof obj;
-			switch (to) {
-				case undefined:
-					if (primitiveHandlers.preUndefined) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.preUndefined, obj, lastKey, stack});
-					if (primitiveHandlers.undefined) {
-						const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.undefined, obj, lastKey, stack});
-						if (!opts.isNoModification) obj = out;
-					}
-					if (primitiveHandlers.postUndefined) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.postUndefined, obj, lastKey, stack});
-					return obj;
-				case "boolean":
-					if (primitiveHandlers.preBoolean) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.preBoolean, obj, lastKey, stack});
-					if (primitiveHandlers.boolean) {
-						const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.boolean, obj, lastKey, stack});
-						if (!opts.isNoModification) obj = out;
-					}
-					if (primitiveHandlers.postBoolean) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.postBoolean, obj, lastKey, stack});
-					return obj;
-				case "number":
-					if (primitiveHandlers.preNumber) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.preNumber, obj, lastKey, stack});
-					if (primitiveHandlers.number) {
-						const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.number, obj, lastKey, stack});
-						if (!opts.isNoModification) obj = out;
-					}
-					if (primitiveHandlers.postNumber) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.postNumber, obj, lastKey, stack});
-					return obj;
-				case "string":
-					if (primitiveHandlers.preString) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.preString, obj, lastKey, stack});
-					if (primitiveHandlers.string) {
-						const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.string, obj, lastKey, stack});
-						if (!opts.isNoModification) obj = out;
-					}
-					if (primitiveHandlers.postString) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.postString, obj, lastKey, stack});
-					return obj;
-				case "object": {
-					if (obj instanceof Array) {
-						if (primitiveHandlers.preArray) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.preArray, obj, lastKey, stack});
-						if (opts.isDepthFirst) {
-							if (stack) stack.push(obj);
-							const out = await obj.pSerialAwaitMap(it => pFn(it, primitiveHandlers, lastKey, stack));
-							if (!opts.isNoModification) obj = out;
-							if (stack) stack.pop();
-
-							if (primitiveHandlers.array) {
-								const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.array, obj, lastKey, stack});
-								if (!opts.isNoModification) obj = out;
-							}
-							if (obj == null) {
-								if (!opts.isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
-							}
-						} else {
-							if (primitiveHandlers.array) {
-								const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.array, obj, lastKey, stack});
-								if (!opts.isNoModification) obj = out;
-							}
-							if (obj != null) {
-								const out = await obj.pSerialAwaitMap(it => pFn(it, primitiveHandlers, lastKey, stack));
-								if (!opts.isNoModification) obj = out;
-							} else {
-								if (!opts.isAllowDeleteArrays) throw new Error(`Array handler(s) returned null!`);
-							}
-						}
-						if (primitiveHandlers.postArray) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.postArray, obj, lastKey, stack});
-						return obj;
-					} else {
-						if (primitiveHandlers.preObject) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.preObject, obj, lastKey, stack});
-						if (opts.isDepthFirst) {
-							if (stack) stack.push(obj);
-							await pDoObjectRecurse();
-							if (stack) stack.pop();
-
-							if (primitiveHandlers.object) {
-								const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.object, obj, lastKey, stack});
-								if (!opts.isNoModification) obj = out;
-							}
-							if (obj == null) {
-								if (!opts.isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
-							}
-						} else {
-							if (primitiveHandlers.object) {
-								const out = await MiscUtil._getAsyncWalker_pApplyHandlers({opts, handlers: primitiveHandlers.object, obj, lastKey, stack});
-								if (!opts.isNoModification) obj = out;
-							}
-							if (obj == null) {
-								if (!opts.isAllowDeleteObjects) throw new Error(`Object handler(s) returned null!`);
-							} else {
-								await pDoObjectRecurse();
-							}
-						}
-						if (primitiveHandlers.postObject) await MiscUtil._getAsyncWalker_pRunHandlers({handlers: primitiveHandlers.postObject, obj, lastKey, stack});
-						return obj;
-					}
-				}
-				default: throw new Error(`Unhandled type "${to}"`);
-			}
-		};
-
-		return {pWalk: pFn};
-	},
-
-	async _getAsyncWalker_pApplyHandlers ({opts, handlers, obj, lastKey, stack}) {
-		handlers = handlers instanceof Array ? handlers : [handlers];
-		await handlers.pSerialAwaitMap(async pH => {
-			const out = await pH(obj, lastKey, stack);
-			if (!opts.isNoModification) obj = out;
-		});
-		return obj;
-	},
-
-	async _getAsyncWalker_pRunHandlers ({handlers, obj, lastKey, stack}) {
-		handlers = handlers instanceof Array ? handlers : [handlers];
-		await handlers.pSerialAwaitMap(pH => pH(obj, lastKey, stack));
-	},
-
-	pDefer (fn) {
+	static pDefer (fn) {
 		return (async () => fn())();
-	},
+	}
+
+	static isNearStrictlyEqual (a, b) {
+		if (a == null && b == null) return true;
+		if (a == null && b != null) return false;
+		if (a != null && b == null) return false;
+		return a === b;
+	}
+
+	static getDatUrl (blob) {
+		return new Promise((resolve, reject) => {
+			const reader = new FileReader();
+			reader.onload = () => resolve(reader.result);
+			reader.onerror = () => reject(reader.error);
+			reader.onabort = () => reject(new Error("Read aborted"));
+			reader.readAsDataURL(blob);
+		});
+	}
+
+	static getColorStylePart (color) {
+		return `color: #${color} !important; border-color: #${color} !important; text-decoration-color: #${color} !important;`;
+	}
 };
 
 // EVENT HANDLERS ======================================================================================================
-globalThis.EventUtil = {
-	_mouseX: 0,
-	_mouseY: 0,
-	_isUsingTouch: false,
-	_isSetCssVars: false,
+globalThis.EventUtil = class {
+	static _mouseX = 0;
+	static _mouseY = 0;
+	static _isKeydownShift = false;
+	static _isKeydownCtrlMeta = false;
+	static _isUsingTouch = false;
+	static _isSetCssVars = false;
 
-	init () {
+	static init () {
 		document.addEventListener("mousemove", evt => {
 			EventUtil._mouseX = evt.clientX;
 			EventUtil._mouseY = evt.clientY;
@@ -1887,42 +2849,70 @@ globalThis.EventUtil = {
 		document.addEventListener("touchstart", () => {
 			EventUtil._isUsingTouch = true;
 		});
-	},
+		document.addEventListener("keydown", evt => {
+			switch (evt.key) {
+				case "Shift": return EventUtil._isKeydownShift = true;
+				case "Control": return EventUtil._isKeydownCtrlMeta = true;
+				case "Meta": return EventUtil._isKeydownCtrlMeta = true;
+			}
+		});
+		document.addEventListener("keyup", evt => {
+			switch (evt.key) {
+				case "Shift": return EventUtil._isKeydownShift = false;
+				case "Control": return EventUtil._isKeydownCtrlMeta = false;
+				case "Meta": return EventUtil._isKeydownCtrlMeta = false;
+			}
+		});
+	}
 
-	_eleDocRoot: null,
-	_onMouseMove_setCssVars () {
+	static _eleDocRoot = null;
+	static _onMouseMove_setCssVars () {
 		if (!EventUtil._isSetCssVars) return;
 
 		EventUtil._eleDocRoot = EventUtil._eleDocRoot || document.querySelector(":root");
 
 		EventUtil._eleDocRoot.style.setProperty("--mouse-position-x", EventUtil._mouseX);
 		EventUtil._eleDocRoot.style.setProperty("--mouse-position-y", EventUtil._mouseY);
-	},
+	}
 
-	getClientX (evt) { return evt.touches && evt.touches.length ? evt.touches[0].clientX : evt.clientX; },
-	getClientY (evt) { return evt.touches && evt.touches.length ? evt.touches[0].clientY : evt.clientY; },
+	/* -------------------------------------------- */
 
-	getOffsetY (evt) {
+	static getClientX (evt) { return evt.touches && evt.touches.length ? evt.touches[0].clientX : evt.clientX; }
+	static getClientY (evt) { return evt.touches && evt.touches.length ? evt.touches[0].clientY : evt.clientY; }
+
+	static getOffsetY (evt) {
 		if (!evt.touches?.length) return evt.offsetY;
 
 		const bounds = evt.target.getBoundingClientRect();
 		return evt.targetTouches[0].clientY - bounds.y;
-	},
+	}
 
-	getMousePos () {
+	static getMousePos () {
 		return {x: EventUtil._mouseX, y: EventUtil._mouseY};
-	},
+	}
 
-	isUsingTouch () { return !!EventUtil._isUsingTouch; },
+	/* -------------------------------------------- */
 
-	isInInput (evt) {
+	static isShiftDown () { return EventUtil._isKeydownShift; }
+
+	static isCtrlMetaDown () { return EventUtil._isKeydownCtrlMeta; }
+
+	/* -------------------------------------------- */
+
+	static isUsingTouch () { return !!EventUtil._isUsingTouch; }
+
+	static isInInput (evt) {
 		return evt.target.nodeName === "INPUT" || evt.target.nodeName === "TEXTAREA"
 			|| evt.target.getAttribute("contenteditable") === "true";
-	},
+	}
 
-	noModifierKeys (evt) { return !evt.ctrlKey && !evt.altKey && !evt.metaKey; },
+	static isCtrlMetaKey (evt) {
+		return evt.ctrlKey || evt.metaKey;
+	}
 
-	getKeyIgnoreCapsLock (evt) {
+	static noModifierKeys (evt) { return !evt.ctrlKey && !evt.altKey && !evt.metaKey; }
+
+	static getKeyIgnoreCapsLock (evt) {
 		if (!evt.key) return null;
 		if (evt.key.length !== 1) return evt.key;
 		const isCaps = (evt.originalEvent || evt).getModifierState("CapsLock");
@@ -1932,7 +2922,54 @@ globalThis.EventUtil = {
 		const isLowerCase = asciiCode >= 97 && asciiCode <= 122;
 		if (!isUpperCase && !isLowerCase) return evt.key;
 		return isUpperCase ? evt.key.toLowerCase() : evt.key.toUpperCase();
-	},
+	}
+
+	static isMiddleMouse (evt) { return evt.button === 1; }
+
+	static getDeltaPixels (evt, {lineHeight = null} = {}) {
+		const {deltaX, deltaY, deltaMode} = evt;
+		return {
+			deltaPixelsX: deltaX ? this._getDeltaPixels({delta: deltaX, deltaMode, lineHeight}) : 0,
+			deltaPixelsY: deltaY ? this._getDeltaPixels({delta: deltaY, deltaMode, lineHeight}) : 0,
+		};
+	}
+
+	static _getDeltaPixels ({delta, deltaMode, lineHeight = null}) {
+		switch (deltaMode) {
+			case WheelEvent.DOM_DELTA_PIXEL: return delta;
+			case WheelEvent.DOM_DELTA_LINE: return delta * (lineHeight ?? this._getInitDeltaPixelsLineHeight());
+			case WheelEvent.DOM_DELTA_PAGE: return delta * window.innerHeight;
+			default: throw new Error(`Unimplemented!`);
+		}
+	}
+
+	static _DELTA_PIXELS_LINE_HEIGHT_DEFAULT = null;
+
+	static _getInitDeltaPixelsLineHeight () {
+		return (this._DELTA_PIXELS_LINE_HEIGHT_DEFAULT ??= Number(window.getComputedStyle(document.body).lineHeight.replace(/px$/, "")));
+	}
+
+	/* -------------------------------------------- */
+
+	// In order of preference/priority.
+	// Note: `"application/json"`, as e.g. Founrdy's TinyMCE blocks drops which are not plain text.
+	static _MIME_TYPES_DROP_JSON = ["application/json", "text/plain"];
+
+	static getDropJson (evt) {
+		let data;
+		for (const mimeType of EventUtil._MIME_TYPES_DROP_JSON) {
+			if (!evt.dataTransfer.types.includes(mimeType)) continue;
+
+			try {
+				const rawJson = evt.dataTransfer.getData(mimeType);
+				if (!rawJson) return;
+				data = JSON.parse(rawJson);
+			} catch (e) {
+				// Do nothing
+			}
+		}
+		return data;
+	}
 };
 
 if (typeof window !== "undefined") window.addEventListener("load", EventUtil.init);
@@ -1968,34 +3005,40 @@ globalThis.AnimationUtil = class {
 };
 
 // CONTEXT MENUS =======================================================================================================
-globalThis.ContextUtil = {
-	_isInit: false,
-	_menus: [],
+globalThis.ContextUtil = class {
+	static _isInit = false;
+	static _menus = [];
 
-	_init () {
+	static _init () {
 		if (ContextUtil._isInit) return;
 		ContextUtil._isInit = true;
 
-		$(document.body).click(() => ContextUtil._menus.forEach(menu => menu.close()));
-	},
+		document.body.addEventListener("click", () => ContextUtil.closeAllMenus());
+	}
 
-	getMenu (actions) {
+	static getMenu (actions, {menuParent = null} = {}) {
 		ContextUtil._init();
 
-		const menu = new ContextUtil.Menu(actions);
+		const menu = new ContextUtil.Menu(actions, {menuParent});
 		ContextUtil._menus.push(menu);
 		return menu;
-	},
+	}
 
-	deleteMenu (menu) {
+	static deleteMenu (menu) {
 		if (!menu) return;
 
 		menu.remove();
 		const ix = ContextUtil._menus.findIndex(it => it === menu);
 		if (~ix) ContextUtil._menus.splice(ix, 1);
-	},
+	}
 
-	pOpenMenu (evt, menu, userData) {
+	/**
+	 * @param evt
+	 * @param menu
+	 * @param {?object} userData
+	 * @return {Promise<*>}
+	 */
+	static pOpenMenu (evt, menu, {userData = null} = {}) {
 		evt.preventDefault();
 		evt.stopPropagation();
 
@@ -2004,25 +3047,39 @@ globalThis.ContextUtil = {
 		// Close any other open menus
 		ContextUtil._menus.filter(it => it !== menu).forEach(it => it.close());
 
-		return menu.pOpen(evt, userData);
-	},
+		return menu.pOpen(evt, {userData});
+	}
 
-	Menu: function (actions) {
-		this._actions = actions;
-		this._pResult = null;
-		this.resolveResult_ = null;
+	static closeAllMenus () {
+		ContextUtil._menus.forEach(menu => menu.close());
+	}
 
-		this.userData = null;
+	static Menu = class {
+		constructor (actions, {menuParent = null} = {}) {
+			this._actions = actions;
+			this._menuParent = menuParent;
 
-		this._$ele = null;
-		this._metasActions = [];
+			this._pResult = null;
+			this.resolveResult_ = null;
 
-		this.remove = function () { if (this._$ele) this._$ele.remove(); };
+			this.userData = null;
 
-		this.width = function () { return this._$ele ? this._$ele.width() : undefined; };
-		this.height = function () { return this._$ele ? this._$ele.height() : undefined; };
+			this._ele = null;
+			this._metasActions = [];
 
-		this.pOpen = function (evt, userData) {
+			this._menusSub = [];
+		}
+
+		remove () {
+			if (!this._ele) return;
+			this._ele.remove();
+			this._ele = null;
+		}
+
+		width () { return this._ele ? this._ele.outerWidthe() : undefined; }
+		height () { return this._ele ? this._ele.outerHeighte() : undefined; }
+
+		pOpen (evt, {userData = null, offsetY = null, boundsX = null} = {}) {
 			evt.stopPropagation();
 			evt.preventDefault();
 
@@ -2034,63 +3091,113 @@ globalThis.ContextUtil = {
 			});
 			this.userData = userData;
 
-			this._$ele
+			this._ele
 				// Show as transparent/non-clickable first, so we can get an accurate width/height
 				.css({
-					left: 0,
-					top: 0,
-					opacity: 0,
+					left: `0px`,
+					top: `0px`,
+					opacity: `0px`,
 					pointerEvents: "none",
 				})
 				.showVe()
 				// Use the accurate width/height to set the final position, and remove our temp styling
 				.css({
-					left: this._getMenuPosition(evt, "x"),
-					top: this._getMenuPosition(evt, "y"),
+					left: `${this._getMenuPosition(evt, "x", {bounds: boundsX})}px`,
+					top: `${this._getMenuPosition(evt, "y", {offset: offsetY})}px`,
 					opacity: "",
 					pointerEvents: "",
 				});
 
-			this._metasActions[0].$eleRow.focus();
+			this._metasActions[0].eleRow.focus();
 
 			return this._pResult;
-		};
-		this.close = function () { if (this._$ele) this._$ele.hideVe(); };
+		}
 
-		this._initLazy = function () {
-			if (this._$ele) {
+		/**
+		 * @param _isSkipSubMenus (Avoid infinite loops)
+		 * @param isSkipParentMenus
+		 */
+		close ({_isSkipSubMenus = false, isSkipParentMenus = false} = {}) {
+			if (this._ele) this._ele.hideVe();
+
+			if (!_isSkipSubMenus) this.closeSubMenus();
+			if (!isSkipParentMenus) this._closeParentMenus();
+		}
+
+		isOpen () {
+			if (!this._ele) return false;
+			return !this._ele.classList.contains("ve-hidden");
+		}
+
+		_initLazy () {
+			if (this._ele) {
 				this._metasActions.forEach(meta => meta.action.update());
 				return;
 			}
 
-			const $elesAction = this._actions.map(it => {
-				if (it == null) return $(`<div class="my-1 w-100 ui-ctx__divider"></div>`);
+			const elesAction = this._actions.map(it => {
+				if (it == null) return ee`<div class="my-1 w-100 ui-ctx__divider"></div>`;
 
 				const rdMeta = it.render({menu: this});
 				this._metasActions.push(rdMeta);
-				return rdMeta.$eleRow;
+				return rdMeta.eleRow;
 			});
 
-			this._$ele = $$`<div class="ve-flex-col ui-ctx__wrp py-2 absolute">${$elesAction}</div>`
+			this._ele = ee`<div class="ve-flex-col ui-ctx__wrp py-2 absolute">${elesAction}</div>`
 				.hideVe()
 				.appendTo(document.body);
-		};
+		}
 
-		this._getMenuPosition = function (evt, axis) {
-			const {fnMenuSize, fnGetEventPos, fnWindowSize, fnScrollDir} = axis === "x"
-				? {fnMenuSize: "width", fnGetEventPos: "getClientX", fnWindowSize: "width", fnScrollDir: "scrollLeft"}
-				: {fnMenuSize: "height", fnGetEventPos: "getClientY", fnWindowSize: "height", fnScrollDir: "scrollTop"};
+		_getMenuPosition (evt, axis, {bounds = null, offset = null} = {}) {
+			const {fnMenuSize, fnGetEventPos, propWindowSize, propScrollPos} = axis === "x"
+				? {fnMenuSize: "width", fnGetEventPos: "getClientX", propWindowSize: "innerWidth", propScrollPos: "scrollX"}
+				: {fnMenuSize: "height", fnGetEventPos: "getClientY", propWindowSize: "innerHeight", propScrollPos: "scrollY"};
 
 			const posMouse = EventUtil[fnGetEventPos](evt);
-			const szWin = $(window)[fnWindowSize]();
-			const posScroll = $(window)[fnScrollDir]();
-			let position = posMouse + posScroll;
+			const szWin = window[propWindowSize];
+			const posScroll = window[propScrollPos];
+			const posMouseOffset = offset ? posMouse + offset : posMouse;
 			const szMenu = this[fnMenuSize]();
+
+			let position = posMouse + posScroll;
+			position += (offset || 0);
+
+			// region opening menu would violate bounds
+			if (bounds != null) {
+				const {trailingLower, leadingUpper} = bounds;
+
+				const posTrailing = position;
+				const posLeading = position + szMenu;
+
+				if (posTrailing < trailingLower) {
+					position += trailingLower - posTrailing;
+				} else if (posLeading > leadingUpper) {
+					position -= posLeading - leadingUpper;
+				}
+			}
+			// endregion
+
 			// opening menu would pass the side of the page
-			if (posMouse + szMenu > szWin && szMenu < posMouse) position -= szMenu;
+			if (posMouseOffset + szMenu > szWin && szMenu < posMouseOffset) position -= szMenu;
+
 			return position;
-		};
-	},
+		}
+
+		addSubMenu (menu) {
+			this._menusSub.push(menu);
+		}
+
+		closeSubMenus (menuSubExclude = null) {
+			this._menusSub
+				.filter(menuSub => menuSubExclude == null || menuSub !== menuSubExclude)
+				.forEach(menuSub => menuSub.close({isSkipParentMenus: true}));
+		}
+
+		_closeParentMenus () {
+			if (!this._menuParent) return;
+			this._menuParent.close({_isSkipSubMenus: true});
+		}
+	};
 
 	/**
 	 * @param text
@@ -2103,58 +3210,65 @@ globalThis.ContextUtil = {
 	 * @param [opts.textAlt] Text for the alt-action button
 	 * @param [opts.titleAlt] Title for the alt-action button
 	 */
-	Action: function (text, fnAction, opts) {
-		opts = opts || {};
+	static Action = class {
+		constructor (text, fnAction, opts) {
+			opts = opts || {};
 
-		this.text = text;
-		this.fnAction = fnAction;
+			this.text = text;
+			this.fnAction = fnAction;
 
-		this.isDisabled = opts.isDisabled;
-		this.title = opts.title;
-		this.style = opts.style;
+			this.isDisabled = opts.isDisabled;
+			this.title = opts.title;
+			this.style = opts.style;
 
-		this.fnActionAlt = opts.fnActionAlt;
-		this.textAlt = opts.textAlt;
-		this.titleAlt = opts.titleAlt;
+			this.fnActionAlt = opts.fnActionAlt;
+			this.textAlt = opts.textAlt;
+			this.titleAlt = opts.titleAlt;
+		}
 
-		this.render = function ({menu}) {
-			const $btnAction = this._render_$btnAction({menu});
-			const $btnActionAlt = this._render_$btnActionAlt({menu});
+		render ({menu}) {
+			const btnAction = this._render_btnAction({menu});
+			const btnActionAlt = this._render_btnActionAlt({menu});
 
 			return {
 				action: this,
-				$eleRow: $$`<div class="ui-ctx__row ve-flex-v-center ${this.style || ""}">${$btnAction}${$btnActionAlt}</div>`,
-				$eleBtn: $btnAction,
+				eleRow: ee`<div class="ui-ctx__row ve-flex-v-center ${this.style || ""}">${btnAction}${btnActionAlt}</div>`,
+				eleBtn: btnAction,
 			};
-		};
+		}
 
-		this._render_$btnAction = function ({menu}) {
-			const $btnAction = $(`<div class="w-100 min-w-0 ui-ctx__btn py-1 pl-5 ${this.fnActionAlt ? "" : "pr-5"}" ${this.isDisabled ? "disabled" : ""} tabindex="0">${this.text}</div>`)
-				.click(async evt => {
-					if (this.isDisabled) return;
+		_render_btnAction ({menu}) {
+			const pOnClick = async (evt) => {
+				if (this.isDisabled) return;
 
+				evt.preventDefault();
+				evt.stopPropagation();
+
+				menu.close();
+
+				const result = await this.fnAction(evt, {userData: menu.userData});
+				if (menu.resolveResult_) menu.resolveResult_(result);
+			};
+
+			const btnAction = ee`<div class="w-100 min-w-0 ui-ctx__btn py-1 pl-5 ${this.fnActionAlt ? "" : "pr-5"}" ${this.isDisabled ? "disabled" : ""} tabindex="0">${this.text}</div>`
+				.onn("click", evt => pOnClick(evt))
+				.onn("mousedown", evt => {
 					evt.preventDefault();
-					evt.stopPropagation();
-
-					menu.close();
-
-					const result = await this.fnAction(evt, menu.userData);
-					if (menu.resolveResult_) menu.resolveResult_(result);
 				})
-				.keydown(evt => {
+				.onn("keydown", async evt => {
 					if (evt.key !== "Enter") return;
-					$btnAction.click();
+					await pOnClick(evt);
 				});
-			if (this.title) $btnAction.title(this.title);
+			if (this.title) btnAction.tooltip(this.title);
 
-			return $btnAction;
+			return btnAction;
 		};
 
-		this._render_$btnActionAlt = function ({menu}) {
+		_render_btnActionAlt ({menu}) {
 			if (!this.fnActionAlt) return null;
 
-			const $btnActionAlt = $(`<div class="ui-ctx__btn ml-1 bl-1 py-1 px-4" ${this.isDisabled ? "disabled" : ""}>${this.textAlt ?? `<span class="glyphicon glyphicon-cog"></span>`}</div>`)
-				.click(async evt => {
+			const btnActionAlt = ee`<div class="ui-ctx__btn ml-1 bl-1 py-1 px-4" ${this.isDisabled ? "disabled" : ""}>${this.textAlt ?? `<span class="glyphicon glyphicon-cog"></span>`}</div>`
+				.onn("click", async evt => {
 					if (this.isDisabled) return;
 
 					evt.preventDefault();
@@ -2162,34 +3276,160 @@ globalThis.ContextUtil = {
 
 					menu.close();
 
-					const result = await this.fnActionAlt(evt, menu.userData);
+					const result = await this.fnActionAlt(evt, {userData: menu.userData});
 					if (menu.resolveResult_) menu.resolveResult_(result);
+				})
+				.onn("mousedown", evt => {
+					evt.preventDefault();
 				});
-			if (this.titleAlt) $btnActionAlt.title(this.titleAlt);
+			if (this.titleAlt) btnActionAlt.tooltip(this.titleAlt);
 
-			return $btnActionAlt;
-		};
+			return btnActionAlt;
+		}
 
-		this.update = function () { /* Implement as required */ };
-	},
+		update () { /* Implement as required */ };
+	};
 
-	ActionLink: function (text, fnHref, opts) {
-		ContextUtil.Action.call(this, text, null, opts);
+	static ActionLink = class extends this.Action {
+		constructor (text, fnHref, opts) {
+			super(text, null, opts);
 
-		this.fnHref = fnHref;
-		this._$btnAction = null;
+			this.fnHref = fnHref;
+			this._btnAction = null;
+		}
 
-		this._render_$btnAction = function () {
-			this._$btnAction = $(`<a href="${this.fnHref()}" class="w-100 min-w-0 ui-ctx__btn py-1 pl-5 ${this.fnActionAlt ? "" : "pr-5"}" ${this.isDisabled ? "disabled" : ""} tabindex="0">${this.text}</a>`);
-			if (this.title) this._$btnAction.title(this.title);
+		_render_btnAction () {
+			this._btnAction = ee`<a href="${this.fnHref()}" class="w-100 min-w-0 ui-ctx__btn py-1 pl-5 ${this.fnActionAlt ? "" : "pr-5"}" ${this.isDisabled ? "disabled" : ""} tabindex="0">${this.text}</a>`;
+			if (this.title) this._btnAction.tooltip(this.title);
 
-			return this._$btnAction;
-		};
+			return this._btnAction;
+		}
 
-		this.update = function () {
-			this._$btnAction.attr("href", this.fnHref());
-		};
-	},
+		update () {
+			this._btnAction.attr("href", this.fnHref());
+		}
+	};
+
+	static ActionSelect = class {
+		constructor (
+			{
+				values,
+				fnOnChange = null,
+				fnGetDisplayValue = null,
+			},
+		) {
+			this._values = values;
+			this._fnOnChange = fnOnChange;
+			this._fnGetDisplayValue = fnGetDisplayValue;
+
+			this._sel = null;
+
+			this._ixInitial = null;
+		}
+
+		render ({menu}) {
+			this._sel = this._render_sel({menu});
+
+			if (this._ixInitial != null) {
+				this._sel.val(`${this._ixInitial}`);
+				this._ixInitial = null;
+			}
+
+			return {
+				action: this,
+				eleRow: ee`<div class="ui-ctx__row ve-flex-v-center">${this._sel}</div>`,
+			};
+		}
+
+		_render_sel ({menu}) {
+			const sel = e_({
+				tag: "select",
+				clazz: "w-100 min-w-0 mx-5 py-1",
+				tabindex: 0,
+				children: this._values
+					.map((val, i) => {
+						return e_({
+							tag: "option",
+							value: i,
+							text: this._fnGetDisplayValue ? this._fnGetDisplayValue(val) : val,
+						});
+					}),
+				click: async evt => {
+					evt.preventDefault();
+					evt.stopPropagation();
+				},
+				keydown: evt => {
+					if (evt.key !== "Enter") return;
+					sel.click();
+				},
+				change: () => {
+					menu.close();
+
+					const ix = Number(sel.val() || 0);
+					const val = this._values[ix];
+
+					if (this._fnOnChange) this._fnOnChange(val);
+					if (menu.resolveResult_) menu.resolveResult_(val);
+				},
+			});
+
+			return sel;
+		}
+
+		setValue (val) {
+			const ix = this._values.indexOf(val);
+			if (!this._sel) return this._ixInitial = ix;
+			this._sel.val(`${ix}`);
+		}
+
+		update () { /* Implement as required */ }
+	};
+
+	static ActionSubMenu = class {
+		constructor (name, actions) {
+			this._name = name;
+			this._actions = actions;
+		}
+
+		render ({menu}) {
+			const menuSub = ContextUtil.getMenu(this._actions, {menuParent: menu});
+			menu.addSubMenu(menuSub);
+
+			const eleRow = ee`<div class="ui-ctx__btn py-1 px-5 split-v-center">
+				<div>${this._name}</div>
+				<div class="pl-4"><span class="caret caret--right"></span></div>
+			</div>`
+				.onn("click", async evt => {
+					evt.stopPropagation();
+					if (menuSub.isOpen()) return menuSub.close({isSkipParentMenus: true});
+
+					menu.closeSubMenus(menuSub);
+
+					const bcr = eleRow.getBoundingClientRect();
+
+					await menuSub.pOpen(
+						evt,
+						{
+							offsetY: bcr.top - EventUtil.getClientY(evt),
+							boundsX: {
+								trailingLower: bcr.right,
+								leadingUpper: bcr.left,
+							},
+						},
+					);
+				})
+				.onn("mousedown", evt => {
+					evt.preventDefault();
+				});
+
+			return {
+				action: this,
+				eleRow,
+			};
+		}
+
+		update () { /* Implement as required */ }
+	};
 };
 
 // LIST AND SEARCH =====================================================================================================
@@ -2221,6 +3461,94 @@ globalThis.UrlUtil = {
 	decodeHash (hash) {
 		return hash.split(HASH_LIST_SEP).map(it => decodeURIComponent(it));
 	},
+
+	/* -------------------------------------------- */
+
+	/**
+	 * @param hash
+	 * @param {?string} page
+	 */
+	async pAutoDecodeHash (hash, {page = null} = {}) {
+		page ||= UrlUtil.getCurrentPage();
+
+		if ([UrlUtil.PG_ADVENTURE, UrlUtil.PG_BOOK].includes(page)) return UrlUtil._pAutoDecodeHashAdventureBookHash(hash, {page});
+		return UrlUtil.autoDecodeHash(hash, {page});
+	},
+
+	// TODO(Future) expand
+	/**
+	 * @param hash
+	 * @param {?string} page
+	 */
+	autoDecodeHash (hash, {page = null} = {}) {
+		page ||= UrlUtil.getCurrentPage();
+		const parts = UrlUtil.decodeHash(hash.toLowerCase().trim());
+
+		if (page === UrlUtil.PG_DEITIES) {
+			const [name, pantheon, source] = parts;
+			return {name, pantheon, source};
+		}
+
+		if (page?.toLowerCase() === "classfeature") {
+			const [name, className, classSource, levelRaw, source] = parts;
+			return {name, className, classSource, level: Number(levelRaw) || 0, source};
+		}
+
+		if (page?.toLowerCase() === "subclassfeature") {
+			const [name, className, classSource, subclassShortName, subclassSource, levelRaw, source] = parts;
+			return {name, className, classSource, subclassShortName, subclassSource, level: Number(levelRaw) || 0, source};
+		}
+
+		// TODO(Future) this is broken for docs where the id != the source
+		//   consider indexing
+		//   + homebrew
+		if (page === UrlUtil.PG_ADVENTURE || page === UrlUtil.PG_BOOK) {
+			const [source] = parts;
+			return {source};
+		}
+
+		const [name, source] = parts;
+		return {name, source};
+	},
+
+	/**
+	 * @param hash
+	 * @param {?string} page
+	 */
+	async _pAutoDecodeHashAdventureBookHash (hash, {page = null} = {}) {
+		page ||= UrlUtil.getCurrentPage();
+		const parts = UrlUtil.decodeHash(hash.toLowerCase().trim());
+
+		if (![UrlUtil.PG_ADVENTURE, UrlUtil.PG_BOOK].includes(page)) throw new Error(`Unhandled page "${page}"!`);
+
+		const [id] = parts;
+
+		for (const {prop, contentsUrl} of [
+			{
+				prop: "adventure",
+				contentsUrl: `${Renderer.get().baseUrl}data/adventures.json`,
+			},
+			{
+				prop: "book",
+				contentsUrl: `${Renderer.get().baseUrl}data/books.json`,
+			},
+		]) {
+			const contents = await DataUtil.loadJSON(contentsUrl);
+
+			const ent = contents[prop].find(it => it.id.toLowerCase() === id);
+			if (ent) return {name: ent.name, source: ent.source, id: ent.id};
+		}
+
+		for (const brewUtil of [PrereleaseUtil, BrewUtil2]) {
+			const urlRoot = await brewUtil.pGetCustomUrl();
+			const idsIndex = await brewUtil.pLoadAdventureBookIdsIndex(urlRoot);
+			if (idsIndex[id]) return idsIndex[id];
+		}
+
+		return {};
+	},
+
+	/* -------------------------------------------- */
 
 	getSluggedHash (hash) {
 		return Parser.stringToSlug(decodeURIComponent(hash)).replace(/_/g, "-");
@@ -2286,16 +3614,24 @@ globalThis.UrlUtil = {
 	categoryToPage (category) { return UrlUtil.CAT_TO_PAGE[category]; },
 	categoryToHoverPage (category) { return UrlUtil.CAT_TO_HOVER_PAGE[category] || UrlUtil.categoryToPage(category); },
 
-	pageToDisplayPage (page) { return UrlUtil.PG_TO_NAME[page] || page; },
+	pageToDisplayPage (page) { return UrlUtil.PG_TO_NAME[page] || (page || "").replace(/\.html$/, ""); },
 
-	getFilename (url) { return url.slice(url.lastIndexOf("/") + 1); },
+	getFilename (url) {
+		const out = url.slice(url.lastIndexOf("/") + 1);
+		try {
+			return decodeURIComponent(out);
+		} catch (e) {
+			return out;
+		}
+	},
 
 	isFullUrl (url) { return url && /^.*?:\/\//.test(url); },
 
 	mini: {
 		compress (primitive) {
 			const type = typeof primitive;
-			if (primitive == null) return `x`;
+			if (primitive === undefined) return "u";
+			if (primitive === null) return "x";
 			switch (type) {
 				case "boolean": return `b${Number(primitive)}`;
 				case "number": return `n${primitive}`;
@@ -2307,6 +3643,7 @@ globalThis.UrlUtil = {
 		decompress (raw) {
 			const [type, data] = [raw.slice(0, 1), raw.slice(1)];
 			switch (type) {
+				case "u": return undefined;
 				case "x": return null;
 				case "b": return !!Number(data);
 				case "n": return Number(data);
@@ -2395,7 +3732,17 @@ globalThis.UrlUtil = {
 		},
 	},
 
-	getStateKeySubclass (sc) { return Parser.stringToSlug(`sub ${sc.shortName || sc.name} ${sc.source}`); },
+	getStateKeySubclass (sc) {
+		return UrlUtil.encodeArrayForHash(["sub", sc.shortName || sc.name, sc.source]);
+	},
+
+	unpackStateKeySubclass (str) {
+		const [, shortName, source] = UrlUtil.decodeHash(str);
+		return {
+			shortName,
+			source,
+		};
+	},
 
 	/**
 	 * @param opts Options object.
@@ -2419,6 +3766,25 @@ globalThis.UrlUtil = {
 
 	_getClassesPageStatePart_subclass (sc) { return `${UrlUtil.getStateKeySubclass(sc)}=${UrlUtil.mini.compress(true)}`; },
 	_getClassesPageStatePart_feature (feature) { return `feature=${UrlUtil.mini.compress(`${feature.ixLevel}-${feature.ixFeature}`)}`; },
+
+	unpackClassesPageStatePart (href) {
+		const [, ...subs] = Hist.util.getHashParts(href);
+		const unpackeds = subs.map(sub => UrlUtil.unpackSubHash(sub));
+		const unpackedState = unpackeds.find(it => it.state)?.state;
+		if (!unpackedState) return null;
+
+		const out = {};
+		unpackedState
+			.forEach(pt => {
+				const [k, v] = pt.split("=");
+
+				if (k === "feature") return out.feature = UrlUtil.mini.decompress(v);
+
+				(out.stateKeysSubclass ||= []).push(k);
+			});
+
+		return out;
+	},
 };
 
 UrlUtil.PG_BESTIARY = "bestiary.html";
@@ -2463,9 +3829,14 @@ UrlUtil.PG_CHANGELOG = "changelog.html";
 UrlUtil.PG_CHAR_CREATION_OPTIONS = "charcreationoptions.html";
 UrlUtil.PG_RECIPES = "recipes.html";
 UrlUtil.PG_CLASS_SUBCLASS_FEATURES = "classfeatures.html";
+UrlUtil.PG_CREATURE_FEATURES = "creaturefeatures.html";
+UrlUtil.PG_VEHICLE_FEATURES = "vehiclefeatures.html";
+UrlUtil.PG_OBJECT_FEATURES = "objectfeatures.html";
+UrlUtil.PG_TRAP_FEATURES = "trapfeatures.html";
 UrlUtil.PG_MAPS = "maps.html";
 UrlUtil.PG_SEARCH = "search.html";
 UrlUtil.PG_DECKS = "decks.html";
+UrlUtil.PG_BASTIONS = "bastions.html";
 
 UrlUtil.URL_TO_HASH_GENERIC = (it) => UrlUtil.encodeArrayForHash(it.name, it.source);
 
@@ -2473,7 +3844,7 @@ UrlUtil.URL_TO_HASH_BUILDER = {};
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BESTIARY] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_SPELLS] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BACKGROUNDS] = UrlUtil.URL_TO_HASH_GENERIC;
-UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_ITEMS] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_ITEMS] = it => UrlUtil.encodeArrayForHash(it.name, SourceUtil.getEntitySource(it));
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CLASSES] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CONDITIONS_DISEASES] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_FEATS] = UrlUtil.URL_TO_HASH_GENERIC;
@@ -2497,7 +3868,12 @@ UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_LANGUAGES] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CHAR_CREATION_OPTIONS] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_RECIPES] = (it) => `${UrlUtil.encodeArrayForHash(it.name, it.source)}${it._scaleFactor ? `${HASH_PART_SEP}${VeCt.HASH_SCALED}${HASH_SUB_KV_SEP}${it._scaleFactor}` : ""}`;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_DECKS] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BASTIONS] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CLASS_SUBCLASS_FEATURES] = (it) => (it.__prop === "subclassFeature" || it.subclassSource) ? UrlUtil.URL_TO_HASH_BUILDER["subclassFeature"](it) : UrlUtil.URL_TO_HASH_BUILDER["classFeature"](it);
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CREATURE_FEATURES] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_VEHICLE_FEATURES] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_OBJECT_FEATURES] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_TRAP_FEATURES] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_QUICKREF] = ({name, ixChapter, ixHeader}) => {
 	const hashParts = ["bookref-quick", ixChapter, UrlUtil.encodeForHash(name.toLowerCase())];
 	if (ixHeader) hashParts.push(ixHeader);
@@ -2542,6 +3918,7 @@ UrlUtil.URL_TO_HASH_BUILDER["language"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG
 UrlUtil.URL_TO_HASH_BUILDER["charoption"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CHAR_CREATION_OPTIONS];
 UrlUtil.URL_TO_HASH_BUILDER["recipe"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_RECIPES];
 UrlUtil.URL_TO_HASH_BUILDER["deck"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_DECKS];
+UrlUtil.URL_TO_HASH_BUILDER["facility"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BASTIONS];
 
 UrlUtil.URL_TO_HASH_BUILDER["subclass"] = it => {
 	return Hist.util.getCleanHash(
@@ -2555,9 +3932,14 @@ UrlUtil.URL_TO_HASH_BUILDER["legendaryGroup"] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER["itemEntry"] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER["itemProperty"] = (it) => UrlUtil.encodeArrayForHash(it.abbreviation, it.source);
 UrlUtil.URL_TO_HASH_BUILDER["itemType"] = (it) => UrlUtil.encodeArrayForHash(it.abbreviation, it.source);
-UrlUtil.URL_TO_HASH_BUILDER["itemTypeAdditionalEntries"] = (it) => UrlUtil.encodeArrayForHash(it.appliesTo, it.source);
+UrlUtil.URL_TO_HASH_BUILDER["itemTypeAdditionalEntries"] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER["itemMastery"] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER["skill"] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER["sense"] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER["raceFeature"] = (it) => UrlUtil.encodeArrayForHash(it.name, it.raceName, it.raceSource, it.source);
+UrlUtil.URL_TO_HASH_BUILDER["citation"] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER["languageScript"] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER["encounterShape"] = UrlUtil.URL_TO_HASH_GENERIC;
 
 // Add lowercase aliases
 Object.keys(UrlUtil.URL_TO_HASH_BUILDER)
@@ -2569,10 +3951,13 @@ Object.keys(UrlUtil.URL_TO_HASH_BUILDER)
 	.filter(k => !k.endsWith(".html"))
 	.forEach(k => UrlUtil.URL_TO_HASH_BUILDER[`raw_${k}`] = UrlUtil.URL_TO_HASH_BUILDER[k]);
 
-// Add fluff aliases
+// Add fluff aliases; template aliases
 Object.keys(UrlUtil.URL_TO_HASH_BUILDER)
 	.filter(k => !k.endsWith(".html"))
-	.forEach(k => UrlUtil.URL_TO_HASH_BUILDER[`${k}Fluff`] = UrlUtil.URL_TO_HASH_BUILDER[k]);
+	.forEach(k => {
+		UrlUtil.URL_TO_HASH_BUILDER[`${k}Fluff`] = UrlUtil.URL_TO_HASH_BUILDER[k];
+		UrlUtil.URL_TO_HASH_BUILDER[`${k}Template`] = UrlUtil.URL_TO_HASH_BUILDER[k];
+	});
 // endregion
 
 UrlUtil.PG_TO_NAME = {};
@@ -2585,16 +3970,16 @@ UrlUtil.PG_TO_NAME[UrlUtil.PG_CONDITIONS_DISEASES] = "Conditions & Diseases";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_FEATS] = "Feats";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_OPT_FEATURES] = "Other Options and Features";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_PSIONICS] = "Psionics";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_RACES] = "Races";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_RACES] = "Species";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_REWARDS] = "Supernatural Gifts & Rewards";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_VARIANTRULES] = "Optional, Variant, and Expanded Rules";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_VARIANTRULES] = "Rules Glossary";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_ADVENTURES] = "Adventures";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_BOOKS] = "Books";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_DEITIES] = "Deities";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_CULTS_BOONS] = "Cults & Supernatural Boons";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_OBJECTS] = "Objects";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_TRAPS_HAZARDS] = "Traps & Hazards";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_QUICKREF] = "Quick Reference";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_QUICKREF] = "Quick Reference (2014)";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MANAGE_BREW] = "Homebrew Manager";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MANAGE_PRERELEASE] = "Prerelease Content Manager";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MAKE_BREW] = "Homebrew Builder";
@@ -2615,9 +4000,13 @@ UrlUtil.PG_TO_NAME[UrlUtil.PG_TEXT_CONVERTER] = "Text Converter";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_CHANGELOG] = "Changelog";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_CHAR_CREATION_OPTIONS] = "Other Character Creation Options";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_RECIPES] = "Recipes";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_CLASS_SUBCLASS_FEATURES] = "Class & Subclass Features";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_CREATURE_FEATURES] = "Creature Features";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_VEHICLE_FEATURES] = "Vehicle Features";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_OBJECT_FEATURES] = "Object Features";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_TRAP_FEATURES] = "Trap Features";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MAPS] = "Maps";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_DECKS] = "Decks";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_BASTIONS] = "Bastions";
 
 UrlUtil.CAT_TO_PAGE = {};
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CREATURE] = UrlUtil.PG_BESTIARY;
@@ -2632,7 +4021,7 @@ UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CONDITION] = UrlUtil.PG_CONDITIONS_DISEASES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_FEAT] = UrlUtil.PG_FEATS;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_ELDRITCH_INVOCATION] = UrlUtil.PG_OPT_FEATURES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_METAMAGIC] = UrlUtil.PG_OPT_FEATURES;
-UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_MANEUVER_BATTLEMASTER] = UrlUtil.PG_OPT_FEATURES;
+UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_MANEUVER_BATTLE_MASTER] = UrlUtil.PG_OPT_FEATURES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_MANEUVER_CAVALIER] = UrlUtil.PG_OPT_FEATURES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_ARCANE_SHOT] = UrlUtil.PG_OPT_FEATURES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_OPTIONAL_FEATURE_OTHER] = UrlUtil.PG_OPT_FEATURES;
@@ -2671,9 +4060,12 @@ UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CHAR_CREATION_OPTIONS] = UrlUtil.PG_CHAR_CREAT
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_RECIPES] = UrlUtil.PG_RECIPES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_STATUS] = UrlUtil.PG_CONDITIONS_DISEASES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_DECK] = UrlUtil.PG_DECKS;
+UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_FACILITY] = UrlUtil.PG_BASTIONS;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CARD] = "card";
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_SKILLS] = "skill";
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_SENSES] = "sense";
+UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_LEGENDARY_GROUP] = "legendaryGroup";
+UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_ITEM_MASTERY] = "itemMastery";
 
 UrlUtil.CAT_TO_HOVER_PAGE = {};
 UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_CLASS_FEATURE] = "classfeature";
@@ -2681,6 +4073,8 @@ UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_SUBCLASS_FEATURE] = "subclassfeature";
 UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_CARD] = "card";
 UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_SKILLS] = "skill";
 UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_SENSES] = "sense";
+UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_LEGENDARY_GROUP] = "legendaryGroup";
+UrlUtil.CAT_TO_HOVER_PAGE[Parser.CAT_ID_ITEM_MASTERY] = "itemMastery";
 
 UrlUtil.HASH_START_CREATURE_SCALED = `${VeCt.HASH_SCALED}${HASH_SUB_KV_SEP}`;
 UrlUtil.HASH_START_CREATURE_SCALED_SPELL_SUMMON = `${VeCt.HASH_SCALED_SPELL_SUMMON}${HASH_SUB_KV_SEP}`;
@@ -2709,34 +4103,66 @@ UrlUtil.SUBLIST_PAGES = {
 	[UrlUtil.PG_CHAR_CREATION_OPTIONS]: true,
 	[UrlUtil.PG_RECIPES]: true,
 	[UrlUtil.PG_DECKS]: true,
+	[UrlUtil.PG_BASTIONS]: true,
 };
 
-if (!IS_DEPLOYED && !IS_VTT && typeof window !== "undefined") {
+UrlUtil.FAUX_PAGES = {
+	[UrlUtil.PG_CLASS_SUBCLASS_FEATURES]: true,
+	[UrlUtil.PG_CREATURE_FEATURES]: true,
+	[UrlUtil.PG_VEHICLE_FEATURES]: true,
+	[UrlUtil.PG_OBJECT_FEATURES]: true,
+	[UrlUtil.PG_TRAP_FEATURES]: true,
+};
+
+UrlUtil.PAGE_TO_PROPS = {};
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_SPELLS] = ["spell"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_ITEMS] = ["item", "itemGroup", "itemType", "itemEntry", "itemProperty", "itemTypeAdditionalEntries", "itemMastery", "baseitem", "magicvariant"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_RACES] = ["race", "subrace"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_ACTIONS] = ["action"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_BACKGROUNDS] = ["background"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_BESTIARY] = ["monster"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_CLASSES] = ["class", "subclass", "classFeature", "subclassFeature"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_CONDITIONS_DISEASES] = ["condition", "disease", "status"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_CULTS_BOONS] = ["cult", "boon"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_FEATS] = ["feat"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_LANGUAGES] = ["language"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_OBJECTS] = ["object"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_OPT_FEATURES] = ["optionalfeature"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_REWARDS] = ["reward"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_TRAPS_HAZARDS] = ["trap", "hazard"];
+UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_VARIANTRULES] = ["variantrule"];
+
+UrlUtil.PROP_TO_PAGE = {};
+UrlUtil.PROP_TO_PAGE["spell"] = UrlUtil.PG_SPELLS;
+UrlUtil.PROP_TO_PAGE["item"] = UrlUtil.PG_ITEMS;
+UrlUtil.PROP_TO_PAGE["baseitem"] = UrlUtil.PG_ITEMS;
+
+if (!IS_DEPLOYED && !globalThis.IS_VTT && typeof window !== "undefined") {
 	// for local testing, hotkey to get a link to the current page on the main site
 	window.addEventListener("keypress", (e) => {
 		if (EventUtil.noModifierKeys(e) && typeof d20 === "undefined") {
 			if (e.key === "#") {
 				const spl = window.location.href.split("/");
-				window.prompt("Copy to clipboard: Ctrl+C, Enter", `https://5etools-mirror-1.github.io/${spl[spl.length - 1]}`);
+				window.prompt("Copy to clipboard: Ctrl+C, Enter", `https://5e.tools/${spl[spl.length - 1]}`);
 			}
 		}
 	});
 }
 
 // SORTING =============================================================================================================
-globalThis.SortUtil = {
-	ascSort: (a, b) => {
+globalThis.SortUtil = class {
+	static ascSort (a, b) {
 		if (typeof FilterItem !== "undefined") {
 			if (a instanceof FilterItem) a = a.item;
 			if (b instanceof FilterItem) b = b.item;
 		}
 
 		return SortUtil._ascSort(a, b);
-	},
+	}
 
-	ascSortProp: (prop, a, b) => { return SortUtil.ascSort(a[prop], b[prop]); },
+	static ascSortProp (prop, a, b) { return SortUtil.ascSort(a[prop], b[prop]); }
 
-	ascSortLower: (a, b) => {
+	static ascSortLower (a, b) {
 		if (typeof FilterItem !== "undefined") {
 			if (a instanceof FilterItem) a = a.item;
 			if (b instanceof FilterItem) b = b.item;
@@ -2746,12 +4172,12 @@ globalThis.SortUtil = {
 		b = b ? b.toLowerCase() : b;
 
 		return SortUtil._ascSort(a, b);
-	},
+	}
 
-	ascSortLowerProp: (prop, a, b) => { return SortUtil.ascSortLower(a[prop], b[prop]); },
+	static ascSortLowerProp (prop, a, b) { return SortUtil.ascSortLower(a[prop], b[prop]); }
 
 	// warning: slow
-	ascSortNumericalSuffix (a, b) {
+	static ascSortNumericalSuffix (a, b) {
 		if (typeof FilterItem !== "undefined") {
 			if (a instanceof FilterItem) a = a.item;
 			if (b instanceof FilterItem) b = b.item;
@@ -2759,7 +4185,7 @@ globalThis.SortUtil = {
 
 		function popEndNumber (str) {
 			const spl = str.split(" ");
-			return spl.last().isNumeric() ? [spl.slice(0, -1).join(" "), Number(spl.last().replace(Parser._numberCleanRegexp, ""))] : [spl.join(" "), 0];
+			return spl.at(-1).isNumeric() ? [spl.slice(0, -1).join(" "), Number(spl.at(-1).replace(Parser._numberCleanRegexp, ""))] : [spl.join(" "), 0];
 		}
 
 		const [aStr, aNum] = popEndNumber(a.item || a);
@@ -2767,48 +4193,58 @@ globalThis.SortUtil = {
 		const initialSort = SortUtil.ascSort(aStr, bStr);
 		if (initialSort) return initialSort;
 		return SortUtil.ascSort(aNum, bNum);
-	},
+	}
 
-	_ascSort: (a, b) => {
+	static _RE_SORT_NUM = /\d+/g;
+	static ascSortLowerPropNumeric (prop, a, b) {
+		a._sortName ||= (a[prop] || "").replace(SortUtil._RE_SORT_NUM, (...m) => `${m[0].padStart(10, "0")}`);
+		b._sortName ||= (b[prop] || "").replace(SortUtil._RE_SORT_NUM, (...m) => `${m[0].padStart(10, "0")}`);
+		return SortUtil.ascSortLower(a._sortName, b._sortName);
+	}
+
+	static _ascSort (a, b) {
 		if (b === a) return 0;
 		return b < a ? 1 : -1;
-	},
+	}
 
-	ascSortDate (a, b) {
+	static ascSortDate (a, b) {
 		return b.getTime() - a.getTime();
-	},
+	}
 
-	ascSortDateString (a, b) {
-		return SortUtil.ascSortDate(new Date(a || "1970-01-0"), new Date(b || "1970-01-0"));
-	},
+	static ascSortDateString (a, b) {
+		return SortUtil.ascSortDate(new Date(a || "1970-01-01"), new Date(b || "1970-01-01"));
+	}
 
-	compareListNames (a, b) { return SortUtil._ascSort(a.name.toLowerCase(), b.name.toLowerCase()); },
+	static compareListNames (a, b) { return SortUtil._ascSort(a.name.toLowerCase(), b.name.toLowerCase()); }
 
-	listSort (a, b, opts) {
+	static listSort (a, b, opts) {
 		opts = opts || {sortBy: "name"};
 		if (opts.sortBy === "name") return SortUtil.compareListNames(a, b);
-		else return SortUtil._compareByOrDefault_compareByOrDefault(a, b, opts.sortBy);
-	},
+		if (opts.sortBy === "source") return SortUtil._listSort_compareBy(a, b, opts.sortBy) || SortUtil._listSort_compareBy(a, b, "page") || SortUtil.compareListNames(a, b);
+		return SortUtil._compareByOrDefault_compareByOrDefault(a, b, opts.sortBy);
+	}
 
-	_listSort_compareBy (a, b, sortBy) {
+	static _listSort_compareBy (a, b, sortBy) {
 		const aValue = typeof a.values[sortBy] === "string" ? a.values[sortBy].toLowerCase() : a.values[sortBy];
 		const bValue = typeof b.values[sortBy] === "string" ? b.values[sortBy].toLowerCase() : b.values[sortBy];
 
 		return SortUtil._ascSort(aValue, bValue);
-	},
+	}
 
-	_compareByOrDefault_compareByOrDefault (a, b, sortBy) {
+	static _compareByOrDefault_compareByOrDefault (a, b, sortBy) {
 		return SortUtil._listSort_compareBy(a, b, sortBy) || SortUtil.compareListNames(a, b);
-	},
+	}
 
 	/**
 	 * "Special Equipment" first, then alphabetical
 	 */
-	_MON_TRAIT_ORDER: [
+	static _MON_TRAIT_ORDER = [
+		"temporary statblock",
+
 		"special equipment",
 		"shapechanger",
-	],
-	monTraitSort: (a, b) => {
+	];
+	static monTraitSort (a, b) {
 		if (a.sort != null && b.sort != null) return a.sort - b.sort;
 		if (a.sort != null && b.sort == null) return -1;
 		if (a.sort == null && b.sort != null) return 1;
@@ -2828,20 +4264,20 @@ globalThis.SortUtil = {
 		else if (~ixA) return -1;
 		else if (~ixB) return 1;
 		else return SortUtil.ascSort(aClean, bClean);
-	},
+	}
 
-	_alignFirst: ["L", "C"],
-	_alignSecond: ["G", "E"],
-	alignmentSort: (a, b) => {
+	static _alignFirst = ["L", "C"];
+	static _alignSecond = ["G", "E"];
+	static alignmentSort (a, b) {
 		if (a === b) return 0;
 		if (SortUtil._alignFirst.includes(a)) return -1;
 		if (SortUtil._alignSecond.includes(a)) return 1;
 		if (SortUtil._alignFirst.includes(b)) return 1;
 		if (SortUtil._alignSecond.includes(b)) return -1;
 		return 0;
-	},
+	}
 
-	ascSortCr (a, b) {
+	static ascSortCr (a, b) {
 		if (typeof FilterItem !== "undefined") {
 			if (a instanceof FilterItem) a = a.item;
 			if (b instanceof FilterItem) b = b.item;
@@ -2852,20 +4288,24 @@ globalThis.SortUtil = {
 		if (a === "\u2014" || a == null) a = "999";
 		if (b === "\u2014" || b == null) b = "999";
 		return SortUtil.ascSort(Parser.crToNumber(a), Parser.crToNumber(b));
-	},
+	}
 
-	ascSortAtts (a, b) {
+	static ascSortAtts (a, b) {
 		const aSpecial = a === "special";
 		const bSpecial = b === "special";
 		return aSpecial && bSpecial ? 0 : aSpecial ? 1 : bSpecial ? -1 : Parser.ABIL_ABVS.indexOf(a) - Parser.ABIL_ABVS.indexOf(b);
-	},
+	}
 
-	ascSortSize (a, b) { return Parser.SIZE_ABVS.indexOf(a) - Parser.SIZE_ABVS.indexOf(b); },
+	static ascSortSize (a, b) { return Parser.SIZE_ABVS.indexOf(a) - Parser.SIZE_ABVS.indexOf(b); }
 
-	initBtnSortHandlers ($wrpBtnsSort, list) {
+	static initBtnSortHandlers (wrpBtnsSort, list) {
+		if (wrpBtnsSort instanceof $) { // TODO(jquery) migrate
+			wrpBtnsSort = wrpBtnsSort[0];
+		}
+
 		let dispCaretInitial = null;
 
-		const dispCarets = [...$wrpBtnsSort[0].querySelectorAll(`[data-sort]`)]
+		const dispCarets = [...wrpBtnsSort.querySelectorAll(`[data-sort]`)]
 			.map(btnSort => {
 				const dispCaret = e_({
 					tag: "span",
@@ -2893,9 +4333,9 @@ globalThis.SortUtil = {
 		dispCaretInitial = dispCaretInitial || dispCarets[0]; // Fall back on displaying the first caret
 
 		SortUtil._initBtnSortHandlers_showCaret({dispCaret: dispCaretInitial, dispCarets, direction: list.sortDir});
-	},
+	}
 
-	_initBtnSortHandlers_showCaret (
+	static _initBtnSortHandlers_showCaret (
 		{
 			dispCaret,
 			dispCarets,
@@ -2904,10 +4344,10 @@ globalThis.SortUtil = {
 	) {
 		dispCarets.forEach($it => $it.removeClass("lst__caret--active"));
 		dispCaret.addClass("lst__caret--active").toggleClass("lst__caret--reverse", direction === "asc");
-	},
+	}
 
 	/** Add more list sort on-clicks to existing sort buttons. */
-	initBtnSortHandlersAdditional ($wrpBtnsSort, list) {
+	static initBtnSortHandlersAdditional ($wrpBtnsSort, list) {
 		[...$wrpBtnsSort[0].querySelectorAll(".sort")]
 			.map(btnSort => {
 				const btnSortField = btnSort.dataset.sort;
@@ -2921,49 +4361,77 @@ globalThis.SortUtil = {
 					},
 				});
 			});
-	},
+	}
 
-	ascSortSourceGroup (a, b) {
+	static ascSortSourceGroup (a, b) {
 		const grpA = a.group || "other";
 		const grpB = b.group || "other";
 		const ixA = SourceUtil.ADV_BOOK_GROUPS.findIndex(it => it.group === grpA);
 		const ixB = SourceUtil.ADV_BOOK_GROUPS.findIndex(it => it.group === grpB);
 		return SortUtil.ascSort(ixA, ixB);
-	},
+	}
 
-	ascSortAdventure (a, b) {
+	static ascSortAdventure (a, b) {
 		return SortUtil.ascSortDateString(b.published, a.published)
 			|| SortUtil.ascSortLower(a.parentSource || "", b.parentSource || "")
 			|| SortUtil.ascSort(a.publishedOrder ?? 0, b.publishedOrder ?? 0)
 			|| SortUtil.ascSortLower(a.storyline, b.storyline)
 			|| SortUtil.ascSort(a.level?.start ?? 20, b.level?.start ?? 20)
 			|| SortUtil.ascSortLower(a.name, b.name);
-	},
+	}
 
-	ascSortBook (a, b) {
+	static ascSortBook (a, b) {
 		return SortUtil.ascSortDateString(b.published, a.published)
 			|| SortUtil.ascSortLower(a.parentSource || "", b.parentSource || "")
 			|| SortUtil.ascSortLower(a.name, b.name);
-	},
+	}
 
-	ascSortGenericEntity (a, b) {
-		return SortUtil.ascSortLower(a.name, b.name) || SortUtil.ascSortLower(a.source, b.source);
-	},
+	static ascSortBookData (a, b) {
+		return SortUtil.ascSortLower(a.id || "", b.id || "");
+	}
 
-	ascSortDeity (a, b) {
+	static ascSortGenericEntity (a, b) {
+		return SortUtil.ascSortLower(a.name || "", b.name || "") || SortUtil.ascSortLower(a.source || "", b.source || "");
+	}
+
+	static ascSortDeity (a, b) {
 		return SortUtil.ascSortLower(a.name, b.name) || SortUtil.ascSortLower(a.source, b.source) || SortUtil.ascSortLower(a.pantheon, b.pantheon);
-	},
+	}
 
-	ascSortCard (a, b) {
+	static ascSortCard (a, b) {
 		return SortUtil.ascSortLower(a.set, b.set) || SortUtil.ascSortLower(a.source, b.source) || SortUtil.ascSortLower(a.name, b.name);
-	},
+	}
 
-	_ITEM_RARITY_ORDER: ["none", "common", "uncommon", "rare", "very rare", "legendary", "artifact", "varies", "unknown (magic)", "unknown"],
-	ascSortItemRarity (a, b) {
+	static ascSortEncounter (a, b) {
+		return SortUtil.ascSortLower(a.name, b.name) || SortUtil.ascSortLower(a.caption || "", b.caption || "") || SortUtil.ascSort(a.minlvl || 0, b.minlvl || 0) || SortUtil.ascSort(a.maxlvl || Number.MAX_SAFE_INTEGER, b.maxlvl || Number.MAX_SAFE_INTEGER);
+	}
+
+	static _ITEM_RARITY_ORDER = ["none", "common", "uncommon", "rare", "very rare", "legendary", "artifact", "varies", "unknown (magic)", "unknown"];
+	static ascSortItemRarity (a, b) {
 		const ixA = SortUtil._ITEM_RARITY_ORDER.indexOf(a);
 		const ixB = SortUtil._ITEM_RARITY_ORDER.indexOf(b);
 		return (~ixA ? ixA : Number.MAX_SAFE_INTEGER) - (~ixB ? ixB : Number.MAX_SAFE_INTEGER);
-	},
+	}
+};
+
+globalThis.MultiSourceUtil = class {
+	static getIndexKey (prop, ent) {
+		switch (prop) {
+			case "class":
+			case "classFluff":
+				return (ent.name || "").toLowerCase().split(" ").at(-1);
+			case "subclass":
+			case "subclassFluff":
+				return (ent.className || "").toLowerCase().split(" ").at(-1);
+			default:
+				return ent.source;
+		}
+	}
+
+	static isEntityIndexKeyMatch (indexKey, prop, ent) {
+		if (indexKey == null) return true;
+		return indexKey === MultiSourceUtil.getIndexKey(prop, ent);
+	}
 };
 
 // JSON LOADING ========================================================================================================
@@ -3004,7 +4472,7 @@ class _DataUtilPropConfigMultiSource extends _DataUtilPropConfig {
 
 	static async pLoadAll () {
 		const json = await this.loadJSON();
-		return json[this._PROP];
+		return json[this._PROP] || [];
 	}
 
 	static async loadJSON () { return this._loadJSON({isUnmerged: false}); }
@@ -3014,7 +4482,7 @@ class _DataUtilPropConfigMultiSource extends _DataUtilPropConfig {
 		const index = await this.pLoadIndex();
 
 		const allData = await Object.entries(index)
-			.pMap(async ([source, file]) => this._pLoadSourceEntities({source, isUnmerged, file}));
+			.pMap(async ([indexKey, file]) => this._pLoadSourceEntities({indexKey, isUnmerged, file}));
 
 		return {[this._PROP]: allData.flat()};
 	}
@@ -3025,16 +4493,16 @@ class _DataUtilPropConfigMultiSource extends _DataUtilPropConfig {
 		const file = index[source];
 		if (!file) return null;
 
-		return {[this._PROP]: await this._pLoadSourceEntities({source, file})};
+		return {[this._PROP]: await this._pLoadSourceEntities({indexKey: source, file})};
 	}
 
-	static async _pLoadSourceEntities ({source, isUnmerged = false, file}) {
+	static async _pLoadSourceEntities ({indexKey = null, isUnmerged = false, file}) {
 		await this._pInitPreData();
 
 		const fnLoad = isUnmerged ? DataUtil.loadRawJSON.bind(DataUtil) : DataUtil.loadJSON.bind(DataUtil);
 
 		let data = await fnLoad(`${Renderer.get().baseUrl}data/${this._DIR}/${file}`);
-		data = data[this._PROP].filter(it => it.source === source);
+		data = (data[this._PROP] || []).filter(MultiSourceUtil.isEntityIndexKeyMatch.bind(this, indexKey, this._PROP));
 
 		if (!this._IS_MUT_ENTITIES) return data;
 
@@ -3091,25 +4559,108 @@ class _DataUtilBrewHelper {
 		return DataUtil.loadJSON(`${urlRoot}_generated/index-sources.json`);
 	}
 
+	async pLoadAdventureBookIdsIndex (urlRoot) {
+		urlRoot = this._getCleanUrlRoot(urlRoot);
+		return DataUtil.loadJSON(`${urlRoot}_generated/index-adventure-book-ids.json`);
+	}
+
 	getFileUrl (path, urlRoot) {
 		urlRoot = this._getCleanUrlRoot(urlRoot);
 		return `${urlRoot}${path}`;
 	}
+
+	/* -------------------------------------------- */
+
+	isUrlUnderDefaultRoot (url) {
+		return url.startsWith(this._defaultUrlRoot);
+	}
+
+	getUrlRelativeToDefaultRoot (url) {
+		return url.slice(this._defaultUrlRoot.length).replace(/^\/+/, "");
+	}
 }
 
-globalThis.DataUtil = {
-	_loading: {},
-	_loaded: {},
-	_merging: {},
-	_merged: {},
+globalThis.DataUtil = class {
+	static _loading = {};
+	static _loaded = {};
+	static _merging = {};
+	static _merged = {};
 
-	async _pLoad ({url, id, isBustCache = false}) {
-		if (DataUtil._loading[id] && !isBustCache) {
-			await DataUtil._loading[id];
-			return DataUtil._loaded[id];
+	static _RequestLimiter = class {
+		constructor ({urlPrefix, timeoutMs}) {
+			this._urlPrefix = urlPrefix;
+			this._timeoutMs = timeoutMs;
+			this._limitedUntil = null;
 		}
 
-		DataUtil._loading[id] = new Promise((resolve, reject) => {
+		isMatch (url) { return url?.startsWith(this._urlPrefix); }
+
+		isLimited (url) {
+			if (this._limitedUntil == null) return false;
+			return this.isMatch(url) && Date.now() <= this._limitedUntil;
+		}
+
+		addFailure () { this._limitedUntil = Date.now() + this._timeoutMs; }
+	};
+
+	static REQUEST_LIMITER_GITHUB_RAW = new this._RequestLimiter({
+		urlPrefix: "https://raw.githubusercontent.com/",
+		timeoutMs: 15 * 60 * 1000, // 15 mins
+	});
+
+	static _REQUEST_LIMITERS = [
+		this.REQUEST_LIMITER_GITHUB_RAW,
+	];
+
+	static _OptionalJsonResponse = class {
+		/**
+		 * @param url
+		 * @param status
+		 * @param {?*} json
+		 * @param {?string} error
+		 */
+		constructor ({url, status, json = null, error = null}) {
+			if (json == null && error == null) throw new Error(`One of "json" or "error" must be specified!`);
+
+			this.url = url;
+			this.status = status;
+			this.json = json;
+			this.error = error;
+		}
+
+		static _RE_JSDELIVR = /https:\/\/raw\.githubusercontent\.com\/(?<user>[a-zA-Z0-9-]+)\/(?<repo>[A-Za-z0-9_.-]+)\/(?<branchAndPath>.*)$/;
+
+		isJsdelivrRetry () { return this.status === 429 && this.constructor._RE_JSDELIVR.test(this.url); }
+
+		isGitHackRetry () { return this.status === 429 && this.url.startsWith("https://raw.githubusercontent.com/"); }
+
+		getJsDelivrUrl () {
+			const m = this.constructor._RE_JSDELIVR.exec(this.url);
+			if (!m) throw new Error(`Failed to convert GitHub URL to jsDelivr URL!`); // Should never occur
+			const {user, repo, branchAndPath} = m.groups;
+			return `https://cdn.jsdelivr.net/gh/${user}/${repo}@${branchAndPath}`;
+		}
+
+		getGithackUrl () {
+			const out = this.url.replace(/^https:\/\/raw\.githubusercontent\.com\//, "https://raw.githack.com/");
+			if (out === this.url) throw new Error(`Failed to convert GitHub URL to GitHack URL!`); // Should never occur
+			return out;
+		}
+	};
+
+	static async _pLoad_pGetJson_pGetOptionalJson ({url}) {
+		for (const limiter of this._REQUEST_LIMITERS) {
+			if (!limiter.isLimited(url)) continue;
+			return new this._OptionalJsonResponse({
+				url,
+				status: 429,
+				error: `Request was limited`,
+			});
+		}
+
+		return new Promise(resolve => {
+			// Testing (as of 2025-05-18) via local checkout of https://github.com/arendjr/fetch-vs-xhr-perf shows
+			//  `XMLHttpRequest` to be faster than `fetch` on both Chrome (136.0.7103.93) and Firefox (138.0.4)
 			const request = new XMLHttpRequest();
 
 			request.open("GET", url, true);
@@ -3123,45 +4674,159 @@ globalThis.DataUtil = {
 			 */
 			request.overrideMimeType("application/json");
 
-			request.onload = function () {
-				try {
-					DataUtil._loaded[id] = JSON.parse(this.response);
-					resolve();
-				} catch (e) {
-					reject(new Error(`Could not parse JSON from ${url}: ${e.message}`));
-				}
+			const getRequestDetails = () => {
+				return [
+					"status",
+					"statusText",
+					"readyState",
+					"response",
+					"responseType",
+				]
+					.map(prop => `${prop}=${JSON.stringify(request[prop])}`)
+					.join(" ");
 			};
-			request.onerror = (e) => reject(new Error(`Error during JSON request: ${e.target.status}`));
+
+			request.addEventListener("load", () => {
+				try {
+					if (request.status >= 400) {
+						this._REQUEST_LIMITERS.forEach(limiter => {
+							if (limiter.isMatch(url)) limiter.addFailure();
+						});
+
+						return resolve(
+							new this._OptionalJsonResponse({
+								url,
+								status: request.status,
+								error: `Error during JSON request: ${getRequestDetails()}`,
+							}),
+						);
+					}
+
+					resolve(
+						new this._OptionalJsonResponse({
+							url,
+							status: request.status,
+							json: JSON.parse(request.response),
+						}),
+					);
+				} catch (e) {
+					this._REQUEST_LIMITERS.forEach(limiter => {
+						if (limiter.isMatch(url)) limiter.addFailure();
+					});
+
+					resolve(
+						new this._OptionalJsonResponse({
+							url,
+							status: request.status,
+							error: `Could not parse JSON from ${url}: ${e.message}`,
+						}),
+					);
+				}
+			});
+
+			request.addEventListener("error", () => {
+				this._REQUEST_LIMITERS.forEach(limiter => {
+					if (limiter.isMatch(url)) limiter.addFailure();
+				});
+
+				resolve(
+					new this._OptionalJsonResponse({
+						url,
+						status: request.status,
+						error: `Network error during JSON request: ${getRequestDetails()}`,
+					}),
+				);
+			});
 
 			request.send();
 		});
+	}
+
+	/**
+	 * Handle GitHub rate limiting (`429`) errors; see:
+	 *   - https://github.blog/changelog/2025-05-08-updated-rate-limits-for-unauthenticated-requests/
+	 *   - https://github.com/orgs/community/discussions/159123
+	 *   - https://github.com/orgs/community/discussions/157887
+	 *
+	 * Consider adjusting in future; see "Usage statistics and market shares of JavaScript content delivery networks"
+	 *   (https://w3techs.com/technologies/overview/content_delivery) stats for potential targets.
+	 */
+	static async _pLoad_pGetJson ({url, id}) {
+		const optionalJsonBase = await this._pLoad_pGetJson_pGetOptionalJson({url});
+		if (optionalJsonBase.json) return DataUtil._loaded[id] = optionalJsonBase.json;
+
+		if (optionalJsonBase.isJsdelivrRetry()) {
+			const urlJsDelivr = optionalJsonBase.getJsDelivrUrl();
+
+			// eslint-disable-next-line no-console
+			console.debug(`Using jsDeliver fallback for "${url}" (jsDeliver URL was "${urlJsDelivr}")`);
+
+			const optionalJsonJsDelivr = await this._pLoad_pGetJson_pGetOptionalJson({url: urlJsDelivr});
+			if (optionalJsonJsDelivr.json) return DataUtil._loaded[id] = optionalJsonJsDelivr.json;
+		}
+
+		if (optionalJsonBase.isGitHackRetry()) {
+			const urlGitHack = optionalJsonBase.getGithackUrl();
+
+			// eslint-disable-next-line no-console
+			console.debug(`Using GitHack fallback for "${url}" (GitHack URL was "${urlGitHack}")`);
+
+			const optionalJsonGitHack = await this._pLoad_pGetJson_pGetOptionalJson({url: urlGitHack});
+			if (optionalJsonGitHack.json) return DataUtil._loaded[id] = optionalJsonGitHack.json;
+		}
+
+		throw new Error(optionalJsonBase.error); // Throw the base error
+	}
+
+	static async _pLoad ({url, id, isBustCache = false}) {
+		if (DataUtil._loading[id] && !isBustCache) {
+			await DataUtil._loading[id];
+			return DataUtil._loaded[id];
+		}
+
+		DataUtil._loading[id] = DataUtil._pLoad_pGetJson({url, id});
 
 		await DataUtil._loading[id];
 		return DataUtil._loaded[id];
-	},
+	}
 
-	_mutAddProps (data) {
-		if (data && typeof data === "object") {
-			for (const k in data) {
-				if (data[k] instanceof Array) {
-					for (const it of data[k]) {
-						if (typeof it !== "object") continue;
-						it.__prop = k;
-					}
+	static _mutAddProps (data) {
+		if (!data || typeof data !== "object") return;
+
+		for (const k in data) {
+			if (!(data[k] instanceof Array)) continue;
+
+			for (const it of data[k]) {
+				if (typeof it !== "object") continue;
+				it.__prop = k;
+			}
+		}
+	}
+
+	static _verifyMerged (data) {
+		if (!data || typeof data !== "object") return;
+
+		for (const k in data) {
+			if (!(data[k] instanceof Array)) continue;
+
+			for (const it of data[k]) {
+				if (typeof it !== "object") continue;
+				if (it._copy) {
+					setTimeout(() => { throw new Error(`Unresolved "_copy" in entity: ${JSON.stringify(it)}`); });
 				}
 			}
 		}
-	},
+	}
 
-	async loadJSON (url) {
+	static async loadJSON (url) {
 		return DataUtil._loadJson(url, {isDoDataMerge: true});
-	},
+	}
 
-	async loadRawJSON (url, {isBustCache} = {}) {
+	static async loadRawJSON (url, {isBustCache} = {}) {
 		return DataUtil._loadJson(url, {isBustCache});
-	},
+	}
 
-	async _loadJson (url, {isDoDataMerge = false, isBustCache = false} = {}) {
+	static async _loadJson (url, {isDoDataMerge = false, isBustCache = false} = {}) {
 		const procUrl = UrlUtil.link(url, {isBustCache});
 
 		let data;
@@ -3177,11 +4842,16 @@ globalThis.DataUtil = {
 		if (isDoDataMerge) await DataUtil.pDoMetaMerge(url, data);
 
 		return data;
-	},
+	}
 
-	async pDoMetaMerge (ident, data, options) {
+	/* -------------------------------------------- */
+
+	static async pDoMetaMerge (ident, data, options) {
 		DataUtil._mutAddProps(data);
-		DataUtil._merging[ident] = DataUtil._merging[ident] || DataUtil._pDoMetaMerge(ident, data, options);
+
+		const isFresh = !DataUtil._merging[ident];
+
+		DataUtil._merging[ident] ||= DataUtil._pDoMetaMerge(ident, data, options);
 		await DataUtil._merging[ident];
 		const out = DataUtil._merged[ident];
 
@@ -3192,18 +4862,20 @@ globalThis.DataUtil = {
 			delete DataUtil._merged[ident];
 		}
 
-		return out;
-	},
+		if (isFresh) DataUtil._verifyMerged(out);
 
-	_pDoMetaMerge_handleCopyProp (prop, arr, entry, options) {
+		return out;
+	}
+
+	static _pDoMetaMerge_handleCopyProp (prop, arr, entry, options) {
 		if (!entry._copy) return;
 		let fnMergeCopy = DataUtil[prop]?.pMergeCopy;
 		if (!fnMergeCopy) throw new Error(`No dependency _copy merge strategy specified for property "${prop}"`);
 		fnMergeCopy = fnMergeCopy.bind(DataUtil[prop]);
 		return fnMergeCopy(arr, entry, options);
-	},
+	}
 
-	async _pDoMetaMerge (ident, data, options) {
+	static async _pDoMetaMerge (ident, data, options) {
 		if (data._meta) {
 			const loadedSourceIds = new Set();
 
@@ -3215,7 +4887,10 @@ globalThis.DataUtil = {
 
 					const isHasInternalCopies = (data._meta.internalCopies || []).includes(dataProp);
 
-					const dependencyData = await Promise.all(sourceIds.map(sourceId => DataUtil.pLoadByMeta(dataProp, sourceId)));
+					const dependencyData = await Promise.all(
+						DataUtil._getLoadGroupedSourceIds({prop: dataProp, sourceIds})
+							.map(sourceId => DataUtil.pLoadByMeta(dataProp, sourceId)),
+					);
 
 					const flatDependencyData = dependencyData.map(dd => dd[dataProp]).flat().filter(Boolean);
 					await Promise.all(data[dataProp].map(entry => DataUtil._pDoMetaMerge_handleCopyProp(dataProp, flatDependencyData, entry, {...options, isErrorOnMissing: !isHasInternalCopies})));
@@ -3273,13 +4948,30 @@ globalThis.DataUtil = {
 		if (data._meta && !Object.keys(data._meta).length) delete data._meta;
 
 		DataUtil._merged[ident] = data;
-	},
+	}
 
-	getCleanFilename (filename) {
+	/* -------------------------------------------- */
+
+	static async pDoMetaMergeSingle (prop, meta, ent) {
+		return (await DataUtil.pDoMetaMerge(
+			CryptUtil.uid(),
+			{
+				_meta: meta,
+				[prop]: [ent],
+			},
+			{
+				isSkipMetaMergeCache: true,
+			},
+		))[prop][0];
+	}
+
+	/* -------------------------------------------- */
+
+	static getCleanFilename (filename) {
 		return filename.replace(/[^-_a-zA-Z0-9]/g, "_");
-	},
+	}
 
-	getCsv (headers, rows) {
+	static getCsv (headers, rows) {
 		function escapeCsv (str) {
 			return `"${str.replace(/"/g, `""`).replace(/ +/g, " ").replace(/\n\n+/gi, "\n\n")}"`;
 		}
@@ -3289,96 +4981,53 @@ globalThis.DataUtil = {
 		}
 
 		return `${toCsv(headers)}\n${rows.map(r => toCsv(r)).join("\n")}`;
-	},
+	}
 
-	userDownload (filename, data, {fileType = null, isSkipAdditionalMetadata = false, propVersion = "siteVersion", valVersion = VERSION_NUMBER} = {}) {
+	/**
+	 * @param {string} filename
+	 * @param {*} data
+	 * @param {?string} fileType
+	 * @param {?boolean} isSkipAdditionalMetadata
+	 * @param {?string} propVersion
+	 * @param {?string} valVersion
+	 */
+	static userDownload (
+		filename,
+		data,
+		{
+			fileType = null,
+			isSkipAdditionalMetadata = false,
+			propVersion = "siteVersion",
+			valVersion = VERSION_NUMBER,
+		} = {},
+	) {
 		filename = `${filename}.json`;
 		if (isSkipAdditionalMetadata || data instanceof Array) return DataUtil._userDownload(filename, JSON.stringify(data, null, "\t"), "text/json");
 
 		data = {[propVersion]: valVersion, ...data};
 		if (fileType != null) data = {fileType, ...data};
 		return DataUtil._userDownload(filename, JSON.stringify(data, null, "\t"), "text/json");
-	},
+	}
 
-	userDownloadText (filename, string) {
+	static userDownloadText (filename, string) {
 		return DataUtil._userDownload(filename, string, "text/plain");
-	},
+	}
 
-	_userDownload (filename, data, mimeType) {
-		const a = document.createElement("a");
+	static _userDownload (filename, data, mimeType) {
 		const t = new Blob([data], {type: mimeType});
-		a.href = window.URL.createObjectURL(t);
+		const dataUrl = window.URL.createObjectURL(t);
+		DataUtil.userDownloadDataUrl(filename, dataUrl);
+		setTimeout(() => window.URL.revokeObjectURL(dataUrl), 100);
+	}
+
+	static userDownloadDataUrl (filename, dataUrl) {
+		const a = document.createElement("a");
+		a.href = dataUrl;
 		a.download = filename;
 		a.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true, view: window}));
-		setTimeout(() => window.URL.revokeObjectURL(a.href), 100);
-	},
+	}
 
-	/** Always returns an array of files, even in "single" mode. */
-	pUserUpload (
-		{
-			isMultiple = false,
-			expectedFileTypes = null,
-			propVersion = "siteVersion",
-		} = {},
-	) {
-		return new Promise(resolve => {
-			const $iptAdd = $(`<input type="file" ${isMultiple ? "multiple" : ""} class="ve-hidden" accept=".json">`)
-				.on("change", (evt) => {
-					const input = evt.target;
-
-					const reader = new FileReader();
-					let readIndex = 0;
-					const out = [];
-					const errs = [];
-
-					reader.onload = async () => {
-						const name = input.files[readIndex - 1].name;
-						const text = reader.result;
-
-						try {
-							const json = JSON.parse(text);
-
-							const isSkipFile = expectedFileTypes != null
-								&& json.fileType
-								&& !expectedFileTypes.includes(json.fileType)
-								&& !(await InputUiUtil.pGetUserBoolean({
-									textYes: "Yes",
-									textNo: "Cancel",
-									title: "File Type Mismatch",
-									htmlDescription: `The file "${name}" has the type "${json.fileType}" when the expected file type was "${expectedFileTypes.join("/")}".<br>Are you sure you want to upload this file?`,
-								}));
-
-							if (!isSkipFile) {
-								delete json.fileType;
-								delete json[propVersion];
-
-								out.push({name, json});
-							}
-						} catch (e) {
-							errs.push({filename: name, message: e.message});
-						}
-
-						if (input.files[readIndex]) {
-							reader.readAsText(input.files[readIndex++]);
-							return;
-						}
-
-						resolve({
-							files: out,
-							errors: errs,
-							jsons: out.map(({json}) => json),
-						});
-					};
-
-					reader.readAsText(input.files[readIndex++]);
-				})
-				.appendTo(document.body);
-
-			$iptAdd.click();
-		});
-	},
-
-	doHandleFileLoadErrorsGeneric (errors) {
+	static doHandleFileLoadErrorsGeneric (errors) {
 		if (!errors) return;
 		errors.forEach(err => {
 			JqueryUtil.doToast({
@@ -3386,22 +5035,22 @@ globalThis.DataUtil = {
 				type: "danger",
 			});
 		});
-	},
+	}
 
-	cleanJson (cpy, {isDeleteUniqueId = true} = {}) {
+	static cleanJson (cpy, {isDeleteUniqueId = true} = {}) {
 		if (!cpy) return cpy;
 		cpy.name = cpy._displayName || cpy.name;
 		if (isDeleteUniqueId) delete cpy.uniqueId;
 		DataUtil.__cleanJsonObject(cpy);
 		return cpy;
-	},
+	}
 
-	_CLEAN_JSON_ALLOWED_UNDER_KEYS: [
+	static _CLEAN_JSON_ALLOWED_UNDER_KEYS = [
 		"_copy",
 		"_versions",
 		"_version",
-	],
-	__cleanJsonObject (obj) {
+	];
+	static __cleanJsonObject (obj) {
 		if (obj == null) return obj;
 		if (typeof obj !== "object") return obj;
 
@@ -3415,25 +5064,29 @@ globalThis.DataUtil = {
 			if ((k.startsWith("_") && k !== "_") || k === "customHashId") delete obj[k];
 			else DataUtil.__cleanJsonObject(v);
 		});
-	},
+	}
 
-	_MULTI_SOURCE_PROP_TO_DIR: {
+	static _MULTI_SOURCE_PROP_TO_DIR = {
 		"monster": "bestiary",
 		"monsterFluff": "bestiary",
 		"spell": "spells",
 		"spellFluff": "spells",
 		"class": "class",
+		"classFluff": "class",
 		"subclass": "class",
+		"subclassFluff": "class",
 		"classFeature": "class",
 		"subclassFeature": "class",
-	},
-	_MULTI_SOURCE_PROP_TO_INDEX_NAME: {
+	};
+	static _MULTI_SOURCE_PROP_TO_INDEX_NAME = {
 		"class": "index.json",
 		"subclass": "index.json",
 		"classFeature": "index.json",
 		"subclassFeature": "index.json",
-	},
-	async pLoadByMeta (prop, source) {
+		"classFluff": "fluff-index.json",
+		"subclassFluff": "fluff-index.json",
+	};
+	static async pLoadByMeta (prop, source) {
 		// TODO(future) expand support
 
 		switch (prop) {
@@ -3445,34 +5098,40 @@ globalThis.DataUtil = {
 				const data = await DataUtil[prop].pLoadSingleSource(source);
 				if (data) return data;
 
-				return DataUtil._pLoadByMeta_pGetPrereleaseBrewUrl(source);
+				return DataUtil._pLoadByMeta_pGetPrereleaseBrew(source);
 			}
 			// endregion
 
 			// region Multi-source
 			case "class":
+			case "classFluff":
 			case "subclass":
+			case "subclassFluff":
 			case "classFeature":
 			case "subclassFeature": {
 				const baseUrlPart = `${Renderer.get().baseUrl}data/${DataUtil._MULTI_SOURCE_PROP_TO_DIR[prop]}`;
 				const index = await DataUtil.loadJSON(`${baseUrlPart}/${DataUtil._MULTI_SOURCE_PROP_TO_INDEX_NAME[prop]}`);
 				if (index[source]) return DataUtil.loadJSON(`${baseUrlPart}/${index[source]}`);
 
-				return DataUtil._pLoadByMeta_pGetPrereleaseBrewUrl(source);
+				return DataUtil._pLoadByMeta_pGetPrereleaseBrew(source);
 			}
 			// endregion
 
 			// region Special
 			case "item":
-			case "itemGroup": {
+			case "itemGroup":
+			case "baseitem":
+			case "magicvariant": {
 				const data = await DataUtil.item.loadRawJSON();
-				if (data[prop] && data[prop].some(it => it.source === source)) return data;
-				return DataUtil._pLoadByMeta_pGetPrereleaseBrewUrl(source);
+				if (SourceUtil.isSiteSource(source)) return data;
+				return DataUtil._pLoadByMeta_pGetPrereleaseBrew(source);
 			}
 			case "race": {
+				// FIXME(Future) this should really `loadRawJSON`, but this breaks existing brew.
+				//   Consider a large-scale migration in future.
 				const data = await DataUtil.race.loadJSON({isAddBaseRaces: true});
-				if (data[prop] && data[prop].some(it => it.source === source)) return data;
-				return DataUtil._pLoadByMeta_pGetPrereleaseBrewUrl(source);
+				if (SourceUtil.isSiteSource(source)) return data;
+				return DataUtil._pLoadByMeta_pGetPrereleaseBrew(source);
 			}
 			// endregion
 
@@ -3481,18 +5140,18 @@ globalThis.DataUtil = {
 				const impl = DataUtil[prop];
 				if (impl && (impl.getDataUrl || impl.loadJSON)) {
 					const data = await (impl.loadJSON ? impl.loadJSON() : DataUtil.loadJSON(impl.getDataUrl()));
-					if (data[prop] && data[prop].some(it => it.source === source)) return data;
+					if (SourceUtil.isSiteSource(source)) return data;
 
-					return DataUtil._pLoadByMeta_pGetPrereleaseBrewUrl(source);
+					return DataUtil._pLoadByMeta_pGetPrereleaseBrew(source);
 				}
 
 				throw new Error(`Could not get loadable URL for \`${JSON.stringify({key: prop, value: source})}\``);
 			}
 			// endregion
 		}
-	},
+	}
 
-	async _pLoadByMeta_pGetPrereleaseBrewUrl (source) {
+	static async _pLoadByMeta_pGetPrereleaseBrew (source) {
 		const fromPrerelease = await DataUtil.pLoadPrereleaseBySource(source);
 		if (fromPrerelease) return fromPrerelease;
 
@@ -3500,42 +5159,76 @@ globalThis.DataUtil = {
 		if (fromBrew) return fromBrew;
 
 		throw new Error(`Could not find prerelease/brew URL for source "${source}"`);
-	},
+	}
 
-	async pLoadPrereleaseBySource (source) {
+	/* -------------------------------------------- */
+
+	static _getLoadGroupedSourceIds ({prop, sourceIds}) {
+		if (DataUtil._MULTI_SOURCE_PROP_TO_DIR[prop]) return sourceIds;
+
+		let siteSourceFirst = null;
+
+		const nonSiteSources = sourceIds
+			.filter(sourceId => {
+				const isSiteSource = SourceUtil.isSiteSource(sourceId);
+				if (isSiteSource && siteSourceFirst == null) siteSourceFirst = sourceId;
+				return !isSiteSource;
+			});
+
+		if (!siteSourceFirst) return sourceIds;
+		return [siteSourceFirst, ...nonSiteSources];
+	}
+
+	/* -------------------------------------------- */
+
+	static async pLoadPrereleaseBySource (source) {
 		if (typeof PrereleaseUtil === "undefined") return null;
-		const url = await PrereleaseUtil.pGetSourceUrl(source);
-		if (!url) return null;
-		return DataUtil.loadJSON(url);
-	},
+		return this._pLoadPrereleaseBrewBySource({source, brewUtil: PrereleaseUtil});
+	}
 
-	async pLoadBrewBySource (source) {
+	static async pLoadBrewBySource (source) {
 		if (typeof BrewUtil2 === "undefined") return null;
-		const url = await BrewUtil2.pGetSourceUrl(source);
+		return this._pLoadPrereleaseBrewBySource({source, brewUtil: BrewUtil2});
+	}
+
+	static async _pLoadPrereleaseBrewBySource ({source, brewUtil}) {
+		// Load from existing first
+		const fromExisting = await brewUtil.pGetBrewBySource(source);
+		if (fromExisting) return MiscUtil.copyFast(fromExisting.body);
+
+		// Load from remote
+		const url = await brewUtil.pGetSourceUrl(source);
 		if (!url) return null;
+
 		return DataUtil.loadJSON(url);
-	},
+	}
+
+	/* -------------------------------------------- */
 
 	// region Dbg
-	dbg: {
+	static dbg = {
 		isTrackCopied: false,
-	},
+	};
 	// endregion
 
-	generic: {
-		_MERGE_REQUIRES_PRESERVE_BASE: {
+	static generic = class {
+		static _MERGE_REQUIRES_PRESERVE_BASE = {
 			page: true,
 			otherSources: true,
 			srd: true,
+			srd52: true,
 			basicRules: true,
+			basicRules2024: true,
 			reprintedAs: true,
 			hasFluff: true,
 			hasFluffImages: true,
 			hasToken: true,
+			tokenCredit: true,
+			tokenCustom: true,
 			_versions: true,
-		},
+		};
 
-		_walker_replaceTxt: null,
+		static _walker_replaceTxt = null;
 
 		/**
 		 * @param uid
@@ -3543,10 +5236,13 @@ globalThis.DataUtil = {
 		 * @param [opts]
 		 * @param [opts.isLower] If the returned values should be lowercase.
 		 */
-		unpackUid (uid, tag, opts) {
+		static unpackUid (uid, tag, opts) {
 			opts = opts || {};
 			if (opts.isLower) uid = uid.toLowerCase();
-			let [name, source, displayText, ...others] = uid.split("|").map(it => it.trim());
+			let [name, source, displayText, ...others] = uid.split("|").map(Function.prototype.call.bind(String.prototype.trim));
+
+			// If "ambiguous" source, allow linking to version-dependent entity
+			const isAllowRedirect = !source;
 
 			source = source || Parser.getTagSource(tag, source);
 			if (opts.isLower) source = source.toLowerCase();
@@ -3556,33 +5252,37 @@ globalThis.DataUtil = {
 				source,
 				displayText,
 				others,
+				isAllowRedirect,
 			};
-		},
+		}
 
-		packUid (ent, tag) {
+		static getUidPacked (ent, tag, opts = {}) {
 			// <name>|<source>
-			const sourceDefault = Parser.getTagSource(tag);
-			return [
-				ent.name,
-				(ent.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.source,
-			].join("|").replace(/\|+$/, ""); // Trim trailing pipes
-		},
-
-		getNormalizedUid (uid, tag) {
-			const {name, source} = DataUtil.generic.unpackUid(uid, tag, {isLower: true});
-			return [name, source].join("|");
-		},
-
-		getUid (ent, {isMaintainCase = false} = {}) {
 			const {name} = ent;
 			const source = SourceUtil.getEntitySource(ent);
 			if (!name || !source) throw new Error(`Entity did not have a name and source!`);
-			const out = [name, source].join("|");
+			const sourceDefault = Parser.getTagSource(tag);
+			const out = [
+				ent.name,
+				source.toLowerCase() === sourceDefault.toLowerCase() ? "" : source,
+			]
+				.join("|")
+				.replace(/\|+$/, ""); // Trim trailing pipes
+			return opts.isMaintainCase ? out : out.toLowerCase();
+		}
+
+		static getUid (ent, {isMaintainCase = false, displayName = null} = {}) {
+			const {name} = ent;
+			const source = SourceUtil.getEntitySource(ent);
+			if (!name || !source) throw new Error(`Entity did not have a name and source!`);
+			const pts = [name, source];
+			if (displayName) pts.push(displayName);
+			const out = pts.join("|");
 			if (isMaintainCase) return out;
 			return out.toLowerCase();
-		},
+		}
 
-		async _pMergeCopy (impl, page, entryList, entry, options) {
+		static async _pMergeCopy (impl, page, entryList, entry, options) {
 			if (!entry._copy) return;
 
 			const hashCurrent = UrlUtil.URL_TO_HASH_BUILDER[page](entry);
@@ -3590,107 +5290,75 @@ globalThis.DataUtil = {
 
 			if (hashCurrent === hash) throw new Error(`${hashCurrent} _copy self-references! This is a bug!`);
 
-			const it = (impl._mergeCache = impl._mergeCache || {})[hash] || DataUtil.generic._pMergeCopy_search(impl, page, entryList, entry, options);
+			const entParent = (impl._mergeCache = impl._mergeCache || {})[hash] || DataUtil.generic._pMergeCopy_search(impl, page, entryList, entry, options);
 
-			if (!it) {
+			if (!entParent) {
 				if (options.isErrorOnMissing) {
-					// In development/script mode, throw an exception
-					if (!IS_DEPLOYED && !IS_VTT) throw new Error(`Could not find "${page}" entity "${entry._copy.name}" ("${entry._copy.source}") to copy in copier "${entry.name}" ("${entry.source}")`);
+					throw new Error(`Could not find "${page}" entity "${entry._copy.name}" ("${entry._copy.source}") to copy in copier "${entry.name}" ("${entry.source}")`);
 				}
 				return;
 			}
 
-			if (DataUtil.dbg.isTrackCopied) it.dbg_isCopied = true;
+			if (DataUtil.dbg.isTrackCopied) entParent.dbg_isCopied = true;
 			// Handle recursive copy
-			if (it._copy) await DataUtil.generic._pMergeCopy(impl, page, entryList, it, options);
+			if (entParent._copy) await DataUtil.generic._pMergeCopy(impl, page, entryList, entParent, options);
 
-			// Preload traits, if required
-			const traitData = entry._copy?._trait
-				? (await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/bestiary/traits.json`))
-				: null;
-			return DataUtil.generic._applyCopy(impl, MiscUtil.copyFast(it), entry, traitData, options);
-		},
+			// Preload templates, if required
+			const templates = await this._pMergeCopy_pGetTemplates(entry);
 
-		_pMergeCopy_search (impl, page, entryList, entry, options) {
+			return DataUtil.generic.copyApplier.getCopy(impl, MiscUtil.copyFast(entParent), entry, templates, options);
+		}
+
+		static _pMergeCopy_search (impl, page, entryList, entry, options) {
 			const entryHash = UrlUtil.URL_TO_HASH_BUILDER[page](entry._copy);
-			return entryList.find(it => {
-				const hash = UrlUtil.URL_TO_HASH_BUILDER[page](it);
-				impl._mergeCache[hash] = it;
+			return entryList.find(ent => {
+				const hash = UrlUtil.URL_TO_HASH_BUILDER[page](ent);
+				// Avoid clobbering existing caches, as we assume "earlier = better"
+				impl._mergeCache[hash] ||= ent;
 				return hash === entryHash;
 			});
-		},
+		}
 
-		COPY_ENTRY_PROPS: [
+		static async _pMergeCopy_pGetTemplates (entry) {
+			if (!entry._copy?._templates) return null;
+
+			// TODO(Template) allow templates for other entity types
+			switch (entry.__prop) {
+				case "monster": {
+					const templateData = await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/bestiary/template.json`);
+					return templateData.monsterTemplate;
+				}
+				default: throw new Error(`Unsupported!`);
+			}
+		}
+
+		static COPY_ENTRY_PROPS = [
 			"action", "bonus", "reaction", "trait", "legendary", "mythic", "variant", "spellcasting",
 			"actionHeader", "bonusHeader", "reactionHeader", "legendaryHeader", "mythicHeader",
-		],
-		_applyCopy (impl, copyFrom, copyTo, traitData, options = {}) {
-			if (options.doKeepCopy) copyTo.__copy = MiscUtil.copyFast(copyFrom);
+		];
+
+		static copyApplier = class {
+			static _WALKER = null;
 
 			// convert everything to arrays
-			function normaliseMods (obj) {
+			static _normaliseMods (obj) {
 				Object.entries(obj._mod).forEach(([k, v]) => {
 					if (!(v instanceof Array)) obj._mod[k] = [v];
 				});
 			}
 
-			const msgPtFailed = `Failed to apply _copy to "${copyTo.name}" ("${copyTo.source}").`;
-
-			const copyMeta = copyTo._copy || {};
-
-			if (copyMeta._mod) normaliseMods(copyMeta);
-
-			// fetch and apply any external traits -- append them to existing copy mods where available
-			let racials = null;
-			if (copyMeta._trait) {
-				racials = traitData.trait.find(t => t.name.toLowerCase() === copyMeta._trait.name.toLowerCase() && t.source.toLowerCase() === copyMeta._trait.source.toLowerCase());
-				if (!racials) throw new Error(`${msgPtFailed} Could not find traits to apply with name "${copyMeta._trait.name}" and source "${copyMeta._trait.source}"`);
-				racials = MiscUtil.copyFast(racials);
-
-				if (racials.apply._mod) {
-					normaliseMods(racials.apply);
-
-					if (copyMeta._mod) {
-						Object.entries(racials.apply._mod).forEach(([k, v]) => {
-							if (copyMeta._mod[k]) copyMeta._mod[k] = copyMeta._mod[k].concat(v);
-							else copyMeta._mod[k] = v;
-						});
-					} else copyMeta._mod = racials.apply._mod;
-				}
-
-				delete copyMeta._trait;
-			}
-
-			const copyToRootProps = new Set(Object.keys(copyTo));
-
-			// copy over required values
-			Object.keys(copyFrom).forEach(k => {
-				if (copyTo[k] === null) return delete copyTo[k];
-				if (copyTo[k] == null) {
-					if (DataUtil.generic._MERGE_REQUIRES_PRESERVE_BASE[k] || impl?._MERGE_REQUIRES_PRESERVE[k]) {
-						if (copyTo._copy._preserve?.["*"] || copyTo._copy._preserve?.[k]) copyTo[k] = copyFrom[k];
-					} else copyTo[k] = copyFrom[k];
-				}
-			});
-
-			// apply any root racial properties after doing base copy
-			if (racials && racials.apply._root) {
-				Object.entries(racials.apply._root)
-					.filter(([k, v]) => !copyToRootProps.has(k)) // avoid overwriting any real root properties
-					.forEach(([k, v]) => copyTo[k] = v);
-			}
-
 			// mod helpers /////////////////
-			function doEnsureArray (obj, prop) {
+			static _doEnsureArray ({obj, prop}) {
 				if (!(obj[prop] instanceof Array)) obj[prop] = [obj[prop]];
 			}
 
-			function getRegexFromReplaceModInfo (replace, flags) {
+			static _getRegexFromReplaceModInfo ({replace, flags}) {
 				return new RegExp(replace, `g${flags || ""}`);
 			}
 
-			function doReplaceStringHandler (re, withStr, str) {
-				// TODO(Future) may need to have this handle replaces inside _some_ tags
+			static _doReplaceStringHandler ({re, withStr, isTagInsensitive = false}, str) {
+				if (isTagInsensitive) return str.replace(re, withStr);
+
 				const split = Renderer.splitByTags(str);
 				const len = split.length;
 				for (let i = 0; i < len; ++i) {
@@ -3700,123 +5368,153 @@ globalThis.DataUtil = {
 				return split.join("");
 			}
 
-			function doMod_appendStr (modInfo, prop) {
-				if (copyTo[prop]) copyTo[prop] = `${copyTo[prop]}${modInfo.joiner || ""}${modInfo.str}`;
-				else copyTo[prop] = modInfo.str;
+			static _doMod_appendStr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (valExisting) MiscUtil.set(copyTo, ...propPath, `${valExisting}${modInfo.joiner || ""}${modInfo.str}`);
+				else MiscUtil.set(copyTo, ...propPath, modInfo.str);
 			}
 
-			function doMod_replaceName (modInfo, prop) {
-				if (!copyTo[prop]) return;
+			static _doMod_replaceName ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const ents = MiscUtil.get(copyTo, ...propPath);
+				if (!ents) return;
 
 				DataUtil.generic._walker_replaceTxt = DataUtil.generic._walker_replaceTxt || MiscUtil.getWalker();
-				const re = getRegexFromReplaceModInfo(modInfo.replace, modInfo.flags);
-				const handlers = {string: doReplaceStringHandler.bind(null, re, modInfo.with)};
+				const re = this._getRegexFromReplaceModInfo({replace: modInfo.replace, flags: modInfo.flags});
+				const handlers = {string: this._doReplaceStringHandler.bind(null, {re: re, withStr: modInfo.with, isTagInsensitive: modInfo.tagInsensitive})};
 
-				copyTo[prop].forEach(it => {
-					if (it.name) it.name = DataUtil.generic._walker_replaceTxt.walk(it.name, handlers);
+				ents.forEach(ent => {
+					if (ent.name) ent.name = DataUtil.generic._walker_replaceTxt.walk(ent.name, handlers);
 				});
 			}
 
-			function doMod_replaceTxt (modInfo, prop) {
-				if (!copyTo[prop]) return;
+			static _doMod_replaceTxt ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const ents = MiscUtil.get(copyTo, ...propPath);
+				if (!ents) return;
 
 				DataUtil.generic._walker_replaceTxt = DataUtil.generic._walker_replaceTxt || MiscUtil.getWalker();
-				const re = getRegexFromReplaceModInfo(modInfo.replace, modInfo.flags);
-				const handlers = {string: doReplaceStringHandler.bind(null, re, modInfo.with)};
+				const re = this._getRegexFromReplaceModInfo({replace: modInfo.replace, flags: modInfo.flags});
+				const handlers = {string: this._doReplaceStringHandler.bind(null, {re: re, withStr: modInfo.with, isTagInsensitive: modInfo.tagInsensitive})};
 
 				const props = modInfo.props || [null, "entries", "headerEntries", "footerEntries"];
 				if (!props.length) return;
 
 				if (props.includes(null)) {
 					// Handle any pure strings, e.g. `"legendaryHeader"`
-					copyTo[prop] = copyTo[prop].map(it => {
+					MiscUtil.set(copyTo, ...propPath, ents.map(it => {
 						if (typeof it !== "string") return it;
 						return DataUtil.generic._walker_replaceTxt.walk(it, handlers);
-					});
+					}));
 				}
 
-				copyTo[prop].forEach(it => {
+				ents.forEach(ent => {
 					props.forEach(prop => {
 						if (prop == null) return;
-						if (it[prop]) it[prop] = DataUtil.generic._walker_replaceTxt.walk(it[prop], handlers);
+						if (ent[prop]) ent[prop] = DataUtil.generic._walker_replaceTxt.walk(ent[prop], handlers);
 					});
 				});
 			}
 
-			function doMod_prependArr (modInfo, prop) {
-				doEnsureArray(modInfo, "items");
-				copyTo[prop] = copyTo[prop] ? modInfo.items.concat(copyTo[prop]) : modInfo.items;
+			static _doMod_prependArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				this._doEnsureArray({obj: modInfo, prop: "items"});
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				MiscUtil.set(copyTo, ...propPath, valExisting ? modInfo.items.concat(valExisting) : modInfo.items);
 			}
 
-			function doMod_appendArr (modInfo, prop) {
-				doEnsureArray(modInfo, "items");
-				copyTo[prop] = copyTo[prop] ? copyTo[prop].concat(modInfo.items) : modInfo.items;
+			static _doMod_appendArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				this._doEnsureArray({obj: modInfo, prop: "items"});
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				MiscUtil.set(copyTo, ...propPath, valExisting ? valExisting.concat(modInfo.items) : modInfo.items);
 			}
 
-			function doMod_appendIfNotExistsArr (modInfo, prop) {
-				doEnsureArray(modInfo, "items");
-				if (!copyTo[prop]) return copyTo[prop] = modInfo.items;
-				copyTo[prop] = copyTo[prop].concat(modInfo.items.filter(it => !copyTo[prop].some(x => CollectionUtil.deepEquals(it, x))));
+			static _doMod_appendIfNotExistsArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				this._doEnsureArray({obj: modInfo, prop: "items"});
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (!valExisting) return MiscUtil.set(copyTo, ...propPath, modInfo.items);
+				MiscUtil.set(copyTo, ...propPath, valExisting.concat(modInfo.items.filter(it => !valExisting.some(x => CollectionUtil.deepEquals(it, x)))));
 			}
 
-			function doMod_replaceArr (modInfo, prop, isThrow = true) {
-				doEnsureArray(modInfo, "items");
+			static _doMod_replaceArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath, isThrow = true}) {
+				this._doEnsureArray({obj: modInfo, prop: "items"});
 
-				if (!copyTo[prop]) {
-					if (isThrow) throw new Error(`${msgPtFailed} Could not find "${prop}" array`);
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (!valExisting) {
+					if (isThrow) throw new Error(`${msgPtFailed} Could not find "${propPath.join(".")}" array`);
 					return false;
 				}
 
 				let ixOld;
 				if (modInfo.replace.regex) {
 					const re = new RegExp(modInfo.replace.regex, modInfo.replace.flags || "");
-					ixOld = copyTo[prop].findIndex(it => it.name ? re.test(it.name) : typeof it === "string" ? re.test(it) : false);
+					ixOld = valExisting.findIndex(it => it.name ? re.test(it.name) : typeof it === "string" ? re.test(it) : false);
 				} else if (modInfo.replace.index != null) {
 					ixOld = modInfo.replace.index;
 				} else {
-					ixOld = copyTo[prop].findIndex(it => it.name ? it.name === modInfo.replace : it === modInfo.replace);
+					ixOld = valExisting.findIndex(it => it.name ? it.name === modInfo.replace : it === modInfo.replace);
 				}
 
 				if (~ixOld) {
-					copyTo[prop].splice(ixOld, 1, ...modInfo.items);
+					valExisting.splice(ixOld, 1, ...modInfo.items);
 					return true;
-				} else if (isThrow) throw new Error(`${msgPtFailed} Could not find "${prop}" item with name "${modInfo.replace}" to replace`);
+				} else if (isThrow) throw new Error(`${msgPtFailed} Could not find "${propPath.join(".")}" item with name "${modInfo.replace}" to replace`);
 				return false;
 			}
 
-			function doMod_replaceOrAppendArr (modInfo, prop) {
-				const didReplace = doMod_replaceArr(modInfo, prop, false);
-				if (!didReplace) doMod_appendArr(modInfo, prop);
+			static _doMod_replaceOrAppendArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const didReplace = this._doMod_replaceArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath, isThrow: false});
+				if (!didReplace) this._doMod_appendArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
 			}
 
-			function doMod_insertArr (modInfo, prop) {
-				doEnsureArray(modInfo, "items");
-				if (!copyTo[prop]) throw new Error(`${msgPtFailed} Could not find "${prop}" array`);
-				copyTo[prop].splice(~modInfo.index ? modInfo.index : copyTo[prop].length, 0, ...modInfo.items);
+			static _doMod_insertArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				this._doEnsureArray({obj: modInfo, prop: "items"});
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (!valExisting) throw new Error(`${msgPtFailed} Could not find "${valExisting.join(".")}" array`);
+				valExisting.splice(~modInfo.index ? modInfo.index : valExisting.length, 0, ...modInfo.items);
 			}
 
-			function doMod_removeArr (modInfo, prop) {
+			static _doMod_removeArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
 				if (modInfo.names) {
-					doEnsureArray(modInfo, "names");
+					this._doEnsureArray({obj: modInfo, prop: "names"});
 					modInfo.names.forEach(nameToRemove => {
-						const ixOld = copyTo[prop].findIndex(it => it.name === nameToRemove);
-						if (~ixOld) copyTo[prop].splice(ixOld, 1);
+						const ixOld = valExisting.findIndex(it => it.name === nameToRemove);
+						if (~ixOld) valExisting.splice(ixOld, 1);
 						else {
-							if (!modInfo.force) throw new Error(`${msgPtFailed} Could not find "${prop}" item with name "${nameToRemove}" to remove`);
+							if (!modInfo.force) throw new Error(`${msgPtFailed} Could not find "${propPath.join(".")}" item with name "${nameToRemove}" to remove`);
 						}
 					});
 				} else if (modInfo.items) {
-					doEnsureArray(modInfo, "items");
+					this._doEnsureArray({obj: modInfo, prop: "items"});
 					modInfo.items.forEach(itemToRemove => {
-						const ixOld = copyTo[prop].findIndex(it => it === itemToRemove);
-						if (~ixOld) copyTo[prop].splice(ixOld, 1);
-						else throw new Error(`${msgPtFailed} Could not find "${prop}" item "${itemToRemove}" to remove`);
+						const ixOld = valExisting.findIndex(it => it === itemToRemove);
+						if (~ixOld) valExisting.splice(ixOld, 1);
+						else throw new Error(`${msgPtFailed} Could not find "${propPath.join(".")}" item "${itemToRemove}" to remove`);
 					});
 				} else throw new Error(`${msgPtFailed} One of "names" or "items" must be provided!`);
 			}
 
-			function doMod_calculateProp (modInfo, prop) {
-				copyTo[prop] = copyTo[prop] || {};
+			static _doMod_renameArr ({copyTo, copyFrom, modInfo, msgPtFailed, propPath, isThrow = true}) {
+				this._doEnsureArray({obj: modInfo, prop: "renames"});
+
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (!valExisting) {
+					if (isThrow) throw new Error(`${msgPtFailed} Could not find "${propPath.join(".")}" array`);
+					return;
+				}
+
+				modInfo.renames
+					.forEach(rename => {
+						const ent = valExisting.find(ent => ent?.name === rename.rename);
+						if (!ent) {
+							if (isThrow) throw new Error(`${msgPtFailed} Could not find "${propPath.join(".")}" item with name "${rename.rename}" to rename`);
+							return;
+						}
+
+						ent.name = rename.with;
+					});
+			}
+
+			static _doMod_calculateProp ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const tgt = MiscUtil.getOrSet(copyTo, ...propPath, {});
 				const toExec = modInfo.formula.replace(/<\$([^$]+)\$>/g, (...m) => {
 					switch (m[1]) {
 						case "prof_bonus": return Parser.crToPb(copyTo.cr);
@@ -3824,37 +5522,42 @@ globalThis.DataUtil = {
 						default: throw new Error(`${msgPtFailed} Unknown variable "${m[1]}"`);
 					}
 				});
+				// TODO(Future) add option to format as bonus
 				// eslint-disable-next-line no-eval
-				copyTo[prop][modInfo.prop] = eval(toExec);
+				tgt[modInfo.prop] = eval(DataUtil.generic.variableResolver.getCleanMathExpression(toExec));
 			}
 
-			function doMod_scalarAddProp (modInfo, prop) {
-				function applyTo (k) {
-					const out = Number(copyTo[prop][k]) + modInfo.scalar;
-					const isString = typeof copyTo[prop][k] === "string";
-					copyTo[prop][k] = isString ? `${out >= 0 ? "+" : ""}${out}` : out;
-				}
+			static _doMod_scalarAddProp ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const tgt = MiscUtil.get(copyTo, ...propPath);
+				if (!tgt) return;
 
-				if (!copyTo[prop]) return;
-				if (modInfo.prop === "*") Object.keys(copyTo[prop]).forEach(k => applyTo(k));
+				const applyTo = (k) => {
+					const out = Number(tgt[k]) + modInfo.scalar;
+					const isString = typeof tgt[k] === "string";
+					tgt[k] = isString ? `${out >= 0 ? "+" : ""}${out}` : out;
+				};
+
+				if (modInfo.prop === "*") Object.keys(tgt).forEach(k => applyTo(k));
 				else applyTo(modInfo.prop);
 			}
 
-			function doMod_scalarMultProp (modInfo, prop) {
-				function applyTo (k) {
-					let out = Number(copyTo[prop][k]) * modInfo.scalar;
+			static _doMod_scalarMultProp ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const tgt = MiscUtil.get(copyTo, ...propPath);
+				if (!tgt) return;
+
+				const applyTo = (k) => {
+					let out = Number(tgt[k]) * modInfo.scalar;
 					if (modInfo.floor) out = Math.floor(out);
-					const isString = typeof copyTo[prop][k] === "string";
-					copyTo[prop][k] = isString ? `${out >= 0 ? "+" : ""}${out}` : out;
-				}
+					const isString = typeof tgt[k] === "string";
+					tgt[k] = isString ? `${out >= 0 ? "+" : ""}${out}` : out;
+				};
 
-				if (!copyTo[prop]) return;
-				if (modInfo.prop === "*") Object.keys(copyTo[prop]).forEach(k => applyTo(k));
+				if (modInfo.prop === "*") Object.keys(tgt).forEach(k => applyTo(k));
 				else applyTo(modInfo.prop);
 			}
 
-			function doMod_addSenses (modInfo) {
-				doEnsureArray(modInfo, "senses");
+			static _doMod_addSenses ({copyTo, copyFrom, modInfo, msgPtFailed}) {
+				this._doEnsureArray({obj: modInfo, prop: "senses"});
 				copyTo.senses = copyTo.senses || [];
 				modInfo.senses.forEach(sense => {
 					let found = false;
@@ -3874,7 +5577,7 @@ globalThis.DataUtil = {
 				});
 			}
 
-			function doMod_addSaves (modInfo) {
+			static _doMod_addSaves ({copyTo, copyFrom, modInfo, msgPtFailed}) {
 				copyTo.save = copyTo.save || {};
 				Object.entries(modInfo.saves).forEach(([save, mode]) => {
 					// mode: 1 = proficient; 2 = expert
@@ -3887,7 +5590,7 @@ globalThis.DataUtil = {
 				});
 			}
 
-			function doMod_addSkills (modInfo) {
+			static _doMod_addSkills ({copyTo, copyFrom, modInfo, msgPtFailed}) {
 				copyTo.skill = copyTo.skill || {};
 				Object.entries(modInfo.skills).forEach(([skill, mode]) => {
 					// mode: 1 = proficient; 2 = expert
@@ -3900,25 +5603,39 @@ globalThis.DataUtil = {
 				});
 			}
 
-			function doMod_addAllSaves (modInfo) {
-				return doMod_addSaves({
-					mode: "addSaves",
-					saves: Object.keys(Parser.ATB_ABV_TO_FULL).mergeMap(it => ({[it]: modInfo.saves})),
+			static _doMod_addAllSaves ({copyTo, copyFrom, modInfo, msgPtFailed}) {
+				return this._doMod_addSaves({
+					copyTo,
+					copyFrom,
+					modInfo: {
+						mode: "addSaves",
+						saves: Object.keys(Parser.ATB_ABV_TO_FULL).mergeMap(it => ({[it]: modInfo.saves})),
+					},
+					msgPtFailed,
 				});
 			}
 
-			function doMod_addAllSkills (modInfo) {
-				return doMod_addSkills({
-					mode: "addSkills",
-					skills: Object.keys(Parser.SKILL_TO_ATB_ABV).mergeMap(it => ({[it]: modInfo.skills})),
+			static _doMod_addAllSkills ({copyTo, copyFrom, modInfo, msgPtFailed}) {
+				return this._doMod_addSkills({
+					copyTo,
+					copyFrom,
+					modInfo: {
+						mode: "addSkills",
+						skills: Object.keys(Parser.SKILL_TO_ATB_ABV).mergeMap(it => ({[it]: modInfo.skills})),
+					},
+					msgPtFailed,
 				});
 			}
 
-			function doMod_addSpells (modInfo) {
+			static _doMod_addSpells ({copyTo, copyFrom, modInfo, msgPtFailed}) {
 				if (!copyTo.spellcasting) throw new Error(`${msgPtFailed} Creature did not have a spellcasting property!`);
 
-				// TODO could accept a "position" or "name" parameter should spells need to be added to other spellcasting traits
-				const spellcasting = copyTo.spellcasting[0];
+				// TODO could accept a "position" parameter should spells need to be added to other spellcasting traits
+				const spellcasting = modInfo.name
+					? copyTo.spellcasting.find(ent => ent.name === modInfo.name)
+					: copyTo.spellcasting[0];
+
+				if (modInfo.name && !spellcasting) throw new Error(`${msgPtFailed} Creature did not have spellcasting trait named "${modInfo.name}"!`);
 
 				if (modInfo.spells) {
 					const spells = spellcasting.spells;
@@ -3947,7 +5664,7 @@ globalThis.DataUtil = {
 					modInfo[prop].forEach(sp => (spellcasting[prop] = spellcasting[prop] || []).push(sp));
 				});
 
-				["rest", "daily", "weekly", "yearly"].forEach(prop => {
+				["recharge", "legendary", "charges", "rest", "restLong", "daily", "weekly", "monthly", "yearly"].forEach(prop => {
 					if (!modInfo[prop]) return;
 
 					for (let i = 1; i <= 9; ++i) {
@@ -3966,14 +5683,14 @@ globalThis.DataUtil = {
 				});
 			}
 
-			function doMod_replaceSpells (modInfo) {
+			static _doMod_replaceSpells ({copyTo, copyFrom, modInfo, msgPtFailed}) {
 				if (!copyTo.spellcasting) throw new Error(`${msgPtFailed} Creature did not have a spellcasting property!`);
 
 				// TODO could accept a "position" or "name" parameter should spells need to be added to other spellcasting traits
 				const spellcasting = copyTo.spellcasting[0];
 
 				const handleReplace = (curSpells, replaceMeta, k) => {
-					doEnsureArray(replaceMeta, "with");
+					this._doEnsureArray({obj: replaceMeta, prop: "with"});
 
 					const ix = curSpells[k].indexOf(replaceMeta.replace);
 					if (~ix) {
@@ -4009,7 +5726,7 @@ globalThis.DataUtil = {
 				}
 			}
 
-			function doMod_removeSpells (modInfo) {
+			static _doMod_removeSpells ({copyTo, copyFrom, modInfo, msgPtFailed}) {
 				if (!copyTo.spellcasting) throw new Error(`${msgPtFailed} Creature did not have a spellcasting property!`);
 
 				// TODO could accept a "position" or "name" parameter should spells need to be added to other spellcasting traits
@@ -4030,7 +5747,7 @@ globalThis.DataUtil = {
 					spellcasting[prop].filter(it => !modInfo[prop].includes(it));
 				});
 
-				["rest", "daily", "weekly", "yearly"].forEach(prop => {
+				["recharge", "legendary", "charges", "rest", "restLong", "daily", "weekly", "monthly", "yearly"].forEach(prop => {
 					if (!modInfo[prop]) return;
 
 					for (let i = 1; i <= 9; ++i) {
@@ -4049,17 +5766,47 @@ globalThis.DataUtil = {
 				});
 			}
 
-			function doMod_scalarAddHit (modInfo, prop) {
-				if (!copyTo[prop]) return;
-				copyTo[prop] = JSON.parse(JSON.stringify(copyTo[prop]).replace(/{@hit ([-+]?\d+)}/g, (m0, m1) => `{@hit ${Number(m1) + modInfo.scalar}}`));
+			static _doMod_scalarAddHit ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (!valExisting) return;
+
+				const re = /{@hit ([-+]?\d+)}/g;
+				MiscUtil.set(
+					copyTo,
+					...propPath,
+					this._WALKER.walk(
+						valExisting,
+						{
+							string: (str) => {
+								return str
+									.replace(re, (m0, m1) => `{@hit ${Number(m1) + modInfo.scalar}}`);
+							},
+						},
+					),
+				);
 			}
 
-			function doMod_scalarAddDc (modInfo, prop) {
-				if (!copyTo[prop]) return;
-				copyTo[prop] = JSON.parse(JSON.stringify(copyTo[prop]).replace(/{@dc (\d+)(?:\|[^}]+)?}/g, (m0, m1) => `{@dc ${Number(m1) + modInfo.scalar}}`));
+			static _doMod_scalarAddDc ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const valExisting = MiscUtil.get(copyTo, ...propPath);
+				if (!valExisting) return;
+
+				const re = /{@dc (\d+)(?:\|[^}]+)?}/g;
+				MiscUtil.set(
+					copyTo,
+					...propPath,
+					this._WALKER.walk(
+						valExisting,
+						{
+							string: (str) => {
+								return str
+									.replace(re, (m0, m1) => `{@dc ${Number(m1) + modInfo.scalar}}`);
+							},
+						},
+					),
+				);
 			}
 
-			function doMod_maxSize (modInfo) {
+			static _doMod_maxSize ({copyTo, copyFrom, modInfo, msgPtFailed}) {
 				const sizes = [...copyTo.size].sort(SortUtil.ascSortSize);
 
 				const ixsCur = sizes.map(it => Parser.SIZE_ABVS.indexOf(it));
@@ -4073,12 +5820,12 @@ globalThis.DataUtil = {
 				copyTo.size = ixsNxt.map(ix => Parser.SIZE_ABVS[ix]);
 			}
 
-			function doMod_scalarMultXp (modInfo) {
-				function getOutput (input) {
+			static _doMod_scalarMultXp ({copyTo, copyFrom, modInfo, msgPtFailed}) {
+				const getOutput = (input) => {
 					let out = input * modInfo.scalar;
 					if (modInfo.floor) out = Math.floor(out);
 					return out;
-				}
+				};
 
 				if (copyTo.cr.xp) copyTo.cr.xp = getOutput(copyTo.cr.xp);
 				else {
@@ -4088,160 +5835,417 @@ globalThis.DataUtil = {
 				}
 			}
 
-			function doMod (modInfos, ...properties) {
-				function handleProp (prop) {
-					modInfos.forEach(modInfo => {
-						if (typeof modInfo === "string") {
-							switch (modInfo) {
-								case "remove": return delete copyTo[prop];
-								default: throw new Error(`${msgPtFailed} Unhandled mode: ${modInfo}`);
-							}
-						} else {
-							switch (modInfo.mode) {
-								case "appendStr": return doMod_appendStr(modInfo, prop);
-								case "replaceName": return doMod_replaceName(modInfo, prop);
-								case "replaceTxt": return doMod_replaceTxt(modInfo, prop);
-								case "prependArr": return doMod_prependArr(modInfo, prop);
-								case "appendArr": return doMod_appendArr(modInfo, prop);
-								case "replaceArr": return doMod_replaceArr(modInfo, prop);
-								case "replaceOrAppendArr": return doMod_replaceOrAppendArr(modInfo, prop);
-								case "appendIfNotExistsArr": return doMod_appendIfNotExistsArr(modInfo, prop);
-								case "insertArr": return doMod_insertArr(modInfo, prop);
-								case "removeArr": return doMod_removeArr(modInfo, prop);
-								case "calculateProp": return doMod_calculateProp(modInfo, prop);
-								case "scalarAddProp": return doMod_scalarAddProp(modInfo, prop);
-								case "scalarMultProp": return doMod_scalarMultProp(modInfo, prop);
-								// region Bestiary specific
-								case "addSenses": return doMod_addSenses(modInfo);
-								case "addSaves": return doMod_addSaves(modInfo);
-								case "addSkills": return doMod_addSkills(modInfo);
-								case "addAllSaves": return doMod_addAllSaves(modInfo);
-								case "addAllSkills": return doMod_addAllSkills(modInfo);
-								case "addSpells": return doMod_addSpells(modInfo);
-								case "replaceSpells": return doMod_replaceSpells(modInfo);
-								case "removeSpells": return doMod_removeSpells(modInfo);
-								case "scalarAddHit": return doMod_scalarAddHit(modInfo, prop);
-								case "scalarAddDc": return doMod_scalarAddDc(modInfo, prop);
-								case "maxSize": return doMod_maxSize(modInfo);
-								case "scalarMultXp": return doMod_scalarMultXp(modInfo);
-								// endregion
-								default: throw new Error(`${msgPtFailed} Unhandled mode: ${modInfo.mode}`);
-							}
+			static _doMod_setProp ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const propPathCombined = modInfo.prop ? modInfo.prop.split(".") : [];
+				if (propPath != null && !CollectionUtil.deepEquals(propPath, ["*"])) propPathCombined.unshift(...propPath);
+				MiscUtil.set(copyTo, ...propPathCombined, MiscUtil.copyFast(modInfo.value));
+			}
+
+			static _doMod_prefixSuffixStringProp ({copyTo, copyFrom, modInfo, msgPtFailed, propPath}) {
+				const propPathCombined = modInfo.prop ? modInfo.prop.split(".") : [];
+				if (propPath != null && !CollectionUtil.deepEquals(propPath, ["*"])) propPathCombined.unshift(...propPath);
+				const str = MiscUtil.get(copyTo, ...propPathCombined);
+				if (str == null || !(typeof str === "string")) return;
+				MiscUtil.set(copyTo, ...propPathCombined, `${modInfo.prefix || ""}${str}${modInfo.suffix || ""}`);
+			}
+
+			static _doMod_handleProp ({copyTo, copyFrom, modInfos, msgPtFailed, prop = null}) {
+				const propPath = prop ? prop.split(".") : null;
+
+				modInfos.forEach(modInfo => {
+					if (typeof modInfo === "string") {
+						switch (modInfo) {
+							case "remove": return delete copyTo[prop];
+							default: throw new Error(`${msgPtFailed} Unhandled mode: ${modInfo}`);
 						}
-					});
+					}
+
+					switch (modInfo.mode) {
+						case "appendStr": return this._doMod_appendStr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "replaceName": return this._doMod_replaceName({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "replaceTxt": return this._doMod_replaceTxt({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "prependArr": return this._doMod_prependArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "appendArr": return this._doMod_appendArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "replaceArr": return this._doMod_replaceArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "replaceOrAppendArr": return this._doMod_replaceOrAppendArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "appendIfNotExistsArr": return this._doMod_appendIfNotExistsArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "insertArr": return this._doMod_insertArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "removeArr": return this._doMod_removeArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "renameArr": return this._doMod_renameArr({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "calculateProp": return this._doMod_calculateProp({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "scalarAddProp": return this._doMod_scalarAddProp({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "scalarMultProp": return this._doMod_scalarMultProp({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "setProp": return this._doMod_setProp({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "prefixSuffixStringProp": return this._doMod_prefixSuffixStringProp({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						// region Bestiary specific
+						case "addSenses": return this._doMod_addSenses({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "addSaves": return this._doMod_addSaves({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "addSkills": return this._doMod_addSkills({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "addAllSaves": return this._doMod_addAllSaves({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "addAllSkills": return this._doMod_addAllSkills({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "addSpells": return this._doMod_addSpells({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "replaceSpells": return this._doMod_replaceSpells({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "removeSpells": return this._doMod_removeSpells({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "maxSize": return this._doMod_maxSize({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "scalarMultXp": return this._doMod_scalarMultXp({copyTo, copyFrom, modInfo, msgPtFailed});
+						case "scalarAddHit": return this._doMod_scalarAddHit({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						case "scalarAddDc": return this._doMod_scalarAddDc({copyTo, copyFrom, modInfo, msgPtFailed, propPath});
+						// endregion
+						default: throw new Error(`${msgPtFailed} Unhandled mode: ${modInfo.mode}`);
+					}
+				});
+			}
+
+			/**
+			 * @param copyTo
+			 * @param copyFrom
+			 * @param modInfos
+			 * @param msgPtFailed
+			 * @param {?array} props
+			 * @param isExternalApplicationIdentityOnly
+			 * @private
+			 */
+			static _doMod ({copyTo, copyFrom, modInfos, msgPtFailed, props = null, isExternalApplicationIdentityOnly}) {
+				if (isExternalApplicationIdentityOnly) return;
+
+				if (props?.length) props.forEach(prop => this._doMod_handleProp({copyTo, copyFrom, modInfos, msgPtFailed, prop}));
+				// special case for "no property" modifications, i.e. underscore-key'd
+				else this._doMod_handleProp({copyTo, copyFrom, modInfos, msgPtFailed});
+			}
+
+			static _PROPS_TAIL = [
+				"_",
+				"*",
+			];
+
+			static _sortProps (propA, propB) {
+				return SortUtil.ascSort(this._PROPS_TAIL.indexOf(propA), this._PROPS_TAIL.indexOf(propB));
+			}
+
+			static getCopy (impl, copyFrom, copyTo, templates, {isExternalApplicationKeepCopy = false, isExternalApplicationIdentityOnly = false} = {}) {
+				this._WALKER ||= MiscUtil.getWalker();
+
+				if (isExternalApplicationKeepCopy) copyTo.__copy = MiscUtil.copyFast(copyFrom);
+
+				const msgPtFailed = `Failed to apply _copy to "${copyTo.name}" ("${copyTo.source}").`;
+
+				const copyMeta = copyTo._copy || {};
+
+				if (copyMeta._mod) this._normaliseMods(copyMeta);
+
+				// fetch and apply any external template -- append them to existing copy mods where available
+				let templatesToApply = null;
+				let templateErrors = [];
+				if (copyMeta._templates?.length) {
+					templatesToApply = copyMeta._templates
+						.map(({name: templateName, source: templateSource}) => {
+							templateName = templateName.toLowerCase().trim();
+							templateSource = templateSource.toLowerCase().trim();
+
+							const template = templates
+								.find(({name, source}) => name.toLowerCase().trim() === templateName && source.toLowerCase().trim() === templateSource);
+
+							if (!template) {
+								templateErrors.push(`Could not find traits to apply with name "${templateName}" and source "${templateSource}"`);
+								return null;
+							}
+
+							return MiscUtil.copyFast(template);
+						})
+						.filter(Boolean);
+
+					templatesToApply
+						.forEach(template => {
+							if (!template.apply._mod) return;
+
+							this._normaliseMods(template.apply);
+
+							if (!copyMeta._mod) {
+								copyMeta._mod = template.apply._mod;
+								return;
+							}
+
+							Object.entries(template.apply._mod)
+								.forEach(([k, v]) => {
+									if (copyMeta._mod[k]) copyMeta._mod[k] = copyMeta._mod[k].concat(v);
+									else copyMeta._mod[k] = v;
+								});
+						});
+
+					copyTo._copy_templates = copyMeta._templates.map(({name, source}) => ({name, source}));
+
+					delete copyMeta._templates;
 				}
 
-				properties.forEach(prop => handleProp(prop));
-				// special case for "no property" modifications, i.e. underscore-key'd
-				if (!properties.length) handleProp();
-			}
+				if (templateErrors.length) throw new Error(`${msgPtFailed} ${templateErrors.join("; ")}`);
 
-			// apply mods
-			if (copyMeta._mod) {
-				// pre-convert any dynamic text
-				Object.entries(copyMeta._mod).forEach(([k, v]) => {
-					copyMeta._mod[k] = DataUtil.generic.variableResolver.resolve({obj: v, ent: copyTo});
+				const copyToRootProps = new Set(Object.keys(copyTo));
+
+				// copy over required values
+				Object.keys(copyFrom).forEach(k => {
+					if (copyTo[k] === null) return delete copyTo[k];
+					if (copyTo[k] == null) {
+						if (DataUtil.generic._MERGE_REQUIRES_PRESERVE_BASE[k] || impl?._MERGE_REQUIRES_PRESERVE[k]) {
+							if (copyTo._copy._preserve?.["*"] || copyTo._copy._preserve?.[k]) copyTo[k] = copyFrom[k];
+						} else copyTo[k] = copyFrom[k];
+					}
 				});
 
-				Object.entries(copyMeta._mod).forEach(([prop, modInfos]) => {
-					if (prop === "*") doMod(modInfos, ...DataUtil.generic.COPY_ENTRY_PROPS);
-					else if (prop === "_") doMod(modInfos);
-					else doMod(modInfos, prop);
-				});
+				// apply any root template properties after doing base copy
+				if (templatesToApply?.length) {
+					templatesToApply
+						.forEach(template => {
+							if (!template.apply?._root) return;
+
+							Object.entries(template.apply._root)
+								.filter(([k, v]) => !copyToRootProps.has(k)) // avoid overwriting any real root properties
+								.forEach(([k, v]) => copyTo[k] = v);
+						});
+				}
+
+				// apply mods
+				if (copyMeta._mod) {
+					// pre-convert any dynamic text
+					Object.entries(copyMeta._mod).forEach(([k, v]) => {
+						copyMeta._mod[k] = DataUtil.generic.variableResolver.resolve({obj: v, ent: copyTo});
+					});
+
+					Object.entries(copyMeta._mod)
+						.sort(([propA], [propB]) => this._sortProps(propA, propB))
+						.forEach(([prop, modInfos]) => {
+							if (prop === "*") this._doMod({copyTo, copyFrom, modInfos, props: DataUtil.generic.COPY_ENTRY_PROPS, msgPtFailed, isExternalApplicationIdentityOnly});
+							else if (prop === "_") this._doMod({copyTo, copyFrom, modInfos, msgPtFailed, isExternalApplicationIdentityOnly});
+							else this._doMod({copyTo, copyFrom, modInfos, props: [prop], msgPtFailed, isExternalApplicationIdentityOnly});
+						});
+				}
+
+				// add filter tag
+				copyTo._isCopy = true;
+
+				// cleanup
+				delete copyTo._copy;
 			}
+		};
 
-			// add filter tag
-			copyTo._isCopy = true;
+		static variableResolver = class {
+			/** @abstract */
+			static _ResolverBase = class {
+				mode;
 
-			// cleanup
-			delete copyTo._copy;
-		},
+				getResolved ({ent, msgPtFailed, detail}) {
+					this._doVerifyInput({ent, msgPtFailed, detail});
+					return this._getResolved({ent, detail});
+				}
 
-		variableResolver: class {
-			static _getSize ({ent}) { return ent.size?.[0] || Parser.SZ_MEDIUM; }
+				_doVerifyInput ({msgPtFailed, detail}) { /* Implement as required */ }
 
-			static _SIZE_TO_MULT = {
-				[Parser.SZ_LARGE]: 2,
-				[Parser.SZ_HUGE]: 3,
-				[Parser.SZ_GARGANTUAN]: 4,
+				/**
+				 * @abstract
+				 * @return {string}
+				 */
+				_getResolved ({ent, mode, detail}) { throw new Error("Unimplemented!"); }
+
+				getDisplayText ({msgPtFailed, detail}) {
+					this._doVerifyInput({msgPtFailed, detail});
+					return this._getDisplayText({detail});
+				}
+
+				/**
+				 * @abstract
+				 * @return {string}
+				 */
+				_getDisplayText ({detail}) { throw new Error("Unimplemented!"); }
+
+				/* -------------------------------------------- */
+
+				_getSize ({ent}) { return ent.size?.[0] || Parser.SZ_MEDIUM; }
+
+				_SIZE_TO_MULT = {
+					[Parser.SZ_LARGE]: 2,
+					[Parser.SZ_HUGE]: 3,
+					[Parser.SZ_GARGANTUAN]: 4,
+				};
+
+				_getSizeMult (size) { return this._SIZE_TO_MULT[size] ?? 1; }
 			};
 
-			static _getSizeMult (size) { return this._SIZE_TO_MULT[size] ?? 1; }
+			static _ResolverName = class extends this._ResolverBase {
+				mode = "name";
+				_getResolved ({ent, detail}) { return ent.name; }
+				_getDisplayText ({detail}) { return "(name)"; }
+			};
 
-			static _getCleanMathExpression (str) { return str.replace(/[^-+/*0-9.,]+/g, ""); }
+			static _ResolverShortName = class extends this._ResolverBase {
+				mode = "short_name";
+				_getResolved ({ent, detail}) { return Renderer.monster.getShortName(ent); }
+				_getDisplayText ({detail}) { return "(short name)"; }
+			};
 
-			static resolve ({obj, ent, msgPtFailed = null}) {
-				return JSON.parse(
-					JSON.stringify(obj)
-						.replace(/<\$(?<variable>[^$]+)\$>/g, (...m) => {
-							const [mode, detail] = m.last().variable.split("__");
+			static _ResolverTitleShortName = class extends this._ResolverBase {
+				mode = "title_short_name";
+				_getResolved ({ent, detail}) { return Renderer.monster.getShortName(ent, {isTitleCase: true}); }
+				_getDisplayText ({detail}) { return "(short title name)"; }
+			};
 
-							switch (mode) {
-								case "name": return ent.name;
-								case "short_name":
-								case "title_short_name": {
-									return Renderer.monster.getShortName(ent, {isTitleCase: mode === "title_short_name"});
-								}
+			/** @abstract */
+			static _ResolverAbilityScore = class extends this._ResolverBase {
+				_doVerifyInput ({msgPtFailed, detail}) {
+					if (!Parser.ABIL_ABVS.includes(detail)) throw new Error(`${msgPtFailed ? `${msgPtFailed} ` : ""} Unknown ability score "${detail}"`);
+				}
+			};
 
-								case "dc":
-								case "spell_dc": {
-									if (!Parser.ABIL_ABVS.includes(detail)) throw new Error(`${msgPtFailed ? `${msgPtFailed} ` : ""} Unknown ability score "${detail}"`);
-									return 8 + Parser.getAbilityModNumber(Number(ent[detail])) + Parser.crToPb(ent.cr);
-								}
+			static _ResolverDc = class extends this._ResolverAbilityScore {
+				mode = "dc";
+				_getResolved ({ent, detail}) { return 8 + Parser.getAbilityModNumber(Number(ent[detail])) + Parser.crToPb(ent.cr); }
+				_getDisplayText ({detail}) { return `(${detail.toUpperCase()} DC)`; }
+			};
 
-								case "to_hit": {
-									if (!Parser.ABIL_ABVS.includes(detail)) throw new Error(`${msgPtFailed ? `${msgPtFailed} ` : ""} Unknown ability score "${detail}"`);
-									const total = Parser.crToPb(ent.cr) + Parser.getAbilityModNumber(Number(ent[detail]));
-									return total >= 0 ? `+${total}` : total;
-								}
+			static _ResolverSpellDc = class extends this._ResolverDc {
+				mode = "spell_dc";
+				_getDisplayText ({detail}) { return `(${detail.toUpperCase()} spellcasting DC)`; }
+			};
 
-								case "damage_mod": {
-									if (!Parser.ABIL_ABVS.includes(detail)) throw new Error(`${msgPtFailed ? `${msgPtFailed} ` : ""} Unknown ability score "${detail}"`);
-									const total = Parser.getAbilityModNumber(Number(ent[detail]));
-									return total === 0 ? "" : total > 0 ? ` + ${total}` : ` - ${Math.abs(total)}`;
-								}
+			static _ResolverToHit = class extends this._ResolverAbilityScore {
+				mode = "to_hit";
 
-								case "damage_avg": {
-									const replaced = detail
-										.replace(/\b(?<abil>str|dex|con|int|wis|cha)\b/gi, (...m) => Parser.getAbilityModNumber(Number(ent[m.last().abil])))
-										.replace(/\bsize_mult\b/g, () => this._getSizeMult(this._getSize({ent})));
+				_getResolved ({ent, detail}) {
+					const total = Parser.crToPb(ent.cr) + Parser.getAbilityModNumber(Number(ent[detail]));
+					return total >= 0 ? `+${total}` : total;
+				}
 
-									// eslint-disable-next-line no-eval
-									return Math.floor(eval(this._getCleanMathExpression(replaced)));
-								}
+				_getDisplayText ({detail}) { return `(${detail.toUpperCase()} to-hit)`; }
+			};
 
-								case "size_mult": {
-									const mult = this._getSizeMult(this._getSize({ent}));
+			static _ResolverDamageMod = class extends this._ResolverAbilityScore {
+				mode = "damage_mod";
 
-									if (!detail) return mult;
+				_getResolved ({ent, detail}) {
+					const total = Parser.getAbilityModNumber(Number(ent[detail]));
+					return total === 0 ? "" : total > 0 ? ` + ${total}` : ` - ${Math.abs(total)}`;
+				}
 
-									// eslint-disable-next-line no-eval
-									return Math.floor(eval(`${mult} * ${this._getCleanMathExpression(detail)}`));
-								}
+				_getDisplayText ({detail}) { return `(${detail.toUpperCase()} damage modifier)`; }
+			};
 
-								default: return m[0];
-							}
-						}),
+			static _ResolverDamageAvg = class extends this._ResolverBase {
+				mode = "damage_avg";
+
+				_getResolved ({ent, detail}) {
+					const replaced = detail
+						.replace(/\b(?<abil>str|dex|con|int|wis|cha)\b/gi, (...m) => Parser.getAbilityModNumber(Number(ent[m.at(-1).abil])))
+						.replace(/\bsize_mult\b/g, () => this._getSizeMult(this._getSize({ent})));
+
+					// eslint-disable-next-line no-eval
+					return Math.floor(eval(DataUtil.generic.variableResolver.getCleanMathExpression(replaced)));
+				}
+
+				_getDisplayText ({detail}) { return "(damage average)"; } // TODO(Future) more specific
+			};
+
+			static _ResolverSizeMult = class extends this._ResolverBase {
+				mode = "size_mult";
+
+				_getResolved ({ent, detail}) {
+					const mult = this._getSizeMult(this._getSize({ent}));
+
+					if (!detail) return mult;
+
+					// eslint-disable-next-line no-eval
+					return Math.floor(eval(`${mult} * ${DataUtil.generic.variableResolver.getCleanMathExpression(detail)}`));
+				}
+
+				_getDisplayText ({detail}) { return "(size multiplier)"; } // TODO(Future) more specific
+			};
+
+			static _RESOLVERS = [
+				new this._ResolverName(),
+				new this._ResolverShortName(),
+				new this._ResolverTitleShortName(),
+				new this._ResolverDc(),
+				new this._ResolverSpellDc(),
+				new this._ResolverToHit(),
+				new this._ResolverDamageMod(),
+				new this._ResolverDamageAvg(),
+				new this._ResolverSizeMult(),
+			];
+
+			static _MODE_LOOKUP = (() => {
+				return Object.fromEntries(
+					this._RESOLVERS.map(resolver => [resolver.mode, resolver]),
 				);
-			}
-		},
+			})();
 
-		getVersions (parent) {
+			static _WALKER = null;
+			static resolve ({obj, ent, msgPtFailed = null}) {
+				DataUtil.generic.variableResolver._WALKER ||= MiscUtil.getWalker();
+
+				return DataUtil.generic.variableResolver._WALKER
+					.walk(
+						obj,
+						{
+							string: str => str.replace(/<\$(?<variable>[^$]+)\$>/g, (...m) => {
+								const [mode, detail] = m.at(-1).variable.split("__");
+
+								const resolver = this._MODE_LOOKUP[mode];
+								if (!resolver) return m[0];
+
+								return resolver.getResolved({ent, msgPtFailed, detail});
+							}),
+						},
+					);
+			}
+
+			static getHumanReadable ({obj, msgPtFailed}) {
+				DataUtil.generic.variableResolver._WALKER ||= MiscUtil.getWalker();
+
+				return DataUtil.generic.variableResolver._WALKER
+					.walk(
+						obj,
+						{
+							string: str => this.getHumanReadableString(str, {msgPtFailed}),
+						},
+					);
+			}
+
+			static getHumanReadableString (str, {msgPtFailed = null} = {}) {
+				return str.replace(/<\$(?<variable>[^$]+)\$>/g, (...m) => {
+					const [mode, detail] = m.at(-1).variable.split("__");
+
+					const resolver = this._MODE_LOOKUP[mode];
+					if (!resolver) return m[0];
+
+					return resolver.getDisplayText({msgPtFailed, detail});
+				});
+			}
+
+			static getCleanMathExpression (str) { return str.replace(/[^-+/*0-9.,]+/g, ""); }
+		};
+
+		static getVersions (parent, {impl = null, isExternalApplicationIdentityOnly = false} = {}) {
 			if (!parent?._versions?.length) return [];
 
 			return parent._versions
 				.map(ver => {
-					if (ver._template && ver._implementations?.length) return DataUtil.generic._getVersions_template({ver});
+					if (ver._abstract && ver._implementations?.length) return DataUtil.generic._getVersions_template({ver});
 					return DataUtil.generic._getVersions_basic({ver});
 				})
 				.flat()
-				.map(ver => DataUtil.generic._getVersion({parentEntity: parent, version: ver}));
-		},
+				.map(ver => DataUtil.generic._getVersion({parentEntity: parent, version: ver, impl, isExternalApplicationIdentityOnly}))
+				.filter(ver => {
+					if (!UrlUtil.URL_TO_HASH_BUILDER[ver.__prop]) throw new Error(`Unhandled version prop "${ver.__prop}"!`);
+					return !ExcludeUtil.isExcluded(
+						UrlUtil.URL_TO_HASH_BUILDER[ver.__prop](ver),
+						ver.__prop,
+						SourceUtil.getEntitySource(ver),
+						{isNoCount: true},
+					);
+				});
+		}
 
-		_getVersions_template ({ver}) {
+		static _getVersions_template ({ver}) {
 			return ver._implementations
 				.map(impl => {
-					let cpyTemplate = MiscUtil.copyFast(ver._template);
+					let cpyTemplate = MiscUtil.copyFast(ver._abstract);
 					const cpyImpl = MiscUtil.copyFast(impl);
 
 					DataUtil.generic._getVersions_mutExpandCopy({ent: cpyTemplate});
@@ -4261,31 +6265,34 @@ globalThis.DataUtil = {
 
 					return cpyTemplate;
 				});
-		},
+		}
 
-		_getVersions_basic ({ver}) {
+		static _getVersions_basic ({ver}) {
 			const cpyVer = MiscUtil.copyFast(ver);
 			DataUtil.generic._getVersions_mutExpandCopy({ent: cpyVer});
 			return cpyVer;
-		},
+		}
 
-		_getVersions_mutExpandCopy ({ent}) {
+		static _getVersions_mutExpandCopy ({ent}) {
 			// Tweak the data structure to match what `_applyCopy` expects
 			ent._copy = {
 				_mod: ent._mod,
-				_preserve: {"*": true},
+				_preserve: ent._preserve || {"*": true},
 			};
 			delete ent._mod;
-		},
+			delete ent._preserve;
+		}
 
-		_getVersion ({parentEntity, version}) {
+		static _getVersion ({parentEntity, version, impl = null, isExternalApplicationIdentityOnly}) {
 			const additionalData = {
 				_versionBase_isVersion: true,
 				_versionBase_name: parentEntity.name,
 				_versionBase_source: parentEntity.source,
+				_versionBase_hash: UrlUtil.URL_TO_HASH_BUILDER[parentEntity.__prop](parentEntity),
 				_versionBase_hasToken: parentEntity.hasToken,
 				_versionBase_hasFluff: parentEntity.hasFluff,
 				_versionBase_hasFluffImages: parentEntity.hasFluffImages,
+				__prop: parentEntity.__prop,
 			};
 			const cpyParentEntity = MiscUtil.copyFast(parentEntity);
 
@@ -4294,40 +6301,66 @@ globalThis.DataUtil = {
 			delete cpyParentEntity.hasFluff;
 			delete cpyParentEntity.hasFluffImages;
 
-			DataUtil.generic._applyCopy(
-				null,
+			["additionalSources", "otherSources"]
+				.forEach(prop => {
+					if (cpyParentEntity[prop]?.length) cpyParentEntity[prop] = cpyParentEntity[prop].filter(srcMeta => srcMeta.source !== version.source);
+					if (!cpyParentEntity[prop]?.length) delete cpyParentEntity[prop];
+				});
+
+			DataUtil.generic.copyApplier.getCopy(
+				impl,
 				cpyParentEntity,
 				version,
 				null,
+				{isExternalApplicationIdentityOnly},
 			);
 			Object.assign(version, additionalData);
 			return version;
-		},
-	},
+		}
+	};
 
-	proxy: {
-		getVersions (prop, ent) {
-			if (DataUtil[prop]?.getVersions) return DataUtil[prop]?.getVersions(ent);
-			return DataUtil.generic.getVersions(ent);
-		},
+	static proxy = class {
+		static getVersions (prop, ent, {isExternalApplicationIdentityOnly = false} = {}) {
+			if (DataUtil[prop]?.getVersions) return DataUtil[prop]?.getVersions(ent, {isExternalApplicationIdentityOnly});
+			return DataUtil.generic.getVersions(ent, {isExternalApplicationIdentityOnly});
+		}
 
-		unpackUid (prop, uid, tag, opts) {
-			if (DataUtil[prop]?.unpackUid) return DataUtil[prop]?.unpackUid(uid, tag, opts);
+		/**
+		 * @param prop
+		 * @param uid
+		 * @param tag
+		 * @param [opts]
+		 * @param [opts.isLower]
+		 */
+		static unpackUid (prop, uid, tag, opts) {
+			if (DataUtil[prop]?.unpackUid) return DataUtil[prop]?.unpackUid(uid, opts);
 			return DataUtil.generic.unpackUid(uid, tag, opts);
-		},
+		}
 
-		getNormalizedUid (prop, uid, tag, opts) {
-			if (DataUtil[prop]?.getNormalizedUid) return DataUtil[prop].getNormalizedUid(uid, tag, opts);
-			return DataUtil.generic.getNormalizedUid(uid, tag, opts);
-		},
+		static getNormalizedUid (prop, uid, tag, opts) {
+			const unpacked = DataUtil.proxy.unpackUid(prop, uid, tag, opts);
+			return DataUtil.proxy.getUid(prop, unpacked, opts);
+		}
 
-		getUid (prop, ent, opts) {
+		/**
+		 * @param prop
+		 * @param ent
+		 * @param [opts]
+		 * @param [opts.isMaintainCase]
+		 * @param [opts.displayName]
+		 */
+		static getUid (prop, ent, opts) {
 			if (DataUtil[prop]?.getUid) return DataUtil[prop].getUid(ent, opts);
 			return DataUtil.generic.getUid(ent, opts);
-		},
-	},
+		}
 
-	monster: class extends _DataUtilPropConfigMultiSource {
+		static getUidPacked (prop, ent, tag, opts) {
+			if (DataUtil[prop]?.getPackedUid) return DataUtil[prop].getUidPacked(ent, tag, opts);
+			return DataUtil.generic.getUidPacked(ent, tag, opts);
+		}
+	};
+
+	static monster = class extends _DataUtilPropConfigMultiSource {
 		static _MERGE_REQUIRES_PRESERVE = {
 			legendaryGroup: true,
 			environment: true,
@@ -4344,17 +6377,17 @@ globalThis.DataUtil = {
 		static _PROP = "monster";
 
 		static async loadJSON () {
-			await DataUtil.monster.pPreloadMeta();
+			await DataUtil.monster.pPreloadLegendaryGroups();
 			return super.loadJSON();
 		}
 
-		static getVersions (mon) {
+		static getVersions (mon, {isExternalApplicationIdentityOnly = false} = {}) {
 			const additionalVersionData = DataUtil.monster._getAdditionalVersionsData(mon);
 			if (additionalVersionData.length) {
 				mon = MiscUtil.copyFast(mon);
 				(mon._versions = mon._versions || []).push(...additionalVersionData);
 			}
-			return DataUtil.generic.getVersions(mon);
+			return DataUtil.generic.getVersions(mon, {impl: DataUtil.monster, isExternalApplicationIdentityOnly});
 		}
 
 		static _getAdditionalVersionsData (mon) {
@@ -4407,41 +6440,56 @@ globalThis.DataUtil = {
 				.filter(Boolean);
 		}
 
-		static async pPreloadMeta () {
-			DataUtil.monster._pLoadMeta = DataUtil.monster._pLoadMeta || ((async () => {
-				const legendaryGroups = await DataUtil.legendaryGroup.pLoadAll();
-				DataUtil.monster.populateMetaReference({legendaryGroup: legendaryGroups});
-			})());
-			await DataUtil.monster._pLoadMeta;
+		static _pLoadLegendaryGroups = null;
+		static async pPreloadLegendaryGroups () {
+			return (
+				DataUtil.monster._pLoadLegendaryGroups ||= ((async () => {
+					const legendaryGroups = await DataUtil.legendaryGroup.pLoadAll();
+					DataUtil.monster.populateMetaReference({legendaryGroup: legendaryGroups});
+				})())
+			);
 		}
 
-		static _pLoadMeta = null;
-		static metaGroupMap = {};
-		static getMetaGroup (mon) {
+		static legendaryGroupLookup = {};
+		static getLegendaryGroup (mon) {
 			if (!mon.legendaryGroup || !mon.legendaryGroup.source || !mon.legendaryGroup.name) return null;
-			return (DataUtil.monster.metaGroupMap[mon.legendaryGroup.source] || {})[mon.legendaryGroup.name];
+			return DataUtil.monster.legendaryGroupLookup[mon.legendaryGroup.source]?.[mon.legendaryGroup.name];
 		}
 		static populateMetaReference (data) {
 			(data.legendaryGroup || []).forEach(it => {
-				(DataUtil.monster.metaGroupMap[it.source] =
-					DataUtil.monster.metaGroupMap[it.source] || {})[it.name] = it;
+				(DataUtil.monster.legendaryGroupLookup[it.source] ||= {})[it.name] = it;
 			});
 		}
-	},
+	};
 
-	monsterFluff: class extends _DataUtilPropConfigMultiSource {
+	static monsterFluff = class extends _DataUtilPropConfigMultiSource {
 		static _PAGE = UrlUtil.PG_BESTIARY;
 		static _DIR = "bestiary";
 		static _PROP = "monsterFluff";
-	},
+	};
 
-	spell: class extends _DataUtilPropConfigMultiSource {
+	static monsterTemplate = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = "monsterTemplate";
+		static _FILENAME = "bestiary/template.json";
+	};
+
+	static spell = class extends _DataUtilPropConfigMultiSource {
 		static _PAGE = UrlUtil.PG_SPELLS;
 		static _DIR = "spells";
 		static _PROP = "spell";
 		static _IS_MUT_ENTITIES = true;
 
 		static _SPELL_SOURCE_LOOKUP = null;
+
+		static PROPS_SPELL_SOURCE = [
+			"classes",
+			"races",
+			"optionalfeatures",
+			"backgrounds",
+			"feats",
+			"charoptions",
+			"rewards",
+		];
 
 		// region Utilities for external applications (i.e., the spell source generation script) to use
 		static setSpellSourceLookup (lookup, {isExternalApplication = false} = {}) {
@@ -4456,14 +6504,16 @@ globalThis.DataUtil = {
 
 		static unmutEntity (sp, {isExternalApplication = false} = {}) {
 			if (!isExternalApplication) throw new Error("Should not be calling this!");
-			delete sp.classes;
-			delete sp.races;
-			delete sp.optionalfeatures;
-			delete sp.backgrounds;
-			delete sp.feats;
-			delete sp.charoptions;
-			delete sp.rewards;
+			this.PROPS_SPELL_SOURCE.forEach(prop => delete sp[prop]);
 			delete sp._isMutEntity;
+		}
+		// endregion
+
+		// region Special mutator for the homebrew builder
+		static mutEntityBrewBuilder (sp, sourcesLookup) {
+			const out = this._mutEntity(sp, {sourcesLookup});
+			delete sp._isMutEntity;
+			return out;
 		}
 		// endregion
 
@@ -4471,11 +6521,11 @@ globalThis.DataUtil = {
 			this._SPELL_SOURCE_LOOKUP = await DataUtil.loadRawJSON(`${Renderer.get().baseUrl}data/generated/gendata-spell-source-lookup.json`);
 		}
 
-		static _mutEntity (sp) {
+		static _mutEntity (sp, {sourcesLookup = null} = {}) {
 			if (sp._isMutEntity) return sp;
 
-			const spSources = this._SPELL_SOURCE_LOOKUP[sp.source.toLowerCase()]?.[sp.name.toLowerCase()];
-			if (!spSources) return;
+			const spSources = (sourcesLookup ?? this._SPELL_SOURCE_LOOKUP)[sp.source.toLowerCase()]?.[sp.name.toLowerCase()];
+			if (!spSources) return sp;
 
 			this._mutSpell_class({sp, spSources, propSources: "class", propClasses: "fromClassList"});
 			this._mutSpell_class({sp, spSources, propSources: "classVariant", propClasses: "fromClassListVariant"});
@@ -4619,60 +6669,60 @@ globalThis.DataUtil = {
 						});
 				});
 		}
-	},
+	};
 
-	spellFluff: class extends _DataUtilPropConfigMultiSource {
+	static spellFluff = class extends _DataUtilPropConfigMultiSource {
 		static _PAGE = UrlUtil.PG_SPELLS;
 		static _DIR = "spells";
 		static _PROP = "spellFluff";
-	},
+	};
 
-	background: class extends _DataUtilPropConfigSingleSource {
+	static background = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_BACKGROUNDS;
 		static _FILENAME = "backgrounds.json";
-	},
+	};
 
-	backgroundFluff: class extends _DataUtilPropConfigSingleSource {
+	static backgroundFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_BACKGROUNDS;
 		static _FILENAME = "fluff-backgrounds.json";
-	},
+	};
 
-	charoption: class extends _DataUtilPropConfigSingleSource {
+	static charoption = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_CHAR_CREATION_OPTIONS;
 		static _FILENAME = "charcreationoptions.json";
-	},
+	};
 
-	charoptionFluff: class extends _DataUtilPropConfigSingleSource {
+	static charoptionFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_CHAR_CREATION_OPTIONS;
 		static _FILENAME = "fluff-charcreationoptions.json";
-	},
+	};
 
-	condition: class extends _DataUtilPropConfigSingleSource {
+	static condition = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_CONDITIONS_DISEASES;
 		static _FILENAME = "conditionsdiseases.json";
-	},
+	};
 
-	conditionFluff: class extends _DataUtilPropConfigSingleSource {
+	static conditionFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_CONDITIONS_DISEASES;
 		static _FILENAME = "fluff-conditionsdiseases.json";
-	},
+	};
 
-	disease: class extends _DataUtilPropConfigSingleSource {
+	static disease = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_CONDITIONS_DISEASES;
 		static _FILENAME = "conditionsdiseases.json";
-	},
+	};
 
-	feat: class extends _DataUtilPropConfigSingleSource {
+	static feat = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_FEATS;
 		static _FILENAME = "feats.json";
-	},
+	};
 
-	featFluff: class extends _DataUtilPropConfigSingleSource {
+	static featFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_FEATS;
 		static _FILENAME = "fluff-feats.json";
-	},
+	};
 
-	item: class extends _DataUtilPropConfigCustom {
+	static item = class extends _DataUtilPropConfigCustom {
 		static _MERGE_REQUIRES_PRESERVE = {
 			lootTables: true,
 			tier: true,
@@ -4716,9 +6766,9 @@ globalThis.DataUtil = {
 		static async loadBrew () {
 			return {item: await Renderer.item.pGetItemsFromBrew()};
 		}
-	},
+	};
 
-	itemGroup: class extends _DataUtilPropConfig {
+	static itemGroup = class extends _DataUtilPropConfig {
 		static _MERGE_REQUIRES_PRESERVE = {
 			lootTables: true,
 			tier: true,
@@ -4727,14 +6777,95 @@ globalThis.DataUtil = {
 
 		static async pMergeCopy (...args) { return DataUtil.item.pMergeCopy(...args); }
 		static async loadRawJSON (...args) { return DataUtil.item.loadRawJSON(...args); }
-	},
+	};
 
-	itemFluff: class extends _DataUtilPropConfigSingleSource {
+	static baseitem = class extends _DataUtilPropConfig {
+		static _PAGE = UrlUtil.PG_ITEMS;
+
+		static async pMergeCopy (...args) { return DataUtil.item.pMergeCopy(...args); }
+		static async loadRawJSON (...args) { return DataUtil.item.loadRawJSON(...args); }
+	};
+
+	static magicvariant = class extends _DataUtilPropConfig {
+		static _MERGE_REQUIRES_PRESERVE = {
+			lootTables: true,
+			tier: true,
+		};
+		static _PAGE = "magicvariant";
+
+		static async loadRawJSON (...args) { return DataUtil.item.loadRawJSON(...args); }
+	};
+
+	static itemFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_ITEMS;
 		static _FILENAME = "fluff-items.json";
-	},
+	};
 
-	language: class extends _DataUtilPropConfigSingleSource {
+	static itemType = class extends _DataUtilPropConfig {
+		static _PAGE = "itemType";
+
+		/**
+		 * @param uid
+		 * @param [opts]
+		 * @param [opts.isLower] If the returned values should be lowercase.
+		 */
+		static unpackUid (uid, opts) {
+			opts = opts || {};
+			if (opts.isLower) uid = uid.toLowerCase();
+			let [abbreviation, source] = uid.split("|").map(it => it.trim());
+			source ||= opts.isLower ? Parser.SRC_PHB.toLowerCase() : Parser.SRC_PHB;
+			return {
+				abbreviation,
+				source,
+			};
+		}
+
+		static getUid (ent, {isMaintainCase = false, displayName = null, isRetainDefault = false} = {}) {
+			// <abbreviation>|<source>
+			const sourceDefault = Parser.SRC_PHB;
+			const out = [
+				ent.abbreviation,
+				!isRetainDefault && (ent.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.source,
+				displayName || "",
+			].join("|").replace(/\|+$/, ""); // Trim trailing pipes
+			if (isMaintainCase) return out;
+			return out.toLowerCase();
+		}
+	};
+
+	static itemProperty = class extends _DataUtilPropConfig {
+		static _PAGE = "itemProperty";
+
+		/**
+		 * @param uid
+		 * @param [opts]
+		 * @param [opts.isLower] If the returned values should be lowercase.
+		 */
+		static unpackUid (uid, opts) {
+			opts = opts || {};
+			if (opts.isLower) uid = uid.toLowerCase();
+			let [abbreviation, source] = uid.split("|").map(it => it.trim());
+			source ||= opts.isLower ? Parser.SRC_PHB.toLowerCase() : Parser.SRC_PHB;
+			return {
+				abbreviation,
+				source,
+			};
+		}
+
+		static getUid (ent, {isMaintainCase = false, displayName = null, isRetainDefault = false} = {}) {
+			// <abbreviation>|<source>
+			const sourceDefault = Parser.SRC_PHB;
+			const out = [
+				ent.abbreviation,
+				!isRetainDefault && (ent.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.source,
+				displayName || "",
+			].join("|").replace(/\|+$/, ""); // Trim trailing pipes
+			if (isMaintainCase) return out;
+			return out.toLowerCase();
+		}
+	};
+
+	static language = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_LANGUAGES;
 		static _FILENAME = "languages.json";
 
@@ -4743,13 +6874,13 @@ globalThis.DataUtil = {
 
 			// region Populate fonts, based on script
 			const scriptLookup = {};
-			(rawData.languageScript || []).forEach(script => scriptLookup[script.name] = script);
+			(rawData.languageScript || []).forEach(script => MiscUtil.set(scriptLookup, script.source, script.name, script));
 
 			const out = {language: MiscUtil.copyFast(rawData.language)};
 			out.language.forEach(lang => {
 				if (!lang.script || lang.fonts === false) return;
 
-				const script = scriptLookup[lang.script];
+				const script = MiscUtil.get(scriptLookup, lang.source, lang.script);
 				if (!script) return;
 
 				lang._fonts = [...script.fonts];
@@ -4758,40 +6889,38 @@ globalThis.DataUtil = {
 
 			return out;
 		}
-	},
+	};
 
-	languageFluff: class extends _DataUtilPropConfigSingleSource {
+	static languageFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_LANGUAGES;
 		static _FILENAME = "fluff-languages.json";
-	},
+	};
 
-	object: class extends _DataUtilPropConfigSingleSource {
+	static object = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_OBJECTS;
 		static _FILENAME = "objects.json";
-	},
+	};
 
-	objectFluff: class extends _DataUtilPropConfigSingleSource {
+	static objectFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_OBJECTS;
 		static _FILENAME = "fluff-objects.json";
-	},
+	};
 
-	race: class extends _DataUtilPropConfigSingleSource {
+	static race = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_RACES;
 		static _FILENAME = "races.json";
 
-		static _loadCache = {};
-		static _pIsLoadings = {};
+		static _psLoadJson = {};
+
 		static async loadJSON ({isAddBaseRaces = false} = {}) {
-			if (!DataUtil.race._pIsLoadings[isAddBaseRaces]) {
-				DataUtil.race._pIsLoadings[isAddBaseRaces] = (async () => {
-					DataUtil.race._loadCache[isAddBaseRaces] = DataUtil.race.getPostProcessedSiteJson(
-						await this.loadRawJSON(),
-						{isAddBaseRaces},
-					);
-				})();
-			}
-			await DataUtil.race._pIsLoadings[isAddBaseRaces];
-			return DataUtil.race._loadCache[isAddBaseRaces];
+			const cacheKey = `site-${isAddBaseRaces}`;
+			DataUtil.race._psLoadJson[cacheKey] ||= (async () => {
+				return DataUtil.race.getPostProcessedSiteJson(
+					await this.loadRawJSON(),
+					{isAddBaseRaces},
+				);
+			})();
+			return DataUtil.race._psLoadJson[cacheKey];
 		}
 
 		static getPostProcessedSiteJson (rawRaceData, {isAddBaseRaces = false} = {}) {
@@ -4811,11 +6940,15 @@ globalThis.DataUtil = {
 		}
 
 		static async loadPrerelease ({isAddBaseRaces = true} = {}) {
-			return DataUtil.race._loadPrereleaseBrew({isAddBaseRaces, brewUtil: typeof PrereleaseUtil !== "undefined" ? PrereleaseUtil : null});
+			const cacheKey = `prerelease-${isAddBaseRaces}`;
+			this._psLoadJson[cacheKey] ||= DataUtil.race._loadPrereleaseBrew({isAddBaseRaces, brewUtil: typeof PrereleaseUtil !== "undefined" ? PrereleaseUtil : null});
+			return this._psLoadJson[cacheKey];
 		}
 
 		static async loadBrew ({isAddBaseRaces = true} = {}) {
-			return DataUtil.race._loadPrereleaseBrew({isAddBaseRaces, brewUtil: typeof BrewUtil2 !== "undefined" ? BrewUtil2 : null});
+			const cacheKey = `brew-${isAddBaseRaces}`;
+			this._psLoadJson[cacheKey] ||= DataUtil.race._loadPrereleaseBrew({isAddBaseRaces, brewUtil: typeof BrewUtil2 !== "undefined" ? BrewUtil2 : null});
+			return this._psLoadJson[cacheKey];
 		}
 
 		static async _loadPrereleaseBrew ({isAddBaseRaces = true, brewUtil} = {}) {
@@ -4852,12 +6985,17 @@ globalThis.DataUtil = {
 			out.forEach(it => it.__prop = "race");
 			return {race: out};
 		}
-	},
+	};
 
-	raceFluff: class extends _DataUtilPropConfigSingleSource {
+	static subrace = class extends _DataUtilPropConfig {
+		static _PAGE = "subrace";
+	};
+
+	static raceFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_RACES;
 		static _FILENAME = "fluff-races.json";
 
+		// N.b.: intentionally not applied to homebrew/prerelease content
 		static _getApplyUncommonMonstrous (data) {
 			data = MiscUtil.copyFast(data);
 			data.raceFluff
@@ -4886,88 +7024,128 @@ globalThis.DataUtil = {
 			const data = await super.loadUnmergedJSON();
 			return this._getApplyUncommonMonstrous(data);
 		}
-	},
+	};
 
-	recipe: class extends _DataUtilPropConfigSingleSource {
+	static raceFeature = class extends _DataUtilPropConfig {
+		static _PAGE = "raceFeature";
+
+		static _psLoadJson = {};
+
+		static async loadJSON ({isAddBaseRaces = false} = {}) {
+			const cacheKey = `site-${isAddBaseRaces}`;
+			DataUtil.raceFeature._psLoadJson[cacheKey] ||= (async () => {
+				const raceJson = await DataUtil.race.loadJSON({isAddBaseRaces});
+
+				return {
+					raceFeature: raceJson.race
+						.flatMap(race => {
+							return (race.entries || [])
+								.filter(ent => ent.name && ent.entries)
+								.map(ent => DataUtil.raceFeature.getFauxRaceFeature(race, ent));
+						}),
+				};
+			})();
+			return DataUtil.raceFeature._psLoadJson[cacheKey];
+		}
+
+		static getFauxRaceFeature (race, entry) {
+			return {
+				source: entry.source || race.source,
+				raceName: race.name,
+				raceSource: race.source,
+				_raceSubraceName: race._subraceName,
+				_raceBaseName: race._baseName,
+				_raceBaseSource: race._baseSource,
+				srd: !!(race.srd || race._baseSrd),
+				basicRules: !!race.basicRules,
+				page: entry.page ?? race.page,
+				...MiscUtil.copyFast(entry),
+				__prop: "raceFeature",
+			};
+		}
+
+		static unpackUid (uid, opts) {
+			opts = opts || {};
+			if (opts.isLower) uid = uid.toLowerCase();
+			let [name, raceName, raceSource, source, displayName] = uid.split("|").map(it => it.trim());
+			const sourceDefault = Parser.getTagSource("race");
+			raceSource ||= opts.isLower ? sourceDefault.toLowerCase() : sourceDefault;
+			source ||= opts.isLower ? sourceDefault.toLowerCase() : sourceDefault;
+			return {
+				name,
+				raceName,
+				raceSource,
+				source,
+				displayName,
+			};
+		}
+
+		static getUid (ent, opts) {
+			// <name>|<raceName>|<raceSource>|<source>
+			const sourceDefault = Parser.getTagSource("race");
+			const out = [
+				ent.name,
+				ent.raceName,
+				(ent.raceSource || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.source,
+				(ent.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.source,
+				opts?.displayName || "",
+			].join("|").replace(/\|+$/, ""); // Trim trailing pipes
+			if (opts?.isMaintainCase) return out;
+			return out.toLowerCase();
+		}
+	};
+
+	static recipe = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_RECIPES;
 		static _FILENAME = "recipes.json";
 
 		static async loadJSON () {
-			const out = [];
-
-			const rawData = await super.loadJSON();
-
-			DataUtil.recipe.postProcessData(rawData);
-
-			// region Merge together main data and fluff, as we render the fluff in the main tab
-			for (const r of rawData.recipe) {
-				const fluff = await Renderer.utils.pGetFluff({
-					entity: r,
-					fnGetFluffData: DataUtil.recipeFluff.loadJSON.bind(DataUtil.recipeFluff),
-					fluffProp: "recipeFluff",
-				});
-
-				if (!fluff) {
-					out.push(r);
-					continue;
-				}
-
-				const cpyR = MiscUtil.copyFast(r);
-				cpyR.fluff = MiscUtil.copyFast(fluff);
-				delete cpyR.fluff.name;
-				delete cpyR.fluff.source;
-				out.push(cpyR);
-			}
-			// endregion
-
-			return {recipe: out};
-		}
-
-		static postProcessData (data) {
-			if (!data.recipe || !data.recipe.length) return;
-
-			// Apply ingredient properties
-			data.recipe.forEach(r => Renderer.recipe.populateFullIngredients(r));
+			return DataUtil.recipe._pLoadJson = DataUtil.recipe._pLoadJson || (async () => {
+				return {
+					recipe: await DataLoader.pCacheAndGetAllSite("recipe"),
+				};
+			})();
 		}
 
 		static async loadPrerelease () {
-			return this._loadPrereleaseBrew({brewUtil: typeof PrereleaseUtil !== "undefined" ? PrereleaseUtil : null});
+			return {
+				recipe: await DataLoader.pCacheAndGetAllPrerelease("recipe"),
+			};
 		}
 
 		static async loadBrew () {
-			return this._loadPrereleaseBrew({brewUtil: typeof BrewUtil2 !== "undefined" ? BrewUtil2 : null});
+			return {
+				recipe: await DataLoader.pCacheAndGetAllBrew("recipe"),
+			};
 		}
+	};
 
-		static async _loadPrereleaseBrew ({brewUtil}) {
-			if (!brewUtil) return {};
-
-			const brew = await brewUtil.pGetBrewProcessed();
-			DataUtil.recipe.postProcessData(brew);
-			return brew;
-		}
-	},
-
-	recipeFluff: class extends _DataUtilPropConfigSingleSource {
+	static recipeFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_RECIPES;
 		static _FILENAME = "fluff-recipes.json";
-	},
+	};
 
-	vehicle: class extends _DataUtilPropConfigSingleSource {
+	static vehicle = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_VEHICLES;
 		static _FILENAME = "vehicles.json";
-	},
+	};
 
-	vehicleFluff: class extends _DataUtilPropConfigSingleSource {
+	static vehicleFluff = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_VEHICLES;
 		static _FILENAME = "fluff-vehicles.json";
-	},
+	};
 
-	optionalfeature: class extends _DataUtilPropConfigSingleSource {
+	static optionalfeature = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_OPT_FEATURES;
 		static _FILENAME = "optionalfeatures.json";
-	},
+	};
 
-	class: class clazz extends _DataUtilPropConfigCustom {
+	static optionalfeatureFluff = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_OPT_FEATURES;
+		static _FILENAME = "fluff-optionalfeatures.json";
+	};
+
+	static class = class clazz extends _DataUtilPropConfigCustom {
 		static _PAGE = UrlUtil.PG_CLASSES;
 
 		static _pLoadJson = null;
@@ -5010,15 +7188,39 @@ globalThis.DataUtil = {
 			};
 		}
 
-		static packUidSubclass (it) {
-			// <name>|<className>|<classSource>|<source>
-			const sourceDefault = Parser.getTagSource("subclass");
-			return [
-				it.name,
-				it.className,
-				(it.classSource || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : it.classSource,
-				(it.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : it.source,
+		static packUidSubclass (ent, {isMaintainCase = false, displayName = null} = {}) {
+			// <shortName>|<className>|<classSource>|<source>
+			const sourceDefault = Parser.getTagSource("class");
+			const out = [
+				ent.shortName || ent.name,
+				ent.className,
+				(ent.classSource || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.classSource,
+				(ent.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : ent.source,
+				displayName || "",
 			].join("|").replace(/\|+$/, ""); // Trim trailing pipes
+			if (isMaintainCase) return out;
+			return out.toLowerCase();
+		}
+
+		/**
+		 * @param uid
+		 * @param [opts]
+		 * @param [opts.isLower] If the returned values should be lowercase.
+		 */
+		static unpackUidSubclass (uid, opts) {
+			opts = opts || {};
+			if (opts.isLower) uid = uid.toLowerCase();
+			let [shortName, className, classSource, source, displayText] = uid.split("|").map(it => it.trim());
+			classSource = classSource || (opts.isLower ? Parser.SRC_PHB.toLowerCase() : Parser.SRC_PHB);
+			source = source || (opts.isLower ? Parser.SRC_PHB.toLowerCase() : Parser.SRC_PHB);
+			return {
+				name: shortName, // (For display purposes only)
+				shortName,
+				className,
+				classSource,
+				source,
+				displayText,
+			};
 		}
 
 		/**
@@ -5115,25 +7317,67 @@ globalThis.DataUtil = {
 			return DataUtil.class._CACHE_SUBCLASS_LOOKUP;
 		}
 		// endregion
-	},
+	};
 
-	subclass: class extends _DataUtilPropConfig {
+	static classFeature = class extends _DataUtilPropConfigMultiSource {
+		static _PAGE = "classFeature";
+		static _DIR = "class";
+		static _PROP = "classFeature";
+
+		static unpackUid (uid, opts) { return DataUtil.class.unpackUidClassFeature(uid, opts); }
+		static getUid (ent, opts) { return DataUtil.class.packUidClassFeature(ent, opts); }
+	};
+
+	static classFluff = class extends _DataUtilPropConfigMultiSource {
+		static _PAGE = UrlUtil.PG_CLASSES;
+		static _DIR = "class";
+		static _PROP = "classFluff";
+	};
+
+	static subclass = class extends _DataUtilPropConfigCustom {
 		static _PAGE = "subclass";
-	},
+		static _PROP = "subclassFluff";
 
-	deity: class extends _DataUtilPropConfigSingleSource {
+		static async loadJSON () {
+			return DataUtil.class.loadJSON();
+		}
+
+		static unpackUid (uid, opts) {
+			// <shortName>|<className>|<classSource>|<source>
+			return DataUtil.class.unpackUidSubclass(uid, opts);
+		}
+
+		static getUid (ent, {isMaintainCase = false, displayName = null} = {}) {
+			// <shortName>|<className>|<classSource>|<source>
+			return DataUtil.class.packUidSubclass(ent, {isMaintainCase, displayName});
+		}
+	};
+
+	static subclassFeature = class extends _DataUtilPropConfigMultiSource {
+		static _PAGE = "subclassFeature";
+		static _DIR = "class";
+		static _PROP = "subclassFeature";
+
+		static unpackUid (uid, opts) { return DataUtil.class.unpackUidSubclassFeature(uid, opts); }
+		static getUid (ent, opts) { return DataUtil.class.packUidSubclassFeature(ent, opts); }
+	};
+
+	static subclassFluff = class extends _DataUtilPropConfigMultiSource {
+		static _PAGE = "subclassFluff";
+		static _DIR = "class";
+		static _PROP = "subclassFluff";
+	};
+
+	static deity = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_DEITIES;
 		static _FILENAME = "deities.json";
 
 		static doPostLoad (data) {
-			const PRINT_ORDER = [
-				Parser.SRC_PHB,
-				Parser.SRC_DMG,
-				Parser.SRC_SCAG,
-				Parser.SRC_VGM,
-				Parser.SRC_MTF,
-				Parser.SRC_ERLW,
-			];
+			const PRINT_ORDER = data.deity
+				.map(it => SourceUtil.getEntitySource(it))
+				.unique()
+				.sort((a, b) => SortUtil.ascSortDateString(Parser.sourceJsonToDate(a), Parser.sourceJsonToDate(b)))
+				.reverse();
 
 			const inSource = {};
 			PRINT_ORDER.forEach(src => {
@@ -5141,14 +7385,14 @@ globalThis.DataUtil = {
 				data.deity.filter(it => it.source === src).forEach(it => inSource[src][it.reprintAlias || it.name] = it); // TODO need to handle similar names
 			});
 
-			const laterPrinting = [PRINT_ORDER.last()];
+			const laterPrinting = [PRINT_ORDER.at(-1)];
 			[...PRINT_ORDER].reverse().slice(1).forEach(src => {
 				laterPrinting.forEach(laterSrc => {
 					Object.keys(inSource[src]).forEach(name => {
 						const newer = inSource[laterSrc][name];
 						if (newer) {
 							const old = inSource[src][name];
-							old.reprinted = true;
+							old.isReprinted = true;
 							if (!newer._isEnhanced) {
 								newer.previousVersions = newer.previousVersions || [];
 								newer.previousVersions.push(old);
@@ -5174,9 +7418,8 @@ globalThis.DataUtil = {
 			return this.packUidDeity(ent, opts);
 		}
 
-		static getNormalizedUid (uid, tag) {
-			const {name, pantheon, source} = this.unpackUidDeity(uid, tag, {isLower: true});
-			return [name, pantheon, source].join("|");
+		static unpackUid (uid, opts) {
+			return this.unpackUidDeity(uid, opts);
 		}
 
 		static unpackUidDeity (uid, opts) {
@@ -5199,18 +7442,21 @@ globalThis.DataUtil = {
 			};
 		}
 
-		static packUidDeity (it) {
+		static packUidDeity (it, {isMaintainCase = false, displayName = null} = {}) {
 			// <name>|<pantheon>|<source>
 			const sourceDefault = Parser.getTagSource("deity");
-			return [
+			const out = [
 				it.name,
 				(it.pantheon || "").toLowerCase() === "forgotten realms" ? "" : it.pantheon,
 				(it.source || "").toLowerCase() === sourceDefault.toLowerCase() ? "" : it.source,
+				displayName || "",
 			].join("|").replace(/\|+$/, ""); // Trim trailing pipes
+			if (isMaintainCase) return out;
+			return out.toLowerCase();
 		}
-	},
+	};
 
-	table: class extends _DataUtilPropConfigCustom {
+	static table = class extends _DataUtilPropConfigCustom {
 		static async loadJSON () {
 			const datas = await Promise.all([
 				`${Renderer.get().baseUrl}data/generated/gendata-tables.json`,
@@ -5227,18 +7473,18 @@ globalThis.DataUtil = {
 
 			return combined;
 		}
-	},
+	};
 
-	legendaryGroup: class extends _DataUtilPropConfigSingleSource {
+	static legendaryGroup = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_BESTIARY;
 		static _FILENAME = "bestiary/legendarygroups.json";
 
 		static async pLoadAll () {
 			return (await this.loadJSON()).legendaryGroup;
 		}
-	},
+	};
 
-	variantrule: class extends _DataUtilPropConfigSingleSource {
+	static variantrule = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_VARIANTRULES;
 		static _FILENAME = "variantrules.json";
 
@@ -5248,9 +7494,9 @@ globalThis.DataUtil = {
 
 			return {variantrule: [...rawData.variantrule, ...rawDataGenerated.variantrule]};
 		}
-	},
+	};
 
-	deck: class extends _DataUtilPropConfigCustom {
+	static deck = class extends _DataUtilPropConfigCustom {
 		static _PAGE = UrlUtil.PG_DECKS;
 
 		static _pLoadJson = null;
@@ -5301,9 +7547,54 @@ globalThis.DataUtil = {
 				displayText,
 			};
 		}
-	},
+	};
 
-	quickreference: {
+	static reward = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_REWARDS;
+		static _FILENAME = "rewards.json";
+	};
+
+	static rewardFluff = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_REWARDS;
+		static _FILENAME = "fluff-rewards.json";
+	};
+
+	static trap = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_TRAPS_HAZARDS;
+		static _FILENAME = "trapshazards.json";
+	};
+
+	static trapFluff = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_TRAPS_HAZARDS;
+		static _FILENAME = "fluff-trapshazards.json";
+	};
+
+	static hazard = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_TRAPS_HAZARDS;
+		static _FILENAME = "trapshazards.json";
+	};
+
+	static hazardFluff = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_TRAPS_HAZARDS;
+		static _FILENAME = "fluff-trapshazards.json";
+	};
+
+	static action = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_ACTIONS;
+		static _FILENAME = "actions.json";
+	};
+
+	static facility = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_BASTIONS;
+		static _FILENAME = "bastions.json";
+	};
+
+	static facilityFluff = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_BASTIONS;
+		static _FILENAME = "fluff-bastions.json";
+	};
+
+	static quickreference = {
 		/**
 		 * @param uid
 		 * @param [opts]
@@ -5323,10 +7614,10 @@ globalThis.DataUtil = {
 				displayText,
 			};
 		},
-	},
+	};
 
-	brew: new _DataUtilBrewHelper({defaultUrlRoot: VeCt.URL_ROOT_BREW}),
-	prerelease: new _DataUtilBrewHelper({defaultUrlRoot: VeCt.URL_ROOT_PRERELEASE}),
+	static brew = new _DataUtilBrewHelper({defaultUrlRoot: VeCt.URL_ROOT_BREW});
+	static prerelease = new _DataUtilBrewHelper({defaultUrlRoot: VeCt.URL_ROOT_PRERELEASE});
 };
 
 // ROLLING =============================================================================================================
@@ -5380,31 +7671,48 @@ globalThis.RollerUtil = {
 	 * Result in range: 0 to (max-1); inclusive
 	 * e.g. roll(20) gives results ranging from 0 to 19
 	 * @param max range max (exclusive)
-	 * @param fn funciton to call to generate random numbers
+	 * @param fn function to call to generate random numbers
 	 * @returns {number} rolled
 	 */
 	roll (max, fn = Math.random) {
 		return Math.floor(fn() * max);
 	},
 
-	addListRollButton (isCompact) {
-
-	},
-
 	getColRollType (colLabel) {
 		if (typeof colLabel !== "string") return false;
-		colLabel = Renderer.stripTags(colLabel);
 
-		if (Renderer.dice.lang.getTree3(colLabel)) return RollerUtil.ROLL_COL_STANDARD;
+		colLabel = colLabel.trim();
+		const mDice = /^{@dice (?<exp>[^}|]+)([^}]+)?}$/.exec(colLabel);
+
+		colLabel = mDice ? mDice.groups.exp : Renderer.stripTags(colLabel);
+
+		const pts = mDice
+			? colLabel
+				.split(";")
+				.map(it => it.trim())
+				.filter(Boolean)
+			: [colLabel];
+
+		if (pts.every(pt => !!Renderer.dice.lang.getTree3(pt))) return RollerUtil.ROLL_COL_STANDARD;
 
 		// Remove trailing variables, if they exist
-		colLabel = colLabel.replace(RollerUtil._REGEX_ROLLABLE_COL_LABEL, "$1");
-		if (Renderer.dice.lang.getTree3(colLabel)) return RollerUtil.ROLL_COL_VARIABLE;
+		if (
+			pts
+				.every(pt => {
+					return !!Renderer.dice.lang.getTree3(
+						pt
+							.replace(RollerUtil._REGEX_ROLLABLE_COL_LABEL, "$1")
+							.replace(RollerUtil._REGEX_ROLLABLE_COL_TRAILING_VARIABLE, "$1"),
+					);
+				})
+		) return RollerUtil.ROLL_COL_VARIABLE;
 
 		return RollerUtil.ROLL_COL_NONE;
 	},
 
 	getFullRollCol (lbl) {
+		if (typeof lbl !== "string") return lbl;
+
 		if (lbl.includes("@dice")) return lbl;
 
 		if (Renderer.dice.lang.getTree3(lbl)) return `{@dice ${lbl}}`;
@@ -5416,12 +7724,14 @@ globalThis.RollerUtil = {
 		return `{@dice ${m[1]}${m[2]}#$prompt_number:title=Enter a ${m[3].trim()}$#|${lbl}}`;
 	},
 
-	_DICE_REGEX_STR: "((([1-9]\\d*)?d([1-9]\\d*)(\\s*?[-+×x*÷/]\\s*?(\\d,\\d|\\d)+(\\.\\d+)?)?))+?",
+	_DICE_REGEX_STR: /((?:\s*?(?<opLeading>[-+×x*÷/])\s*?)?((?<diceCount>[1-9]\d*)?d(?<diceFace>[1-9]\d*)(?<bonus>(\s*?[-+×x*÷/]\s*?(\d,\d|\d)+(\.\d+)?(?!d))*)))+?/.source,
 };
 RollerUtil.DICE_REGEX = new RegExp(RollerUtil._DICE_REGEX_STR, "g");
-RollerUtil.REGEX_DAMAGE_DICE = /(?<average>\d+)(?<prefix> \((?:{@dice |{@damage ))(?<diceExp>[-+0-9d ]*)(?<suffix>}\)(?:\s*\+\s*the spell's level)? [a-z]+( \([-a-zA-Z0-9 ]+\))?( or [a-z]+( \([-a-zA-Z0-9 ]+\))?)? damage)/gi;
-RollerUtil.REGEX_DAMAGE_FLAT = /(?<prefix>Hit: |{@h})(?<flatVal>[0-9]+)(?<suffix> [a-z]+( \([-a-zA-Z0-9 ]+\))?( or [a-z]+( \([-a-zA-Z0-9 ]+\))?)? damage)/gi;
+RollerUtil.DICE_REGEX_FULLMATCH = new RegExp(`^\\s*${RollerUtil._DICE_REGEX_STR}\\s*$`);
+RollerUtil.REGEX_DAMAGE_DICE = /(?<average>\d+)(?<prefix> \((?:{@dice |{@damage ))(?<diceExp>[-+0-9d ]*)(?<suffix>}\)(?:\s*\+\s*the spell's level)?(?: magic(?:al)?)? [a-z]+( \([-a-zA-Z0-9 ]+\))?( or [a-z]+( \([-a-zA-Z0-9 ]+\))?)? damage)/gi;
+RollerUtil.REGEX_DAMAGE_FLAT = /(?<prefix>Hit(?: or Miss)?: |Miss: |{@hom}|{@h}|{@m})(?<flatVal>[0-9]+)(?<suffix> [a-z]+( \([-a-zA-Z0-9 ]+\))?( or [a-z]+( \([-a-zA-Z0-9 ]+\))?)? damage)/gi;
 RollerUtil._REGEX_ROLLABLE_COL_LABEL = /^(.*?\d)(\s*[-+/*^×÷]\s*)([a-zA-Z0-9 ]+)$/;
+RollerUtil._REGEX_ROLLABLE_COL_TRAILING_VARIABLE = /^(.*?\d)(\s*[-+/*^×÷]\s*)(#\$.*?\$#)$/;
 RollerUtil.ROLL_COL_NONE = 0;
 RollerUtil.ROLL_COL_STANDARD = 1;
 RollerUtil.ROLL_COL_VARIABLE = 2;
@@ -5934,10 +8244,6 @@ globalThis.CollectionUtil = {
 		return true;
 	},
 
-	setDiff (set1, set2) {
-		return new Set([...set1].filter(it => !set2.has(it)));
-	},
-
 	objectDiff (obj1, obj2) {
 		const out = {};
 
@@ -6069,6 +8375,48 @@ globalThis.CollectionUtil = {
 	// endregion
 };
 
+class _TrieNode {
+	constructor () {
+		this.children = {};
+		this.isEndOfRun = false;
+	}
+}
+
+globalThis.Trie = class {
+	constructor () {
+		this.root = new _TrieNode();
+	}
+
+	add (tokens, node) {
+		node ||= this.root;
+		const [head, ...tail] = tokens;
+		const nodeNxt = node.children[head] ||= new _TrieNode();
+		if (!tail.length) return nodeNxt.isEndOfRun = true;
+		this.add(tail, nodeNxt);
+	}
+
+	findLongestComplete (tokens, node, accum, found) {
+		node ||= this.root;
+		accum ||= [];
+		found ||= [];
+
+		const [head, ...tail] = tokens;
+		const nodeNxt = node.children[head];
+		if (!nodeNxt) {
+			if (found.length) {
+				const [out] = found.sort(SortUtil.ascSortProp.bind(SortUtil, "length")).reverse();
+				return out;
+			}
+			return null;
+		}
+
+		accum.push(head);
+
+		if (nodeNxt.isEndOfRun) found.push([...accum]);
+		return this.findLongestComplete(tail, nodeNxt, accum, found);
+	}
+};
+
 Array.prototype.last || Object.defineProperty(Array.prototype, "last", {
 	enumerable: false,
 	writable: true,
@@ -6146,11 +8494,28 @@ Array.prototype.getNext || Object.defineProperty(Array.prototype, "getNext", {
 	},
 });
 
+Array.prototype.getPrevious || Object.defineProperty(Array.prototype, "getPrevious", {
+	enumerable: false,
+	writable: true,
+	value: function (curVal) {
+		let ix = this.indexOf(curVal);
+		if (!~ix) throw new Error("Value was not in array!");
+		if (--ix < 0) ix = this.length - 1;
+		return this[ix];
+	},
+});
+
+// See: https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle
 Array.prototype.shuffle || Object.defineProperty(Array.prototype, "shuffle", {
 	enumerable: false,
 	writable: true,
 	value: function () {
-		for (let i = 0; i < 10000; ++i) this.sort(() => Math.random() - 0.5);
+		const len = this.length;
+		const ixLast = len - 1;
+		for (let i = 0; i < len; ++i) {
+			const j = i + Math.floor(Math.random() * (ixLast - i + 1));
+			[this[i], this[j]] = [this[j], this[i]];
+		}
 		return this;
 	},
 });
@@ -6223,6 +8588,29 @@ Array.prototype.pSerialAwaitSome || Object.defineProperty(Array.prototype, "pSer
 	},
 });
 
+Array.prototype.pSerialAwaitFirst || Object.defineProperty(Array.prototype, "pSerialAwaitFirst", {
+	enumerable: false,
+	writable: true,
+	value: async function (fnMapFind) {
+		for (let i = 0, len = this.length; i < len; ++i) {
+			const result = await fnMapFind(this[i], i, this);
+			if (result) return result;
+		}
+	},
+});
+
+Array.prototype.pSerialAwaitReduce || Object.defineProperty(Array.prototype, "pSerialAwaitReduce", {
+	enumerable: false,
+	writable: true,
+	value: async function (fnReduce, initialValue) {
+		let accumulator = initialValue === undefined ? this[0] : initialValue;
+		for (let i = (initialValue === undefined ? 1 : 0), len = this.length; i < len; ++i) {
+			accumulator = await fnReduce(accumulator, this[i], i, this);
+		}
+		return accumulator;
+	},
+});
+
 Array.prototype.unique || Object.defineProperty(Array.prototype, "unique", {
 	enumerable: false,
 	writable: true,
@@ -6258,7 +8646,7 @@ Array.prototype.nextWrap || Object.defineProperty(Array.prototype, "nextWrap", {
 		if (~ix) {
 			if (ix + 1 < this.length) return this[ix + 1];
 			else return this[0];
-		} else return this.last();
+		} else return this.at(-1);
 	},
 });
 
@@ -6269,25 +8657,18 @@ Array.prototype.prevWrap || Object.defineProperty(Array.prototype, "prevWrap", {
 		const ix = this.indexOf(item);
 		if (~ix) {
 			if (ix - 1 >= 0) return this[ix - 1];
-			else return this.last();
+			else return this.at(-1);
 		} else return this[0];
 	},
 });
 
-Array.prototype.findLast || Object.defineProperty(Array.prototype, "findLast", {
+Array.prototype.rotateRight || Object.defineProperty(Array.prototype, "rotateRight", {
 	enumerable: false,
 	writable: true,
-	value: function (fn) {
-		for (let i = this.length - 1; i >= 0; --i) if (fn(this[i])) return this[i];
-	},
-});
-
-Array.prototype.findLastIndex || Object.defineProperty(Array.prototype, "findLastIndex", {
-	enumerable: false,
-	writable: true,
-	value: function (fn) {
-		for (let i = this.length - 1; i >= 0; --i) if (fn(this[i])) return i;
-		return -1;
+	value: function (n) {
+		n = n % this.length;
+		this.unshift.apply(this, this.splice(n, this.length));
+		return this;
 	},
 });
 
@@ -6319,6 +8700,16 @@ Array.prototype.meanAbsoluteDeviation || Object.defineProperty(Array.prototype, 
 	},
 });
 
+Map.prototype.getOrSet || Object.defineProperty(Map.prototype, "getOrSet", {
+	enumerable: false,
+	writable: true,
+	value: function (k, orV) {
+		if (this.has(k)) return this.get(k);
+		this.set(k, orV);
+		return orV;
+	},
+});
+
 // OVERLAY VIEW ========================================================================================================
 /**
  * Relies on:
@@ -6327,196 +8718,225 @@ Array.prototype.meanAbsoluteDeviation || Object.defineProperty(Array.prototype, 
  *
  * @param opts Options object.
  * @param opts.hashKey to use in the URL so that forward/back can open/close the view
- * @param opts.$openBtn jQuery-selected button to bind click open/close
- * @param opts.$eleNoneVisible "error" message to display if user has not selected any viewable content
+ * @param opts.btnOpen jQuery-selected button to bind click open/close
+ * @param [opts.eleNoneVisible] "error" message to display if user has not selected any viewable content
  * @param opts.pageTitle Title.
  * @param opts.state State to modify when opening/closing.
  * @param opts.stateKey Key in state to set true/false when opening/closing.
- * @param opts.popTblGetNumShown function which should populate the view with HTML content and return the number of items displayed
  * @param [opts.hasPrintColumns] True if the overlay should contain a dropdown for adjusting print columns.
  * @param [opts.isHideContentOnNoneShown]
  * @param [opts.isHideButtonCloseNone]
  * @constructor
+ *
+ * @abstract
  */
-function BookModeView (opts) {
-	opts = opts || {};
-	const {hashKey, $openBtn, $eleNoneVisible, pageTitle, popTblGetNumShown, isFlex, state, stateKey, isHideContentOnNoneShown, isHideButtonCloseNone} = opts;
+class BookModeViewBase {
+	static _BOOK_VIEW_COLUMNS_K = "bookViewColumns";
 
-	if (hashKey && stateKey) throw new Error();
+	_hashKey;
+	_stateKey;
+	_pageTitle;
+	_isColumns = true;
+	_hasPrintColumns = false;
 
-	this.hashKey = hashKey;
-	this.stateKey = stateKey;
-	this.state = state;
-	this.$openBtn = $openBtn;
-	this.$eleNoneVisible = $eleNoneVisible;
-	this.popTblGetNumShown = popTblGetNumShown;
-	this.isHideContentOnNoneShown = isHideContentOnNoneShown;
-	this.isHideButtonCloseNone = isHideButtonCloseNone;
+	constructor (opts) {
+		opts = opts || {};
+		const {btnOpen, state} = opts;
 
-	this.active = false;
-	this._$body = null;
-	this._$wrpBook = null;
+		if (this._hashKey && this._stateKey) throw new Error(`Only one of "hashKey" and "stateKey" may be specified!`);
 
-	this._$wrpRenderedContent = null;
-	this._$wrpNoneShown = null;
-	this._doRenderContent = null; // N.B. currently unused, but can be used to refresh the contents of the view
+		this._state = state;
+		this._btnOpen = e_({ele: btnOpen});
 
-	this.$openBtn.off("click").on("click", () => {
-		if (this.stateKey) {
-			this.state[this.stateKey] = true;
-		} else {
-			Hist.cleanSetHash(`${window.location.hash}${HASH_PART_SEP}${this.hashKey}${HASH_SUB_KV_SEP}true`);
+		this._isActive = false;
+		this._wrpBook = null;
+
+		this._btnOpen.onn("click", () => this.setStateOpen());
+	}
+
+	/* -------------------------------------------- */
+
+	setStateOpen () {
+		if (this._stateKey) return this._state[this._stateKey] = true;
+		Hist.cleanSetHash(`${window.location.hash}${HASH_PART_SEP}${this._hashKey}${HASH_SUB_KV_SEP}true`);
+	}
+
+	setStateClosed () {
+		if (this._stateKey) return this._state[this._stateKey] = false;
+		Hist.cleanSetHash(window.location.hash.replace(`${this._hashKey}${HASH_SUB_KV_SEP}true`, ""));
+	}
+
+	/* -------------------------------------------- */
+
+	_getWindowHeaderLhs () {
+		return ee`<div class="ve-flex-v-center"></div>`;
+	}
+
+	_getBtnWindowClose () {
+		return ee`<button class="ve-btn ve-btn-xs ve-btn-danger br-0 bt-0 btl-0 btr-0 bbr-0 bbl-0 h-20p" title="Close"><span class="glyphicon glyphicon-remove"></span></button>`
+			.onn("click", () => this.setStateClosed());
+	}
+
+	/* -------------------------------------------- */
+
+	async _pGetWrpControls ({wrpContent}) {
+		const wrp = ee`<div class="w-100 ve-flex-col no-shrink no-print"></div>`;
+
+		if (!this._hasPrintColumns) return {wrp};
+
+		["px-2", "mt-2", "bb-1p", "pb-1"].forEach(clz => wrp.addClass(clz));
+
+		const onChangeColumnCount = (cols) => {
+			wrpContent.toggleClass(`bkmv__wrp--columns-1`, cols === 1);
+			wrpContent.toggleClass(`bkmv__wrp--columns-2`, cols === 2);
+		};
+
+		const lastColumns = StorageUtil.syncGetForPage(BookModeViewBase._BOOK_VIEW_COLUMNS_K);
+
+		const onChangeSelColumns = () => {
+			const val = Number(selColumns.val());
+			if (val === 0) onChangeColumnCount(2);
+			else onChangeColumnCount(1);
+
+			StorageUtil.syncSetForPage(BookModeViewBase._BOOK_VIEW_COLUMNS_K, val);
+		};
+
+		const selColumns = ee`<select class="form-control input-sm">
+			<option value="0">Two (book style)</option>
+			<option value="1">One</option>
+		</select>`
+			.onn("change", () => onChangeSelColumns());
+		selColumns.val(`${lastColumns ?? 0}`);
+		onChangeSelColumns();
+
+		const wrpPrint = ee`<div class="w-100 ve-flex">
+			<div class="ve-flex-vh-center"><div class="mr-2 no-wrap help-subtle" title="Applied when printing the page.">Print columns:</div>${selColumns}</div>
+		</div>`.appendTo(wrp);
+
+		return {wrp, wrpPrint};
+	}
+
+	/* -------------------------------------------- */
+
+	_getEleNoneVisible () { return null; }
+
+	_getBtnNoneVisibleClose () {
+		return ee`<button class="ve-btn ve-btn-default">Close</button>`
+			.onn("click", () => this.setStateClosed());
+	}
+
+	/** @abstract */
+	async _pGetRenderContentMeta ({wrpContent, wrpContentOuter}) {
+		return {cntSelectedEnts: 0, isAnyEntityRendered: false};
+	}
+
+	/* -------------------------------------------- */
+
+	async pInit () {
+		await this._pInit();
+	}
+
+	async _pInit () { /* Implement as required */ }
+
+	async pOpen () {
+		if (this._isActive) return;
+		this._isActive = true;
+
+		document.title = `${this._pageTitle} - 5etools`;
+		document.body.style.overflow = "hidden";
+		document.body.classList.add("bkmv-active");
+
+		await this._pRender();
+	}
+
+	_preRender () { /* Implement as required */ }
+
+	async _pRender () {
+		this._preRender();
+
+		const {wrpContentOuter, wrpContent} = await this._pGetContentElementMetas();
+
+		if (this._wrpBook) this._wrpBook.remove();
+
+		this._wrpBook = ee`<div class="bkmv print__h-initial ve-flex-col print__ve-block">
+			<div class="bkmv__spacer-name no-print split-v-center no-shrink no-print">${this._getWindowHeaderLhs()}${this._getBtnWindowClose()}</div>
+			${(await this._pGetWrpControls({wrpContent})).wrp}
+			${wrpContentOuter}
+		</div>`
+			.appendTo(document.body);
+	}
+
+	async _pGetContentElementMetas () {
+		const wrpContent = ee`<div class="bkmv__scroller smooth-scroll ve-overflow-y-auto print__overflow-visible ${this._isColumns ? "bkmv__wrp" : "ve-flex-col"} w-100 min-h-0"></div>`;
+
+		const wrpContentOuter = ee`<div class="h-100 print__h-initial w-100 min-h-0 ve-flex-col print__ve-block">${wrpContent}</div>`;
+
+		const out = {
+			wrpContentOuter,
+			wrpContent,
+		};
+
+		const {cntSelectedEnts, isAnyEntityRendered} = await this._pGetRenderContentMeta({wrpContent, wrpContentOuter});
+
+		if (isAnyEntityRendered) wrpContentOuter.appends(wrpContent);
+
+		if (cntSelectedEnts) return out;
+
+		wrpContentOuter.appends(this._getEleNoneVisible());
+
+		return out;
+	}
+
+	teardown () {
+		if (!this._isActive) return;
+
+		document.body.style.overflow = "";
+		document.body.classList.remove("bkmv-active");
+
+		this._wrpBook.remove();
+		this._isActive = false;
+	}
+
+	async pHandleSub (sub) {
+		if (this._stateKey) return sub; // Assume anything with state will handle this itself.
+
+		const bookViewHash = sub.find(it => it.startsWith(this._hashKey));
+		if (!bookViewHash) {
+			this.teardown();
+			return sub;
 		}
-	});
 
-	this.close = () => { return this._doHashTeardown(); };
-
-	this._doHashTeardown = () => {
-		if (this.stateKey) {
-			this.state[this.stateKey] = false;
-		} else {
-			Hist.cleanSetHash(window.location.hash.replace(`${this.hashKey}${HASH_SUB_KV_SEP}true`, ""));
-		}
-	};
-
-	this._renderContent = async ($wrpContent, $dispName, $wrpControlsToPass) => {
-		this._$wrpRenderedContent = this._$wrpRenderedContent
-			? this._$wrpRenderedContent.empty().append($wrpContent)
-			: $$`<div class="bkmv__scroller smooth-scroll h-100 overflow-y-auto ${isFlex ? "ve-flex" : ""}">${this.isHideContentOnNoneShown ? null : $wrpContent}</div>`;
-		this._$wrpRenderedContent.appendTo(this._$wrpBook);
-
-		const numShown = await this.popTblGetNumShown({$wrpContent, $dispName, $wrpControls: $wrpControlsToPass});
-
-		if (numShown) {
-			if (this.isHideContentOnNoneShown) this._$wrpRenderedContent.append($wrpContent);
-			if (this._$wrpNoneShown) {
-				this._$wrpNoneShown.detach();
-			}
-		} else {
-			if (this.isHideContentOnNoneShown) $wrpContent.detach();
-			if (!this._$wrpNoneShown) {
-				const $btnClose = $(`<button class="btn btn-default">Close</button>`)
-					.click(() => this.close());
-
-				this._$wrpNoneShown = $$`<div class="w-100 ve-flex-col ve-flex-h-center no-shrink bkmv__footer mb-3">
-					<div class="mb-2 ve-flex-vh-center min-h-0">${this.$eleNoneVisible}</div>
-					${this.isHideButtonCloseNone ? null : $$`<div class="ve-flex-vh-center">${$btnClose}</div>`}
-				</div>`;
-			}
-			this._$wrpNoneShown.appendTo(this.isHideContentOnNoneShown ? this._$wrpRenderedContent : this._$wrpBook);
-		}
-	};
-
-	// NOTE: Avoid using `ve-flex` css, as it doesn't play nice with printing
-	this.pOpen = async () => {
-		if (this.active) return;
-		this.active = true;
-		document.title = `${pageTitle} - 5etools`;
-
-		this._$body = $(`body`);
-		this._$wrpBook = $(`<div class="bkmv"></div>`);
-
-		this._$body.css("overflow", "hidden");
-		this._$body.addClass("bkmv-active");
-
-		const $btnClose = $(`<button class="btn btn-xs btn-danger br-0 bt-0 bb-0 btl-0 bbl-0 h-20p" title="Close"><span class="glyphicon glyphicon-remove"></span></button>`)
-			.click(() => this._doHashTeardown());
-		const $dispName = $(`<div></div>`); // pass this to the content function to allow it to set a main header
-		$$`<div class="bkmv__spacer-name split-v-center no-shrink">${$dispName}${$btnClose}</div>`.appendTo(this._$wrpBook);
-
-		// region controls
-		// Optionally usable "controls" section at the top of the pane
-		const $wrpControls = $(`<div class="w-100 ve-flex-col bkmv__wrp-controls"></div>`)
-			.appendTo(this._$wrpBook);
-
-		let $wrpControlsToPass = $wrpControls;
-		if (opts.hasPrintColumns) {
-			$wrpControls.addClass("px-2 mt-2");
-
-			const injectPrintCss = (cols) => {
-				$(`#bkmv__print-style`).remove();
-				$(`<style media="print" id="bkmv__print-style">.bkmv__wrp { column-count: ${cols}; }</style>`)
-					.appendTo($(document.body));
-			};
-
-			const lastColumns = StorageUtil.syncGetForPage(BookModeView._BOOK_VIEW_COLUMNS_K);
-
-			const $selColumns = $(`<select class="form-control input-sm">
-				<option value="0">Two (book style)</option>
-				<option value="1">One</option>
-			</select>`)
-				.change(() => {
-					const val = Number($selColumns.val());
-					if (val === 0) injectPrintCss(2);
-					else injectPrintCss(1);
-
-					StorageUtil.syncSetForPage(BookModeView._BOOK_VIEW_COLUMNS_K, val);
-				});
-			if (lastColumns != null) $selColumns.val(lastColumns);
-			$selColumns.change();
-
-			$wrpControlsToPass = $$`<div class="w-100 ve-flex">
-				<div class="ve-flex-vh-center"><div class="mr-2 no-wrap help-subtle" title="Applied when printing the page.">Print columns:</div>${$selColumns}</div>
-			</div>`.appendTo($wrpControls);
-		}
-		// endregion
-
-		const $wrpContent = $(`<div class="bkmv__wrp p-2"></div>`);
-
-		await this._renderContent($wrpContent, $dispName, $wrpControlsToPass);
-
-		this._pRenderContent = () => this._renderContent($wrpContent, $dispName, $wrpControlsToPass);
-
-		this._$body.append(this._$wrpBook);
-	};
-
-	this.teardown = () => {
-		if (this.active) {
-			if (this._$wrpRenderedContent) this._$wrpRenderedContent.detach();
-			if (this._$wrpNoneShown) this._$wrpNoneShown.detach();
-
-			this._$body.css("overflow", "");
-			this._$body.removeClass("bkmv-active");
-			this._$wrpBook.remove();
-			this.active = false;
-
-			this._pRenderContent = null;
-		}
-	};
-
-	this.pHandleSub = (sub) => {
-		if (this.stateKey) return; // Assume anything with state will handle this itself.
-
-		const bookViewHash = sub.find(it => it.startsWith(this.hashKey));
-		if (bookViewHash && UrlUtil.unpackSubHash(bookViewHash)[this.hashKey][0] === "true") return this.pOpen();
-		else this.teardown();
-	};
+		if (UrlUtil.unpackSubHash(bookViewHash)[this._hashKey][0] === "true") await this.pOpen();
+		return sub.filter(it => !it.startsWith(this._hashKey));
+	}
 }
-BookModeView._BOOK_VIEW_COLUMNS_K = "bookViewColumns";
 
 // CONTENT EXCLUSION ===================================================================================================
-globalThis.ExcludeUtil = {
-	isInitialised: false,
-	_excludes: null,
-	_cache_excludesLookup: null,
-	_lock: null,
+globalThis.ExcludeUtil = class {
+	static isInitialised = false;
+	static _excludes = null;
+	static _cache_excludesLookup = null;
+	static _lock = null;
 
-	async pInitialise ({lockToken = null} = {}) {
+	static async pInitialise ({lockToken = null} = {}) {
+		if (ExcludeUtil.isInitialised) return;
 		try {
 			await ExcludeUtil._lock.pLock({token: lockToken});
 			await ExcludeUtil._pInitialise();
 		} finally {
 			ExcludeUtil._lock.unlock();
 		}
-	},
+	}
 
-	async _pInitialise () {
+	static async _pInitialise () {
 		if (ExcludeUtil.isInitialised) return;
 
 		ExcludeUtil.pSave = MiscUtil.throttle(ExcludeUtil._pSave, 50);
 		try {
-			ExcludeUtil._excludes = await StorageUtil.pGet(VeCt.STORAGE_EXCLUDES) || [];
-			ExcludeUtil._excludes = ExcludeUtil._excludes.filter(it => it.hash); // remove legacy rows
+			ExcludeUtil._excludes = ExcludeUtil._getValidExcludes(
+				await StorageUtil.pGet(VeCt.STORAGE_EXCLUDES) || [],
+			);
+			this._doBuildCache();
 		} catch (e) {
 			JqueryUtil.doToast({
 				content: "Error when loading content blocklist! Purged blocklist data. (See the log for more information.)",
@@ -6532,55 +8952,74 @@ globalThis.ExcludeUtil = {
 			setTimeout(() => { throw e; });
 		}
 		ExcludeUtil.isInitialised = true;
-	},
+	}
 
-	getList () {
+	static _getValidExcludes (excludes) {
+		return excludes
+			.filter(it => it.hash) // remove legacy rows
+			.filter(it => it.hash != null && it.category != null && it.source != null) // remove invalid rows
+			// update legacy rows
+			.map(it => {
+				it.isAuto ??= false;
+				return it;
+			})
+		;
+	}
+
+	static getList () {
 		return MiscUtil.copyFast(ExcludeUtil._excludes || []);
-	},
+	}
 
-	async pSetList (toSet) {
+	static async pSetList (toSet) {
 		ExcludeUtil._excludes = toSet;
 		ExcludeUtil._cache_excludesLookup = null;
 		await ExcludeUtil.pSave();
-	},
+	}
 
-	async pExtendList (toAdd) {
+	/**
+	 * @param {{displayName, hash, category, source, isAuto}[]} toAdd
+	 */
+	static async pExtendList (toAdd) {
 		try {
 			const lockToken = await ExcludeUtil._lock.pLock();
+			await ExcludeUtil.pInitialise({lockToken});
 			await ExcludeUtil._pExtendList({toAdd, lockToken});
 		} finally {
 			ExcludeUtil._lock.unlock();
 		}
-	},
+	}
 
-	async _pExtendList ({toAdd, lockToken}) {
+	static async _pExtendList ({toAdd, lockToken}) {
 		await ExcludeUtil.pInitialise({lockToken});
-		this._doBuildCache();
 
 		const out = MiscUtil.copyFast(ExcludeUtil._excludes || []);
 		MiscUtil.copyFast(toAdd || [])
 			.filter(({hash, category, source}) => {
 				if (!hash || !category || !source) return false;
-				const cacheUid = ExcludeUtil._getCacheUids(hash, category, source, true);
+				const [cacheUid] = ExcludeUtil._getCacheUids(hash, category, source, {isExact: true});
 				return !ExcludeUtil._cache_excludesLookup[cacheUid];
 			})
-			.forEach(it => out.push(it));
+			.forEach(it => {
+				it.isAuto ??= false;
+				out.push(it);
+			});
 
 		await ExcludeUtil.pSetList(out);
-	},
+	}
 
-	_doBuildCache () {
+	static _doBuildCache () {
 		if (ExcludeUtil._cache_excludesLookup) return;
 		if (!ExcludeUtil._excludes) return;
 
 		ExcludeUtil._cache_excludesLookup = {};
-		ExcludeUtil._excludes.forEach(({source, category, hash}) => {
-			const cacheUid = ExcludeUtil._getCacheUids(hash, category, source, true);
-			ExcludeUtil._cache_excludesLookup[cacheUid] = true;
-		});
-	},
+		ExcludeUtil._excludes
+			.forEach(({source, category, hash}) => {
+				const [cacheUid] = ExcludeUtil._getCacheUids(hash, category, source, {isExact: true});
+				ExcludeUtil._cache_excludesLookup[cacheUid] = true;
+			});
+	}
 
-	_getCacheUids (hash, category, source, isExact) {
+	static _getCacheUids (hash, category, source, {isExact = false} = {}) {
 		hash = (hash || "").toLowerCase();
 		category = (category || "").toLowerCase();
 		source = (source?.source || source || "").toLowerCase();
@@ -6589,7 +9028,7 @@ globalThis.ExcludeUtil = {
 		if (isExact) return [exact];
 
 		return [
-			`${hash}__${category}__${source}`,
+			exact,
 			`*__${category}__${source}`,
 			`${hash}__*__${source}`,
 			`${hash}__${category}__*`,
@@ -6598,9 +9037,9 @@ globalThis.ExcludeUtil = {
 			`${hash}__*__*`,
 			`*__*__*`,
 		];
-	},
+	}
 
-	_excludeCount: 0,
+	static _excludeCount = 0;
 	/**
 	 * @param hash
 	 * @param category
@@ -6608,7 +9047,7 @@ globalThis.ExcludeUtil = {
 	 * @param [opts]
 	 * @param [opts.isNoCount]
 	 */
-	isExcluded (hash, category, source, opts) {
+	static isExcluded (hash, category, source, opts) {
 		if (!ExcludeUtil._excludes || !ExcludeUtil._excludes.length) return false;
 		if (!source) throw new Error(`Entity had no source!`);
 		opts = opts || {};
@@ -6625,36 +9064,36 @@ globalThis.ExcludeUtil = {
 		if (!opts.isNoCount) ++ExcludeUtil._excludeCount;
 
 		return isExcluded;
-	},
+	}
 
-	_isExcluded (hash, category, source) {
+	static _isExcluded (hash, category, source) {
 		for (const cacheUid of ExcludeUtil._getCacheUids(hash, category, source)) {
 			if (ExcludeUtil._cache_excludesLookup[cacheUid]) return true;
 		}
 		return false;
-	},
+	}
 
-	isAllContentExcluded (list) { return (!list.length && ExcludeUtil._excludeCount) || (list.length > 0 && list.length === ExcludeUtil._excludeCount); },
-	getAllContentBlocklistedHtml () { return `<div class="initial-message">(All content <a href="blocklist.html">blocklisted</a>)</div>`; },
+	static isAllContentExcluded (list) { return (!list.length && ExcludeUtil._excludeCount) || (list.length > 0 && list.length === ExcludeUtil._excludeCount); }
+	static getAllContentBlocklistedHtml () { return `<div class="initial-message initial-message--med">(All content <a href="blocklist.html">blocklisted</a>)</div>`; }
 
-	async _pSave () {
+	static async _pSave () {
 		return StorageUtil.pSet(VeCt.STORAGE_EXCLUDES, ExcludeUtil._excludes);
-	},
+	}
 
 	// The throttled version, available post-initialisation
-	async pSave () { /* no-op */ },
+	static async pSave () { /* no-op */ }
 };
 
 // EXTENSIONS ==========================================================================================================
-globalThis.ExtensionUtil = {
-	ACTIVE: false,
+globalThis.ExtensionUtil = class {
+	static ACTIVE = false;
 
-	_doSend (type, data) {
+	static _doSend (type, data) {
 		const detail = MiscUtil.copy({type, data}); // Note that this needs to include `JSON.parse` to function
 		window.dispatchEvent(new CustomEvent("rivet.send", {detail}));
-	},
+	}
 
-	async pDoSendStats (evt, ele) {
+	static async pDoSendStats (evt, ele) {
 		const {page, source, hash, extensionData} = ExtensionUtil._getElementData({ele});
 
 		if (page && source && hash) {
@@ -6673,9 +9112,9 @@ globalThis.ExtensionUtil = {
 
 			ExtensionUtil._doSend("entity", {page, entity: toSend, isTemp: !!evt.shiftKey});
 		}
-	},
+	}
 
-	async doDragStart (evt, ele) {
+	static async doDragStart (evt, ele) {
 		const {page, source, hash} = ExtensionUtil._getElementData({ele});
 		const meta = {
 			type: VeCt.DRAG_TYPE_IMPORT,
@@ -6684,9 +9123,9 @@ globalThis.ExtensionUtil = {
 			hash,
 		};
 		evt.dataTransfer.setData("application/json", JSON.stringify(meta));
-	},
+	}
 
-	_getElementData ({ele}) {
+	static _getElementData ({ele}) {
 		const $parent = $(ele).closest(`[data-page]`);
 		const page = $parent.attr("data-page");
 		const source = $parent.attr("data-source");
@@ -6695,47 +9134,35 @@ globalThis.ExtensionUtil = {
 		const extensionData = rawExtensionData ? JSON.parse(rawExtensionData) : null;
 
 		return {page, source, hash, extensionData};
-	},
+	}
 
-	pDoSendStatsPreloaded ({page, entity, isTemp, options}) {
+	static pDoSendStatsPreloaded ({page, entity, isTemp, options}) {
 		ExtensionUtil._doSend("entity", {page, entity, isTemp, options});
-	},
+	}
 
-	pDoSendCurrency ({currency}) {
+	static pDoSendCurrency ({currency}) {
 		ExtensionUtil._doSend("currency", {currency});
-	},
+	}
 
-	doSendRoll (data) { ExtensionUtil._doSend("roll", data); },
+	static doSendRoll (data) { ExtensionUtil._doSend("roll", data); }
 
-	pDoSend ({type, data}) { ExtensionUtil._doSend(type, data); },
+	static pDoSend ({type, data}) { ExtensionUtil._doSend(type, data); }
 
 	/* -------------------------------------------- */
 
-	_CACHE_EMBEDDED_STATS: {},
+	static _CACHE_EMBEDDED_STATS = {};
 
-	addEmbeddedToCache (page, source, hash, ent) {
+	static addEmbeddedToCache (page, source, hash, ent) {
 		MiscUtil.set(ExtensionUtil._CACHE_EMBEDDED_STATS, page.toLowerCase(), source.toLowerCase(), hash.toLowerCase(), MiscUtil.copyFast(ent));
-	},
+	}
 
-	_getEmbeddedFromCache (page, source, hash) {
+	static _getEmbeddedFromCache (page, source, hash) {
 		return MiscUtil.get(ExtensionUtil._CACHE_EMBEDDED_STATS, page.toLowerCase(), source.toLowerCase(), hash.toLowerCase());
-	},
+	}
 
 	/* -------------------------------------------- */
 };
 if (typeof window !== "undefined") window.addEventListener("rivet.active", () => ExtensionUtil.ACTIVE = true);
-
-// TOKENS ==============================================================================================================
-globalThis.TokenUtil = {
-	handleStatblockScroll (event, ele) {
-		$(`#token_image`)
-			.toggle(ele.scrollTop < 32)
-			.css({
-				opacity: (32 - ele.scrollTop) / 32,
-				top: -ele.scrollTop,
-			});
-	},
-};
 
 // LOCKS ===============================================================================================================
 /**
@@ -6744,6 +9171,8 @@ globalThis.TokenUtil = {
  * @constructor
  */
 globalThis.VeLock = function ({name = null, isDbg = false} = {}) {
+	this._MSG_PAD_LEN = 8;
+
 	this._name = name;
 	this._isDbg = isDbg;
 	this._lockMeta = null;
@@ -6756,14 +9185,14 @@ globalThis.VeLock = function ({name = null, isDbg = false} = {}) {
 		if (token != null && this._lockMeta?.token === token) {
 			++this._lockMeta.depth;
 			// eslint-disable-next-line no-console
-			if (this._isDbg) console.warn(`Lock "${this._name || "(unnamed)"}" add (now ${this._lockMeta.depth}) at ${this._getCaller()}`);
+			if (this._isDbg) console.warn(`Lock ${"add".padEnd(this._MSG_PAD_LEN, " ")} "${this._name || "(unnamed)"}" (now ${this._lockMeta.depth}) at ${this._getCaller()}`);
 			return token;
 		}
 
 		while (this._lockMeta) await this._lockMeta.lock;
 
 		// eslint-disable-next-line no-console
-		if (this._isDbg) console.warn(`Lock "${this._name || "(unnamed)"}" acquired at ${this._getCaller()}`);
+		if (this._isDbg) console.warn(`Lock ${"acquired".padEnd(this._MSG_PAD_LEN, " ")} "${this._name || "(unnamed)"}" at ${this._getCaller()}`);
 
 		let unlock = null;
 		const lock = new Promise(resolve => unlock = resolve);
@@ -6782,19 +9211,19 @@ globalThis.VeLock = function ({name = null, isDbg = false} = {}) {
 
 		if (this._lockMeta.depth > 0) {
 			// eslint-disable-next-line no-console
-			if (this._isDbg) console.warn(`Lock "${this._name || "(unnamed)"}" sub (now ${this._lockMeta.depth - 1}) at ${this._getCaller()}`);
+			if (this._isDbg) console.warn(`Lock ${"sub".padEnd(this._MSG_PAD_LEN, " ")} "${this._name || "(unnamed)"}" (now ${this._lockMeta.depth - 1}) at ${this._getCaller()}`);
 			return --this._lockMeta.depth;
 		}
 
 		// eslint-disable-next-line no-console
-		if (this._isDbg) console.warn(`Lock "${this._name || "(unnamed)"}" released at ${this._getCaller()}`);
+		if (this._isDbg) console.warn(`Lock ${"released".padEnd(this._MSG_PAD_LEN, " ")} "${this._name || "(unnamed)"}" at ${this._getCaller()}`);
 
 		const lockMeta = this._lockMeta;
 		this._lockMeta = null;
 		lockMeta.unlock();
 	};
 };
-ExcludeUtil._lock = new VeLock();
+ExcludeUtil._lock = new VeLock({name: "blocklist"});
 
 // DATETIME ============================================================================================================
 globalThis.DatetimeUtil = {
@@ -6856,16 +9285,29 @@ DatetimeUtil._SECS_PER_DAY = 86400;
 DatetimeUtil._SECS_PER_HOUR = 3600;
 DatetimeUtil._SECS_PER_MINUTE = 60;
 
-globalThis.EditorUtil = {
-	getTheme () {
+globalThis.EditorUtil = class {
+	static getTheme () {
 		const {isNight} = styleSwitcher.getSummary();
 		return isNight ? "ace/theme/tomorrow_night" : "ace/theme/textmate";
-	},
+	}
 
-	initEditor (id, additionalOpts = null) {
+	static _P_LOADING_ACE = null;
+
+	static async _pLoadAce () {
+		if (typeof ace !== "undefined") return;
+
+		return this._P_LOADING_ACE ||= (async () => {
+			await import("../lib/ace.js");
+			ace.config.set("basePath", "../lib");
+		})();
+	}
+
+	static async pInitEditor (eleOrId, additionalOpts = null) {
+		await this._pLoadAce();
+
 		additionalOpts = additionalOpts || {};
 
-		const editor = ace.edit(id);
+		const editor = ace.edit(eleOrId);
 		editor.setOptions({
 			theme: EditorUtil.getTheme(),
 			wrap: true,
@@ -6875,17 +9317,37 @@ globalThis.EditorUtil = {
 			...additionalOpts,
 		});
 
-		styleSwitcher.addFnOnChange(() => editor.setOptions({theme: EditorUtil.getTheme()}));
+		if (additionalOpts.mode === "ace/mode/json") {
+			// Escape backslashes when pasting JSON, unless CTRL+SHIFT are pressed
+			editor.on("paste", (evt) => {
+				if (EventUtil.isShiftDown() && EventUtil.isCtrlMetaDown()) return;
+				try {
+					// If valid JSON (ignoring trailing comma), we assume slashes are already escaped
+					JSON.parse(evt.text.replace(/,?\s*/, ""));
+				} catch (e) {
+					evt.text = evt.text.replace(/\\/g, "\\\\");
+				}
+			});
+		}
+
+		styleSwitcher.addFnOnChangeTheme(() => editor.setOptions({theme: EditorUtil.getTheme()}));
 
 		return editor;
-	},
+	}
+};
+
+globalThis.BrowserUtil = class {
+	static isFirefox () {
+		return navigator.userAgent.includes("Firefox");
+	}
 };
 
 // MISC WEBPAGE ONLOADS ================================================================================================
-if (!IS_VTT && typeof window !== "undefined") {
+if (!globalThis.IS_VTT && typeof window !== "undefined") {
 	window.addEventListener("load", () => {
 		const docRoot = document.querySelector(":root");
 
+		// TODO(iOS)
 		if (CSS?.supports("top: constant(safe-area-inset-top)")) {
 			docRoot.style.setProperty("--safe-area-inset-top", "constant(safe-area-inset-top, 0)");
 			docRoot.style.setProperty("--safe-area-inset-right", "constant(safe-area-inset-right, 0)");
@@ -6900,19 +9362,19 @@ if (!IS_VTT && typeof window !== "undefined") {
 	});
 
 	window.addEventListener("load", () => {
-		$(document.body)
-			.on("click", `[data-packed-dice]`, evt => {
-				Renderer.dice.pRollerClickUseData(evt, evt.currentTarget);
-			});
+		Renderer.dice.bindOnclickListener(document.body);
 		Renderer.events.bindGeneric();
 	});
 
-	if (location.origin === VeCt.LOC_ORIGIN_CANCER) {
+	// region Cancer
+	const isDbgCancer = false;
+
+	if (location.hostname.endsWith(VeCt.LOC_HOSTNAME_CANCER)) {
 		const ivsCancer = [];
+		let anyFound = false;
 
 		window.addEventListener("load", () => {
 			let isPadded = false;
-			let anyFound = false;
 			[
 				"div-gpt-ad-5etools35927", // main banner
 				"div-gpt-ad-5etools35930", // side banner
@@ -6947,70 +9409,21 @@ if (!IS_VTT && typeof window !== "undefined") {
 			ivsCancer.push(ivPad);
 		});
 
-		// Hack to lock the ad space at original size--prevents the screen from shifting around once loaded
+		// Hack to lock the ad space at a fixed size--prevents the screen from shifting around once loaded
 		setTimeout(() => {
 			const $wrp = $(`.cancer__wrp-leaderboard-inner`);
-			const h = $wrp.outerHeight();
-			$wrp.css({height: h});
+			if (anyFound) $wrp.css({height: 90});
 			ivsCancer.forEach(iv => clearInterval(iv));
-		}, 5000);
+		}, 6500);
 	} else {
-		window.addEventListener("load", () => $(`.cancer__anchor`).remove());
+		if (!isDbgCancer) window.addEventListener("load", () => $(`.cancer__anchor`).remove());
 	}
 
-	// window.addEventListener("load", () => {
-	// 	$(`.cancer__sidebar-rhs-inner--top`).append(`<div class="TEST_RHS_TOP"></div>`)
-	// 	$(`.cancer__sidebar-rhs-inner--bottom`).append(`<div class="TEST_RHS_BOTTOM"></div>`)
-	// });
-}
-
-globalThis._Donate = {
-	// TAG Disabled until further notice
-	/*
-	init () {
-		if (IS_DEPLOYED) {
-			DataUtil.loadJSON(`https://get.5etools.com/money.php`).then(dosh => {
-				const pct = Number(dosh.donated) / Number(dosh.Goal);
-				$(`#don-total`).text(`€${dosh.Goal}`);
-				if (isNaN(pct)) {
-					throw new Error(`Was not a number! Values were ${dosh.donated} and ${dosh.Goal}`);
-				} else {
-					const $bar = $(`.don__bar_inner`);
-					$bar.css("width", `${Math.min(Math.ceil(100 * pct), 100)}%`).html(pct !== 0 ? `€${dosh.donated}&nbsp;` : "");
-					if (pct >= 1) $bar.css("background-color", "lightgreen");
-				}
-			}).catch(noDosh => {
-				$(`#don-wrapper`).remove();
-				throw noDosh;
-			});
-		}
-	},
-
-	async pNotDonating () {
-		const isFake = await StorageUtil.pIsAsyncFake();
-		const isNotDonating = await StorageUtil.pGet("notDonating");
-		return isFake || isNotDonating;
-	},
-	*/
-
-	// region Test code, please ignore
-	cycleLeader (ele) {
-		const modes = [{width: 970, height: 90}, {width: 970, height: 250}, {width: 320, height: 50}, {width: 728, height: 90}];
-		_Donate._cycleMode(ele, modes);
-	},
-
-	cycleSide (ele) {
-		const modes = [{width: 300, height: 250}, {width: 300, height: 600}];
-		_Donate._cycleMode(ele, modes);
-	},
-
-	_cycleMode (ele, modes) {
-		const $e = $(ele);
-		const pos = $e.data("pos") || 0;
-		const mode = modes[pos];
-		$e.css(mode);
-		$e.text(`${mode.width}*${mode.height}`);
-		$e.data("pos", (pos + 1) % modes.length);
-	},
+	if (isDbgCancer) {
+		window.addEventListener("load", () => {
+			$(`.cancer__sidebar-inner--top`).append(`<div style="width: 300px; height: 600px; background: #f0f;"></div>`);
+			$(`.cancer__sidebar-inner--bottom`).append(`<div style="width: 300px; height: 600px; background: #f0f;"></div>`);
+		});
+	}
 	// endregion
-};
+}

@@ -5,7 +5,7 @@ class VariantClassFilter extends Filter {
 		super({
 			header: "Optional/Variant Class",
 			nests: {},
-			groupFn: it => it.userData.group,
+			groupFn: it => it.group,
 			...opts,
 		});
 
@@ -15,7 +15,7 @@ class VariantClassFilter extends Filter {
 	set parent (multiFilterClasses) { this._parent = multiFilterClasses; }
 
 	handleVariantSplit (isVariantSplit) {
-		this.__$wrpFilter.toggleVe(isVariantSplit);
+		this.__wrpFilter.toggleVe(isVariantSplit);
 	}
 }
 
@@ -33,14 +33,14 @@ class MultiFilterClasses extends MultiFilter {
 	get classFilter_ () { return this._classFilter; }
 	get isVariantSplit () { return this._meta.isVariantSplit; }
 
-	$render (opts) {
-		const $out = super.$render(opts);
+	render (opts) {
+		const out = super.render(opts);
 
 		const hkVariantSplit = () => this._variantClassFilter.handleVariantSplit(this._meta.isVariantSplit);
 		this._addHook("meta", "isVariantSplit", hkVariantSplit);
 		hkVariantSplit();
 
-		return $out;
+		return out;
 	}
 
 	_getHeaderControls_addExtraStateBtns (opts, wrpStateBtnsOuter) {
@@ -48,7 +48,7 @@ class MultiFilterClasses extends MultiFilter {
 			this,
 			"isVariantSplit",
 			{
-				ele: e_({tag: "button", clazz: "btn btn-default btn-xs", text: "Include Variants"}),
+				ele: e_({tag: "button", clazz: "ve-btn ve-btn-default ve-btn-xs", text: "Include Variants"}),
 				isInverted: true,
 				stateName: "meta",
 				stateProp: "_meta",
@@ -58,7 +58,7 @@ class MultiFilterClasses extends MultiFilter {
 
 		e_({
 			tag: "div",
-			clazz: `btn-group w-100 ve-flex-v-center mobile__m-1 mobile__mb-2`,
+			clazz: `ve-btn-group w-100 ve-flex-v-center mobile-sm__m-1 mobile-sm__mb-2`,
 			children: [
 				btnToggleVariantSplit,
 			],
@@ -66,14 +66,17 @@ class MultiFilterClasses extends MultiFilter {
 	}
 
 	getDefaultMeta () {
-		return {...MultiFilterClasses._DEFAULT_META, ...super.getDefaultMeta()};
+		// Key order is important, as @filter tags depend on it
+		return {
+			...MultiFilterClasses._DEFAULT_META,
+		};
 	}
 }
 MultiFilterClasses._DEFAULT_META = {
 	isVariantSplit: false,
 };
 
-class PageFilterSpells extends PageFilter {
+class PageFilterSpells extends PageFilterBase {
 	// toss these into the "Tags" section to save screen space
 	static _META_ADD_CONC = "Concentration";
 	static _META_ADD_V = "Verbal";
@@ -109,15 +112,10 @@ class PageFilterSpells extends PageFilter {
 	// region static
 	static sortSpells (a, b, o) {
 		switch (o.sortBy) {
-			case "name": return SortUtil.compareListNames(a, b);
-			case "source":
-			case "level":
-			case "school":
-			case "concentration":
-			case "ritual": return SortUtil.ascSort(a.values[o.sortBy], b.values[o.sortBy]) || SortUtil.compareListNames(a, b);
 			case "time": return SortUtil.ascSort(a.values.normalisedTime, b.values.normalisedTime) || SortUtil.compareListNames(a, b);
 			case "range": return SortUtil.ascSort(a.values.normalisedRange, b.values.normalisedRange) || SortUtil.compareListNames(a, b);
 		}
+		return SortUtil.listSort(a, b, o);
 	}
 
 	static sortMetaFilter (a, b) {
@@ -130,16 +128,13 @@ class PageFilterSpells extends PageFilter {
 		return SortUtil.ascSortLower(a, b);
 	}
 
-	static getFilterAbilitySave (ability) {
-		return `${ability.uppercaseFirst().substring(0, 3)}. Save`;
-	}
+	static getFilterAbilitySave (ability) { return `${ability.uppercaseFirst()} Save`; }
+	static getFilterAbilityCheck (ability) { return `${ability.uppercaseFirst()} Check`; }
 
-	static getFilterAbilityCheck (ability) {
-		return `${ability.uppercaseFirst().substring(0, 3)}. Check`;
-	}
+	static _mutMetaFilterObj (s) {
+		this._mutateForFilters_commonMisc(s);
 
-	static getMetaFilterObj (s) {
-		const out = [];
+		const out = s._fMisc;
 		if (s.meta) {
 			Object.entries(s.meta)
 				.filter(([_, v]) => v)
@@ -162,10 +157,6 @@ class PageFilterSpells extends PageFilter {
 		if (s.miscTags) out.push(...s.miscTags);
 		if ((!s.miscTags || (s.miscTags && !s.miscTags.includes("PRM"))) && s.duration.filter(it => it.type === "permanent").length) out.push("PRM");
 		if ((!s.miscTags || (s.miscTags && !s.miscTags.includes("SCL"))) && s.entriesHigherLevel) out.push("SCL");
-		if (s.srd) out.push("SRD");
-		if (s.basicRules) out.push("Basic Rules");
-		if (s.hasFluff || s.fluff?.entries) out.push("Has Info");
-		if (s.hasFluffImages || s.fluff?.images) out.push("Has Images");
 		return out;
 	}
 
@@ -195,8 +186,9 @@ class PageFilterSpells extends PageFilter {
 						return "24+ Hours";
 					}
 
-					case "week":
 					case "day":
+					case "week":
+					case "month":
 					case "year": return "24+ Hours";
 					default: return "Special";
 				}
@@ -217,6 +209,7 @@ class PageFilterSpells extends PageFilter {
 			case Parser.SP_TM_ROUND: multiplier = 6; break;
 			case Parser.SP_TM_MINS: multiplier = 60; break;
 			case Parser.SP_TM_HRS: multiplier = 3600; break;
+			case Parser.SP_TM_SPECIAL: multiplier = 1_000_000; break; // Arbitrary large number
 		}
 		if (time.length > 1) offset += 0.5;
 		return (multiplier * firstTime.number) + offset;
@@ -234,11 +227,12 @@ class PageFilterSpells extends PageFilter {
 			case Parser.RNG_POINT: this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
 			case Parser.RNG_LINE: state.offset = 1; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
 			case Parser.RNG_CONE: state.offset = 2; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
-			case Parser.RNG_RADIUS: state.offset = 3; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
-			case Parser.RNG_HEMISPHERE: state.offset = 4; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
-			case Parser.RNG_SPHERE: state.offset = 5; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
-			case Parser.RNG_CYLINDER: state.offset = 6; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
-			case Parser.RNG_CUBE: state.offset = 7; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
+			case Parser.RNG_EMANATION: state.offset = 3; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
+			case Parser.RNG_RADIUS: state.offset = 4; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
+			case Parser.RNG_HEMISPHERE: state.offset = 5; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
+			case Parser.RNG_SPHERE: state.offset = 6; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
+			case Parser.RNG_CYLINDER: state.offset = 7; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
+			case Parser.RNG_CUBE: state.offset = 8; this._getNormalisedRange_getAdjustedForDistance({range, state}); break;
 		}
 
 		// value in inches, to allow greater granularity
@@ -280,10 +274,6 @@ class PageFilterSpells extends PageFilter {
 		return true;
 	}
 
-	static getFltrSpellLevelStr (level) {
-		return level === 0 ? Parser.spLevelToFull(level) : `${Parser.spLevelToFull(level)} level`;
-	}
-
 	static getRangeType (range) {
 		switch (range.type) {
 			case Parser.RNG_SPECIAL: return PageFilterSpells.F_RNG_SPECIAL;
@@ -295,6 +285,7 @@ class PageFilterSpells extends PageFilter {
 				}
 			case Parser.RNG_LINE:
 			case Parser.RNG_CONE:
+			case Parser.RNG_EMANATION:
 			case Parser.RNG_RADIUS:
 			case Parser.RNG_HEMISPHERE:
 			case Parser.RNG_SPHERE:
@@ -322,34 +313,32 @@ class PageFilterSpells extends PageFilter {
 		const name = `${r.name}${addSuffix ? ` (${Parser.sourceJsonToAbv(r.source)})` : ""}`;
 		const opts = {
 			item: name,
-			userData: {
-				group: SourceUtil.getFilterGroup(r.source || Parser.SRC_PHB),
-			},
+			group: SourceUtil.getFilterGroup(r.source || Parser.SRC_PHB),
 		};
 		if (r.baseName) opts.nest = r.baseName;
-		else opts.nest = "(No Subraces)";
+		else opts.nest = "(No Subspecies)";
 		return new FilterItem(opts);
 	}
 	// endregion
 
-	constructor () {
-		super();
+	constructor (opts) {
+		super(opts);
 
 		this._classFilter = new Filter({
 			header: "Class",
-			groupFn: it => it.userData.group,
+			groupFn: it => it.group,
 		});
 		this._subclassFilter = new Filter({
 			header: "Subclass",
 			nests: {},
-			groupFn: it => it.userData.group,
+			groupFn: it => it.group,
 		});
 		this._levelFilter = new Filter({
 			header: "Level",
 			items: [
 				0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
 			],
-			displayFn: PageFilterSpells.getFltrSpellLevelStr,
+			displayFn: (lvl) => Parser.spLevelToFullLevelText(lvl, {isPluralCantrips: false}),
 		});
 		this._variantClassFilter = new VariantClassFilter();
 		this._classAndSubclassFilter = new MultiFilterClasses({
@@ -358,19 +347,20 @@ class PageFilterSpells extends PageFilter {
 			variantClassFilter: this._variantClassFilter,
 		});
 		this._raceFilter = new Filter({
-			header: "Race",
+			header: "Species",
 			nests: {},
-			groupFn: it => it.userData.group,
+			groupFn: it => it.group,
 		});
 		this._backgroundFilter = new SearchableFilter({header: "Background"});
 		this._featFilter = new SearchableFilter({header: "Feat"});
 		this._optionalfeaturesFilter = new SearchableFilter({header: "Other Option/Feature"});
-		this._metaFilter = new Filter({
+		this._miscFilter = new Filter({
 			header: "Components & Miscellaneous",
-			items: [...PageFilterSpells._META_FILTER_BASE_ITEMS, "Ritual", "SRD", "Basic Rules", "Has Images", "Has Token"],
+			items: [...PageFilterSpells._META_FILTER_BASE_ITEMS, "Ritual", "Legacy", "Reprinted", "Has Images", "Has Token"],
 			itemSortFn: PageFilterSpells.sortMetaFilter,
 			isMiscFilter: true,
 			displayFn: it => Parser.spMiscTagToFull(it),
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});
 		this._groupFilter = new Filter({header: "Group"});
 		this._schoolFilter = new Filter({
@@ -382,7 +372,8 @@ class PageFilterSpells extends PageFilter {
 		this._subSchoolFilter = new Filter({
 			header: "Subschool",
 			items: [],
-			displayFn: Parser.spSchoolAbvToFull,
+			displayFn: it => Parser.spSchoolAbvToFull(it).toTitleCase(),
+			itemSortFn: (a, b) => SortUtil.ascSortLower(Parser.spSchoolAbvToFull(a.item), Parser.spSchoolAbvToFull(b.item)),
 		});
 		this._damageFilter = new Filter({
 			header: "Damage Type",
@@ -421,6 +412,7 @@ class PageFilterSpells extends PageFilter {
 				Parser.SP_TM_ROUND,
 				Parser.SP_TM_MINS,
 				Parser.SP_TM_HRS,
+				Parser.SP_TM_SPECIAL,
 			],
 			displayFn: Parser.spTimeUnitToFull,
 			itemSortFn: null,
@@ -444,14 +436,14 @@ class PageFilterSpells extends PageFilter {
 		});
 		this._areaTypeFilter = new Filter({
 			header: "Area Style",
-			items: ["ST", "MT", "R", "N", "C", "Y", "H", "L", "S", "Q", "W"],
+			items: ["ST", "MT", "R", "N", "C", "Y", "H", "E", "L", "S", "Q", "W"],
 			displayFn: Parser.spAreaTypeToFull,
 			itemSortFn: null,
 		});
 		this._affectsCreatureTypeFilter = new Filter({
 			header: "Affects Creature Types",
 			items: [...Parser.MON_TYPES],
-			displayFn: StrUtil.toTitleCase,
+			displayFn: StrUtil.toTitleCase.bind(StrUtil),
 		});
 	}
 
@@ -463,8 +455,8 @@ class PageFilterSpells extends PageFilter {
 		s._normalisedRange = PageFilterSpells.getNormalisedRange(s.range);
 
 		// used for filtering
-		s._fSources = SourceFilter.getCompleteFilterSources(s);
-		s._fMeta = PageFilterSpells.getMetaFilterObj(s);
+		this._mutateForFilters_commonSources(s);
+		PageFilterSpells._mutMetaFilterObj(s);
 		s._fClasses = Renderer.spell.getCombinedClasses(s, "fromClassList").map(c => {
 			return this._getClassFilterItem({
 				className: c.name,
@@ -495,8 +487,9 @@ class PageFilterSpells extends PageFilter {
 		s._fClassesAndVariantClasses = [
 			...s._fClasses,
 			...s._fVariantClasses
-				.map(it => (it.userData.definedInSource && !SourceUtil.isNonstandardSource(it.userData.definedInSource)) ? new FilterItem({item: it.userData.equivalentClassName}) : null)
-				.filter(Boolean),
+				.map(it => (it.definedInSource && !SourceUtil.isNonstandardSource(it.definedInSource)) ? new FilterItem({item: it.equivalentClassName}) : null)
+				.filter(Boolean)
+				.filter(it => !s._fClasses.some(itCls => itCls.item === it.item)),
 		];
 		s._fRaces = Renderer.spell.getCombinedGeneric(s, {propSpell: "races", prop: "race"}).map(PageFilterSpells.getRaceFilterItem);
 		s._fBackgrounds = Renderer.spell.getCombinedGeneric(s, {propSpell: "backgrounds", prop: "background"}).map(it => it.name);
@@ -509,6 +502,7 @@ class PageFilterSpells extends PageFilter {
 
 		s._fAreaTags = [...(s.areaTags || [])];
 		if (s.range.type === "line" && !s._fAreaTags.includes("L")) s._fAreaTags.push("L");
+		if (s.range.type === "emanation" && !s._fAreaTags.includes("E")) s._fAreaTags.push("E");
 
 		s._fAffectsCreatureType = s.affectsCreatureType || [...Parser.MON_TYPES];
 	}
@@ -531,7 +525,7 @@ class PageFilterSpells extends PageFilter {
 		this._groupFilter.addItem(s._fGroups);
 		this._schoolFilter.addItem(s.school);
 		this._sourceFilter.addItem(s._fSources);
-		this._metaFilter.addItem(s._fMeta);
+		this._miscFilter.addItem(s._fMisc);
 		this._backgroundFilter.addItem(s._fBackgrounds);
 		this._featFilter.addItem(s._fFeats);
 		this._optionalfeaturesFilter.addItem(s._fOptionalfeatures);
@@ -564,7 +558,7 @@ class PageFilterSpells extends PageFilter {
 			this._backgroundFilter,
 			this._featFilter,
 			this._optionalfeaturesFilter,
-			this._metaFilter,
+			this._miscFilter,
 			this._groupFilter,
 			this._schoolFilter,
 			this._subSchoolFilter,
@@ -595,7 +589,7 @@ class PageFilterSpells extends PageFilter {
 			s._fBackgrounds,
 			s._fFeats,
 			s._fOptionalfeatures,
-			s._fMeta,
+			s._fMisc,
 			s._fGroups,
 			s.school,
 			s.subschools,
@@ -615,7 +609,7 @@ class PageFilterSpells extends PageFilter {
 
 globalThis.PageFilterSpells = PageFilterSpells;
 
-class ModalFilterSpells extends ModalFilter {
+class ModalFilterSpells extends ModalFilterBase {
 	/**
 	 * @param opts
 	 * @param opts.namespace
@@ -632,7 +626,7 @@ class ModalFilterSpells extends ModalFilter {
 		});
 	}
 
-	_$getColumnHeaders () {
+	_getColumnHeaders () {
 		const btnMeta = [
 			{sort: "name", text: "Name", width: "3"},
 			{sort: "level", text: "Level", width: "1-5"},
@@ -642,7 +636,7 @@ class ModalFilterSpells extends ModalFilter {
 			{sort: "range", text: "Range", width: "2"},
 			{sort: "source", text: "Source", width: "1"},
 		];
-		return ModalFilter._$getFilterColumnHeaders(btnMeta);
+		return ModalFilterBase._getFilterColumnHeaders(btnMeta);
 	}
 
 	async _pInit () {
@@ -652,7 +646,7 @@ class ModalFilterSpells extends ModalFilter {
 
 	async _pLoadAllData () {
 		return [
-			...(await DataUtil.spell.pLoadAll()),
+			...(await DataLoader.pCacheAndGetAllSite(UrlUtil.PG_SPELLS)),
 			...((await PrereleaseUtil.pGetBrewProcessed()).spell || []),
 			...((await BrewUtil2.pGetBrewProcessed()).spell || []),
 		];
@@ -668,22 +662,22 @@ class ModalFilterSpells extends ModalFilter {
 		const time = PageFilterSpells.getTblTimeStr(spell.time[0]);
 		const school = Parser.spSchoolAndSubschoolsAbvsShort(spell.school, spell.subschools);
 		const concentration = spell._isConc ? "×" : "";
-		const range = Parser.spRangeToFull(spell.range);
+		const range = Parser.spRangeToFull(spell.range, {isDisplaySelfArea: true});
 
-		eleRow.innerHTML = `<div class="w-100 ve-flex-vh-center lst--border veapp__list-row no-select lst__wrp-cells">
-			<div class="col-0-5 pl-0 ve-flex-vh-center">${this._isRadio ? `<input type="radio" name="radio" class="no-events">` : `<input type="checkbox" class="no-events">`}</div>
+		eleRow.innerHTML = `<div class="w-100 ve-flex-vh-center lst__row-border veapp__list-row no-select lst__wrp-cells">
+			<div class="ve-col-0-5 pl-0 ve-flex-vh-center">${this._isRadio ? `<input type="radio" name="radio" class="no-events">` : `<input type="checkbox" class="no-events">`}</div>
 
-			<div class="col-0-5 px-1 ve-flex-vh-center">
-				<div class="ui-list__btn-inline px-2" title="Toggle Preview (SHIFT to Toggle Info Preview)">[+]</div>
+			<div class="ve-col-0-5 px-1 ve-flex-vh-center">
+				<div class="ui-list__btn-inline px-2 no-select" title="Toggle Preview (SHIFT to Toggle Info Preview)">[+]</div>
 			</div>
 
-			<div class="col-3 ${spell._versionBase_isVersion ? "italic" : ""} ${this._getNameStyle()}">${spell._versionBase_isVersion ? `<span class="px-3"></span>` : ""}${spell.name}</div>
-			<div class="col-1-5 text-center">${levelText}</div>
-			<div class="col-2 text-center">${time}</div>
-			<div class="col-1 sp__school-${spell.school} text-center" title="${Parser.spSchoolAndSubschoolsAbvsToFull(spell.school, spell.subschools)}" ${Parser.spSchoolAbvToStyle(spell.school)}>${school}</div>
-			<div class="col-0-5 text-center" title="Concentration">${concentration}</div>
-			<div class="col-2 text-right">${range}</div>
-			<div class="col-1 pr-0 text-center ${Parser.sourceJsonToColor(spell.source)}" title="${Parser.sourceJsonToFull(spell.source)}" ${Parser.sourceJsonToStyle(spell.source)}>${source}</div>
+			<div class="ve-col-3 px-1 ${spell._versionBase_isVersion ? "italic" : ""} ${this._getNameStyle()}">${spell._versionBase_isVersion ? `<span class="px-3"></span>` : ""}${spell.name}</div>
+			<div class="ve-col-1-5 px-1 ve-text-center">${levelText}</div>
+			<div class="ve-col-2 px-1 ve-text-center">${time}</div>
+			<div class="ve-col-1 px-1 sp__school-${spell.school} ve-text-center" title="${Parser.spSchoolAndSubschoolsAbvsToFull(spell.school, spell.subschools)}" ${Parser.spSchoolAbvToStyle(spell.school)}>${school}</div>
+			<div class="ve-col-0-5 px-1 ve-text-center" title="Concentration">${concentration}</div>
+			<div class="ve-col-2 px-1 ve-text-right">${range}</div>
+			<div class="ve-col-1 pl-1 pr-0 ve-flex-h-center ${Parser.sourceJsonToSourceClassname(spell.source)}" title="${Parser.sourceJsonToFull(spell.source)}">${source}${Parser.sourceJsonToMarkerHtml(spell.source, {isList: true})}</div>
 		</div>`;
 
 		const btnShowHidePreview = eleRow.firstElementChild.children[1].firstElementChild;
@@ -696,6 +690,7 @@ class ModalFilterSpells extends ModalFilter {
 				hash,
 				source,
 				sourceJson: spell.source,
+				...ListItem.getCommonValues(spell),
 				level: spell.level,
 				time,
 				school: Parser.spSchoolAbvToFull(spell.school),
@@ -719,15 +714,15 @@ class ModalFilterSpells extends ModalFilter {
 globalThis.ModalFilterSpells = ModalFilterSpells;
 
 class ListSyntaxSpells extends ListUiUtil.ListSyntax {
-	static _INDEXABLE_PROPS = [
+	static _INDEXABLE_PROPS_ENTRIES = [
 		"entries",
 		"entriesHigherLevel",
 	];
 
 	_getSearchCacheStats (entity) {
-		if (this.constructor._INDEXABLE_PROPS.every(it => !entity[it])) return "";
-		const ptrOut = {_: ""};
-		this.constructor._INDEXABLE_PROPS.forEach(it => this._getSearchCache_handleEntryProp(entity, it, ptrOut));
+		const ptrOut = {_: super._getSearchCacheStats(entity)};
+		if (typeof entity.components?.m === "string") ptrOut._ += `${entity.components.m} -- `;
+		if (typeof entity.components?.m?.text === "string") ptrOut._ += `${entity.components.m.text} -- `;
 		return ptrOut._;
 	}
 }

@@ -1246,7 +1246,7 @@
 			"header": 2,
 			"entries": [
 				"Starting at 3rd level, your connection to the wild battlefields you've mastered offers you some measure of control of them. You learn the spell {@spell mold earth|xge}, and can pick one additional cantrip from the {@filter druid spell list|spells|class=druid} that you know.",
-				"Additionally, as an action, you can expend one Leadership Die to cast {@spell fog cloud} or {@spell snare|xge} as a first level spells, and can pick one additional 1st level spell from the {@filter druid spell list|spells|class=druid} to cast this way.",
+				"Additionally, as an action, you can expend one Leadership Die to cast {@spell fog cloud} or {@spell snare|MOD} as a first level spells, and can pick one additional 1st level spell from the {@filter druid spell list|spells|class=druid} to cast this way.",
 				"The spell save DC for these spells is 8 + your proficiency bonus + your Wisdom modifier."
 			]
 		},
@@ -1286,7 +1286,7 @@
 			"level": 7,
 			"header": 2,
 			"entries": [
-				"Additionally at 7th level, you can spend 2 Leadership Dice to cast {@spell pass without trace} without providing material components."
+				"Additionally at 7th level, you can spend 2 Leadership Dice to cast {@spell pass without trace|MOD} without providing material components."
 			]
 		},
 		{
@@ -1313,8 +1313,8 @@
 			"level": 15,
 			"header": 2,
 			"entries": [
-				"Starting at 15th level, while under the effect of {@spell pass without trace}, you can expend one Leadership Die to take the {@action Hide} action at the end of your turn without expending an action.",
-				"If you use Battlefield Presence to grant an attack to a creature, you can expend one Leadership Die to shroud them with shadows or natural phenomena, granting them advantage on the first attack they make before the start of your next turn. If they are under the effect of {@spell pass without trace}, you can do this without expending a Leadership Die."
+				"Starting at 15th level, while under the effect of {@spell pass without trace|MOD}, you can expend one Leadership Die to take the {@action Hide} action at the end of your turn without expending an action.",
+				"If you use Battlefield Presence to grant an attack to a creature, you can expend one Leadership Die to shroud them with shadows or natural phenomena, granting them advantage on the first attack they make before the start of your next turn. If they are under the effect of {@spell pass without trace|MOD}, you can do this without expending a Leadership Die."
 			]
 		},
 		{
@@ -1534,7 +1534,7 @@
 			"level": 18,
 			"type": "inset",
 			"entries": [
-				"It is intended that Invincible Legion can be activated before the effect of {@spell death ward} or similar effects would be triggered."
+				"It is intended that Invincible Legion can be activated before the effect of {@spell death ward|MOD} or similar effects would be triggered."
 			]
 		},
 		{
@@ -2310,24 +2310,19 @@
 			"className": "Warlord",
 			"classSource": "WAR",
 			"subclassSpells": [
-				"aundair's silent sanctum|exploringeberron",
 				"Blade Ward",
 				"Friends",
 				"Minor Illusion",
-				"Vicious Mockery",
-				"blade ward|evolvingcantrips",
-				"friends|evolvingcantrips",
-				"minor illusion|evolvingcantrips",
-				"mind sliver|tce",
+				"Vicious Mockery|MOD",
+				"Mind Sliver|MOD",
 				"absorb elements|xge",
-				"distort value|ai",
-				"snare|xge",
+				"Snare|MOD",
 				"Alarm",
 				"Color Spray",
 				"Disguise Self",
-				"Illusory Script",
+				"Illusory Script|MOD",
 				"Mage Armor",
-				"Protection from Evil and Good",
+				"Protection from Extraplanar Beings|MOD",
 				"Shield",
 				"Silent Image",
 				"intellect fortress|tce",
@@ -2336,22 +2331,22 @@
 				"disorient|kibblestasty:cc",
 				"Remove Curse",
 				"Protection from Energy",
-				"Phantom Steed",
-				"Nondetection",
+				"Phantom Steed|MOD",
+				"Nondetection|MOD",
 				"Major Image",
-				"Magic Circle",
+				"Magic Circle|MOD",
 				"Hypnotic Pattern",
-				"Glyph of Warding",
+				"Glyph of Warding|MOD",
 				"Fear",
-				"Dispel Magic",
-				"Counterspell",
+				"Dispel Magic|MOD",
+				"Counterspell|MOD",
 				"Phantasmal Force",
-				"Nystul's Magic Aura",
+				"Mask Aura|MOD",
 				"Mirror Image",
-				"Magic Mouth",
+				"Magic Mouth|MOD",
 				"Invisibility",
 				"Blur",
-				"Arcane Lock"
+				"Arcane Lock|MOD"
 			]
 		},
 		{

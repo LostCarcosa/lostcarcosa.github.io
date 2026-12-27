@@ -1,6 +1,6 @@
 "use strict";
 
-class PageFilterCultsBoons extends PageFilter {
+class PageFilterCultsBoons extends PageFilterBase {
 	constructor () {
 		super();
 
@@ -14,22 +14,22 @@ class PageFilterCultsBoons extends PageFilter {
 		});
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
-			items: ["Reprinted"],
-			deselFn: (it) => it === "Reprinted",
+			items: ["Legacy", "Reprinted"],
 			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});
 	}
 
 	static mutateForFilters (it) {
+		this._mutateForFilters_commonSources(it);
 		it._fType = it.__prop === "cult" ? "Cult" : it.type ? `Boon, ${it.type}` : "Boon";
-		it._fMisc = [];
-		if (this._isReprinted({reprintedAs: it.reprintedAs, tag: it.__prop, prop: it.__prop, page: UrlUtil.PG_CULTS_BOONS})) it._fMisc.push("Reprinted");
+		this._mutateForFilters_commonMisc(it);
 	}
 
 	addToFilters (it, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(it.source);
+		this._sourceFilter.addItem(it._fSources);
 		this._typeFilter.addItem(it._fType);
 		this._subtypeFilter.addItem(it.type);
 		this._miscFilter.addItem(it._fMisc);
@@ -47,7 +47,7 @@ class PageFilterCultsBoons extends PageFilter {
 	toDisplay (values, cb) {
 		return this._filterBox.toDisplay(
 			values,
-			cb.source,
+			cb._fSources,
 			cb._fType,
 			cb.type,
 			cb._fMisc,

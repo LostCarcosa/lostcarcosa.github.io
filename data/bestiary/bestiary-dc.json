@@ -17,6 +17,7 @@
 		{
 			"name": "Ebondeath",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "DC",
 			"size": [
 				"M"
@@ -117,7 +118,7 @@
 				{
 					"name": "Horrifying Visage",
 					"entries": [
-						"Each non-undead creature within 60 feet of Ebondeath that can see it must succeed on a {@dc 13} Wisdom saving throw or be {@condition frightened} for 1 minute. If the save fails by 5 or more, the target also ages {@dice 1d4 × 10} years. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the {@condition frightened} condition on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to this Ebondeath's Horrifying Visage for the next 24 hours. The aging effect can be reversed with a {@spell greater restoration} spell, but only within 24 hours of it occurring."
+						"Each non-undead creature within 60 feet of Ebondeath that can see it must succeed on a {@dc 13} Wisdom saving throw or be {@condition frightened} for 1 minute. If the save fails by 5 or more, the target also ages {@dice 1d4 × 10} years. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the {@condition frightened} condition on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to this Ebondeath's Horrifying Visage for the next 24 hours. The aging effect can be reversed with a {@spell greater restoration|MOD} spell, but only within 24 hours of it occurring."
 					]
 				},
 				{
@@ -148,6 +149,10 @@
 			"conditionInflict": [
 				"frightened",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -252,6 +257,11 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"shortbow|phb",
+				"shortsword|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -259,6 +269,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW",
@@ -318,17 +329,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Healer)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The spellcaster's spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). The spellcaster has following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
-								"{@spell resistance}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}"
+								"{@spell resistance|MOD}",
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}"
 							]
 						},
 						"1": {
@@ -350,20 +362,20 @@
 							"slots": 3,
 							"spells": [
 								"{@spell protection from energy}",
-								"{@spell revivify}"
+								"{@spell revivify|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell banishment}",
-								"{@spell death ward}"
+								"{@spell death ward|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell greater restoration}",
+								"{@spell greater restoration|MOD}",
 								"{@spell mass cure wounds}"
 							]
 						},
@@ -399,6 +411,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -412,10 +427,15 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"incapacitated"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true
 		},
@@ -471,13 +491,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Mage)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The spellcaster's spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). The spellcaster has following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
@@ -502,14 +523,14 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell fireball}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell polymorph}",
+								"{@spell polymorph|MOD}",
 								"{@spell wall of fire}"
 							]
 						},
@@ -552,6 +573,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -567,12 +591,18 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"invisible",
 				"paralyzed",
 				"unconscious"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -603,6 +633,9 @@
 			},
 			"speed": {
 				"walk": 30
+			},
+			"initiative": {
+				"advantageMode": "adv"
 			},
 			"str": 18,
 			"dex": 14,
@@ -645,7 +678,7 @@
 				{
 					"name": "Indomitable (1/Day)",
 					"entries": [
-						"The warriorcan reroll a saving throw that it fails, but it must use the new result."
+						"The warrior can reroll a saving throw that it fails, but it must use the new result."
 					]
 				},
 				{
@@ -709,6 +742,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -717,6 +754,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"

@@ -70,7 +70,7 @@
 					"name": "Treasure",
 					"entries": [
 						"This adventure uses {@i Magic: The Gathering} cards to help build momentum toward adventure progression, and to reward interactive play.",
-						"You'll need a handful of Treasure token cards (found in Ixalan booster packs) and a number of cards detailing treasures from the Ixalan set. See \"{@adventure Appendix D: Hidden Plunder|XMtS|8}\" at the end of this adventure for the card list, then shuffle those nontoken cards to make an item deck.",
+						"You'll need a handful of Treasure token cards (found in Ixalan booster packs) and a number of cards detailing treasures from the Ixalan set. See \"{@adventure Appendix D: Hidden Plunder|XMtS|8}\" at the end of this adventure for the card list, then shuffle those non-token cards to make an item deck.",
 						"Whenever a player advances an objective, makes an important discovery, or has a good idea, give that player a Treasure token. A player cannot have more than one Treasure token for his or her character. Random encounters then provide an opportunity to uncover a treasure cache. When searching an area, players roll against each other to find treasure, allowing one player to redeem a Treasure token and draw from the item deck."
 					],
 					"id": "004"
@@ -108,7 +108,7 @@
 							"type": "insetReadaloud",
 							"entries": [
 								"You stand in a large holding cell awaiting the executioner's summons. Outside the cell window, a nearly full moon hangs high in the cloudless sky. In the center of the executioner's chamber, a greataxe lies across a stone block. Chains lined with butcher hooks hang above metal vats stacked and waiting to collect the blood of the executed, and reminding you of your imminent appointment with death.",
-								"The guards open the metal grate that seals your cell. Stepping into the chamber beyond, you see the cleric who will oversee your sacrifice. That's your cue. It's time to issue last rites. . . to the guards."
+								"The guards open the metal grate that seals your cell. Stepping into the chamber beyond, you see the cleric who will oversee your sacrifice. That's your cue. It's time to issue last rites... to the guards."
 							],
 							"id": "009"
 						},
@@ -122,10 +122,10 @@
 									"type": "entries",
 									"name": "The Executioner's Hatch",
 									"entries": [
-										"In one corner of the chamber, a padlocked lever stands next to a three-foot-square metal grate. If the lever is unlocked (either with the key carried by the guard or a successful DC 20 Dexterity check using {@item thieves' tools|phb}), it can be pulled to drop the grate open. This reveals the executioner's hatch\u2014a chute down which bodies are dumped into the ocean after they are drained of life by the vampires in the fort.",
-										"A character who succeeds on a DC 10 Intelligence ({@skill Investigation}) check notes that the slick walls of the chute offer no handholds. This makes it a straight drop into the ocean, and prevents anyone from getting back up this way. Characters who jump through the hatch take no damage when they hit the water, and can then easily swim to shore.",
+										"In one corner of the chamber, a padlocked lever stands next to a three-foot-square metal grate. If the lever is unlocked (either with the key carried by the guard or a successful {@dc 20} Dexterity check using {@item thieves' tools|phb}), it can be pulled to drop the grate open. This reveals the executioner's hatch\u2014a chute down which bodies are dumped into the ocean after they are drained of life by the vampires in the fort.",
+										"A character who succeeds on a {@dc 10} Intelligence ({@skill Investigation}) check notes that the slick walls of the chute offer no handholds. This makes it a straight drop into the ocean, and prevents anyone from getting back up this way. Characters who jump through the hatch take no damage when they hit the water, and can then easily swim to shore.",
 										"One hour after the characters escape, a new group of guards enters the executioner's block and sounds an alert (see \"{@adventure Conqueror's Foothold|XMtS|3|conqueror's foothold},\" below).",
-										"Any character who succeeds on a DC 15 Wisdom ({@skill Perception} or {@skill Survival}) check notices a {@creature hunter shark} in the water. Any party member who takes damage during the fight with the guards attracts its attention and causes the shark to attack."
+										"Any character who succeeds on a {@dc 15} Wisdom ({@skill Perception} or {@skill Survival}) check notices a {@creature hunter shark} in the water. Any party member who takes damage during the fight with the guards attracts its attention and causes the shark to attack."
 									],
 									"id": "00b"
 								}
@@ -168,8 +168,8 @@
 									"type": "entries",
 									"name": "Danger on the Beach",
 									"entries": [
-										"If the characters continue along the shoreline, they come upon the wreckage of numerous ships. Among the dead is the orc Captain Beelzebufo from the pirate ship Relentless, on which both Ellie and Turk served. Any character who succeeds on a DC 10 Intelligence ({@skill Investigation}) check notes that the orc appears to have died from stab wounds rather than by drowning.",
-										"Any character surveilling the area closely with a successful DC 15 Wisdom ({@skill Perception}) check notices movement in the waves.",
+										"If the characters continue along the shoreline, they come upon the wreckage of numerous ships. Among the dead is the orc Captain Beelzebufo from the pirate ship Relentless, on which both Ellie and Turk served. Any character who succeeds on a {@dc 10} Intelligence ({@skill Investigation}) check notes that the orc appears to have died from stab wounds rather than by drowning.",
+										"Any character surveilling the area closely with a successful {@dc 15} Wisdom ({@skill Perception}) check notices movement in the waves.",
 										{
 											"type": "insetReadaloud",
 											"entries": [
@@ -188,7 +188,7 @@
 							"type": "inset",
 							"name": "Exploring Ixalan",
 							"entries": [
-								"Traveling from Conqueror's Foothold to the Temple of Aclazotz takes three days by way of the beach or four days through the mountains. While moving through certain terrain ({@adventure Fort Leor and Fort Durron|XMtS|3|fort leor and fort durron}, {@adventure Primal Wellspring|XMtS|3|primal wellspring}, and {@adventure Uncharted Territory|XMtS|3|unclaimed territory}), random encounters might be triggered. Roll a {@dice d20} to check for an encounter once during the day and once during the night. If the result is 18 or higher by day, or 15 or higher at night, a random encounter occurs. Refer to the encounter tables in each region to determine what the adventurers meet, and reroll if the result doesn't make sense given the circumstances."
+								"Traveling from Conqueror's Foothold to the Temple of Aclazotz takes three days by way of the beach or four days through the mountains. While moving through certain terrain ({@adventure Fort Leor and Fort Durron|XMtS|3|Fort Leor and Fort Durron}, {@adventure Primal Wellspring|XMtS|3|primal wellspring}, and {@adventure Uncharted Territory|XMtS|3|unclaimed territory}), random encounters might be triggered. Roll a {@dice d20} to check for an encounter once during the day and once during the night. If the result is 18 or higher by day, or 15 or higher at night, a random encounter occurs. Refer to the encounter tables in each region to determine what the adventurers meet, and reroll if the result doesn't make sense given the circumstances."
 							],
 							"id": "012"
 						},
@@ -218,7 +218,7 @@
 							"id": "014"
 						},
 						"The characters can follow a river north to a mountain passage through the Primal Wellspring. To the south is the shoreline. Fort Leor and Fort Durron are to the west, within sight of the beach.",
-						"A successful DC 15 Wisdom ({@skill Perception}) check reveals the presence of scavengers in the field. Three medium raptors (use {@creature deinonychus|vgm} statistics) feast on corpses to the west. If the characters notice the raptors, they can attempt a group {@skill Stealth} check against the creatures' passive Wisdom ({@skill Perception}) of 13. On a failed group check, or if the characters don't notice the raptors, the raptors spot the party and attack.",
+						"A successful {@dc 15} Wisdom ({@skill Perception}) check reveals the presence of scavengers in the field. Three medium raptors (use {@creature deinonychus|vgm} statistics) feast on corpses to the west. If the characters notice the raptors, they can attempt a group {@skill Stealth} check against the creatures' passive Wisdom ({@skill Perception}) of 13. On a failed group check, or if the characters don't notice the raptors, the raptors spot the party and attack.",
 						{
 							"type": "entries",
 							"entries": [
@@ -241,7 +241,7 @@
 											"rows": [
 												[
 													"1",
-													"A 20-foot-deep hidden {@trap pit trap|xge} is noticed only with a DC 15 Wisdom ({@skill Perception}) check. The trap fires a flare when triggered, summoning a nearby patrol of {@dice 2d6} guards to investigate."
+													"A 20-foot-deep hidden {@trap pit trap|xge} is noticed only with a {@dc 15} Wisdom ({@skill Perception}) check. The trap fires a flare when triggered, summoning a nearby patrol of {@dice 2d6} guards to investigate."
 												],
 												[
 													"2",
@@ -253,7 +253,7 @@
 												],
 												[
 													"4",
-													"An area of {@trap quicksand|dmg} cannot be detected until one or more characters steps within it. The quicksand is 10 feet deep, and any creature that steps into it sinks {@dice 1d4 + 1} feet, then sinks {@dice 1d4} feet at the start of each of its turns. A successful Strength check (DC 10 + the number of feet sunk) allows a character to escape the quicksand. A rope thrown by an ally to the struggling creature grants advantage on the check. Any creature completely submerged begins to suffocate."
+													"An area of {@trap quicksand|dmg} cannot be detected until one or more characters steps within it. The quicksand is 10 feet deep, and any creature that steps into it sinks {@dice 1d4 + 1} feet, then sinks {@dice 1d4} feet at the start of each of its turns. A successful Strength check ({@dc 10} + the number of feet sunk) allows a character to escape the quicksand. A rope thrown by an ally to the struggling creature grants advantage on the check. Any creature completely submerged begins to suffocate."
 												],
 												[
 													"5",
@@ -342,7 +342,7 @@
 									"type": "entries",
 									"name": "Avoiding Notice",
 									"entries": [
-										"The characters must pass near each fort. They can use magic or attempt a group Dexterity ({@skill Stealth}) check (DC 15 to succeed during the day, DC 10 to succeed at night) to travel unseen. At either fort, if the characters are spotted, a patrol of twelve {@creature guard|mm|guards} mounted on {@creature riding horse|mm|riding horses} moves to intercept. The guards ask the characters their reasons for traveling through the area, and if not convinced by their story, move to attack and apprehend them."
+										"The characters must pass near each fort. They can use magic or attempt a group Dexterity ({@skill Stealth}) check ({@dc 15} to succeed during the day, {@dc 10} to succeed at night) to travel unseen. At either fort, if the characters are spotted, a patrol of twelve {@creature guard|mm|guards} mounted on {@creature riding horse|mm|riding horses} moves to intercept. The guards ask the characters their reasons for traveling through the area, and if not convinced by their story, move to attack and apprehend them."
 									],
 									"id": "01b"
 								}
@@ -365,7 +365,7 @@
 							],
 							"id": "01d"
 						},
-						"The area around the waterfall spring is covered in thick foliage and tangles of vines, making it {@quickref difficult terrain||3}. Because there is no natural path through this region, the party's navigator must succeed on a DC 15 Wisdom ({@skill Survival}) check to find the way through to the next region. If the party is moving at a slow pace, the navigator gains a +5 bonus to the check, while a fast pace imposes a \u22125 penalty. The party's navigator can repeat the check after the party spends {@dice 1d6} hours trying to get back on course.",
+						"The area around the waterfall spring is covered in thick foliage and tangles of vines, making it {@quickref difficult terrain||3}. Because there is no natural path through this region, the party's navigator must succeed on a {@dc 15} Wisdom ({@skill Survival}) check to find the way through to the next region. If the party is moving at a slow pace, the navigator gains a +5 bonus to the check, while a fast pace imposes a \u22125 penalty. The party's navigator can repeat the check after the party spends {@dice 1d6} hours trying to get back on course.",
 						{
 							"type": "entries",
 							"entries": [
@@ -373,7 +373,7 @@
 									"type": "entries",
 									"name": "Lurking Threat",
 									"entries": [
-										"Any character who succeeds on a DC 15 Wisdom ({@skill Perception} or {@skill Survival}) check notes movement beneath the water's surface, masked by the splash of the waterfall. The Primal Wellspring is home to a snapping sailback (use {@creature giant crocodile} statistics).",
+										"Any character who succeeds on a {@dc 15} Wisdom ({@skill Perception} or {@skill Survival}) check notes movement beneath the water's surface, masked by the splash of the waterfall. The Primal Wellspring is home to a snapping sailback (use {@creature giant crocodile} statistics).",
 										"Disturbing the spring in any manner results in attracting the attention of the creature, which attacks immediately.",
 										{
 											"type": "insetReadaloud",
@@ -420,7 +420,7 @@
 									"type": "entries",
 									"name": "An Unlikely Ally",
 									"entries": [
-										"Any character who succeeds on a DC 15 Wisdom ({@skill Perception}) check while moving within the Unclaimed Territory determines that the party is being followed. In response to being spotted (or at any opportune moment), a vampire cleric named Mavren reveals himself to the characters (use {@creature cult fanatic} statistics).",
+										"Any character who succeeds on a {@dc 15} Wisdom ({@skill Perception}) check while moving within the Unclaimed Territory determines that the party is being followed. In response to being spotted (or at any opportune moment), a vampire cleric named Mavren reveals himself to the characters (use {@creature cult fanatic} statistics).",
 										"By all outward appearances, Mavren has gone mad. A tall figure with dark hair, sunken eyes, and pallid skin, he is an apostle of the prophet Arguel, and wears the tattered robes of the clergy of the Legion of Dusk. But unknown to the characters, Mavren is secretly under the control of a demon named Zotz\u2014the spawn of a dread bat-god.",
 										"Mavren knows the following information, which he shares in the course of any conversation with the characters:",
 										{
@@ -431,8 +431,8 @@
 												"A murderous creature lurks around the temple, known to Mavren as \"the night horror.\""
 											]
 										},
-										"Any character who succeeds on a DC 10 Wisdom ({@skill Insight}) check determines that Mavren believes he's working for some higher purpose, but that he is also hiding something. If a  character succeeds on a DC 20 Charisma ({@skill Intimidation} or {@skill Persuasion}) check after pressing Mavren, the cleric reveals through his ravings that the Temple of Aclazotz is the home of his demonic master.",
-										"Mavren can lead the party directly to the Temple of Aclazotz. If the characters decline his aid, the party's navigator must succeed on a DC 15 Wisdom ({@skill Survival}) check to find the way to the temple. If the party is moving at a slow pace, the navigator gains a +5 bonus to the check, while a fast pace imposes a \u22125 penalty. The party's navigator can repeat the check after the party spends {@dice 1d6} hours trying to get back on course."
+										"Any character who succeeds on a {@dc 10} Wisdom ({@skill Insight}) check determines that Mavren believes he's working for some higher purpose, but that he is also hiding something. If a  character succeeds on a {@dc 20} Charisma ({@skill Intimidation} or {@skill Persuasion}) check after pressing Mavren, the cleric reveals through his ravings that the Temple of Aclazotz is the home of his demonic master.",
+										"Mavren can lead the party directly to the Temple of Aclazotz. If the characters decline his aid, the party's navigator must succeed on a {@dc 15} Wisdom ({@skill Survival}) check to find the way to the temple. If the party is moving at a slow pace, the navigator gains a +5 bonus to the check, while a fast pace imposes a \u22125 penalty. The party's navigator can repeat the check after the party spends {@dice 1d6} hours trying to get back on course."
 									],
 									"id": "024"
 								},
@@ -509,7 +509,7 @@
 							],
 							"id": "027"
 						},
-						"Any character who succeeds on a DC 10 Intelligence ({@skill Investigation}) check reveals the substance on the steps to be blood. It is impossible to determine how many bodies have been dragged into this temple.",
+						"Any character who succeeds on a {@dc 10} Intelligence ({@skill Investigation}) check reveals the substance on the steps to be blood. It is impossible to determine how many bodies have been dragged into this temple.",
 						{
 							"type": "entries",
 							"entries": [
@@ -518,7 +518,7 @@
 									"name": "The Night Horror",
 									"entries": [
 										"If Marven led the adventurers here, he urges them to enter quickly, before they wake the creature that lurks in the area.",
-										"The creatures mutts succeed on a DC 15 group Dexterity ({@skill Stealth}) check to pass undetected by this {@creature chupacabra|psx}, which attacks if it senses any intrusion into its territory. Marven abandons and retreats into the temple if the characters are attacked."
+										"The creatures mutts succeed on a {@dc 15} group Dexterity ({@skill Stealth}) check to pass undetected by this {@creature chupacabra|psx}, which attacks if it senses any intrusion into its territory. Marven abandons and retreats into the temple if the characters are attacked."
 									],
 									"id": "029"
 								},
@@ -543,8 +543,8 @@
 											],
 											"id": "02b"
 										},
-										"Creatures who move within ten feet of the altar note that the corpse is little more than a dessicated husk. It wears the robes of a marshal from the Legion of Dusk and holds an ornate silver goblet in its hands.",
-										"Any creature who succeeds on a DC 15 Intelligence ({@skill Arcana} or {@skill History}) check recognizes the remains as those of Arguel, the prophet rumored to have brought the {@i Hierophant's Chalice} to the temple. A source of endless blood, the chalice activates when a single drop of blood is placed within it, filling to the brim with sanguineous fluid."
+										"Creatures who move within ten feet of the altar note that the corpse is little more than a desiccated husk. It wears the robes of a marshal from the Legion of Dusk and holds an ornate silver goblet in its hands.",
+										"Any creature who succeeds on a {@dc 15} Intelligence ({@skill Arcana} or {@skill History}) check recognizes the remains as those of Arguel, the prophet rumored to have brought the {@i Hierophant's Chalice} to the temple. A source of endless blood, the chalice activates when a single drop of blood is placed within it, filling to the brim with sanguineous fluid."
 									],
 									"id": "02a"
 								},
@@ -552,7 +552,7 @@
 									"type": "entries",
 									"name": "Demonic Guardians",
 									"entries": [
-										"Hanging from the ceiling above the altar are four blight keepers (use {@creature giant bat} statistics) and a demon named Zotz (use {@creature vrock} statistics). If Mavren fled from the chupacabra attack, he alerts Zotz, his demonic master, of the party's presence outside. Otherwise, if the characters arrive by day, they find the creatures sleeping and can surprise them if they attack at once and make no loud noise. At night, the characters must succeed on a DC 10 group Dexterity ({@skill Stealth}) check to enter the temple undetected and get the drop on the demon and its minions.",
+										"Hanging from the ceiling above the altar are four blight keepers (use {@creature giant bat} statistics) and a demon named Zotz (use {@creature vrock} statistics). If Mavren fled from the chupacabra attack, he alerts Zotz, his demonic master, of the party's presence outside. Otherwise, if the characters arrive by day, they find the creatures sleeping and can surprise them if they attack at once and make no loud noise. At night, the characters must succeed on a {@dc 10} group Dexterity ({@skill Stealth}) check to enter the temple undetected and get the drop on the demon and its minions.",
 										"The spawn of a forgotten bat-god, the demon Zotz means to spread plague and corruption across Ixalan. He has long used his influence upon the insane Mavren to bring prey to the temple. Seeing how the {@i Hierophant's Chalice} could be used as a means to broker peace between the Legion of Dusk and the local inhabitants by reducing the need for blood sacrifices, Zotz protects the item and attempts to corrupt it with his demonic essence.",
 										"Mavren aids his master in combat. If he survives after Zotz is defeated, the cleric is no longer under the sway of the demon, but he remembers and is haunted by all the horrible things he's done in Zotz's name."
 									],
@@ -691,7 +691,13 @@
 						"path": "adventure/XMtS/map of ixalan.webp"
 					},
 					"width": 1403,
-					"height": 936
+					"height": 936,
+					"imageType": "map",
+					"title": "Map of Ixalan",
+					"grid": {
+						"type": "none"
+					},
+					"id": "034"
 				}
 			],
 			"id": "030"
@@ -758,7 +764,7 @@
 								"width": 281,
 								"height": 203
 							},
-							"This beaded jade necklace bears an ancient symbol of the River Heralds. When worn, the primal amulet allows its wearer to cast {@spell speak with animals}, {@spell locate object}, and {@spell pass without trace}. Once the amulet has been used to cast a spell, it can't be used to cast that spell again until the next dawn."
+							"This beaded jade necklace bears an ancient symbol of the River Heralds. When worn, the primal amulet allows its wearer to cast {@spell speak with animals}, {@spell locate object}, and {@spell pass without trace|MOD}. Once the amulet has been used to cast a spell, it can't be used to cast that spell again until the next dawn."
 						],
 						[
 							"4",
@@ -786,7 +792,7 @@
 								"width": 280,
 								"height": 206
 							},
-							"This elegant brass {@item spyglass|phb} features an intricate lens mechanism. A creature looking through the sorcerous spyglass has advantage on Wisdom ({@skill Perception}) checks to detect things that can be seen. In addition, the user can view magical auras while looking through the spyglass, as if under the effect of a {@spell detect magic} spell."
+							"This elegant brass {@item spyglass|phb} features an intricate lens mechanism. A creature looking through the sorcerous spyglass has advantage on Wisdom ({@skill Perception}) checks to detect things that can be seen. In addition, the user can view magical auras while looking through the spyglass, as if under the effect of a {@spell detect magic|MOD} spell."
 						],
 						[
 							"6",
@@ -828,7 +834,7 @@
 									"type": "internal",
 									"path": "adventure/XMtS/alante.webp"
 								},
-								"title": "{@5etools Alante, Cleric of the Five Sacraments|pdf/adventure/XMtS/alante.pdf}",
+								"title": "{@5etoolsImg Alante, Cleric of the Five Sacraments|pdf/XMtS/alante.pdf}",
 								"width": 507,
 								"height": 582
 							},
@@ -838,7 +844,7 @@
 									"type": "internal",
 									"path": "adventure/XMtS/artinoq.webp"
 								},
-								"title": "{@5etools Artinoq, Atzocan Archer|pdf/adventure/XMtS/artinoq.pdf}",
+								"title": "{@5etoolsImg Artinoq, Atzocan Archer|pdf/XMtS/artinoq.pdf}",
 								"width": 507,
 								"height": 582
 							}
@@ -870,7 +876,7 @@
 									"type": "internal",
 									"path": "adventure/XMtS/rouxil.webp"
 								},
-								"title": "{@5etools Rouxil, Emperor's Vanguard|pdf/adventure/XMtS/rouxil.pdf}",
+								"title": "{@5etoolsImg Rouxil, Emperor's Vanguard|pdf/XMtS/rouxil.pdf}",
 								"width": 507,
 								"height": 582
 							}
@@ -892,7 +898,7 @@
 									"type": "internal",
 									"path": "adventure/XMtS/velisha.webp"
 								},
-								"title": "{@5etools Velisha, Shaper of Highbranch|pdf/adventure/XMtS/velisha.pdf}",
+								"title": "{@5etoolsImg Velisha, Shaper of Highbranch|pdf/XMtS/velisha.pdf}",
 								"width": 507,
 								"height": 582
 							},
@@ -902,7 +908,7 @@
 									"type": "internal",
 									"path": "adventure/XMtS/ellie.webp"
 								},
-								"title": "{@5etools Ellie Redcap, Fathom Fleet Firebrand|pdf/adventure/XMtS/ellie.pdf}",
+								"title": "{@5etoolsImg Ellie Redcap, Fathom Fleet Firebrand|pdf/XMtS/ellie.pdf}",
 								"width": 507,
 								"height": 582
 							}
@@ -926,7 +932,7 @@
 									"type": "internal",
 									"path": "adventure/XMtS/turk.webp"
 								},
-								"title": "{@5etools Turk Two Coins, Ruthless Knave|pdf/adventure/XMtS/turk.pdf}",
+								"title": "{@5etoolsImg Turk Two Coins, Ruthless Knave|pdf/XMtS/turk.pdf}",
 								"width": 507,
 								"height": 582
 							},
@@ -936,6 +942,68 @@
 				}
 			],
 			"id": "032"
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Designers",
+							"entries": [
+								"Kat Kruger, Chris Tulach"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Plane Shift: Ixalan Design",
+							"entries": [
+								"James Wyatt"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Editor",
+							"entries": [
+								"Scott Fitzgerald Gray"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Graphic Designer",
+							"entries": [
+								"Emi Tanji"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Cover Illustrator",
+							"entries": [
+								"Cliff Childs"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Interior Illustrators",
+							"entries": [
+								"Tommy Arnold, John Avon, Naomi Baker, Milivoj Ceran, Zezhou Chen, Daarken, Dimitar, Emrah Elmasli, Florian de Gesincourt, Ryan Alexander Lee, Slawomir Maniak, Aaron Miller, Victor Adame Minguez, Dan Scott, John Stanko, YW Tang, Ben Wooten, Kieran Yanner"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Cartographer",
+							"entries": [
+								"Jared Blando"
+							]
+						}
+					]
+				}
+			],
+			"id": "033"
 		}
 	]
 }

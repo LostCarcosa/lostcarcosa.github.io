@@ -21,7 +21,8 @@
 		"dateLastModified": 1579982418,
 		"optionalFeatureTypes": {
 			"NAT:D": "Nature Discipline"
-		}
+		},
+		"edition": "classic"
 	},
 	"subclass": [
 		{
@@ -337,7 +338,7 @@
 			"level": 14,
 			"header": 2,
 			"entries": [
-				"Starting at 14th level, you gain the ability to cast {@spell barkskin} and {@spell speak with plants} at will, without expending a spell slot or material components."
+				"Starting at 14th level, you gain the ability to cast {@spell barkskin|MOD} and {@spell speak with plants} at will, without expending a spell slot or material components."
 			]
 		},
 		{
@@ -682,7 +683,7 @@
 						"_": {
 							"resource": {
 								"3": [
-									"spray of thorns|sproutingchaos"
+									"spray of thorns|scpc"
 								]
 							}
 						}
@@ -707,7 +708,7 @@
 						"_": {
 							"resource": {
 								"2": [
-									"bridge of branches|sproutingchaos"
+									"bridge of branches|scpc"
 								]
 							}
 						}
@@ -762,7 +763,7 @@
 						"_": {
 							"resource": {
 								"3": [
-									"explosive seed|sproutingchaos"
+									"explosive seed|scpc"
 								]
 							}
 						}
@@ -792,7 +793,7 @@
 						"_": {
 							"resource": {
 								"4": [
-									"fell|sproutingchaos"
+									"fell|scpc"
 								]
 							}
 						}
@@ -817,7 +818,7 @@
 						"_": {
 							"resource": {
 								"2": [
-									"overgrowth|sproutingchaos"
+									"overgrowth|scpc"
 								]
 							}
 						}
@@ -862,7 +863,7 @@
 						"_": {
 							"resource": {
 								"2": [
-									"rapport spores|sproutingchaos"
+									"rapport spores|scpc"
 								]
 							}
 						}
@@ -887,7 +888,7 @@
 						"_": {
 							"resource": {
 								"2": [
-									"slicing leaves|sproutingchaos"
+									"slicing leaves|scpc"
 								]
 							}
 						}
@@ -917,7 +918,7 @@
 						"_": {
 							"resource": {
 								"4": [
-									"skewering branch|sproutingchaos"
+									"skewering branch|scpc"
 								]
 							}
 						}
@@ -977,7 +978,7 @@
 						"_": {
 							"resource": {
 								"3": [
-									"arm of the wild|sproutingchaos"
+									"arm of the wild|scpc"
 								]
 							}
 						}
@@ -1007,7 +1008,7 @@
 						"_": {
 							"resource": {
 								"5": [
-									"tree strike|sproutingchaos"
+									"tree strike|scpc"
 								]
 							}
 						}
@@ -1037,7 +1038,7 @@
 						"_": {
 							"resource": {
 								"4": [
-									"engulfing thorns|sproutingchaos"
+									"engulfing thorns|scpc"
 								]
 							}
 						}
@@ -1054,7 +1055,7 @@
 				"NAT:D"
 			],
 			"entries": [
-				"You can spend 5 ki points to cast {@spell grasping vine}."
+				"You can spend 5 ki points to cast {@spell grasping vine|MOD}."
 			],
 			"prerequisite": [
 				{
@@ -1067,7 +1068,7 @@
 						"_": {
 							"resource": {
 								"5": [
-									"grasping vine"
+									"grasping vine|mod"
 								]
 							}
 						}
@@ -1092,7 +1093,7 @@
 						"_": {
 							"resource": {
 								"2": [
-									"gaea's hand|sproutingchaos"
+									"gaea's hand|scpc"
 								]
 							}
 						}
@@ -1139,6 +1140,7 @@
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 3rd level or higher, the initial damage and the explosion damage each increase by {@dice 1d4} for each slot level above 2nd."
@@ -1423,10 +1425,17 @@
 				}
 			],
 			"entries": [
-				"You conjure a 10-foot radius cloud of hallucination spores centered on a point you can see within range. The cloud spreads around corners, and its area is lightly obscured. It lasts for the duration or until a strong wind disperses it, ending the spell. When a creature enters the spell's area for the first time on a turn or starts its turn there, that creature must make a Constitution saving throw. On a failed save, the creature takes {@damage 2d8} poison damage and becomes poisoned until the start of their next turn. A poisoned target is incapacitated and its speed is reduced to 0 while it hallucinates. On a successful save, a creature instead takes half damage and suffers no other effect. Creatures are affected even if they hold their breath or don't need to breathe."
+				"You conjure a cloud of hallucination spores.",
+				"{@b Target:} Range 12 Sphere 2, Sight, spreads around corners",
+				"{@b Effect:} The area is lightly obscured, and forces Saves (below)",
+				"{@b Save:} Constitution; 1/round when a creature enters or starts its turn in the Sphere. Creatures who do not breathe automatically pass the save and take no damage.",
+				"{@b Fail:} The creature takes {@damage 2d8} poison damage and is {@condition poisoned} until the start of their next turn; while {@condition poisoned}, the creature is also {@condition incapacitated} and their speed is reduced to 0 as they hallucinate.",
+				"{@b Pass:} Half damage, no other effects",
+				"{@b Immunity:} After a creature passes a save against this effect, they cannot be {@condition incapacitated} or have their speed reduced again by this spell for 1 minute."
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 5th level or higher, the damage increases by {@dice 1d8} for each slot level above 4th."
@@ -1507,6 +1516,7 @@
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 7th level or higher, the range increases by 200 feet and the maximum number of plants and creatures chosen increases by 2 for each slot level above 6th."
@@ -1564,9 +1574,12 @@
 				}
 			],
 			"entries": [
-				"You conjure thorny vines which grow along a line 5 feet wide and 10 feet long emanating from you in a direction you choose, engulfing everything they touch. At the start of each of your turns, the length of the line increases by 5 feet in the same direction. For the duration, these vines turn the ground in that area to difficult terrain.",
-				"When a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take {@damage 2d6} piercing damage and be restrained by the vines until the spell ends. A creature that starts its turn in the area and is already restrained by the vines takes {@damage 2d6} piercing damage and is pulled 5 feet in the direction that the vines are growing.",
-				"A creature restrained by the vines can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself."
+				"You conjure a line of rapidly growing thorns that engulf what they touch.",
+				"{@b Target:} Line 2",
+				"{@b Effect:} At the start of your turns, the Line's length increases by 2.",
+				"{@b Save:} Strength, 1/round upon entering or starting turn in area. Creatures already {@condition restrained} by the vines automatically fail, and are pulled 2 spaces in the direction the vines are growing.",
+				"{@b Fail:} {@damage 2d6} piercing and are {@condition restrained} by the vines.",
+				"{@b End:} A creature {@condition restrained} by the vines can use an action to make a Strength or Dexterity save to escape."
 			],
 			"damageInflict": [
 				"piercing"
@@ -1578,7 +1591,7 @@
 				"R"
 			],
 			"savingThrow": [
-				"dexterity"
+				"strength"
 			],
 			"miscTags": [
 				"FMV",
@@ -1715,8 +1728,10 @@
 				}
 			],
 			"entries": [
-				"You conjure a makeshift arm made of weeds and branches that sprouts out of a point you can see within range. When within 5 feet of the arm, you may give it a one-handed melee weapon to fight with (no action required). The weapon given to it must be a weapon of a size you could wield.",
-				"As a bonus action on your turn, you may command the arm to strike a foe within 5 feet of it. Make a melee spell attack. On a hit, the target takes {@dice 1d4}+your spellcasting ability modifier bludgeoning damage. If a weapon was given to the arm, it instead uses that weapon's damage die and damage type."
+				"You conjure a makeshift arm made of weeds and branches that sprouts out of the earth.",
+				"{@b Target:} Range 6 Nexus, Sight",
+				"{@b Nexus:} Arm (Size 1). When adjacent to the Arm, you may give it a 1-handed melee weapon (no action required)",
+				"{@b Bonus:} You command the Arm to strike a foe within 5 feet. Make a melee spell attack; on hit, it deals {@damage 1d4}+MOD bludgeoning damage. If the Arm is wielding a weapon, use the weapon's damage die/type instead."
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -1998,11 +2013,14 @@
 				}
 			],
 			"entries": [
-				"You create a 10-foot-radius area of thick overgrowth centered on a point within range. The sphere spreads around corners, and its area is heavily obscured and difficult terrain. It lasts for the duration or until it is destroyed.",
-				"If the overgrowth is lit on fire, it burns away immediately. Each creature in the area must make a Dexterity saving throw. On a failed save, a creature takes {@damage 2d6} fire damage, or half damage on a successful one."
+				"You conjure an area of thick, dense overgrowth.",
+				"{@b Target:} Range 12 Sphere 2; spreads around corners.",
+				"{@b Effect:} The Sphere is heavily obscured and difficult terrain.",
+				"{@b Special:} If the overgrowth is lit on fire, it burns away immediately; all creatures in the area must make a Dexterity save, taking {@damage 2d6} fire damage on fail or half on success."
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 2nd level or higher, the radius of the overgrowth increases by 10 feet for each slot level above 1st."
@@ -2082,6 +2100,7 @@
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"This spell's initial damage and explosion damage increases by {@dice 1d4} when you reach 5th level ({@dice 3d4 / 2d4}), 11th level ({@dice 5d4 / 3d4}), and 17th level ({@dice 6d4 / 5d4})."
@@ -2223,7 +2242,11 @@
 				}
 			],
 			"entries": [
-				"You cause a thick branch to shoot out of the ground along a line 5 feet wide and 30 feet long. Each creature in the line must succeed on a Dexterity saving throw or be pushed along the length of the branch as it grows in a direction of your choice. If the branch impacts a hard surface, such as a wall, it immediately stops and skewers all creatures that were pushed against that wall. Each creature takes {@damage 3d4} piercing damage and is restrained, skewered to the surface. A restrained creature can use an action to make a Strength or Dexterity check (the creature's choice) against the spell's saving throw DC. On a failed save, a creature takes an additional {@damage 2d4} piercing damage. On a success, the creature is no longer restrained."
+				"You cause a thick branch to shoot out of the ground, impaling anyone in its way.",
+				"{@b Target:} Line 6",
+				"{@b Save:} Strength",
+				"{@b Fail:} Target is pushed to end of the Line. If the branch impacts a hard surface, the Line stops early and skewers all creatures who were pushed into the wall; such creatures take {@damage 3d4} piercing damage and are {@condition restrained}.",
+				"{@b End:} A {@condition restrained} creature can use an action to makea  Strength or Dexterity save to escape. On a failure, they instead take {@damage 2d4} piercing damage."
 			],
 			"damageInflict": [
 				"piercing"
@@ -2302,6 +2325,7 @@
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 2nd level or higher, the number of leaves you can affect with this spell increases by 2 and their damage increases by {@dice 1d4} for each slot level above 1st."
@@ -2366,7 +2390,12 @@
 				}
 			],
 			"entries": [
-				"The next time you hit a creature with a melee weapon attack during this spell's duration, your weapon is followed by a trail of spores, and the attack deals an extra {@damage 2d6} poison damage to the target. Additionally, the target must succeed on a Constitution saving throw or be {@condition stunned} until the start of your next turn as pacifying spores enter their body."
+				"You bless your weapon with pacifying spores.",
+				"{@b Target:} Self",
+				"{@b Effect:} The next time you hit a target with a melee weapon attack, the attack deals an extra {@damage 2d6} poison and provokes a Save (below).",
+				"{@b Save:} Constitution",
+				"{@b Fail:} The target is {@condition stunned} until the end of your next turn.",
+				"{@b Immunity:} After a target has been stunned by this ability, they are immune to being {@condition stunned} by it again for 1 minute."
 			],
 			"damageInflict": [
 				"poison"
@@ -2423,18 +2452,22 @@
 				{
 					"type": "timed",
 					"duration": {
-						"type": "minute",
+						"type": "round",
 						"amount": 1,
 						"upTo": true
-					},
-					"concentration": true
+					}
 				}
 			],
 			"entries": [
-				"You shoot forth a burst of thorns from your hands which pierce through your enemy's defenses, making them vulnerable to attacks. Each creature in a 20-foot cone must make a Dexterity saving throw. On a failed save, a creature takes {@damage 6d6} piercing damage, and until the start of your next turn they take an additional {@damage 1d6} piercing damage whenever they are hit by a weapon attack. On a successful save, a creature takes half damage and suffers no other effect."
+				"You shoot forth a burst of thorns from your hands which pierce through your enemy's defenses, making them vulnerable to attacks.",
+				"{@b Target:} Cone 4",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 6d6 piercing damage} and until the end of your next turn, they take an additional {@damage 1d6} piercing damage when hit by a weapon attack. If the target is wearing physical armor (which can include natural armors such as tough scales/hides), the target takes only half the initial damage but all further attacks against them gain Armor Piercing 10 until the end of your next turn.",
+				"{@b Pass:} Half damage, no further effect. Physically armored targets take one-fourth damage instead."
 			],
 			"entriesHigherLevel": [
 				{
+					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
 						"When you cast this spell using a spell slot of 4th level or higher, the initial damage increases by {@dice 1d6} for each slot level above 3rd."

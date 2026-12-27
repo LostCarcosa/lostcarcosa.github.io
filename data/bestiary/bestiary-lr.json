@@ -19,6 +19,7 @@
 		{
 			"name": "Amble",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LR",
 			"page": 15,
 			"size": [
@@ -81,13 +82,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Amble is a 12th-level spellcaster. Their spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). Amble has the following druid spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell mending}",
 								"{@spell shape water|XGE}",
 								"{@spell shillelagh}"
@@ -105,17 +107,17 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell darkvision}",
+								"{@spell darkvision|MOD}",
 								"{@spell hold person}",
 								"{@spell lesser restoration}",
-								"{@spell moonbeam}"
+								"{@spell moonbeam|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell conjure animals}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell water breathing}"
 							]
 						},
@@ -129,7 +131,7 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell greater restoration}",
+								"{@spell greater restoration|MOD}",
 								"{@spell mass cure wounds}"
 							]
 						},
@@ -147,8 +149,8 @@
 				{
 					"name": "Hearth of Moonlight and Shadow",
 					"entries": [
-						"At the start of a short or long rest, Amble can touch a point in space, and an {@condition invisible}, 30-foot-radius sphere of magic appears, centered on that point. Total cover blocks the sphere.",
-						"While within the sphere, Amble and their allies gain a +5 bonus to Dexterity (Stealth) and Wisdom (Perception) checks, and any light from open flames in the sphere isn't visible outside it.",
+						"At the start of a short or long rest, Amble can touch a point in space, and an {@condition invisible}, 30-foot-radius sphere of magic appears, centered on that point. {@quickref Cover||3||Total cover} blocks the sphere.",
+						"While within the sphere, Amble and their allies gain a +5 bonus to Dexterity ({@skill Stealth}) and Wisdom ({@skill Perception}) checks, and any light from open flames in the sphere isn't visible outside it.",
 						"The sphere vanishes at the end of the rest or when Amble leaves the sphere."
 					]
 				},
@@ -178,7 +180,7 @@
 						"Amble magically polymorphs into a beast with a challenge rating of 1 or less, and can remain in this form for up to 6 hours. Amble's equipment melds with their new form. Amble reverts to their true form if they die or fall {@condition unconscious}. Amble can revert to their true form using a bonus action on their turn.",
 						"Amble's game statistics are replaced by the statistics of the beast, but they retain their alignment, personality, and Intelligence, Wisdom, and Charisma scores. Amble also retains all their skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as Amble and the bonus in its stat block is higher, use the creature's bonus instead of Amble's.",
 						"When Amble transforms, they assume the beast's hit points and Hit Dice. When Amble reverts to their normal form, they return to the number of hit points they had before they transformed. However, if Amble reverts as a result of dropping to 0 hit points, any excess damage carries over their normal form.",
-						"Amble can't cast spells, and their ability to speak or take any action that requires hands is limited to the capabilities of their beast form. Transforming doesn't break Amble's concentration on a spell they've already cast however, or prevent them from taking actions that are part of a spell."
+						"Amble can't cast spells, and their ability to speak or take any action that requires hands is limited to the capabilities of their beast form. Transforming doesn't break Amble's {@status concentration} on a spell they've already cast however, or prevent them from taking actions that are part of a spell."
 					]
 				},
 				{
@@ -193,6 +195,10 @@
 						"{@atk mw} {@hit 6} to hit ({@hit 8} to hit with shillelagh), reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) bludgeoning damage, or 8 ({@damage 1d8 + 4}) bludgeoning damage with shillelagh."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"club|phb"
 			],
 			"traitTags": [
 				"Hold Breath"
@@ -217,6 +223,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -224,11 +231,17 @@
 				"paralyzed",
 				"restrained"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Fhenimore",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LR",
 			"page": 20,
 			"_copy": {
@@ -304,6 +317,7 @@
 				"Common",
 				"Aquan"
 			],
+			"tokenCustom": true,
 			"actionTags": [
 				"Multiattack"
 			],
@@ -373,6 +387,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Gar is a 13th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 18}, {@hit 10} to hit with spell attacks). He has the following druid spells prepared:"
 					],
@@ -381,28 +396,28 @@
 							"spells": [
 								"{@spell frostbite|XGE}",
 								"{@spell mending}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell shape water|XGE}",
-								"{@spell thunderclap|XGE}*"
+								"{@spell thunderclap|MOD}*"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
 								"{@spell create or destroy water}",
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell cure wounds}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell darkvision}",
+								"{@spell darkvision|MOD}",
 								"{@spell hold person}",
 								"{@spell mirror image}*",
 								"{@spell misty step}*",
-								"{@spell pass without trace}",
+								"{@spell pass without trace|MOD}",
 								"{@spell protection from poison}"
 							]
 						},
@@ -410,8 +425,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell conjure animals}",
-								"{@spell dispel magic}",
-								"{@spell tidal wave|XGE}",
+								"{@spell dispel magic|MOD}",
+								"{@spell tidal wave|MOD}",
 								"{@spell water breathing}*",
 								"{@spell water walk}*"
 							]
@@ -431,7 +446,7 @@
 							"spells": [
 								"{@spell conjure elemental}*",
 								"{@spell maelstrom|XGE}",
-								"{@spell scrying}*",
+								"{@spell scrying|MOD}*",
 								"{@spell tree stride}"
 							]
 						},
@@ -444,7 +459,7 @@
 						"7": {
 							"slots": 1,
 							"spells": [
-								"{@spell plane shift}"
+								"{@spell plane shift|MOD}"
 							]
 						}
 					},
@@ -530,6 +545,9 @@
 				"name": "Gar Shatterkeel",
 				"source": "LR"
 			},
+			"attachedItems": [
+				"wave|dmg"
+			],
 			"traitTags": [
 				"Amphibious",
 				"Legendary Resistances"
@@ -570,11 +588,26 @@
 				"prone",
 				"restrained"
 			],
-			"hasToken": true
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Shoalar Quanderil",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LR",
 			"page": 23,
 			"size": [
@@ -635,6 +668,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Shoalar's innate spellcasting ability is Constitution (spell save {@dc 14}, {@hit 6} to hit with spell attacks). He can innately cast the following spells:"
 					],
@@ -650,14 +684,15 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Shoalar is a 7th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). He knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
-								"{@spell chill touch}",
+								"{@spell acid splash|MOD}",
+								"{@spell grave assault|MOD}",
 								"{@spell light}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}"
@@ -682,7 +717,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell lightning bolt}",
-								"{@spell tidal wave|XGE}"
+								"{@spell tidal wave|MOD}"
 							]
 						},
 						"4": {
@@ -711,6 +746,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -733,15 +772,22 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Whymsee",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "LR",
 			"page": 20,
 			"_copy": {
@@ -807,6 +853,7 @@
 				"Common",
 				"Aquan"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"AQ",
 				"C"
@@ -913,7 +960,7 @@
 					"name": "Bite",
 					"entries": [
 						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}20 ({@damage 3d8 + 7}) piercing damage.",
-						"If the target is a Medium or smaller creature {@condition grappled} by the kraken, that creature is swallowed and the grapple ends. While swallowed, the creature is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the kraken, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the kraken's turns. One Medium or two smaller creatures can be swallowed at the same time.",
+						"If the target is a Medium or smaller creature {@condition grappled} by the kraken, that creature is swallowed and the grapple ends. While swallowed, the creature is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the kraken, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the kraken's turns. One Medium or two smaller creatures can be swallowed at the same time.",
 						"If the kraken takes 35 damage or more on a single turn from a creature inside it, the kraken must succeed on a {@dc 23} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in spaces within 10 feet of the kraken. If the kraken dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse using 10 feet of movement, exiting {@condition prone}."
 					]
 				},
@@ -971,7 +1018,12 @@
 				"prone",
 				"restrained"
 			],
-			"hasToken": true
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"hasToken": true,
+			"hasFluffImages": true
 		}
 	]
 }

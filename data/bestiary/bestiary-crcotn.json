@@ -5,15 +5,15 @@
 				"MM"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "CRCotN",
 				"EGW": "CRCotN"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -117,6 +117,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -138,6 +141,7 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW",
@@ -154,6 +158,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 21,
 			"_copy": {
 				"name": "Orc",
 				"source": "MM",
@@ -170,13 +175,15 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Aloysia Telfan",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 61,
 			"_copy": {
 				"name": "Occult Initiate",
 				"source": "CRCotN",
@@ -203,7 +210,8 @@
 				"L",
 				"E"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Alyxian Aboleth",
@@ -346,6 +354,10 @@
 				"charmed",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"strength",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -414,11 +426,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Alyxian casts one of the following spells, requiring no material components and using Charisma as the spellcasting modifier (spell save {@dc 17}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell light}"
 					],
 					"daily": {
@@ -436,7 +449,7 @@
 				{
 					"name": "Divinely Blessed",
 					"entries": [
-						"Alyxian can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against his will."
+						"Alyxian can't be {@status surprised} and can't be changed into another form against his will."
 					]
 				},
 				{
@@ -498,6 +511,9 @@
 				"name": "Alyxian the Absolved",
 				"source": "CRCotN"
 			},
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -522,12 +538,23 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -612,7 +639,7 @@
 				{
 					"name": "Divinely Blessed",
 					"entries": [
-						"Alyxian can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against his will."
+						"Alyxian can't be {@status surprised} and can't be changed into another form against his will."
 					]
 				},
 				{
@@ -692,6 +719,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -700,6 +728,14 @@
 				"blinded",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -778,7 +814,7 @@
 				{
 					"name": "Divinely Blessed",
 					"entries": [
-						"Alyxian can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against his will."
+						"Alyxian can't be {@status surprised} and can't be changed into another form against his will."
 					]
 				},
 				{
@@ -854,6 +890,9 @@
 				"name": "Alyxian the Dispossessed",
 				"source": "CRCotN"
 			},
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -877,6 +916,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -884,6 +924,14 @@
 			"conditionInflict": [
 				"exhaustion",
 				"petrified"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -1020,6 +1068,10 @@
 			"conditionInflict": [
 				"exhaustion"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1102,7 +1154,7 @@
 				{
 					"name": "Divinely Blessed",
 					"entries": [
-						"Alyxian can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against his will."
+						"Alyxian can't be {@status surprised} and can't be changed into another form against his will."
 					]
 				},
 				{
@@ -1177,6 +1229,13 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
@@ -1232,7 +1291,7 @@
 				{
 					"name": "Keen Sight and Smell",
 					"entries": [
-						"The statue has advantage on Wisdom (Perception) checks that rely on sight or smell."
+						"The statue has advantage on Wisdom ({@skill Perception}) checks that rely on sight or smell."
 					]
 				},
 				{
@@ -1262,6 +1321,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses",
 				"Pack Tactics"
@@ -1290,13 +1350,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 82,
 			"_copy": {
 				"name": "Occult Silvertongue",
 				"source": "CRCotN",
-				"_trait": {
-					"name": "Goliath",
-					"source": "VGM"
-				},
+				"_templates": [
+					{
+						"name": "Goliath",
+						"source": "VGM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1317,13 +1380,15 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ashann",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 115,
 			"_copy": {
 				"name": "Occult Initiate",
 				"source": "CRCotN",
@@ -1350,7 +1415,8 @@
 				"C",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ayo Jabe (Tier 1)",
@@ -1419,13 +1485,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ayo casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 11}):"
 					],
 					"daily": {
 						"1e": [
 							"{@spell animal friendship}",
-							"{@spell goodberry}"
+							"{@spell goodberry|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -1460,6 +1527,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -1484,6 +1554,9 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1556,14 +1629,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ayo casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"daily": {
 						"1e": [
 							"{@spell animal friendship}",
-							"{@spell goodberry}",
-							"{@spell pass without trace}"
+							"{@spell goodberry|MOD}",
+							"{@spell pass without trace|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -1606,6 +1680,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -1630,6 +1707,9 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1704,6 +1784,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ayo casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -1711,8 +1792,8 @@
 						"1e": [
 							"{@spell animal friendship}",
 							"{@spell freedom of movement}",
-							"{@spell goodberry}",
-							"{@spell pass without trace}",
+							"{@spell goodberry|MOD}",
+							"{@spell pass without trace|MOD}",
 							"{@spell protection from energy}"
 						]
 					},
@@ -1762,6 +1843,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -1791,6 +1875,12 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1800,6 +1890,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 150,
 			"_copy": {
 				"name": "Ghost",
 				"source": "MM",
@@ -1812,7 +1903,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Corrupted Giant Shark",
@@ -1899,6 +1991,10 @@
 			],
 			"conditionInflict": [
 				"exhaustion"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2006,6 +2102,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -2026,6 +2123,10 @@
 			],
 			"conditionInflict": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -2141,7 +2242,11 @@
 			],
 			"conditionInflict": [
 				"grappled",
+				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2212,13 +2317,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Dermot casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell light}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -2250,6 +2356,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"warhammer|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2269,10 +2378,14 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2343,17 +2456,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Dermot casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell light}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						],
 						"2e": [
 							"{@spell bless} (at 2nd level)",
@@ -2384,6 +2498,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"warhammer|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2403,10 +2520,14 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2480,17 +2601,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Dermot casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 16}):"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						"{@spell light}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						],
 						"2e": [
 							"{@spell bless} (at 3rd level)",
@@ -2505,7 +2627,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Dermot wears mariner's armor and wields a ruidium warhammer (see appendix B). If Dermot rolls a 1 on an attack roll made with the warhammer, he must succeed on a {@dc 20} Charisma saving throw or gain 1 level of {@condition exhaustion}."
+						"Dermot wears {@item mariner's armor} and wields a ruidium warhammer (see appendix B). If Dermot rolls a 1 on an attack roll made with the warhammer, he must succeed on a {@dc 20} Charisma saving throw or gain 1 level of {@condition exhaustion}."
 					]
 				}
 			],
@@ -2529,6 +2651,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"ruidium warhammer|crcotn"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2549,11 +2674,18 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"blinded",
 				"exhaustion"
+			],
+			"savingThrowForced": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2564,7 +2696,7 @@
 			"source": "CRCotN",
 			"page": 71,
 			"_copy": {
-				"name": "Orc",
+				"name": "Orc War Chief",
 				"source": "MM"
 			},
 			"type": {
@@ -2582,25 +2714,29 @@
 				"Common",
 				"Orc"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
-			"name": "Foghomer",
+			"name": "Foghome",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 58,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Firbolg",
-					"source": "VGM"
-				},
+				"_templates": [
+					{
+						"name": "Firbolg",
+						"source": "VGM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
 						"replace": "the priest",
-						"with": "Foghomer",
+						"with": "Foghome",
 						"flags": "i"
 					}
 				}
@@ -2613,7 +2749,8 @@
 				"CC",
 				"I"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Galeokaerda",
@@ -2679,6 +2816,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The extollant casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -2749,6 +2887,12 @@
 			"spellcastingTags": [
 				"O"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2811,6 +2955,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Galsariad casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -2820,7 +2965,7 @@
 					],
 					"daily": {
 						"1": [
-							"{@spell longstrider}"
+							"{@spell longstrider|MOD}"
 						]
 					},
 					"ability": "int",
@@ -2877,6 +3022,9 @@
 			],
 			"miscTags": [
 				"AOE"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2945,6 +3093,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Galsariad casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -2954,9 +3103,9 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell longstrider}",
-							"{@spell scrying} (as an action)",
-							"{@spell slow}"
+							"{@spell longstrider|MOD}",
+							"{@spell scrying|MOD} (as an action)",
+							"{@spell slow|MOD}"
 						]
 					},
 					"ability": "int",
@@ -3016,6 +3165,12 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3092,6 +3247,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Galsariad casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 16}):"
 					],
@@ -3100,9 +3256,9 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell longstrider}",
-							"{@spell scrying} (as an action)",
-							"{@spell slow}",
+							"{@spell longstrider|MOD}",
+							"{@spell scrying|MOD} (as an action)",
+							"{@spell slow|MOD}",
 							"{@spell telekinesis}",
 							"{@spell water breathing}"
 						]
@@ -3127,7 +3283,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Galsariad wears a ring of swimming and carries a ruidium dagger (see appendix B). If he rolls a 1 on an attack roll made with the dagger, he must succeed on a {@dc 20} Charisma saving throw or gain 1 level of {@condition exhaustion}."
+						"Galsariad wears a {@item ring of swimming} and carries a ruidium dagger (see appendix B). If he rolls a 1 on an attack roll made with the dagger, he must succeed on a {@dc 20} Charisma saving throw or gain 1 level of {@condition exhaustion}."
 					]
 				}
 			],
@@ -3165,6 +3321,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"ruidium dagger|crcotn"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -3190,6 +3349,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3201,6 +3361,13 @@
 			"conditionInflictSpell": [
 				"restrained"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3210,13 +3377,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 81,
 			"_copy": {
 				"name": "Scholarly Mastermind",
 				"source": "CRCotN",
-				"_trait": {
-					"name": "Goblin",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Goblin",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3237,7 +3407,8 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Insight Acuere",
@@ -3301,8 +3472,9 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"Insight casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
+						"{@skill Insight} casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
 					"will": [
 						"{@spell alter self}",
@@ -3311,9 +3483,9 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell comprehend languages}",
+							"{@spell comprehend languages|MOD}",
 							"{@spell mage armor}",
-							"{@spell zone of truth}"
+							"{@spell zone of truth|MOD}"
 						]
 					},
 					"ability": "int",
@@ -3324,7 +3496,7 @@
 				{
 					"name": "Multiattack",
 					"entries": [
-						"Insight makes two Arcane Shock or Dagger of the Poisoned Mind attacks."
+						"{@skill Insight} makes two Arcane Shock or Dagger of the Poisoned Mind attacks."
 					]
 				},
 				{
@@ -3366,12 +3538,20 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3455,6 +3635,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3467,6 +3650,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3553,6 +3737,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3565,6 +3752,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3643,7 +3831,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Irvan wears gloves of swimming and climbing and wields a ruidium shortsword (see appendix B). If Irvan rolls a 1 on an attack roll made with the shortsword, he must succeed on a {@dc 20} Charisma saving throw or gain 1 level of {@condition exhaustion}.",
+						"Irvan wears {@item gloves of swimming and climbing} and wields a ruidium shortsword (see appendix B). If Irvan rolls a 1 on an attack roll made with the shortsword, he must succeed on a {@dc 20} Charisma saving throw or gain 1 level of {@condition exhaustion}.",
 						"In addition, Irvan has a magical prosthetic arm. While the arm is attached to him, it functions the same as the body part it is replacing. Irvan can attach or detach the arm as an action, and it can't be removed by anyone else."
 					]
 				}
@@ -3668,6 +3856,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"ruidium shortsword|crcotn"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3682,12 +3874,16 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"exhaustion"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3698,6 +3894,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 81,
 			"_copy": {
 				"name": "Scholarly Mastermind",
 				"source": "CRCotN",
@@ -3724,13 +3921,15 @@
 				"L",
 				"N"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Jamil A'alithiya",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 83,
 			"_copy": {
 				"name": "Monastic High Curator",
 				"source": "CRCotN",
@@ -3758,20 +3957,24 @@
 				"C",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Koris",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 106,
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3791,10 +3994,8 @@
 			"damageTagsSpell": [
 				"F"
 			],
-			"spellcastingTags": [
-				"I"
-			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Laurin Ophidas",
@@ -3855,6 +4056,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The fanatic is a 4th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 11}, {@hit 3} to hit with spell attacks). The fanatic has the following cleric spells prepared:"
 					],
@@ -3862,7 +4064,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -3895,7 +4097,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Laurin wields a staff of the adder and is attuned to it as though he were a cleric."
+						"Laurin wields a {@item staff of the adder} and is attuned to it as though he were a cleric."
 					]
 				}
 			],
@@ -3912,6 +4114,10 @@
 						"{@atk mw,rw} {@hit 4} to hit, reach 5 ft. or range 20/60 ft., one creature. {@h}4 ({@damage 1d4 + 2}) piercing damage."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -3931,6 +4137,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3938,6 +4145,10 @@
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4036,6 +4247,9 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4073,6 +4287,9 @@
 			},
 			"speed": {
 				"walk": 30
+			},
+			"initiative": {
+				"advantageMode": "adv"
 			},
 			"str": 18,
 			"dex": 14,
@@ -4132,12 +4349,16 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4177,6 +4398,9 @@
 			"speed": {
 				"walk": 30,
 				"swim": 30
+			},
+			"initiative": {
+				"advantageMode": "adv"
 			},
 			"str": 18,
 			"dex": 14,
@@ -4262,12 +4486,16 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4309,6 +4537,9 @@
 					"number": 30,
 					"condition": "(ruidium armor)"
 				}
+			},
+			"initiative": {
+				"advantageMode": "adv"
 			},
 			"str": 20,
 			"dex": 14,
@@ -4410,6 +4641,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
@@ -4417,6 +4649,10 @@
 			"conditionInflict": [
 				"exhaustion",
 				"prone"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4427,6 +4663,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 150,
 			"_copy": {
 				"name": "Ghost",
 				"source": "MM",
@@ -4439,13 +4676,15 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Meri",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 150,
 			"_copy": {
 				"name": "Ghost",
 				"source": "MM",
@@ -4458,7 +4697,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Monastic High Curator",
@@ -4526,17 +4766,18 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The high curator casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save {@dc 18}):"
 					],
 					"will": [
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"2e": [
 							"{@spell detect thoughts}",
-							"{@spell identify} (as an action)",
-							"{@spell scrying} (as an action)"
+							"{@spell identify|MOD} (as an action)",
+							"{@spell scrying|MOD} (as an action)"
 						]
 					},
 					"ability": "wis",
@@ -4586,6 +4827,12 @@
 			],
 			"spellcastingTags": [
 				"O"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4653,6 +4900,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The infiltrator casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -4666,7 +4914,7 @@
 						],
 						"1e": [
 							"{@spell dimension door}",
-							"{@spell zone of truth}"
+							"{@spell zone of truth|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -4705,7 +4953,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"The infiltrator takes the Dash or Disengage action."
+						"The infiltrator takes the {@action Dash} or {@action Disengage} action."
 					]
 				}
 			],
@@ -4737,6 +4985,10 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4878,6 +5130,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -4939,6 +5192,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The extollant casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -4997,6 +5251,12 @@
 			"spellcastingTags": [
 				"O"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"intelligence"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5048,6 +5308,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The initiate casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -5057,8 +5318,8 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell detect magic}",
-							"{@spell levitate}"
+							"{@spell detect magic|MOD}",
+							"{@spell levitate|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -5079,6 +5340,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -5093,7 +5357,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5159,6 +5431,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The silvertongue casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 16}):"
 					],
@@ -5167,9 +5440,9 @@
 							"{@spell dimension door}"
 						],
 						"2e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell mage armor}",
-							"{@spell sending}"
+							"{@spell sending|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -5230,6 +5503,12 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5303,7 +5582,7 @@
 				{
 					"name": "Keen Hearing and Sight",
 					"entries": [
-						"The scout has advantage on Wisdom (Perception) checks that rely on hearing or sight."
+						"The scout has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or sight."
 					]
 				}
 			],
@@ -5327,6 +5606,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"longbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Amphibious",
 				"Fey Ancestry",
@@ -5345,6 +5629,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -5357,6 +5642,7 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 168,
 			"_copy": {
 				"name": "Deva",
 				"source": "MM",
@@ -5369,20 +5655,24 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Prolix Yusaf",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 54,
 			"_copy": {
 				"name": "Scholarly Agent",
 				"source": "CRCotN",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -5410,10 +5700,10 @@
 				"F"
 			],
 			"spellcastingTags": [
-				"I",
 				"O"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ruidium Elephant",
@@ -5487,6 +5777,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5540,6 +5833,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The agent casts one of the following spells, using Intelligence as the spellcasting ability:"
 					],
@@ -5549,8 +5843,8 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell comprehend languages}",
-							"{@spell identify} (as an action)",
+							"{@spell comprehend languages|MOD}",
+							"{@spell identify|MOD} (as an action)",
 							"{@spell mage armor}"
 						]
 					},
@@ -5676,7 +5970,11 @@
 				"T"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5733,6 +6031,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mastermind casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 15}):"
 					],
@@ -5743,9 +6042,9 @@
 					],
 					"daily": {
 						"1e": [
-							"{@spell comprehend languages}",
+							"{@spell comprehend languages|MOD}",
 							"{@spell mage armor}",
-							"{@spell zone of truth}"
+							"{@spell zone of truth|MOD}"
 						]
 					},
 					"ability": "int",
@@ -5792,12 +6091,20 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5808,13 +6115,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 126,
 			"_copy": {
 				"name": "Scholarly Agent",
 				"source": "CRCotN",
-				"_trait": {
-					"name": "Kenku",
-					"source": "VGM"
-				},
+				"_templates": [
+					{
+						"name": "Kenku",
+						"source": "VGM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -5834,7 +6144,8 @@
 					"wizard"
 				]
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Scuttling Serpentmaw",
@@ -5975,11 +6286,12 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Shira casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 10}, {@hit 2} to hit with spell attacks):"
 					],
 					"will": [
-						"{@spell chill touch}"
+						"{@spell grave assault|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -5999,6 +6311,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"club|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -6013,12 +6329,16 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"blinded",
 				"deafened",
 				"poisoned"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6058,6 +6378,7 @@
 				"paralyzed",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Death Burst",
 				"Unusual Nature"
@@ -6150,7 +6471,7 @@
 				{
 					"name": "Swallow",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 5 ft., one Medium or smaller creature the bloodfin is grappling. {@h}The bloodfin swallows the target. The swallowed creature is no longer {@condition grappled} but is {@condition blinded} and {@condition restrained}. It has total cover against attacks and other effects outside the bloodfin, it takes 14 ({@damage 4d6}) necrotic damage at the start of each of its turns, and the bloodfin regains hit points equal to the necrotic damage dealt. A bloodfin can have only one creature swallowed at a time.",
+						"{@atk mw} {@hit 9} to hit, reach 5 ft., one Medium or smaller creature the bloodfin is grappling. {@h}The bloodfin swallows the target. The swallowed creature is no longer {@condition grappled} but is {@condition blinded} and {@condition restrained}. It has {@quickref Cover||3||total cover} against attacks and other effects outside the bloodfin, it takes 14 ({@damage 4d6}) necrotic damage at the start of each of its turns, and the bloodfin regains hit points equal to the necrotic damage dealt. A bloodfin can have only one creature swallowed at a time.",
 						"If the bloodfin takes 30 damage or more on a single turn from the swallowed creature, the bloodfin must succeed on a {@dc 15} Constitution saving throw at the end of that turn or regurgitate the creature, which falls {@condition prone} in a space within 5 feet of the bloodfin and is no longer {@condition blinded} or {@condition restrained} by it."
 					]
 				}
@@ -6179,6 +6500,9 @@
 			"conditionInflict": [
 				"grappled",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6361,6 +6685,9 @@
 			"conditionInflict": [
 				"stunned"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6429,6 +6756,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Verin casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -6439,7 +6767,7 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha",
@@ -6456,7 +6784,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, Verin has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, Verin has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -6502,6 +6830,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"glaive|phb",
+				"hand crossbow|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -6527,10 +6859,15 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6541,13 +6878,16 @@
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CRCotN",
+			"page": 126,
 			"_copy": {
 				"name": "Scholarly Excavator",
 				"source": "CRCotN",
-				"_trait": {
-					"name": "Goliath",
-					"source": "VGM"
-				},
+				"_templates": [
+					{
+						"name": "Goliath",
+						"source": "VGM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -6560,7 +6900,8 @@
 			"size": [
 				"M"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Young Horizonback Tortoise",
@@ -6615,6 +6956,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Amphibious"
 			],
@@ -6631,6 +6973,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true
 		}

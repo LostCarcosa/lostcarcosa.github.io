@@ -1,6 +1,6 @@
 "use strict";
 
-class PageFilterPsionics extends PageFilter {
+class PageFilterPsionics extends PageFilterBase {
 	// region static
 	static _sortFilterTypes (a, b) {
 		a = a.item; b = b.item;
@@ -21,13 +21,14 @@ class PageFilterPsionics extends PageFilter {
 	}
 
 	static mutateForFilters (p) {
+		this._mutateForFilters_commonSources(p);
 		p._fOrder = Parser.psiOrderToFull(p.order);
 	}
 
 	addToFilters (p, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(p.source);
+		this._sourceFilter.addItem(p._fSources);
 		this._typeFilter.addItem(p.type);
 		this._orderFilter.addItem(p._fOrder);
 	}
@@ -43,7 +44,7 @@ class PageFilterPsionics extends PageFilter {
 	toDisplay (values, p) {
 		return this._filterBox.toDisplay(
 			values,
-			p.source,
+			p._fSources,
 			p.type,
 			p._fOrder,
 		);
@@ -53,14 +54,11 @@ class PageFilterPsionics extends PageFilter {
 globalThis.PageFilterPsionics = PageFilterPsionics;
 
 class ListSyntaxPsionics extends ListUiUtil.ListSyntax {
-	_getSearchCacheStats (entity) {
-		if (!entity.entries && !entity.modes && !entity.focus) return "";
-		const ptrOut = {_: ""};
-		this._getSearchCache_handleEntryProp(entity, "entries", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "modes", ptrOut);
-		this._getSearchCache_handleEntryProp(entity, "focus", ptrOut);
-		return ptrOut._;
-	}
+	static _INDEXABLE_PROPS_ENTRIES = [
+		"entries",
+		"modes",
+		"focus",
+	];
 }
 
 globalThis.ListSyntaxPsionics = ListSyntaxPsionics;

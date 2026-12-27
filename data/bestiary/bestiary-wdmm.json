@@ -8,16 +8,16 @@
 				"MTF"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "WDMM",
 				"VGM": "WDMM",
 				"MTF": "WDMM"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -37,6 +37,10 @@
 						"flags": "i"
 					}
 				}
+			},
+			"hp": {
+				"average": 140,
+				"formula": "14d8 + 28"
 			},
 			"hasToken": true
 		},
@@ -88,7 +92,7 @@
 				{
 					"name": "Magic Bolt",
 					"entries": [
-						"{@atk rw} {@hit 6} to hit, range 120 ft., one target. {@h}16 ({@damage 3d10}) fire damage"
+						"{@atk rw} {@hit 6} to hit, range 120 ft., one target. {@h}16 ({@damage 3d10}) fire damage."
 					]
 				}
 			],
@@ -184,7 +188,7 @@
 				{
 					"name": "Staff of Frost",
 					"entries": [
-						"The staff has 10 charges. It can expend 1 or more of its charges to cast one of the following spells (save {@dc 12}): {@spell cone of cold} (5 charges), {@spell fog cloud} (1 charge), {@spell ice storm} (4 charges), or {@spell wall of ice} (4 charges). It regains {@dice 1d6 + 4} expended charges daily at dawn. If the staff expends its last charge, roll a {@dice d20}. On a 1, the staff turns to water and is destroyed."
+						"The staff has 10 charges. It can expend 1 or more of its charges to cast one of the following spells (save {@dc 12}): {@spell cone of cold} (5 charges), {@spell fog cloud} (1 charge), {@spell ice storm} (4 charges), or {@spell wall of ice|MOD} (4 charges). It regains {@dice 1d6 + 4} expended charges daily at dawn. If the staff expends its last charge, roll a {@dice d20}. On a 1, the staff turns to water and is destroyed."
 					]
 				},
 				{
@@ -209,6 +213,9 @@
 			],
 			"conditionInflict": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true
 		},
@@ -247,6 +254,7 @@
 				"understands Abyssal but can't speak"
 			],
 			"cr": "11",
+			"tokenCustom": true,
 			"traitTags": [
 				"Immutable Form",
 				"Magic Resistance",
@@ -316,6 +324,9 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -349,6 +360,7 @@
 		{
 			"name": "Arcturia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 296,
 			"_copy": {
@@ -374,6 +386,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Arcturia is an 18th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). Arcturia can cast {@spell alter self} at will and has the following wizard spells prepared:"
 					],
@@ -391,10 +404,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -402,30 +415,30 @@
 							"spells": [
 								"{@spell detect thoughts}",
 								"{@spell enlarge/reduce}",
-								"{@spell Melf's Acid Arrow}",
+								"{@spell Melf's acid arrow}",
 								"{@spell mirror image}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}",
-								"{@spell slow}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}",
+								"{@spell slow|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell blight}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell animate objects}",
+								"{@spell animate objects|MOD}",
 								"{@spell telekinesis}"
 							]
 						},
@@ -447,13 +460,13 @@
 							"slots": 1,
 							"spells": [
 								"{@spell feeblemind}",
-								"{@spell maze}"
+								"{@spell maze|MOD}"
 							]
 						},
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell True Polymorph}"
+								"{@spell true polymorph}"
 							]
 						}
 					},
@@ -475,6 +488,12 @@
 				"S",
 				"T",
 				"Y"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -501,13 +520,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ashtyrranthor's spellcasting ability is Charisma. She can innately cast the following spells, requiring no material components:"
 					],
 					"daily": {
 						"1e": [
 							"{@spell alarm}",
-							"{@spell detect magic}",
+							"{@spell detect magic|MOD}",
 							"{@spell gaseous form}",
 							"{@spell misty step}",
 							"{@spell passwall}",
@@ -530,10 +550,12 @@
 			"_copy": {
 				"name": "Brown Bear",
 				"source": "MM",
-				"_trait": {
-					"name": "Awakened",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Awakened",
+						"source": "PHB"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -544,10 +566,12 @@
 			"_copy": {
 				"name": "Elk",
 				"source": "MM",
-				"_trait": {
-					"name": "Awakened",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Awakened",
+						"source": "PHB"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -558,16 +582,19 @@
 			"_copy": {
 				"name": "Giant Wasp",
 				"source": "MM",
-				"_trait": {
-					"name": "Awakened",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Awakened",
+						"source": "PHB"
+					}
+				]
 			},
 			"hasToken": true
 		},
 		{
 			"name": "Berlain Shadowdusk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 283,
 			"_copy": {
@@ -580,7 +607,7 @@
 						"with": "Berlain",
 						"flags": "i"
 					},
-					"trait": {
+					"bonus": {
 						"mode": "appendArr",
 						"items": {
 							"name": "Extra Parts",
@@ -605,13 +632,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Berlain is an 18th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). Berlain can cast {@spell disguise self} and invisibility at will and has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
@@ -621,10 +649,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell identify}",
+								"{@spell detect magic|MOD}",
+								"{@spell identify|MOD}",
 								"{@spell mage armor}*",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -638,7 +666,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
 								"{@spell lightning bolt}"
 							]
@@ -646,16 +674,16 @@
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell polymorph}",
+								"{@spell polymorph|MOD}",
 								"{@spell fire shield}",
-								"{@spell stoneskin}*"
+								"{@spell stoneskin|MOD}*"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
 								"{@spell cone of cold}",
-								"{@spell scrying}",
+								"{@spell scrying|MOD}",
 								"{@spell wall of force}"
 							]
 						},
@@ -680,7 +708,7 @@
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell time stop}"
+								"{@spell time stop|MOD}"
 							]
 						}
 					},
@@ -690,11 +718,17 @@
 					"ability": "int"
 				}
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"DS",
 				"OTH",
 				"U"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -743,6 +777,30 @@
 			"hasToken": true
 		},
 		{
+			"name": "Blacktongue Bullywug",
+			"source": "WDMM",
+			"page": 110,
+			"_copy": {
+				"name": "Bullywug",
+				"source": "MM",
+				"_mod": {
+					"action": {
+						"mode": "replaceArr",
+						"replace": "Spear",
+						"items": [
+							{
+								"name": "Spear",
+								"entries": [
+									"{@atk mw,rw} {@hit 3} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}4 ({@damage 1d6 + 1}) piercing damage, or 5 ({@damage 1d8 + 1}) piercing damage if used with two hands to make a melee attack. A creature hit by a bullywug's Spear attack must succeed on a {@dc 13} Constitution saving throw or be {@condition poisoned} for 1 minute. A creature {@condition poisoned} in this way is also {@condition paralyzed}. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+								]
+							}
+						]
+					}
+				}
+			},
+			"hasToken": true
+		},
+		{
 			"name": "Bore Worm",
 			"source": "WDMM",
 			"page": 171,
@@ -785,7 +843,6 @@
 			],
 			"passive": 9,
 			"immune": [
-				"fire",
 				"poison",
 				"psychic",
 				{
@@ -840,12 +897,13 @@
 				{
 					"name": "Tail Stinger",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 10 ft., one creature. {@h}19 ({@damage 3d6 + 9}) piercing damage, and the target must make a {@dc 19} Constitution saving throw, taking 42 ({@damage 12d6}) poison damage on a failed save, or half as much damage on a successful one."
+						"{@atk mw} {@hit 14} to hit, reach 10 ft., one creature. {@h}19 ({@damage 3d6 + 9}) piercing damage, and the target must make a {@dc 19} Constitution saving throw, taking 42 ({@damage 12d6}) poison damage on a failed save, or half as much damage on a successful one."
 					]
 				}
 			],
 			"traitTags": [
-				"Regeneration"
+				"Regeneration",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -863,12 +921,17 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Captain N'ghathrod",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 250,
 			"_copy": {
@@ -891,6 +954,9 @@
 				"name": "Captain N'ghathrod",
 				"source": "WDMM"
 			},
+			"savingThrowForcedLegendary": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -916,6 +982,7 @@
 				}
 			},
 			"int": 1,
+			"languages": null,
 			"action": [
 				{
 					"name": "Multiattack",
@@ -936,10 +1003,12 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"actionTags": [
 				"Multiattack",
 				"Tentacles"
 			],
+			"languageTags": [],
 			"damageTags": [
 				"I",
 				"P"
@@ -952,12 +1021,16 @@
 				"paralyzed",
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Cassiok Shadowdusk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 287,
 			"_copy": {
@@ -1012,13 +1085,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Cassiok is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 19}, {@hit 11} to hit with spell attacks). Cassiok can cast {@spell disguise self} and invisibility at will and has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
@@ -1028,10 +1102,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell identify}",
+								"{@spell detect magic|MOD}",
+								"{@spell identify|MOD}",
 								"{@spell mage armor}*",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -1045,7 +1119,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
 								"{@spell lightning bolt}"
 							]
@@ -1055,14 +1129,14 @@
 							"spells": [
 								"{@spell phantasmal killer}",
 								"{@spell fire shield}",
-								"{@spell stoneskin}*"
+								"{@spell stoneskin|MOD}*"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
 								"{@spell cone of cold}",
-								"{@spell scrying}",
+								"{@spell scrying|MOD}",
 								"{@spell wall of force}"
 							]
 						},
@@ -1087,7 +1161,7 @@
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell time stop}"
+								"{@spell time stop|MOD}"
 							]
 						}
 					},
@@ -1097,6 +1171,7 @@
 					"ability": "int"
 				}
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"DS",
@@ -1111,21 +1186,29 @@
 				"Y"
 			],
 			"miscTags": [],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Copper Stormforge",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 30,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Shield Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1139,6 +1222,7 @@
 				"N",
 				"E"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -1192,6 +1276,12 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"battleaxe|phb"
+			],
+			"miscTags": [
+				"MLW"
+			],
 			"hasToken": true
 		},
 		{
@@ -1214,7 +1304,7 @@
 							{
 								"name": "Light Intensity",
 								"entries": [
-									"Any creature that starts its turn within 10 feet of the illuminated golem and can see the golem must succeed on a DC 17 Wisdom saving throw or be {@condition blinded} until the start of the creature's next turn.",
+									"Any creature that starts its turn within 10 feet of the illuminated golem and can see the golem must succeed on a {@dc 17} Wisdom saving throw or be {@condition blinded} until the start of the creature's next turn.",
 									"A creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the golem until the start of its next turn, when it can avert its eyes again. If the creature looks at the golem in the meantime, it must immediately make the save."
 								]
 							}
@@ -1236,6 +1326,18 @@
 			"hasFluff": true
 		},
 		{
+			"name": "Crystal Helm Nothic",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "WDMM",
+			"page": 130,
+			"_copy": {
+				"name": "Nothic",
+				"source": "MM"
+			},
+			"hasToken": true
+		},
+		{
 			"name": "Deformed Duergar",
 			"isNpc": true,
 			"source": "WDMM",
@@ -1254,7 +1356,7 @@
 								]
 							},
 							{
-								"name": "Merged Heads",
+								"name": "Two Heads",
 								"entries": [
 									"The duergar has advantage on Wisdom ({@skill Perception}) checks and on saving throws against being {@condition charmed}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
 								]
@@ -1279,6 +1381,7 @@
 		{
 			"name": "Dezmyr Shadowdusk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 287,
 			"_copy": {
@@ -1291,8 +1394,8 @@
 						"with": "Dezmyr",
 						"flags": "i"
 					},
-					"trait": {
-						"mode": "prependArr",
+					"bonus": {
+						"mode": "appendArr",
 						"items": [
 							{
 								"name": "Warp Reality",
@@ -1304,9 +1407,15 @@
 					}
 				}
 			},
+			"languages": [
+				"Abyssal",
+				"Common",
+				"Deep Speech"
+			],
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Dezmyr is a 19th-level spellcaster. Her spellcasting ability is Charisma (spell save {@dc 18}, {@hit 10} to hit with spell attacks). She has the following paladin spells prepared:"
 					],
@@ -1315,7 +1424,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell command}",
-								"{@spell compelled duel}",
+								"{@spell compelled duel|MOD}",
 								"{@spell searing smite}"
 							]
 						},
@@ -1329,14 +1438,14 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
-								"{@spell elemental weapon}"
+								"{@spell dispel magic|MOD}",
+								"{@spell elemental weapon|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell locate creature}",
+								"{@spell locate creature|MOD}",
 								"{@spell staggering smite}"
 							]
 						},
@@ -1350,21 +1459,33 @@
 					"ability": "cha"
 				}
 			],
+			"languageTags": [
+				"AB",
+				"C",
+				"DS"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Drivvin Freth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 169,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1383,6 +1504,10 @@
 					}
 				}
 			},
+			"alignment": [
+				"N",
+				"E"
+			],
 			"languages": [
 				"Abyssal",
 				"Common",
@@ -1391,6 +1516,7 @@
 				"Goblin",
 				"Undercommon"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry",
 				"Magic Resistance",
@@ -1416,6 +1542,7 @@
 		{
 			"name": "Emberosa",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 185,
 			"_copy": {
@@ -1440,6 +1567,12 @@
 					}
 				}
 			},
+			"hp": {
+				"average": 221,
+				"formula": "13d12 + 78"
+			},
+			"tokenCredit": "Paizo",
+			"tokenCustom": true,
 			"damageTags": [
 				"F",
 				"S"
@@ -1450,6 +1583,7 @@
 		{
 			"name": "Ezzat",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 262,
 			"_copy": {
@@ -1484,6 +1618,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ezzat is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
@@ -1498,10 +1633,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -1517,9 +1652,9 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
@@ -1533,7 +1668,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell cloudkill}",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
@@ -1553,7 +1688,7 @@
 						"8": {
 							"slots": 1,
 							"spells": [
-								"{@spell dominate monster}",
+								"{@spell dominate monster|MOD}",
 								"{@spell power word stun}"
 							]
 						},
@@ -1576,11 +1711,19 @@
 				"U"
 			],
 			"damageTagsLegendary": [],
-			"hasToken": true
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Fazrian",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 275,
 			"_copy": {
@@ -1611,12 +1754,17 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForcedLegendary": [
+				"constitution"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Fidelio",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 197,
 			"_copy": {
@@ -1631,10 +1779,18 @@
 					}
 				}
 			},
+			"alignment": [
+				"L",
+				"G"
+			],
 			"hp": {
 				"average": 80,
 				"formula": "10d8"
 			},
+			"languages": [
+				"Common"
+			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1691,6 +1847,36 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"hasToken": true
+		},
+		{
+			"name": "Flying Wand",
+			"source": "WDMM",
+			"page": 105,
+			"_copy": {
+				"name": "Flying Sword",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "\\bsword\\b",
+						"with": "wand"
+					}
+				}
+			},
+			"action": [
+				{
+					"name": "Magic Missile",
+					"entries": [
+						"The wand shoots a dart of magical force at one creature that it can detect within 60 feet of it. The target takes 3 ({@damage 1d4 + 1}) force damage as the dart hits it unerringly."
+					]
+				}
+			],
+			"tokenCredit": "Hayden Stutz",
+			"tokenCustom": true,
+			"damageTags": [
+				"O"
 			],
 			"hasToken": true
 		},
@@ -1757,8 +1943,9 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"The drow's innate spellcasting ability is Charisma (spell save DC 15). The drow can innately cast the following spells, requiring no material components:"
+						"The drow's innate spellcasting ability is Charisma (spell save {@dc 15}). The drow can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell dancing lights}"
@@ -1772,6 +1959,7 @@
 					"ability": "cha"
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry",
 				"Keen Senses",
@@ -1784,6 +1972,9 @@
 				"C",
 				"E",
 				"GI"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true
 		},
@@ -1815,6 +2006,7 @@
 		{
 			"name": "Gorka Tharn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 257,
 			"_copy": {
@@ -1833,7 +2025,7 @@
 							{
 								"name": "Invisibility (Recharges after a Short or Long Rest)",
 								"entries": [
-									"The mummy lord magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its concentration is broken (as if concentrating on a spell). Any equipment the mummy lord wears or carries is {@condition invisible} with it.",
+									"The mummy lord magically turns {@condition invisible} for up to 1 hour or until it attacks, it casts a spell, it uses its Enlarge, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment the mummy lord wears or carries is {@condition invisible} with it.",
 									"The stalagmite in the northwest alcove is hollow and serves as Gorka Tharn's sarcophagus. The mummy lord is lodged inside the stalagmite's funnel-shaped interior. When it awakens, the mummy lord uses a {@spell stone shape} spell to create an opening large enough for it to emerge. It destroys any intruders in its lair, then returns to its sarcophagus and its slumber.",
 									"At the bottom of the stalagmite's hollow cavity, four 1-foot-tall clay urns contain Gorka Tharn's preserved internal organs, including the mummy lord's shriveled heart. Only by destroying the heart can the characters prevent the mummy lord from rejuvenating. The heart is a Tiny object with AC 5, 25 hit points, and immunity to all damage except fire."
 								]
@@ -1849,13 +2041,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mummy lord is a 10th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 17}, {@hit 9} to hit with spell attacks). The mummy lord has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -1879,7 +2072,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell dispel magic}"
+								"{@spell dispel magic|MOD}"
 							]
 						},
 						"4": {
@@ -1892,7 +2085,7 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell contagion}",
+								"{@spell contagion|MOD}",
 								"{@spell insect plague}"
 							]
 						},
@@ -1910,8 +2103,12 @@
 				"D",
 				"U"
 			],
-			"hasToken": true,
-			"hasFluffImages": true
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"hasToken": true
 		},
 		{
 			"name": "Gorzil's Gang Troglodyte",
@@ -2038,6 +2235,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Halaster is a 20th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 22}, {@hit 14} to hit with spell attacks). He can cast {@spell disguise self} and {@spell invisibility} at will. He can cast {@spell fly} and {@spell lightning bolt} once each without expending a spell slot, but can't do so again until he finishes a short or long rest. Halaster has the following wizard spells prepared:"
 					],
@@ -2055,7 +2253,7 @@
 						"0": {
 							"spells": [
 								"{@spell dancing lights}",
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -2065,7 +2263,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
 								"{@spell silent image}"
 							]
@@ -2073,18 +2271,18 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell arcane lock}",
+								"{@spell arcane lock|MOD}",
 								"{@spell cloud of daggers}",
-								"{@spell darkvision}",
-								"{@spell knock}"
+								"{@spell darkvision|MOD}",
+								"{@spell knock|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
@@ -2092,14 +2290,14 @@
 							"spells": [
 								"{@spell confusion}",
 								"{@spell hallucinatory terrain}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell Bigby's hand}",
-								"{@spell geas}",
+								"{@spell Arcane Hand|MOD}",
+								"{@spell geas|MOD}",
 								"{@spell wall of force}"
 							]
 						},
@@ -2108,21 +2306,21 @@
 							"spells": [
 								"{@spell chain lightning}",
 								"{@spell globe of invulnerability}",
-								"{@spell programmed illusion}"
+								"{@spell programmed illusion|MOD}"
 							]
 						},
 						"7": {
 							"slots": 2,
 							"spells": [
 								"{@spell finger of death}",
-								"{@spell symbol}",
+								"{@spell symbol|MOD}",
 								"{@spell teleport}"
 							]
 						},
 						"8": {
 							"slots": 1,
 							"spells": [
-								"{@spell maze}",
+								"{@spell maze|MOD}",
 								"{@spell mind blank}"
 							]
 						},
@@ -2130,7 +2328,7 @@
 							"slots": 1,
 							"spells": [
 								"{@spell meteor swarm}",
-								"{@spell wish}"
+								"{@spell wish|MOD}"
 							]
 						}
 					},
@@ -2145,8 +2343,8 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Halaster wears a robe of eyes that lets him see in all directions, gives him darkvision out to a range of 120 feet, grants advantage on Wisdom (Perception) checks that rely on sight, and allows him to see {@condition invisible} creatures and objects, as well as into the Ethereal Plane, out to a range of 120 feet.",
-						"Halaster wields a blast scepter (a very rare magic item that requires attunement). It can be used as an arcane focus. Whoever is attuned to the blast scepter gains resistance to fire and lightning damage and can, as an action, use it to cast {@spell thunderwave} as a 4th-level spell (save {@dc 16}) without expending a spell slot.",
+						"Halaster wears a {@item robe of eyes} that lets him see in all directions, gives him darkvision out to a range of 120 feet, grants advantage on Wisdom ({@skill Perception}) checks that rely on sight, and allows him to see {@condition invisible} creatures and objects, as well as into the Ethereal Plane, out to a range of 120 feet.",
+						"Halaster wields a {@item blast scepter|WDMM} (a very rare magic item that requires attunement). It can be used as an arcane focus. Whoever is attuned to the blast scepter gains resistance to fire and lightning damage and can, as an action, use it to cast {@spell thunderwave|MOD} as a 4th-level spell (save {@dc 16}) without expending a spell slot.",
 						"Halaster also wears a horned ring (a very rare magic item that requires attunement), which allows an attuned wearer to ignore Undermountain's magical restrictions (see \"Alterations to Magic\")."
 					]
 				},
@@ -2173,7 +2371,7 @@
 				{
 					"name": "Blast Scepter",
 					"entries": [
-						"Halaster uses his blast scepter to cast {@spell thunderwave} as a 4th-level spell. Each creature in a 15-foot cube originating from him must make a {@dc 16} Constitution saving throw. On a failed save, a creature takes {@dice 5d8} thunder damage and is pushed 10 feet away. On a successful save, the creature takes half as much damage and isn't pushed"
+						"Halaster uses his blast scepter to cast {@spell thunderwave|MOD} as a 4th-level spell. Each creature in a 15-foot cube originating from him must make a {@dc 16} Constitution saving throw. On a failed save, a creature takes {@damage 5d8} thunder damage and is pushed 10 feet away. On a successful save, the creature takes half as much damage and isn't pushed"
 					]
 				}
 			],
@@ -2238,6 +2436,16 @@
 				"stunned",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2261,7 +2469,7 @@
 						"items": {
 							"name": "Spell Immunity",
 							"entries": [
-								"The Halaster horror is immune to the {@spell cone of cold}, {@spell disintegrate}, and {@spell fireball} spells."
+								"The Halaster horror is immune to the {@spell cone of cold}, {@spell disintegrate}, and {@spell fireball|MOD} spells."
 							]
 						}
 					}
@@ -2281,6 +2489,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"damageTags": [
 				"B"
 			],
@@ -2329,7 +2538,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The puppet is destroyed if a successful {@spell dispel magic} spell ({@dc 15}) is cast on it"
+						"The puppet is destroyed if a successful {@spell dispel magic|MOD} spell ({@dc 15}) is cast on it"
 					]
 				}
 			],
@@ -2344,6 +2553,7 @@
 		{
 			"name": "Haungharassk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 258,
 			"size": [
@@ -2376,7 +2586,7 @@
 				{
 					"name": "Salt Sensitivity",
 					"entries": [
-						"A pound of salt thrown onto the snail's skin deals {@dice 1d6} acid damage to the creature."
+						"A pound of salt thrown onto the snail's skin deals {@damage 1d6} acid damage to the creature."
 					]
 				},
 				{
@@ -2392,6 +2602,8 @@
 					]
 				}
 			],
+			"familiar": true,
+			"tokenCustom": true,
 			"traitTags": [
 				"Spider Climb"
 			],
@@ -2400,16 +2612,20 @@
 		},
 		{
 			"name": "Horned Sister",
+			"shortName": "the horned sister",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 118,
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2428,6 +2644,7 @@
 				"Infernal",
 				"Undercommon"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -2438,9 +2655,28 @@
 				"U"
 			],
 			"spellcastingTags": [
-				"CW",
-				"I"
+				"CW"
 			],
+			"hasToken": true
+		},
+		{
+			"name": "Hrossk",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "WDMM",
+			"page": 183,
+			"_copy": {
+				"name": "Fire Giant",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the giant",
+						"with": "Hrossk",
+						"flags": "i"
+					}
+				}
+			},
 			"hasToken": true
 		},
 		{
@@ -2482,7 +2718,7 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The ooze magically turns {@condition invisible} for up to 1 hour until it attacks, it uses its Enlarge, or its concentration is broken (as if concentrating on a spell)."
+						"The ooze magically turns {@condition invisible} for up to 1 hour until it attacks, it uses its Enlarge, or its {@status concentration} is broken (as if {@status concentration||concentrating} on a spell)."
 					]
 				}
 			],
@@ -2512,6 +2748,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The pudding's spellcasting ability is Intelligence (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It can cast the following spells, requiring no components:"
 					],
@@ -2543,11 +2780,15 @@
 			"spellcastingTags": [
 				"I"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Iron Spider",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 165,
 			"size": [
@@ -2589,6 +2830,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"B"
 			],
@@ -2601,10 +2843,12 @@
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Drow",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2637,6 +2881,7 @@
 		{
 			"name": "Kavil",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 205,
 			"_copy": {
@@ -2706,15 +2951,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Keresta is a 9th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 15}, {@hit 7} to hit with spell attacks). She has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell mending}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2740,7 +2986,7 @@
 							"spells": [
 								"{@spell animate dead}",
 								"{@spell bestow curse}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell spirit guardians}"
 							]
 						},
@@ -2748,8 +2994,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blight}",
-								"{@spell death ward}",
-								"{@spell divination}"
+								"{@spell death ward|MOD}",
+								"{@spell divination|MOD}"
 							]
 						},
 						"5": {
@@ -2767,6 +3013,7 @@
 				"name": "Keresta Delvingstone",
 				"source": "WDMM"
 			},
+			"tokenCustom": true,
 			"damageTagsSpell": [
 				"I",
 				"N",
@@ -2777,12 +3024,18 @@
 			"spellcastingTags": [
 				"CC"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Kol'daan",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 155,
 			"_copy": {
@@ -2954,6 +3207,66 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Left Hand of Manshoon",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "WDMM",
+			"page": 119,
+			"_copy": {
+				"name": "Archmage",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "archmage",
+						"with": "hand",
+						"flags": "i"
+					},
+					"_": {
+						"mode": "replaceSpells",
+						"spells": {
+							"4": [
+								{
+									"replace": "{@spell banishment}",
+									"with": "{@spell blight}"
+								}
+							]
+						}
+					}
+				}
+			},
+			"size": [
+				"T"
+			],
+			"type": {
+				"type": "undead"
+			},
+			"alignment": [
+				"U"
+			],
+			"hp": {
+				"average": 63,
+				"formula": "18d4 + 18"
+			},
+			"speed": {
+				"walk": 30,
+				"fly": {
+					"number": 30,
+					"condition": "(hover)"
+				},
+				"canHover": true
+			},
+			"senses": [
+				"blindsight 60 ft. (blind beyond this radius)"
+			],
+			"conditionImmune": [
+				"blinded",
+				"deafened"
+			],
+			"tokenCustom": true,
+			"hasToken": true
+		},
+		{
 			"name": "Living Unseen Servant",
 			"source": "WDMM",
 			"page": 313,
@@ -3077,6 +3390,7 @@
 				"and Undercommon but can't speak"
 			],
 			"cr": "12",
+			"tokenCustom": true,
 			"languageTags": [
 				"AB",
 				"C",
@@ -3094,6 +3408,7 @@
 		{
 			"name": "Maddgoth's Homunculus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 96,
 			"_copy": {
@@ -3106,7 +3421,7 @@
 						"items": {
 							"name": "Bite",
 							"entries": [
-								"{@atk mw} {@hit 4} to hit, reach 5 ft., one creature. {@h}{@damage 2d6 + 2} piercing damage, and the target must succeed on a DC 10 Constitution saving throw or be {@condition poisoned} for 1 minute. If the saving throw fails by 5 or more, the target is instead {@condition poisoned} for 5 ({@dice 1d10}) minutes and {@condition unconscious} while {@condition poisoned} in this way."
+								"{@atk mw} {@hit 4} to hit, reach 5 ft., one creature. {@h}{@damage 2d6 + 2} piercing damage, and the target must succeed on a {@dc 10} Constitution saving throw or be {@condition poisoned} for 1 minute. If the saving throw fails by 5 or more, the target is instead {@condition poisoned} for 5 ({@dice 1d10}) minutes and {@condition unconscious} while {@condition poisoned} in this way."
 							]
 						}
 					}
@@ -3142,15 +3457,18 @@
 		{
 			"name": "Marta Moonshadow",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 46,
 			"_copy": {
 				"name": "Mage",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3167,15 +3485,6 @@
 								]
 							}
 						}
-					},
-					"trait": {
-						"mode": "prependArr",
-						"items": {
-							"name": "Fey Ancestry",
-							"entries": [
-								"Marta has advantage on saving throws against being {@condition charmed}, and magic can't put her to sleep."
-							]
-						}
 					}
 				}
 			},
@@ -3190,6 +3499,7 @@
 				"Elvish",
 				"Undercommon"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -3206,6 +3516,7 @@
 		{
 			"name": "Melissara Shadowdusk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 281,
 			"_copy": {
@@ -3246,6 +3557,7 @@
 				"Draconic",
 				"Dwarvish"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"D",
@@ -3285,6 +3597,7 @@
 				"petrified",
 				"poisoned"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -3293,6 +3606,7 @@
 		{
 			"name": "Mobar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 77,
 			"_copy": {
@@ -3320,6 +3634,7 @@
 				"average": 42,
 				"formula": "7d6"
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -3382,6 +3697,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Muiral is a 13th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
@@ -3400,7 +3716,7 @@
 							"spells": [
 								"{@spell expeditious retreat}",
 								"{@spell fog cloud}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -3408,16 +3724,16 @@
 							"slots": 3,
 							"spells": [
 								"{@spell darkness}",
-								"{@spell knock}",
+								"{@spell knock|MOD}",
 								"{@spell see invisibility}",
-								"{@spell spider climb}"
+								"{@spell spider climb|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell lightning bolt}"
 							]
 						},
@@ -3425,20 +3741,20 @@
 							"slots": 3,
 							"spells": [
 								"{@spell greater invisibility}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell animate objects}",
+								"{@spell animate objects|MOD}",
 								"{@spell wall of force}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell create undead}",
+								"{@spell create undead|MOD}",
 								"{@spell flesh to stone}"
 							]
 						},
@@ -3500,6 +3816,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances"
 			],
@@ -3534,8 +3853,17 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3544,6 +3872,7 @@
 		{
 			"name": "Nerozar the Defeated",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 52,
 			"_copy": {
@@ -3568,28 +3897,24 @@
 									"style": "list-hang-notitle",
 									"items": [
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "1. Paralyzing Ray",
-											"style": "italic",
 											"entry": "The targeted creature must succeed on a {@dc 14} Constitution saving throw or be {@condition paralyzed} for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "2. Fear Ray",
-											"style": "italic",
 											"entry": "The targeted creature must succeed on a {@dc 14} Wisdom saving throw or be {@condition frightened} for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "3. Enervation Ray",
-											"style": "italic",
 											"entry": "The targeted creature must make a {@dc 14} Constitution saving throw, taking 36 ({@damage 8d8}) necrotic damage on a failed save, or half as much damage on a successful one."
 										},
 										{
-											"type": "item",
+											"type": "itemSub",
 											"name": "4. Telekinetic Ray",
-											"style": "italic",
-											"entry": "If the target is a creature, it must succeed on a DC 14 Strength saving throw, or the zombie moves it up to 30 feet in any direction. It is restrained by the ray's telekinetic grip until the start of the zombie's next turn or until the zombie is incapacitated. If the target is an object weighing 300 pounds or less that isn't being worn or carried, it is moved up to 30 feet in any direction. The zombie can also exert fine control on objects with this ray, such as manipulating a simple tool or opening a door or container."
+											"entry": "If the target is a creature, it must succeed on a {@dc 14} Strength saving throw, or the zombie moves it up to 30 feet in any direction. It is restrained by the ray's telekinetic grip until the start of the zombie's next turn or until the zombie is incapacitated. If the target is an object weighing 300 pounds or less that isn't being worn or carried, it is moved up to 30 feet in any direction. The zombie can also exert fine control on objects with this ray, such as manipulating a simple tool or opening a door or container."
 										}
 									]
 								}
@@ -3610,6 +3935,7 @@
 		{
 			"name": "Nester",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 131,
 			"_copy": {
@@ -3639,8 +3965,8 @@
 							],
 							"5": [
 								{
-									"replace": "{@spell scrying}",
-									"with": "{@spell Rary's telepathic bond}"
+									"replace": "{@spell scrying|MOD}",
+									"with": "{@spell Telepathic Bond|MOD}"
 								}
 							]
 						}
@@ -3648,6 +3974,10 @@
 				}
 			},
 			"type": "undead",
+			"alignment": [
+				"C",
+				"E"
+			],
 			"senses": [
 				"darkvision 60 ft."
 			],
@@ -3659,6 +3989,7 @@
 				"Giant",
 				"Terran"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -3715,6 +4046,7 @@
 		{
 			"name": "Otto",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 96,
 			"_copy": {
@@ -3731,6 +4063,9 @@
 							]
 						}
 					}
+				},
+				"_preserve": {
+					"legendaryGroup": true
 				}
 			},
 			"size": [
@@ -3793,6 +4128,7 @@
 			"languages": [
 				"Common"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C"
 			],
@@ -3853,6 +4189,7 @@
 		{
 			"name": "Portia Dzuth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 239,
 			"_copy": {
@@ -3871,12 +4208,18 @@
 							"items": {
 								"name": "Shadowfell Despair",
 								"entries": [
-									"Portia suffers from Shadowfell despair manifesting as unshakable dread. Until the despair ends, she has disadvantage on all saving throws and gains the following flaw: \"I'm convinced that I'm going to die in Vanrakdoom.\" Portia can attempt to end her despair each time she finishes a long rest, doing so with a successful DC 15 Wisdom saving throw. A {@spell calm emotions} spell also ends her despair, as does any spell or other magical effect that removes a curse."
+									"Portia suffers from Shadowfell despair manifesting as unshakable dread. Until the despair ends, she has disadvantage on all saving throws and gains the following flaw: \"I'm convinced that I'm going to die in Vanrakdoom.\" Portia can attempt to end her despair each time she finishes a long rest, doing so with a successful {@dc 15} Wisdom saving throw. A {@spell calm emotions} spell also ends her despair, as does any spell or other magical effect that removes a curse."
 								]
 							}
 						}
 					]
 				}
+			},
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
 			},
 			"alignment": [
 				"L",
@@ -3885,6 +4228,7 @@
 			"languages": [
 				"Common"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C"
 			],
@@ -3893,6 +4237,7 @@
 		{
 			"name": "Preeta Kreepa",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 56,
 			"_copy": {
@@ -3950,6 +4295,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"SD"
 			],
@@ -3963,12 +4309,17 @@
 				"frightened",
 				"paralyzed"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Rabbithead",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 295,
 			"_copy": {
@@ -3985,6 +4336,9 @@
 				"U"
 			],
 			"languages": null,
+			"cr": "0",
+			"action": null,
+			"tokenCustom": true,
 			"languageTags": [],
 			"hasToken": true
 		},
@@ -4013,17 +4367,41 @@
 				"name": "Behir",
 				"source": "MM"
 			},
-			"legendary": [
+			"spellcasting": [
 				{
 					"name": "Lesser Magic",
-					"entries": [
-						"The behir casts {@spell color spray} or {@spell sleep}, requiring no components."
+					"type": "spellcasting",
+					"headerEntries": [
+						"The behir casts {@spell color spray} or {@spell sleep}, requiring no components. Its spellcasting ability is Charisma (spell save {@dc 13})."
+					],
+					"legendary": {
+						"1e": [
+							"{@spell color spray}",
+							"{@spell sleep}"
+						]
+					},
+					"ability": "cha",
+					"displayAs": "legendary",
+					"hidden": [
+						"legendary"
 					]
 				},
 				{
 					"name": "Greater Magic (Costs 2 Actions)",
-					"entries": [
+					"type": "spellcasting",
+					"headerEntries": [
 						"The behir casts {@spell invisibility} or {@spell misty step}, requiring no components."
+					],
+					"legendary": {
+						"2e": [
+							"{@spell invisibility}",
+							"{@spell misty step}"
+						]
+					},
+					"ability": "cha",
+					"displayAs": "legendary",
+					"hidden": [
+						"legendary"
 					]
 				}
 			],
@@ -4235,7 +4613,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the assassin can take the Hide action as a bonus action."
+						"While in dim light or darkness, the assassin can take the {@action Hide} action as a bonus action."
 					]
 				},
 				{
@@ -4311,6 +4689,7 @@
 		{
 			"name": "Shockerstomper",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 174,
 			"size": [
@@ -4375,13 +4754,13 @@
 				{
 					"name": "Control Module",
 					"entries": [
-						"A creature atop or above Shockerstomper's platform can locate its control module with a successful {@dc 15} Intelligence (Investigation) check or Wisdom (Perception) check. As an action, a character can try to open the control module's access panel, either by tearing it off with a successful {@dc 25} Strength (Athletics) check or by dislodging it with thieves' tools and a successful {@dc 25} Dexterity check. Behind the panel, embedded in the floor of the control module, is a 5-foot-diameter pulsating crystal hemisphere with AC 10, 25 hit points, and immunity to poison and psychic damage. Destroying the crystal hemisphere shuts down Shockerstomper."
+						"A creature atop or above Shockerstomper's platform can locate its control module with a successful {@dc 15} Intelligence ({@skill Investigation}) check or Wisdom ({@skill Perception}) check. As an action, a character can try to open the control module's access panel, either by tearing it off with a successful {@dc 25} Strength ({@skill Athletics}) check or by dislodging it with thieves' tools and a successful {@dc 25} Dexterity check. Behind the panel, embedded in the floor of the control module, is a 5-foot-diameter pulsating crystal hemisphere with AC 10, 25 hit points, and immunity to poison and psychic damage. Destroying the crystal hemisphere shuts down Shockerstomper."
 					]
 				},
 				{
 					"name": "Lightning Turret",
 					"entries": [
-						"A character can try to plug the nozzle of a lightning turret with a 10-pound rock or similar object, doing so with a successful {@dc 15} Strength (Athletics) check. A plugged turret can't shoot lightning until a creature uses an action to try to clear the obstruction, which requires another successful {@dc 15} Strength ({@skill Athletics}) check. Shockerstomper has no ability to clear an obstruction itself."
+						"A character can try to plug the nozzle of a lightning turret with a 10-pound rock or similar object, doing so with a successful {@dc 15} Strength ({@skill Athletics}) check. A plugged turret can't shoot lightning until a creature uses an action to try to clear the obstruction, which requires another successful {@dc 15} Strength ({@skill Athletics}) check. Shockerstomper has no ability to clear an obstruction itself."
 					]
 				}
 			],
@@ -4405,6 +4784,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Immutable Form"
 			],
@@ -4422,11 +4802,16 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Shunn Shurreth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 33,
 			"_copy": {
@@ -4454,21 +4839,25 @@
 				"L",
 				"E"
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Sing-Along",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 148,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Stout Halfling",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Stout Halfling",
+						"source": "PHB"
+					}
+				]
 			},
 			"alignment": [
 				"L",
@@ -4482,6 +4871,7 @@
 				"Common",
 				"Halfling"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"H"
@@ -4533,12 +4923,12 @@
 										{
 											"type": "item",
 											"name": "Acid Breath",
-											"entry": "The dragon exhales acid in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 18 Dexterity saving throw, taking 58 ({@damage 13d8}) acid damage on a failed save, or half as much damage on a successful one."
+											"entry": "The dragon exhales acid in a 60-foot line that is 5 feet wide. Each creature in that line must make a {@dc 18} Dexterity saving throw, taking 58 ({@damage 13d8}) acid damage on a failed save, or half as much damage on a successful one."
 										},
 										{
 											"type": "item",
 											"name": "Paralyzing Breath",
-											"entry": "The dragon exhales paralyzing gas in a 60-foot cone. Each creature in that area must succeed on a DC 20 Constitution saving throw or be {@condition paralyzed} for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+											"entry": "The dragon exhales paralyzing gas in a 60-foot cone. Each creature in that area must succeed on a {@dc 20} Constitution saving throw or be {@condition paralyzed} for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 										}
 									]
 								}
@@ -4556,6 +4946,7 @@
 				"Dwarvish",
 				"Terran"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"D",
 				"DR",
@@ -4589,12 +4980,13 @@
 						"items": {
 							"name": "Magic Theft",
 							"entries": [
-								"As a bonus action, the golem targets one creature it can see within 30 feet of it. The target must succeed on a DC 17 Charisma saving throw, or all magic items in its possession are teleported to the bottom of the pit in {@adventure area 31|WDMM|15|31. Hall of Embers}."
+								"As a bonus action, the golem targets one creature it can see within 30 feet of it. The target must succeed on a {@dc 17} Charisma saving throw, or all magic items in its possession are teleported to the bottom of the pit in {@adventure area 31|WDMM|15|31. Hall of Embers}."
 							]
 						}
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -4625,6 +5017,7 @@
 				"Infernal",
 				"and Undercommon but can't speak"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"AB",
 				"C",
@@ -4642,6 +5035,7 @@
 		{
 			"name": "Sundeth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 304,
 			"_copy": {
@@ -4671,6 +5065,7 @@
 				"Common",
 				"Giant"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -4684,15 +5079,18 @@
 		{
 			"name": "Thwad Underbrew",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 204,
 			"_copy": {
 				"name": "Champion",
 				"source": "VGM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Shield Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4728,6 +5126,7 @@
 				"N",
 				"E"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -4746,15 +5145,18 @@
 		{
 			"name": "Torbit",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 115,
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
-				"_trait": {
-					"name": "Bullywug",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Bullywug",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4768,6 +5170,7 @@
 				"C",
 				"E"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Amphibious",
 				"Sneak Attack"
@@ -4783,6 +5186,7 @@
 		{
 			"name": "Trenzia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 32,
 			"_copy": {
@@ -4810,6 +5214,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Trenzia is a 5th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). She requires no somatic or material components to cast its spells. Trenzia has the following wizard spells prepared:"
 					],
@@ -4822,7 +5227,7 @@
 						"1": {
 							"slots": 3,
 							"spells": [
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -4865,12 +5270,16 @@
 				"L",
 				"O"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Trobriand",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 294,
 			"_copy": {
@@ -4890,13 +5299,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Trobriand is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
 							]
@@ -4904,8 +5314,8 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -4921,9 +5331,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell haste}"
 							]
 						},
@@ -4937,9 +5347,9 @@
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell animate objects}",
-								"{@spell Bigby's hand}",
-								"{@spell scrying}"
+								"{@spell animate objects|MOD}",
+								"{@spell Arcane Hand|MOD}",
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
@@ -4986,6 +5396,12 @@
 			"spellcastingTags": [
 				"CW"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
@@ -4998,10 +5414,12 @@
 			"_copy": {
 				"name": "Adult Bronze Dragon",
 				"source": "MM",
-				"_trait": {
-					"name": "Legendary Shadow Dragon",
-					"source": "MM"
-				}
+				"_templates": [
+					{
+						"name": "Legendary Shadow Dragon",
+						"source": "MM"
+					}
+				]
 			},
 			"alignment": [
 				"N",
@@ -5076,21 +5494,25 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Valtagar Steelshadow",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 271,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "Duergar",
-					"source": "MTF"
-				},
+				"_templates": [
+					{
+						"name": "Duergar",
+						"source": "MTF"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -5104,7 +5526,7 @@
 							"4": [
 								{
 									"replace": "{@spell banishment}",
-									"with": "{@spell Otiluke's Resilient Sphere}"
+									"with": "{@spell Resilient Sphere|MOD}"
 								}
 							]
 						}
@@ -5123,6 +5545,7 @@
 				"Troglodyte",
 				"Undercommon"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"SD"
 			],
@@ -5140,6 +5563,7 @@
 		{
 			"name": "Vertrand Shadowdusk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 282,
 			"_copy": {
@@ -5184,6 +5608,7 @@
 				"Deep Speech",
 				"Undercommon"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"B"
 			],
@@ -5213,7 +5638,7 @@
 				]
 			},
 			"alignment": [
-				"L",
+				"N",
 				"E"
 			],
 			"ac": [
@@ -5274,19 +5699,19 @@
 				{
 					"name": "Keen Hearing",
 					"entries": [
-						"The werebat has advantage on Wisdom (Perception) checks that rely on hearing."
+						"The werebat has advantage on Wisdom ({@skill Perception}) checks that rely on hearing."
 					]
 				},
 				{
 					"name": "Nimble Escape (Humanoid Form Only)",
 					"entries": [
-						"The werebat can take the Disengage or Hide action as a bonus action on each of its turns."
+						"The werebat can take the {@action Disengage} or {@action Hide} action as a bonus action on each of its turns."
 					]
 				},
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the werebat has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the werebat has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -5316,6 +5741,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb",
+				"shortbow|phb"
+			],
 			"traitTags": [
 				"Keen Senses",
 				"Shapechanger",
@@ -5336,9 +5765,14 @@
 				"S"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5384,15 +5818,18 @@
 		{
 			"name": "Wyllow",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 70,
 			"_copy": {
 				"name": "Archdruid",
 				"source": "VGM",
-				"_trait": {
-					"name": "Wood Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Wood Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -5423,11 +5860,80 @@
 				"E"
 			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Xarann A'Daragon",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "WDMM",
+			"page": 145,
+			"_copy": {
+				"name": "Assassin",
+				"source": "MM",
+				"_templates": [
+					{
+						"name": "Drow (Levitate)",
+						"source": "PHB"
+					}
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the assassin",
+						"with": "Xarann",
+						"flags": "i"
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Special Equipment",
+							"entries": [
+								"Xarann wears a {@item Piwafwi (Cloak of Elvenkind)|OotA|piwafwi}, a drow-made {@item cloak of elvenkind}. It loses its magic if exposed to sunlight for 1 hour without interruption."
+							]
+						}
+					}
+				}
+			},
+			"alignment": [
+				"N",
+				"E"
+			],
+			"languages": [
+				"Elvish",
+				"Undercommon"
+			],
+			"languageTags": [
+				"E",
+				"U"
+			],
+			"hasToken": true
+		},
+		{
+			"name": "Xorta",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "WDMM",
+			"page": 98,
+			"_copy": {
+				"name": "Stone Giant",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the giant",
+						"with": "Xorta",
+						"flags": "i"
+					}
+				}
+			},
+			"hasToken": true
 		},
 		{
 			"name": "Zalthar Shadowdusk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 286,
 			"_copy": {
@@ -5446,7 +5952,7 @@
 							"4": [
 								{
 									"replace": "{@spell banishment}",
-									"with": "{@spell locate creature}"
+									"with": "{@spell locate creature|MOD}"
 								}
 							]
 						}
@@ -5477,6 +5983,7 @@
 				"Common",
 				"Deep Speech"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"AB",
 				"C",
@@ -5554,12 +6061,12 @@
 				"Common",
 				"Dwarvish"
 			],
-			"cr": "13",
+			"cr": "14",
 			"trait": [
 				{
 					"name": "Dwarven Resilience",
 					"entries": [
-						"Augrek has advantage on saving throws against poison."
+						"Zorak has advantage on saving throws against poison, and has resistance against poison damage."
 					]
 				},
 				{
@@ -5599,10 +6106,32 @@
 					"name": "Vampire Weaknesses",
 					"entries": [
 						"Zorak has the following flaws:",
-						"{@i Forbiddance.} Zorak can't enter a residence without an invitation from one of the occupants.",
-						"{@i Harmed by Running Water.} Zorak takes 20 acid damage if he ends his turn in running water.",
-						"{@i Stake to the Heart.} If a piercing weapon made of wood is driven into Zorak's heart while Zorak is {@condition incapacitated} in his resting place, Zorak is {@condition paralyzed} until the stake is removed.",
-						"{@i Sunlight Hypersensitivity.} Zorak takes 20 radiant damage when he starts his turn in sunlight. While in sunlight, he has disadvantage on attack rolls and ability checks."
+						{
+							"type": "list",
+							"style": "list-hang-subtrait",
+							"items": [
+								{
+									"type": "itemSub",
+									"name": "Forbiddance",
+									"entry": "Zorak can't enter a residence without an invitation from one of the occupants."
+								},
+								{
+									"type": "itemSub",
+									"name": "Harmed by Running Water",
+									"entry": "Zorak takes 20 acid damage if he ends his turn in running water."
+								},
+								{
+									"type": "itemSub",
+									"name": "Stake to the Heart",
+									"entry": "If a piercing weapon made of wood is driven into Zorak's heart while Zorak is {@condition incapacitated} in his resting place, Zorak is {@condition paralyzed} until the stake is removed."
+								},
+								{
+									"type": "itemSub",
+									"name": "Sunlight Hypersensitivity",
+									"entry": "Zorak takes 20 radiant damage when he starts his turn in sunlight. While in sunlight, he has disadvantage on attack rolls and ability checks"
+								}
+							]
+						}
 					]
 				}
 			],
@@ -5616,7 +6145,7 @@
 				{
 					"name": "Dwarven Thrower",
 					"entries": [
-						"{@atk mw,rw} {@hit 12} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}11 ({@damage 1d8 + 7}) bludgeoning damage, or 12 ({@damage 1d10 + 7}) bludgeoning damage when used with two hands to make a melee attack. On a ranged attack that hits, the hammer deals an extra {@dice 1d8} bludgeoning damage ({@dice 2d8} if the target is a giant). {@i Hit or Miss:} If thrown, the weapon flies back to Zorak's hand after the attack."
+						"{@atk mw,rw} {@hit 12} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}11 ({@damage 1d8 + 7}) bludgeoning damage, or 12 ({@damage 1d10 + 7}) bludgeoning damage when used with two hands to make a melee attack. On a ranged attack that hits, the hammer deals an extra {@damage 1d8} bludgeoning damage ({@damage 2d8} if the target is a giant). {@hom}If thrown, the weapon flies back to Zorak's hand after the attack."
 					]
 				},
 				{
@@ -5675,6 +6204,10 @@
 				"name": "Vampire",
 				"source": "MM"
 			},
+			"tokenCustom": true,
+			"attachedItems": [
+				"dwarven thrower|dmg"
+			],
 			"traitTags": [
 				"Legendary Resistances",
 				"Regeneration",
@@ -5705,20 +6238,26 @@
 			"conditionInflict": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Zox Clammersham",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 176,
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "Rock Gnome",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Rock Gnome",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -5739,6 +6278,10 @@
 					}
 				}
 			},
+			"alignment": [
+				"C",
+				"G"
+			],
 			"languages": [
 				"Aquan",
 				"Auran",
@@ -5747,6 +6290,7 @@
 				"Ignan",
 				"Terran"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -5763,6 +6307,7 @@
 		{
 			"name": "Zress Orlezziir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDMM",
 			"page": 136,
 			"_copy": {
@@ -5777,6 +6322,15 @@
 					}
 				}
 			},
+			"ac": [
+				{
+					"ac": 18,
+					"from": [
+						"{@item mithral plate armor|dmg}"
+					]
+				}
+			],
+			"tokenCustom": true,
 			"hasToken": true
 		}
 	]

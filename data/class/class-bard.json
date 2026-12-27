@@ -581,7 +581,7 @@
 									"type": "entries",
 									"name": "Quick Build",
 									"entries": [
-										"You can make a bard quickly by following these suggestions. First, Charisma should be your highest ability score, followed by Dexterity. Second, choose the {@background entertainer} background. Third, choose the {@spell dancing lights} and {@spell vicious mockery} cantrips, along with the following 1st-level spells: {@spell charm person}, {@spell detect magic}, {@spell healing word}, and {@spell thunderwave}."
+										"You can make a bard quickly by following these suggestions. First, Charisma should be your highest ability score, followed by Dexterity. Second, choose the {@background entertainer} background. Third, choose the {@spell dancing lights} and {@spell vicious mockery|MOD} cantrips, along with the following 1st-level spells: {@spell charm person|MOD}, {@spell detect magic|MOD}, {@spell healing word}, and {@spell thunderwave|MOD}."
 									]
 								}
 							]
@@ -961,7 +961,7 @@
 				{
 					"known": {
 						"3": [
-							"guidance#c"
+							"guidance|mod#c"
 						]
 					}
 				}
@@ -1800,7 +1800,7 @@
 			"header": 1,
 			"entries": [
 				"{@i 3rd-level College of Spirits feature}",
-				"You can reach out to spirits to guide you and others. You learn the {@spell guidance} cantrip, which doesn't count against the number of bard cantrips you know. For you, it has a range of 60 feet when you cast it."
+				"You can reach out to spirits to guide you and others. You learn the {@spell guidance|MOD} cantrip, which doesn't count against the number of bard cantrips you know. For you, it has a range of 60 feet when you cast it."
 			]
 		},
 		{

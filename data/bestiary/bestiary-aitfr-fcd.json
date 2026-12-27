@@ -1,4 +1,11 @@
 {
+	"_meta": {
+		"otherSources": {
+			"monster": {
+				"MM": "AitFR-FCD"
+			}
+		}
+	},
 	"monster": [
 		{
 			"name": "Mercenary Envoy",
@@ -77,6 +84,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -88,6 +100,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -167,13 +180,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Tyreus is a 16th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 18}, {@hit 10} to hit with spell attacks). He has the following wizard spells prepared."
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
@@ -184,9 +198,9 @@
 							"slots": 4,
 							"spells": [
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -200,7 +214,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
 								"{@spell lightning bolt}",
 								"{@spell major image}*"
@@ -212,14 +226,14 @@
 								"{@spell banishment}",
 								"{@spell hallucinatory terrain}*",
 								"{@spell phantasmal killer}*",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
 								"{@spell conjure elemental}",
-								"{@spell mislead}*",
+								"{@spell mislead|MOD}*",
 								"{@spell telekinesis}"
 							]
 						},
@@ -232,13 +246,13 @@
 						"7": {
 							"slots": 1,
 							"spells": [
-								"{@spell plane shift}"
+								"{@spell plane shift|MOD}"
 							]
 						},
 						"8": {
 							"slots": 1,
 							"spells": [
-								"{@spell maze}"
+								"{@spell maze|MOD}"
 							]
 						}
 					},
@@ -287,7 +301,7 @@
 				{
 					"name": "Scrutinize",
 					"entries": [
-						"Tyreus makes an Intelligence (Investigation) or Wisdom (Perception) check."
+						"Tyreus makes an Intelligence ({@skill Investigation}) or Wisdom ({@skill Perception}) check."
 					]
 				},
 				{
@@ -302,6 +316,10 @@
 						"Tyreus uses a spell slot to cast a 1st-, 2nd-, or 3rd-level spell that he has prepared. Doing so costs 1 legendary action per level of the spell."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"traitTags": [
 				"Legendary Resistances"
@@ -327,6 +345,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -338,6 +357,13 @@
 				"incapacitated",
 				"invisible",
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true

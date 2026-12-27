@@ -27,8 +27,21 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/AWM/Birdsquirrel.png"
-					}
+						"path": "bestiary/AWM/Birdsquirrel.webp"
+					},
+					"credit": "Emi Tanji",
+					"expectsLightBackground": true
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/AWM/Birdsquirrel2.webp"
+					},
+					"title": "Birdsquirrel can't read so good... can you please help?",
+					"credit": "Emi Tanji",
+					"expectsLightBackground": true,
+					"altText": "Birdsquirrel can't read so good... can you please help?"
 				}
 			]
 		},
@@ -45,7 +58,7 @@
 			"source": "AWM",
 			"entries": [
 				"The Crystal Cave merfolk have long, flowing fins and silvery scales. They have lovely, melodic voices that are enhanced by the vibrating crystals of the cave in which they dwell.",
-				"They love anything silver and are willing to trade pearls and bits of gold treasure that they have found on their hunts under the waters. They also have magical potions that can help a surface dweller breathe underwater."
+				"They love anything silver and are willing to trade pearls and bits of gold treasure that they have found on their hunts under the waters. They also have {@item Potion of Water Breathing||magical potions} that can help a surface dweller breathe underwater."
 			]
 		},
 		{
@@ -67,8 +80,10 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/AWM/Dum-Dum Goblin.png"
-					}
+						"path": "bestiary/AWM/Dum-Dum Goblin.webp"
+					},
+					"credit": "Emi Tanji",
+					"expectsLightBackground": true
 				}
 			]
 		},
@@ -77,15 +92,17 @@
 			"source": "AWM",
 			"entries": [
 				"Although there are no dwarves that live in the actual Dankwood, they will sometime pass through in travel or explore the forest for coveted materials and magical stones. They pride themselves in their skills and can create beautiful artifacts from the objects they find in nature.",
-				"The dwarves in the area are natrually cautious towards goblins. They will go out of their way to avoid contact and rarely stay for long periods in the Dankwood."
+				"The dwarves in the area are naturally cautious towards goblins. They will go out of their way to avoid contact and rarely stay for long periods in the Dankwood."
 			],
 			"images": [
 				{
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/AWM/Dwarf.png"
-					}
+						"path": "bestiary/AWM/Dwarf.webp"
+					},
+					"credit": "Emi Tanji",
+					"expectsLightBackground": true
 				}
 			]
 		},
@@ -93,13 +110,13 @@
 			"name": "Great Kroom, Purple Worm",
 			"source": "AWM",
 			"entries": [
-				" Great Kroom is a purple worm that comes to the Dankwood every twenty years to feed on all kinds of stuff that grows under the forest.",
+				"Great Kroom is a purple worm that comes to the Dankwood every twenty years to feed on all kinds of stuff that grows under the forest.",
 				"The Great Kroom is a terrifying and dangerous monster that could easily destroy Gob-Town but there are ways to stop it:",
 				{
 					"type": "list",
 					"items": [
 						"You need to find a tickling stick. This magical stick can be used on a purple worm to tickle it into a docile state. Then it can be led away from the Dankwood.",
-						"You need to have it eat a rare mushroom called a Pun derpuff. This mushroom grows deep in the Dankwood and has a powerful chemical that can put a purple worm to sleep."
+						"You need to have it eat a rare mushroom called a Punderpuff. This mushroom grows deep in the Dankwood and has a powerful chemical that can put a purple worm to sleep."
 					]
 				}
 			],
@@ -108,8 +125,10 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/AWM/Great Kroom, Purple Worm.png"
-					}
+						"path": "bestiary/AWM/Great Kroom, Purple Worm.webp"
+					},
+					"credit": "Emi Tanji",
+					"expectsLightBackground": true
 				}
 			]
 		},
@@ -134,7 +153,7 @@
 			"source": "AWM",
 			"entries": [
 				"The hill giant, Blorbo, is an ill-tempered brute who has a taste for goblin flesh. Goblins tell their children horror stories of Blorbo around the campfire at night to keep them from wandering too far into the Dankwood.",
-				"Blorbo is not aware that there is a shiny stone deep and a lost dwarven king deep within his cave but he's not interested in those things. He wants to eat stuff.",
+				"Blorbo is not aware that there is a shiny stone and a lost dwarven king deep within his cave but he's not interested in those things. He wants to eat stuff.",
 				"Blorbo is too powerful to defeat in combat but he can be tricked with food. Poison from a pooka toad on a well-aimed arrow might do the trick, but you better be a good shot!"
 			],
 			"images": [
@@ -142,8 +161,10 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/AWM/Hill Giant, Blorbo.png"
-					}
+						"path": "bestiary/AWM/Hill Giant, Blorbo.webp"
+					},
+					"credit": "Emi Tanji",
+					"expectsLightBackground": true
 				}
 			]
 		},

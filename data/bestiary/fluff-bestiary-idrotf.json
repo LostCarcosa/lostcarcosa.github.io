@@ -18,6 +18,24 @@
 			]
 		},
 		{
+			"name": "Arveiaturace",
+			"source": "IDRotF",
+			"entries": [
+				"Known to Ten-Towners as the White Wyrm, Arveiaturace is an ancient white dragon that lairs atop the Reghed Glacier. She remains the most fearsome predator in Icewind Dale, although age has clouded her eyes with cataracts, limiting the range of her vision to 60 feet. Her blindsight, hearing, and sense of smell are undiminished, however. Fortunately for the residents of the dale, she prefers the taste of reindeer, walrus, and polar bear flesh to that of humanoids. The dragon has a healthy respect for humanoids and has never threatened Ten-Towns directly, though it wouldn't take much to provoke her into doing so.",
+				"At one time, Arveiaturace served a wizard named Meltharond, whose frozen corpse remains strapped to a saddle on the dragon's back. Arveiaturace has never acknowledged his death and still speaks to his body as if he were alive. He was, while he lived, her only friend and confidant."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/IDRotF/Arveiaturace.webp"
+					},
+					"title": "Arveiaturace the White Wyrm and Her Mysterious Rider"
+				}
+			]
+		},
+		{
 			"name": "Auril (First Form)",
 			"source": "IDRotF",
 			"_copy": {
@@ -44,7 +62,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "bestiary/IDRotF/Auril (First Form).jpg"
+								"path": "bestiary/IDRotF/Auril (First Form).webp"
 							}
 						}
 					}
@@ -79,7 +97,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "bestiary/IDRotF/Auril (Second Form).jpg"
+								"path": "bestiary/IDRotF/Auril (Second Form).webp"
 							}
 						}
 					}
@@ -114,7 +132,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "bestiary/IDRotF/Auril (Third Form).jpg"
+								"path": "bestiary/IDRotF/Auril (Third Form).webp"
 							}
 						}
 					}
@@ -153,7 +171,7 @@
 							"type": "entries",
 							"name": "Lair Actions",
 							"entries": [
-								"Auril dwells on Solstice, a frozen island hidden among the titanic icebergs in the Sea of Moving Ice. Few creatures know of this island, let alone how to reach it. See {@adventure chapter 5|IDRotF|15} for information about the {@area regional effects|534|x} that encompass the island.",
+								"Auril dwells on Solstice, a frozen island hidden among the titanic icebergs in the Sea of Moving Ice. Few creatures know of this island, let alone how to reach it. See {@adventure chapter 5|IDRotF|15} for information about the {@adventure regional effects|IDRotF|15|Regional Effects} that encompass the island.",
 								"While she's on the island, the Frostmaiden can take one of the following lair actions on initiative count 20 (losing initiative ties):",
 								{
 									"type": "list",
@@ -182,7 +200,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Auril the Frostmaiden.png"
+						"path": "bestiary/IDRotF/Auril the Frostmaiden.webp"
 					}
 				}
 			]
@@ -204,7 +222,7 @@
 									"type": "entries",
 									"name": "Companions",
 									"entries": [
-										"Avarice has a pair of loyal {@creature Gargoyle||gargoyles} named Gargle and Gurgle who serve her as bodyguards and scouts. Avarice uses her {@spell Rary's telepathic bond} spell to stay in telepathic contact with her gargoyles before sending them off on any mission. Avarice also has the support of the Knights of the Black Sword, if she needs to call on their talents."
+										"Avarice has a pair of loyal {@creature Gargoyle||gargoyles} named Gargle and Gurgle who serve her as bodyguards and scouts. Avarice uses her {@spell Telepathic Bond|MOD} spell to stay in telepathic contact with her gargoyles before sending them off on any mission. Avarice also has the support of the Knights of the Black Sword, if she needs to call on their talents."
 									]
 								},
 								{
@@ -218,7 +236,7 @@
 									"type": "entries",
 									"name": "Spellbook",
 									"entries": [
-										"Avarice's spellbook has white leather covers and vellum pages. The tiefling's personal sigil is burned into the front cover. The book contains the spells Avarice has prepared plus the following additional spells: {@spell burning hands}, {@spell cone of cold}, {@spell find familiar}, {@spell ice storm}, {@spell lightning bolt}, {@spell rope trick}, {@spell thunderwave}, {@spell tongues}, {@spell wall of fire}, and {@spell wall of force}."
+										"Avarice's spellbook has white leather covers and vellum pages. The tiefling's personal sigil is burned into the front cover. The book contains the spells Avarice has prepared plus the following additional spells: {@spell burning hands}, {@spell cone of cold}, {@spell find familiar|MOD}, {@spell ice storm}, {@spell lightning bolt}, {@spell rope trick}, {@spell thunderwave|MOD}, {@spell tongues}, {@spell wall of fire}, and {@spell wall of force}."
 									]
 								}
 							]
@@ -231,7 +249,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Avarice.png"
+						"path": "bestiary/IDRotF/Avarice.webp"
 					},
 					"title": "Avarice, her raven familiar, and her gargoyles"
 				}
@@ -253,7 +271,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Awakened White Moose.jpg"
+						"path": "bestiary/IDRotF/Awakened White Moose.webp"
 					}
 				}
 			]
@@ -276,7 +294,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Bjornhild Solvigsdottir.jpg"
+						"path": "bestiary/IDRotF/Bjornhild Solvigsdottir.webp"
 					}
 				}
 			]
@@ -300,7 +318,7 @@
 											"name": "Chardalyn Weapons",
 											"entries": [
 												"A chardalyn berserker wields one or more weapons made wholly or partly out of chardalyn that has been tainted by demonic magic. Battleaxes, flails, javelins, and spears are favored weapons, though other weapons are possible.",
-												"A character who claims one or more of these weapons can be corrupted by them. Each day at dawn, roll a {@dice d6} for each such weapon in the character's possession. On a roll of 1, the character must succeed on a DC 13 Charisma saving throw or become an evil NPC under the DM's control, unless the character is evil already. This alignment change can be undone by any magic that ends a curse, but after ten days, it can be reversed only by a {@spell wish} spell or divine intervention.",
+												"A character who claims one or more of these weapons can be corrupted by them. Each day at dawn, roll a {@dice d6} for each such weapon in the character's possession. On a roll of 1, the character must succeed on a {@dc 13} Charisma saving throw or become an evil NPC under the DM's control, unless the character is evil already. This alignment change can be undone by any magic that ends a curse, but after ten days, it can be reversed only by a {@spell wish|MOD} spell or divine intervention.",
 												"A creature wounded by one of these chardalyn weapons can feel a sudden sickness creep over them, but it passes quickly."
 											]
 										},
@@ -323,7 +341,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Chardalyn Berserker.jpg"
+						"path": "bestiary/IDRotF/Chardalyn Berserker.webp"
 					}
 				}
 			]
@@ -350,7 +368,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Chardalyn Dragon.jpg"
+						"path": "bestiary/IDRotF/Chardalyn Dragon.webp"
 					}
 				}
 			]
@@ -453,21 +471,21 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Chwinga.png"
+						"path": "bestiary/IDRotF/Chwinga.webp"
 					}
 				},
 				{
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Chwinga-2.png"
+						"path": "bestiary/IDRotF/Chwinga-2.webp"
 					}
 				},
 				{
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Chwinga-3.png"
+						"path": "bestiary/IDRotF/Chwinga-3.webp"
 					}
 				}
 			]
@@ -506,7 +524,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Coldlight Walker.jpg"
+						"path": "bestiary/IDRotF/Coldlight Walker.webp"
 					}
 				}
 			]
@@ -519,7 +537,7 @@
 					"type": "entries",
 					"entries": [
 						"Demos magen wear armor, wield weapons, and typically serve as guards.",
-						"Magen are magical, humanlike beings created by a wizard spell (see the {@spell create magen|idrotf} spell in appendix D) or by other arcane methods.",
+						"Magen are magical, humanlike beings created by a wizard spell (see the {@spell create magen|IDRotF} spell in appendix D) or by other arcane methods.",
 						"Though magen look like humanoids with green skin, they are constructs. When one is wounded, its blood is seen to have the color and consistency of mercury. They exist purely through magical means. When one is killed, its body disappears in a burst of harmless fire and a cloud of smoke that quickly dissipates."
 					]
 				}
@@ -529,8 +547,43 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Demos Magen.jpg"
+						"path": "bestiary/IDRotF/Demos Magen.webp"
 					}
+				}
+			]
+		},
+		{
+			"name": "Dzaan",
+			"source": "IDRotF",
+			"_copy": {
+				"name": "Dzaan's Simulacrum",
+				"source": "IDRotF"
+			},
+			"entries": [
+				"Dzaan was a Red Wizard of Thay who studied the arcane tradition of illusion. The leaders of the Arcane Brotherhood welcomed him with open arms, eager to count a Red Wizard among their ranks. Dzaan might have become a force to reckon with in the brotherhood had his quest for power not led him to Icewind Dale, where he was killed by the people of Easthaven after making a few too many enemies.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"entries": [
+								{
+									"type": "entries",
+									"name": "Dzaan's Demise",
+									"entries": [
+										"Dzaan's trouble started after he broke away from his fellow wizards and hired adventurers to scour Icewind Dale for Netherese ruins. One group of them uncovered a buried tower in the tundra (see \"Lost Spire of Netheril\"), and Dzaan went out of his way to eliminate anyone who knew of it, including the adventurers who found it and several Ten-Towners with whom they had spoken. After turning the tower into his secret base, Dzaan visited Easthaven to gather supplies. Although he took the precaution of adopting a magical disguise, members of the local militia recognized Dzaan by the way he walked and spoke. They captured him, gagged him, confiscated his spellbook, and condemned him to death."
+									]
+								},
+								{
+									"type": "entries",
+									"name": "Companion",
+									"entries": [
+										"Because they're so despised throughout Faerûn, Red Wizards often adopt disguises and rarely travel abroad without an escort. They generally favor undead servants and bodyguards, since they find that undead tend to be more obedient than the living. Dzaan's bodyguard is a Thayan {@creature wight} named Krintaas. When Dzaan returned to Easthaven, he ordered his companion to stay with the simulacrum and watch over it and the buried Netherese spire."
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -542,7 +595,7 @@
 					"type": "entries",
 					"entries": [
 						"Unbeknownst to his executioners, Dzaan had used a spell scroll of simulacrum to create a copy of himself. This simulacrum dwells in the sunken Netherese spire, waiting for its creator to return.",
-						"The simulacrum, which looks and acts like Dzaan, has half of Dzaan's hit points and can't regain expended spell slots. It has wasted its 3rd-level spell slots trying to reach Dzaan with {@spell sending} spells, to no avail, and has expended other spell slots to help it survive the perils of the spire. It uses its remaining spell slots sparingly.",
+						"The simulacrum, which looks and acts like Dzaan, has half of Dzaan's hit points and can't regain expended spell slots. It has wasted its 3rd-level spell slots trying to reach Dzaan with {@spell sending|MOD} spells, to no avail, and has expended other spell slots to help it survive the perils of the spire. It uses its remaining spell slots sparingly.",
 						"The sunken Netherese tower contains a special room that can transform the simulacrum into a real person\u2014or any magical illusion into the real thing, for that matter. If this change occurs, the simulacrum effectively becomes a clone of Dzaan, authentic in every way."
 					]
 				}
@@ -552,7 +605,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Dzaans Simulacrum.jpg"
+						"path": "bestiary/IDRotF/Dzaans Simulacrum.webp"
 					}
 				}
 			]
@@ -573,7 +626,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Fox.jpg"
+						"path": "bestiary/IDRotF/Fox.webp"
 					}
 				}
 			]
@@ -596,7 +649,7 @@
 											"type": "entries",
 											"name": "Awakened Companions",
 											"entries": [
-												"A frost druid is often accompanied by one or more beasts, shrubs, or evergreen trees that it has made sentient using the {@spell awaken} spell. These druids favor polar bears and reindeer (use the {@creature elk} stat block in the {@book Monster Manual|MM}) as companions, and such creatures typically share the druid's disposition."
+												"A frost druid is often accompanied by one or more beasts, shrubs, or evergreen trees that it has made sentient using the {@spell awaken|MOD} spell. These druids favor polar bears and reindeer (use the {@creature elk} stat block in the {@book Monster Manual|MM}) as companions, and such creatures typically share the druid's disposition."
 											]
 										},
 										{
@@ -618,7 +671,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Frost Druid.jpg"
+						"path": "bestiary/IDRotF/Frost Druid.webp"
 					}
 				}
 			]
@@ -639,7 +692,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Frost Giant Skeleton.jpg"
+						"path": "bestiary/IDRotF/Frost Giant Skeleton.webp"
 					}
 				}
 			]
@@ -652,7 +705,7 @@
 					"type": "entries",
 					"entries": [
 						"Galvan magen can fly. They also store static electricity, which they discharge as lightning bolts.",
-						"Magen are magical, humanlike beings created by a wizard spell (see the {@spell create magen|idrotf} spell in appendix D) or by other arcane methods.",
+						"Magen are magical, humanlike beings created by a wizard spell (see the {@spell create magen|IDRotF} spell in appendix D) or by other arcane methods.",
 						"Though magen look like humanoids with green skin, they are constructs. When one is wounded, its blood is seen to have the color and consistency of mercury. They exist purely through magical means. When one is killed, its body disappears in a burst of harmless fire and a cloud of smoke that quickly dissipates."
 					]
 				}
@@ -662,7 +715,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Galvan Magen.jpg"
+						"path": "bestiary/IDRotF/Galvan Magen.webp"
 					}
 				}
 			]
@@ -683,7 +736,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Giant Walrus.jpg"
+						"path": "bestiary/IDRotF/Giant Walrus.webp"
 					}
 				}
 			]
@@ -721,7 +774,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Gnoll Vampire.jpg"
+						"path": "bestiary/IDRotF/Gnoll Vampire.webp"
 					}
 				}
 			]
@@ -755,7 +808,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Gnome Ceremorph.jpg"
+						"path": "bestiary/IDRotF/Gnome Ceremorph.webp"
 					}
 				}
 			]
@@ -778,7 +831,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Gnome Squidling.jpg"
+						"path": "bestiary/IDRotF/Gnome Squidling.webp"
 					}
 				}
 			]
@@ -799,7 +852,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Goliath Warrior.jpg"
+						"path": "bestiary/IDRotF/Goliath Warrior.webp"
 					}
 				}
 			]
@@ -821,7 +874,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Goliath Werebear.jpg"
+						"path": "bestiary/IDRotF/Goliath Werebear.webp"
 					}
 				}
 			]
@@ -835,7 +888,7 @@
 					"entries": [
 						"Grandolpha Muzgardt, the grand dame of the Muzgardt duergar clan, has recently arrived at the fortress after being invited here by Xardorok. The Muzgardts are based in Gracklstugh, a duergar city in the Underdark. They mass-produce and distribute a filthy duergar ale made from mushrooms. Xardorok has been eager to take a fourth wife and has had his eye on Grandolpha Muzgardt for many years. He asked Grandolpha to his fortress to give her a gift\u2014a pseudodragon made of chardalyn (a pseudo-pseudodragon, if you will)\u2014and make her an offer she can't refuse. Once he conquers Icewind Dale, he wants the Muzgardts to control the ale trade throughout his sunless surface kingdom.",
 						"Grandolpha, for her part, is too canny and jaded to fall for Xardorok's blunt attempt at seduction. She has begun plotting with disenfranchised advisors and warriors in his ranks to overthrow him when the moment is right. Ironically, despite his paranoia, Xardorok is too blinded by his admiration for Grandolpha to foresee her treachery.",
-						"Before entering combat, Grandolpha casts {@spell stoneskin} on herself. Once her guards come to her rescue, she withdraws from combat and uses her {@spell faerie fire} spell to make enemies easier for her guards to hit. The chardalyn pseudodragon defends Grandolpha to the death."
+						"Before entering combat, Grandolpha casts {@spell stoneskin|MOD} on herself. Once her guards come to her rescue, she withdraws from combat and uses her {@spell faerie fire} spell to make enemies easier for her guards to hit. The chardalyn pseudodragon defends Grandolpha to the death."
 					]
 				}
 			],
@@ -844,7 +897,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Grandolpha Muzgardt.jpg"
+						"path": "bestiary/IDRotF/Grandolpha Muzgardt.webp"
 					}
 				}
 			]
@@ -878,7 +931,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Hare.jpg"
+						"path": "bestiary/IDRotF/Hare.webp"
 					}
 				}
 			]
@@ -917,7 +970,7 @@
 					"entries": [
 						"Hypnos magen are telepathic and use their power of suggestion to control others. Their creators use them to force enemies to withdraw or surrender.",
 						"A hypnos magen carries no weapons, relying entirely on its psychic abilities to manipulate and harm other creatures.",
-						"Magen are magical, humanlike beings created by a wizard spell (see the {@spell create magen|idrotf} spell in appendix D) or by other arcane methods.",
+						"Magen are magical, humanlike beings created by a wizard spell (see the {@spell create magen|IDRotF} spell in appendix D) or by other arcane methods.",
 						"Though magen look like humanoids with green skin, they are constructs. When one is wounded, its blood is seen to have the color and consistency of mercury. They exist purely through magical means. When one is killed, its body disappears in a burst of harmless fire and a cloud of smoke that quickly dissipates."
 					]
 				}
@@ -927,7 +980,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Hypnos Magen.jpg"
+						"path": "bestiary/IDRotF/Hypnos Magen.webp"
 					}
 				}
 			]
@@ -988,7 +1041,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Ice Troll.jpg"
+						"path": "bestiary/IDRotF/Ice Troll.webp"
 					}
 				}
 			]
@@ -1010,7 +1063,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Icewind Kobold.jpg"
+						"path": "bestiary/IDRotF/Icewind Kobold.webp"
 					}
 				}
 			]
@@ -1072,7 +1125,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Kadroth.jpg"
+						"path": "bestiary/IDRotF/Kadroth.webp"
 					}
 				}
 			]
@@ -1084,7 +1137,7 @@
 				{
 					"type": "entries",
 					"entries": [
-						"Scrivenscry is an arcanaloth who always refers to itself in the third person. It has a fondness for black licorice, strips of which it keeps in the pockets of its robe. The fiend is attended by Kingsport, a blind, albino giant penguin under the effect of an {@spell awaken} spell.",
+						"Scrivenscry is an arcanaloth who always refers to itself in the third person. It has a fondness for black licorice, strips of which it keeps in the pockets of its robe. The fiend is attended by Kingsport, a blind, albino giant penguin under the effect of an {@spell awaken|MOD} spell.",
 						"Scrivenscry's anxious penguin servant, Kingsport, was promised a life of enlightenment. The truth is that Kingsport was turned into Scrivenscry's lackey, who lives in fear of his cruel, unpredictable master. The blind giant penguin hopes to be free of the arcanaloth one day."
 					]
 				}
@@ -1094,7 +1147,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Kingsport.jpg"
+						"path": "bestiary/IDRotF/Kingsport.webp"
 					}
 				}
 			]
@@ -1128,7 +1181,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Knucklehead Trout.jpg"
+						"path": "bestiary/IDRotF/Knucklehead Trout.webp"
 					}
 				}
 			]
@@ -1149,7 +1202,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Kobold Vampire Spawn.jpg"
+						"path": "bestiary/IDRotF/Kobold Vampire Spawn.webp"
 					}
 				}
 			]
@@ -1171,7 +1224,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Living Bigbys Hand.jpg"
+						"path": "bestiary/IDRotF/Living Bigbys Hand.webp"
 					}
 				}
 			]
@@ -1193,7 +1246,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Living Blade of Disaster.jpg"
+						"path": "bestiary/IDRotF/Living Blade of Disaster.webp"
 					}
 				}
 			]
@@ -1216,7 +1269,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Living Demiplane.jpg"
+						"path": "bestiary/IDRotF/Living Demiplane.webp"
 					}
 				}
 			]
@@ -1237,8 +1290,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Lonelywood Banshee.jpg"
-					}
+						"path": "bestiary/IDRotF/Lonelywood Banshee.webp"
+					},
+					"credit": "Tomas Giorello"
 				}
 			]
 		},
@@ -1272,7 +1326,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Mountain Goat.jpg"
+						"path": "bestiary/IDRotF/Mountain Goat.webp"
 					}
 				}
 			]
@@ -1289,27 +1343,27 @@
 							"entries": [
 								"Nass Lantomir was an apprentice of Zelenn the White, one of five archmages who oversee the Arcane Brotherhood. Nass and Zelenn's relationship started off well, but in recent years it has become painfully obvious to Zelenn that Nass has been slow to master the arcane tradition of divination. Zelenn's suggestion that Nass leave the Hosttower of the Arcane and gain experience abroad left Nass feeling unwanted. After much thought, however, Nass came around to the idea. She could put her magic to the test and carve out a name for herself.",
 								"As she was preparing to leave the Hosttower, Nass overheard her master talking to another wizard about a covert expedition to Icewind Dale being undertaken to seek out long-lost magic from a bygone empire. Rather than carry out her original plan, Nass followed her fellow wizards to Icewind Dale. She caught up to them in Bryn Shander and made her presence known, claiming she was sent by her master to aid the expedition with her divinations. Egos and frayed nerves caused the group to split up shortly thereafter, with each wizard determined to succeed alone.",
-								"One night while the others slept, Nass stole a {@item Professor Skant|IDRotF|professor orb} (see {@adventure appendix D|IDRotF|22|{@item Professor Orb|WDMM}}) from one of her fellow wizards, Vellynne Harpell. Two of Vellynne's kobold companions witnessed the theft, and Nass killed them with {@spell Melf's acid arrow} spells before fleeing with the orb.",
+								"One night while the others slept, Nass stole a {@item Professor Skant|IDRotF|professor orb} (see {@adventure appendix D|IDRotF|22}) from one of her fellow wizards, Vellynne Harpell. Two of Vellynne's kobold companions witnessed the theft, and Nass killed them with {@spell Melf's acid arrow} spells before fleeing with the orb.",
 								"Nass fled Ten-Towns and headed toward the Sea of Moving Ice, hoping to find a tome called {@item The Codicil of White|IDRotF}, a book of magic and lore composed by servants of Auril the Frostmaiden. The Arcane Brotherhood believes that this book tells how to reach a lost city of magic entombed in the ice. Before she could obtain the book, Nass perished. She now exists as a ghost, unable to rest until she finds the book. Characters who come upon Nass's frozen remains also find her spellbook and the orb she stole from Vellynne.",
 								{
 									"type": "entries",
 									"name": "Familiar",
 									"entries": [
-										"Nass's magical familiar, a white arctic weasel acclimated to cold weather named Zelennor, watches over the wizard's frozen remains. It uses the {@creature weasel} stat block in the {@book Monster Manual|MM} but is a fey instead of a beast. If Zelennor is reduced to 0 hit points, Nass's ghost is unable to cast the {@spell find familiar} spell in order to get it back."
+										"Nass's magical familiar, a white arctic weasel acclimated to cold weather named Zelennor, watches over the wizard's frozen remains. It uses the {@creature weasel} stat block in the {@book Monster Manual|MM} but is a fey instead of a beast. If Zelennor is reduced to 0 hit points, Nass's ghost is unable to cast the {@spell find familiar|MOD} spell in order to get it back."
 									]
 								},
 								{
 									"type": "entries",
 									"name": "Spellcasting",
 									"entries": [
-										"As a ghost, Nass can cast the spells she prepared prior to her death\u2014except that the ghost can't cast spells that require material components, which limits its options. Its list of prepared spells shows only those spells it can cast. Although it has no 2nd-level spells available, the ghost can use its 2nd-level spell slots to cast upgraded versions of the {@spell thunderwave} spell."
+										"As a ghost, Nass can cast the spells she prepared prior to her death\u2014except that the ghost can't cast spells that require material components, which limits its options. Its list of prepared spells shows only those spells it can cast. Although it has no 2nd-level spells available, the ghost can use its 2nd-level spell slots to cast upgraded versions of the {@spell thunderwave|MOD} spell."
 									]
 								},
 								{
 									"type": "entries",
 									"name": "Spellbook",
 									"entries": [
-										"The wooden covers of Nass's spellbook are bound in nothic hide, and silver clasps hold the book shut. Nass's personal sigil is inscribed on the spine, which also bears the title Lantomir's Traveling Libram. The tome contains the following spells: {@spell clairvoyance}, {@spell cloud of daggers}, {@spell counterspell}, {@spell detect magic}, {@spell detect thoughts}, {@spell find familiar}, {@spell Melf's acid arrow}, {@spell Tenser's floating disk}, and {@spell thunderwave}."
+										"The wooden covers of Nass's spellbook are bound in nothic hide, and silver clasps hold the book shut. Nass's personal sigil is inscribed on the spine, which also bears the title Lantomir's Traveling Libram. The tome contains the following spells: {@spell clairvoyance|MOD}, {@spell cloud of daggers}, {@spell counterspell|MOD}, {@spell detect magic|MOD}, {@spell detect thoughts}, {@spell find familiar|MOD}, {@spell Melf's acid arrow}, {@spell Floating Disk|MOD}, and {@spell thunderwave|MOD}."
 									]
 								}
 							]
@@ -1322,7 +1376,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Nass Lantomirs Ghost.jpg"
+						"path": "bestiary/IDRotF/Nass Lantomirs Ghost.webp"
 					}
 				}
 			]
@@ -1347,7 +1401,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Prisoner 237.jpg"
+						"path": "bestiary/IDRotF/Prisoner 237.webp"
 					}
 				}
 			]
@@ -1460,7 +1514,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Seal.jpg"
+						"path": "bestiary/IDRotF/Seal.webp"
 					}
 				}
 			]
@@ -1481,7 +1535,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Sephek Kaltro.jpg"
+						"path": "bestiary/IDRotF/Sephek Kaltro.webp"
 					}
 				}
 			]
@@ -1502,7 +1556,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Snow Golem.jpg"
+						"path": "bestiary/IDRotF/Snow Golem.webp"
 					}
 				}
 			]
@@ -1536,7 +1590,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Spellix Romwod.jpg"
+						"path": "bestiary/IDRotF/Spellix Romwod.webp"
 					}
 				}
 			]
@@ -1557,7 +1611,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Sperm Whale.jpg"
+						"path": "bestiary/IDRotF/Sperm Whale.webp"
 					}
 				}
 			]
@@ -1578,7 +1632,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Spitting Mimic.jpg"
+						"path": "bestiary/IDRotF/Spitting Mimic.webp"
 					}
 				}
 			]
@@ -1625,7 +1679,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Tomb Tapper.jpg"
+						"path": "bestiary/IDRotF/Tomb Tapper.webp"
 					}
 				}
 			]
@@ -1642,7 +1696,7 @@
 							"entries": [
 								"Vellynne Harpell is a member of the prestigious Harpell family, based in the town of Longsaddle. Cold and dispassionate, she took to magic only a decade ago in her late forties and is skilled in the arcane tradition of necromancy. She has a lifelong struggle\u2014a nervous disorder that manifests as trembling. It can affect her balance and her stride, but she has learned to cast her spells unimpeded by it.",
 								"Despite her firm grasp of the dark arts, she would not have been admitted into the Arcane Brotherhood without her family connections\u2014a fact that sticks in her craw.",
-								"Vellynne brought a family heirloom with her to Icewind Dale: a {@item professor orb|WDMM} (see {@adventure appendix D|IDRotF|22|{@item Professor Orb|WDMM}}) that she refers to by its proper name, {@item Professor Skant|IDRotF}. This orb has knowledge about Netheril that could be important if Vellynne locates the lost Netherese city buried under the Reghed Glacier. The orb was recently stolen by Nass Lantomir, one of Vellynne's rivals in the Arcane Brotherhood. Vellynne intends to get it back before resuming her quest to find Ythryn.",
+								"Vellynne brought a family heirloom with her to Icewind Dale: a {@item professor orb|WDMM} (see {@adventure appendix D|IDRotF|22}) that she refers to by its proper name, {@item Professor Skant|IDRotF}. This orb has knowledge about Netheril that could be important if Vellynne locates the lost Netherese city buried under the Reghed Glacier. The orb was recently stolen by Nass Lantomir, one of Vellynne's rivals in the Arcane Brotherhood. Vellynne intends to get it back before resuming her quest to find Ythryn.",
 								{
 									"type": "entries",
 									"name": "Companions",
@@ -1662,7 +1716,7 @@
 									"type": "entries",
 									"name": "Spellbook",
 									"entries": [
-										"Vellynne's spellbook has black leather covers around pages of ragged parchment, all wrapped in a crimson sash. The necromancer's personal sigil is written in goat's blood on the title page. The tome contains the spells Vellynne has prepared plus the following additional spells: {@spell bestow curse}, {@spell blindness/deafness}, {@spell false life}, {@spell find familiar}, {@spell magic weapon}, {@spell polymorph}, {@spell protection from evil and good}, {@spell remove curse}, {@spell shield}, and {@spell Tenser's floating disk}."
+										"Vellynne's spellbook has black leather covers around pages of ragged parchment, all wrapped in a crimson sash. The necromancer's personal sigil is written in goat's blood on the title page. The tome contains the spells Vellynne has prepared plus the following additional spells: {@spell bestow curse}, {@spell blindness/deafness}, {@spell false life}, {@spell find familiar|MOD}, {@spell magic weapon}, {@spell polymorph|MOD}, {@spell protection from extraplanar beings|MOD}, {@spell remove curse}, {@spell shield}, and {@spell Floating Disk|MOD}."
 									]
 								}
 							]
@@ -1675,7 +1729,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Vellynne Harpell.png"
+						"path": "bestiary/IDRotF/Vellynne Harpell.webp"
 					},
 					"title": "Vellynne Harpell and her kobold minions"
 				}
@@ -1725,7 +1779,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Verbeeg Marauder.jpg"
+						"path": "bestiary/IDRotF/Verbeeg Marauder.webp"
 					}
 				}
 			]
@@ -1784,7 +1838,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Xardorok Sunblight.jpg"
+						"path": "bestiary/IDRotF/Xardorok Sunblight.webp"
 					}
 				}
 			]
@@ -1805,7 +1859,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Yeti Tyke.jpg"
+						"path": "bestiary/IDRotF/Yeti Tyke.webp"
 					}
 				}
 			]
@@ -1826,7 +1880,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Young Griffon (Medium).jpg"
+						"path": "bestiary/IDRotF/Young Griffon (Medium).webp"
 					}
 				}
 			]
@@ -1847,7 +1901,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Young Griffon (Small).jpg"
+						"path": "bestiary/IDRotF/Young Griffon (Small).webp"
 					}
 				}
 			]
@@ -1868,7 +1922,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/IDRotF/Young Griffon (Tiny).jpg"
+						"path": "bestiary/IDRotF/Young Griffon (Tiny).webp"
 					}
 				}
 			]

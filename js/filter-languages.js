@@ -1,28 +1,31 @@
 "use strict";
 
-class PageFilterLanguages extends PageFilter {
+class PageFilterLanguages extends PageFilterBase {
 	constructor () {
 		super();
 
 		this._typeFilter = new Filter({header: "Type", items: ["standard", "exotic", "rare", "secret"], itemSortFn: null, displayFn: StrUtil.uppercaseFirst});
 		this._scriptFilter = new Filter({header: "Script", displayFn: StrUtil.uppercaseFirst});
-		this._miscFilter = new Filter({header: "Miscellaneous", items: ["Has Fonts", "SRD", "Basic Rules", "Has Images", "Has Info"], isMiscFilter: true});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Has Fonts", "Legacy", "Has Images", "Has Info"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
+		});
 	}
 
 	static mutateForFilters (it) {
-		it._fMisc = [];
+		this._mutateForFilters_commonSources(it);
+		this._mutateForFilters_commonMisc(it);
 		if (it.fonts || it._fonts) it._fMisc.push("Has Fonts");
-		if (it.srd) it._fMisc.push("SRD");
-		if (it.basicRules) it._fMisc.push("Basic Rules");
-		if (it.hasFluff || it.fluff?.entries) it._fMisc.push("Has Info");
-		if (it.hasFluffImages || it.fluff?.images) it._fMisc.push("Has Images");
 	}
 
 	addToFilters (it, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(it.source);
+		this._sourceFilter.addItem(it._fSources);
 		this._scriptFilter.addItem(it.script);
+		this._miscFilter.addItem(it._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -37,7 +40,7 @@ class PageFilterLanguages extends PageFilter {
 	toDisplay (values, it) {
 		return this._filterBox.toDisplay(
 			values,
-			it.source,
+			it._fSources,
 			it.type,
 			it.script,
 			it._fMisc,

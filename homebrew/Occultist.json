@@ -22,7 +22,8 @@
 			"OCC:M": "Oracle Mystery"
 		},
 		"dateAdded": 1603793256,
-		"dateLastModified": 1623519395
+		"dateLastModified": 1623519395,
+		"edition": "classic"
 	},
 	"class": [
 		{
@@ -61,7 +62,7 @@
 								"sleight of hand",
 								"stealth",
 								"survival",
-								"occult"
+								"occult|MOD"
 							],
 							"count": 2
 						}
@@ -484,9 +485,9 @@
 			],
 			"subclassTitle": "Occult Tradition",
 			"classSpells": [
-				"Acid Splash",
+				"Acid Splash|MOD",
 				"burn|OCC",
-				"Chill Touch",
+				"grave assault|MOD",
 				"create bonfire|xge",
 				"decaying touch|OCC",
 				"Dancing Lights",
@@ -494,19 +495,20 @@
 				"fists of fire|OCC",
 				"freeze|OCC",
 				"frostbite|xge",
-				"Guidance",
+				"guidance|MOD",
 				"gust|xge",
+				"spare the dying|MOD",
 				"ice weapon|OCC",
-				"infestation|xge",
+				"infestation|MOD",
 				"Light",
-				"lightning lure|scag",
+				"lightning lure|tce",
 				"magic stone|xge",
 				"Mending",
-				"Message",
+				"Message|MOD",
 				"Minor Illusion",
 				"mold earth|xge",
 				"Poison Spray",
-				"primal savagery|xge",
+				"primal savagery|mod",
 				"Produce Flame",
 				"shape water|xge",
 				"Thorn Whip",
@@ -515,12 +517,11 @@
 				"Bane",
 				"beast bond|xge",
 				"Burning Hands",
-				"cause fear|xge",
-				"ceremony|xge",
-				"Comprehend Languages",
+				"cause fear|MOD",
+				"Comprehend Languages|MOD",
 				"Cure Wounds",
 				"crippling agony|OCC",
-				"Detect Magic",
+				"Detect Magic|MOD",
 				"Detect Poison and Disease",
 				"Disguise Self",
 				"Dissonant Whispers",
@@ -530,10 +531,10 @@
 				"Feather Fall",
 				"Fog Cloud",
 				"grip of the dead|OCC",
-				"Hail of Thorns",
-				"ice knife|xge",
-				"Identify",
-				"Illusory Script",
+				"Hail of Thorns|MOD",
+				"ice knife|MOD",
+				"Identify|MOD",
+				"Illusory Script|MOD",
 				"Inflict Wounds",
 				"induce headache|OCC",
 				"nauseating poison|OCC",
@@ -542,23 +543,22 @@
 				"spiritual consultation|OCC",
 				"Tasha's Hideous Laughter",
 				"Unseen Servant",
-				"Witch Bolt",
+				"Witch Bolt|MOD",
 				"Alter Self",
 				"alacrity|OCC",
 				"Animal Messenger",
-				"animate object|OCC",
-				"Augury",
-				"Barkskin",
+				"Augury|MOD",
+				"Barkskin|MOD",
 				"Blindness/Deafness",
 				"boil blood|OCC",
 				"Calm Emotions",
 				"Darkness",
-				"Darkvision",
+				"Darkvision|MOD",
 				"Detect Thoughts",
 				"form of familiar|OCC",
 				"Enhance Ability",
 				"Enlarge/Reduce",
-				"Gentle Repose",
+				"Gentle Repose|MOD",
 				"healing spirit|xge",
 				"Heat Metal",
 				"Hold Person",
@@ -573,36 +573,36 @@
 				"See Invisibility",
 				"shadow blade|xge",
 				"Silence",
-				"Spider Climb",
+				"Spider Climb|MOD",
 				"Spike Growth",
-				"Suggestion",
+				"Suggestion|MOD",
 				"summon beast|tce",
-				"Web",
+				"Web|MOD",
 				"animate shadow|OCC",
 				"Bestow Curse",
 				"Blink",
 				"catnap|xge",
-				"Clairvoyance",
-				"Counterspell",
+				"Clairvoyance|MOD",
+				"Counterspell|MOD",
 				"cruel puppetry|OCC",
-				"Dispel Magic",
+				"Dispel Magic|MOD",
 				"Fear",
 				"Fly",
 				"Gaseous Form",
 				"Hypnotic Pattern",
 				"life transference|xge",
-				"Magic Circle",
-				"Nondetection",
+				"Magic Circle|MOD",
+				"Nondetection|MOD",
 				"Plant Growth",
 				"rain of spiders|OCC",
 				"Remove Curse",
-				"Sending",
-				"Sleet Storm",
-				"Slow",
+				"Sending|MOD",
+				"Sleet Storm|MOD",
+				"Slow|MOD",
 				"Spirit Guardians",
 				"summon undead|tce",
 				"Vampiric Touch",
-				"wall of water|xge",
+				"wall of water|MOD",
 				"Water Breathing",
 				"Water Walk",
 				"Wind Wall",
@@ -611,116 +611,111 @@
 				"Banishment",
 				"Blight",
 				"charm monster|xge",
-				"Compulsion",
+				"Compulsion|MOD",
 				"Confusion",
-				"Conjure Minor Elementals",
-				"Conjure Woodland Beings",
 				"Control Water",
-				"Divination",
+				"Divination|MOD",
 				"elemental bane|xge",
-				"Evard's Black Tentacles",
-				"Giant Insect",
+				"Black Tentacles|MOD",
+				"Giant Insect|MOD",
 				"Greater Invisibility",
 				"Hallucinatory Terrain",
 				"Ice Storm",
-				"Leomund's Secret Chest",
-				"Locate Creature",
-				"Polymorph",
-				"shadow of moil|xge",
+				"Secret Chest|MOD",
+				"Locate Creature|MOD",
+				"Polymorph|MOD",
+				"shadow of moil|MOD",
 				"summon elemental|tce",
 				"vitriolic sphere|xge",
 				"Wall of Fire",
 				"watery sphere|xge",
-				"Animate Objects",
-				"Awaken",
+				"Animate Objects|MOD",
+				"Awaken|MOD",
 				"Cloudkill",
 				"Commune with Nature",
-				"Conjure Elemental",
 				"Contact Other Plane",
-				"Contagion",
+				"Contagion|MOD",
 				"danse macabre|xge",
 				"deglove creature|OCC",
-				"Dominate Person",
+				"Dominate Person|MOD",
 				"Dream",
 				"enervation|xge",
-				"Geas",
-				"Greater Restoration",
+				"Geas|MOD",
+				"Greater Restoration|MOD",
 				"Hold Monster",
 				"Insect Plague",
 				"Mass Cure Wounds",
-				"Mislead",
+				"Mislead|MOD",
 				"Modify Memory",
 				"negative energy flood|xge",
-				"Reincarnate",
-				"Scrying",
+				"Reincarnate|MOD",
+				"Scrying|MOD",
 				"Seeming",
-				"skill empowerment|xge",
+				"skill empowerment|MOD",
 				"transmute rock|xge",
 				"Wall of Stone",
 				"baba's walking hut|OCC",
 				"bones of the earth|xge",
-				"Conjure Fey",
-				"Contingency",
-				"create homunculus|xge",
+				"Contingency|MOD",
+				"create homunculus|MOD",
 				"Eyebite",
-				"Find the Path",
+				"Find the Path|MOD",
 				"Flesh to stone",
-				"Forbiddance",
+				"Forbiddance|MOD",
 				"Harm",
 				"Heal",
-				"Magic Jar",
-				"mass suggestion|xge",
+				"Magic Jar|MOD",
+				"mass suggestion|MOD",
 				"mental prison|xge",
 				"Move Earth",
-				"Otiluke's Freezing Sphere",
+				"freezing sphere|MOD",
 				"primordial ward|xge",
-				"soul cage|xge",
+				"soul cage|MOD",
 				"Sunbeam",
-				"tasha's otherworldly guise|tce",
-				"True Seeing",
-				"wall of ice|xge",
+				"otherworldly guise|MOD",
+				"True Seeing|MOD",
+				"wall of ice|MOD",
 				"Wall of Thorns",
 				"Wind Walk",
 				"Finger of Death",
-				"Fire Storm",
+				"Fire Storm|MOD",
 				"Mirage Arcane",
-				"Plane Shift",
+				"Plane Shift|MOD",
 				"power word pain|xge",
 				"Prismatic Spray",
-				"Project Image",
+				"Project Image|MOD",
 				"Regenerate",
-				"Resurrection",
-				"Sequester",
+				"Resurrection|MOD",
+				"Sequester|MOD",
 				"Teleport",
 				"twisting eruption|OCC",
-				"whirlwind|xge",
-				"abi-dalzim's horrid wilting|xge",
+				"whirlwind|MOD",
+				"horrid wilting|MOD",
 				"Animal Shapes",
 				"Antipathy/Sympathy",
-				"Clone",
+				"Clone|MOD",
 				"Control Weather",
 				"Demiplane",
-				"dominate monster|xge",
+				"dominate monster|MOD",
 				"Earthquake",
 				"Feeblemind",
 				"Incendiary Cloud",
 				"maddening darkness|xge",
-				"Maze",
+				"Maze|MOD",
 				"Mind Blank",
 				"Power Word Stun",
 				"Tsunami",
-				"Astral Projection",
 				"Foresight",
-				"Imprisonment",
-				"invulnerability|xge",
+				"Imprisonment|MOD",
+				"invulnerability|MOD",
 				"manipulate fate|OCC",
-				"Power Word Heal",
+				"Power Word Heal|MOD",
 				"Power Word Kill",
-				"psychic scream|xge",
+				"psychic scream|MOD",
 				"True Polymorph",
-				"True Resurrection",
-				"Shapechange",
-				"Weird",
+				"True Resurrection|MOD",
+				"Shapechange|MOD",
+				"Weird|MOD",
 				"vortex blast|kibblestasty:gs",
 				"suffocate|kibblestasty:gs",
 				"hurricane slash|kibblestasty:gs",
@@ -777,7 +772,7 @@
 									"type": "entries",
 									"name": "Quick Build",
 									"entries": [
-										"You can make an Occultist quickly by following these suggestions. First, Wisdom should be your highest ability score, followed by Constitution or Dexterity. Second, choose the {@background hermit} background. Third, choose the {@spell poison spray} and {@spell produce flame} cantrips, along with the 1st-level spells {@spell burning hands}, {@spell cause fear|XGE}, {@spell cure wounds}, and {@spell tasha's hideous laughter}."
+										"You can make an Occultist quickly by following these suggestions. First, Wisdom should be your highest ability score, followed by Constitution or Dexterity. Second, choose the {@background hermit} background. Third, choose the {@spell poison spray} and {@spell produce flame} cantrips, along with the 1st-level spells {@spell burning hands}, {@spell cause fear|MOD}, {@spell cure wounds}, and {@spell tasha's hideous laughter}."
 									]
 								}
 							]
@@ -855,7 +850,7 @@
 					"name": "Spell Slots",
 					"entries": [
 						"The Occultist table shows how many spell slots you have to cast your Occultist spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
-						"For example, if you know the 1st-level spell {@spell witch bolt|PHB|witchbolt} and have a 1st-level and a 2nd-level spell slot available, you can cast witchbolt using either slot."
+						"For example, if you know the 1st-level spell {@spell witch bolt|MOD|witchbolt} and have a 1st-level and a 2nd-level spell slot available, you can cast witchbolt using either slot."
 					]
 				},
 				{
@@ -1294,7 +1289,7 @@
 				}
 			],
 			"entries": [
-				"You learn the cantrip {@spell primal savagery|XGE}. When you deal damage to a creature with primal savagery, you can add your Wisdom modifier to the damage dealt. At 6th level, when you hit with primal savagery you can apply the effects of Witch's Touch as a bonus action."
+				"You learn the cantrip {@spell primal savagery|MOD}. When you deal damage to a creature with primal savagery, you can add your Wisdom modifier to the damage dealt. At 6th level, when you hit with primal savagery you can apply the effects of Witch's Touch as a bonus action."
 			]
 		},
 		{
@@ -1350,7 +1345,7 @@
 						],
 						[
 							"3rd",
-							"{@spell gentle repose}"
+							"{@spell gentle repose|MOD}"
 						],
 						[
 							"5th",
@@ -1402,11 +1397,11 @@
 						],
 						[
 							"3rd",
-							"{@spell continual flame}"
+							"{@spell continual flame|MOD}"
 						],
 						[
 							"5th",
-							"{@spell fireball}"
+							"{@spell fireball|MOD}"
 						],
 						[
 							"7th",
@@ -1454,7 +1449,7 @@
 						],
 						[
 							"3rd",
-							"{@spell warding bond}"
+							"{@spell warding bond|MOD}"
 						],
 						[
 							"5th",
@@ -1462,7 +1457,7 @@
 						],
 						[
 							"7th",
-							"{@spell aura of life}"
+							"{@spell aura of life|MOD}"
 						],
 						[
 							"9th",
@@ -1570,7 +1565,7 @@
 						],
 						[
 							"9th",
-							"{@spell raise dead}"
+							"{@spell raise dead|MOD}"
 						]
 					]
 				}
@@ -1940,7 +1935,7 @@
 				}
 			],
 			"entries": [
-				"You learn the {@spell investiture of flame|XGE|investiture of fire}, {@spell investiture of ice|XGE}, and {@spell investiture of stone|XGE} spells. These are Occultist spells for you. When you cast one of these spells, you can choose to shorten the duration of the spell to to 1 minute. When you do so, these spells do not require concentration."
+				"You learn the {@spell investiture of flame|MOD|investiture of fire}, {@spell investiture of ice|MOD}, and {@spell investiture of stone|MOD} spells. These are Occultist spells for you. When you cast one of these spells, you can choose to shorten the duration of the spell to to 1 minute. When you do so, these spells do not require concentration."
 			]
 		},
 		{
@@ -2104,15 +2099,15 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell earth tremor|XGE}"
+							"{@spell earth tremor|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell earthbind|XGE}"
+							"{@spell earthbind|MOD}"
 						],
 						[
 							"5th",
-							"{@spell erupting earth|XGE}"
+							"{@spell erupting earth|MOD}"
 						],
 						[
 							"7th",
@@ -2156,15 +2151,15 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell ice knife|XGE}"
+							"{@spell ice knife|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell snilloc's snowball swarm|XGE|snowball storm}"
+							"{@spell snowball swarm|MOD|snowball storm}"
 						],
 						[
 							"5th",
-							"{@spell sleet storm}"
+							"{@spell sleet storm|MOD}"
 						],
 						[
 							"7th",
@@ -2212,11 +2207,11 @@
 						],
 						[
 							"3rd",
-							"{@spell pyrotechnics|XGE}"
+							"{@spell pyrotechnics|MOD}"
 						],
 						[
 							"5th",
-							"{@spell fireball}"
+							"{@spell fireball|MOD}"
 						],
 						[
 							"7th",
@@ -2260,7 +2255,7 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell thunderwave}"
+							"{@spell thunderwave|MOD}"
 						],
 						[
 							"3rd",
@@ -2727,78 +2722,6 @@
 			]
 		},
 		{
-			"name": "Animate Object",
-			"level": 2,
-			"school": "T",
-			"time": [
-				{
-					"number": 1,
-					"unit": "bonus action"
-				}
-			],
-			"range": {
-				"type": "point",
-				"distance": {
-					"amount": 60,
-					"type": "feet"
-				}
-			},
-			"components": {
-				"v": true,
-				"s": true
-			},
-			"duration": [
-				{
-					"type": "timed",
-					"concentration": true,
-					"duration": {
-						"amount": 1,
-						"type": "minute",
-						"upTo": true
-					}
-				}
-			],
-			"classes": {
-				"fromClassList": [
-					{
-						"name": "Bard",
-						"source": "PHB"
-					},
-					{
-						"name": "Occultist",
-						"source": "OCC"
-					},
-					{
-						"name": "Sorcerer",
-						"source": "PHB"
-					},
-					{
-						"name": "Wizard",
-						"source": "PHB"
-					}
-				]
-			},
-			"source": "OCC",
-			"entries": [
-				"You bring a small or smaller object to life. Its Constitution is 10 and its Intelligence and Wisdom are 3, and its Charisma is 1. Its speed is 30 feet; if the object lacks legs or other appendages it can use for locomotion, it instead has a flying speed of 30 feet and can hover. The object has the following stats: HP: 20, AC: 18, Str: 4, Dex: 18. The object has an attack modifier equal to your spell attack modifier. If the object is a weapon, it deals damage equal to the weapon's damage dice + your Wisdom modifier on hit dealing that weapons damage type, otherwise it deals 1d4 + your Wisdom modifier bludgeoning damage on hit.",
-				"As a bonus action, you can mentally command the animated object as long as it is within 60 feet of you. You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor. If you issue no commands, the creature only defends itself against hostile creatures. Once given an order, the creature continues to follow it until its task is complete.",
-				"If the object is securely attached to a surface or a larger object, such as a chain bolted to a wall, its speed is 0. It has blindsight with a radius of 30 feet and is {@condition blinded|PHB|blind} beyond that distance. When the animated object drops to 0 hit points, it reverts to its original object form, and any remaining damage carries over to its original object form."
-			],
-			"page": 15,
-			"damageInflict": [
-				"bludgeoning"
-			],
-			"spellAttack": [
-				"M"
-			],
-			"miscTags": [
-				"SMN"
-			],
-			"areaTags": [
-				"ST"
-			]
-		},
-		{
 			"name": "Animate Shadow",
 			"level": 3,
 			"school": "I",
@@ -2811,7 +2734,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"amount": 60,
+					"amount": 30,
 					"type": "feet"
 				}
 			},
@@ -2839,20 +2762,46 @@
 						"name": "Occultist",
 						"source": "OCC"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Shadow Magic",
+							"shortName": "Shadow",
+							"source": "XGE"
+						}
+					}
 				]
 			},
 			"source": "OCC",
 			"entries": [
-				"Targeting a creature you can see within range, you bring it's shadow to life under your control. If the creature has a CR of more than 3 or the creature has no shadow (either from the nature of the creature or from the lack of a light source to cast one) the spell fails.",
-				"Otherwise a copy of the creature is created using its game statistics is created adjacent to the creature (on the side away from the brightest light near it). The shadow has no legendary actions, legendary resistance, and cannot cast spells. The shadow creature has hit points equal to half the target's hit points, and looks like mirrored version of the creature it was summoned from formed from inky black smoke. The creature is resistant to bludgeoning, piercing, and slashing damage from non-magical sources while in darkness. The creature is vulnerable to all damage while in bright light, and always vulnerable to fire, lightning, and radiant damage. If the shadow is killed, the target creature it was summoned from casts no shadows for the next 8 hours.",
-				"The shadow acts immediately after the creature's turn, and without further direction it attempts to follow and takes the attack action against it was summoned from. As a reaction to the shadow starting it's turn, the caster can exert control over it and cause it to move and take its action as the caster directs."
+				"{@b Target:} Range 6, Sight",
+				"{@b Restrictions:} Target must cast a shadow (and therefore must be in either dim or bright light); target must be Gargantuan or smaller, and target's CR must be at most 9.",
+				"{@b Effect:} Create a Summon (Shadow). The Shadow is a shadowy, ephemeral copy of the target creature with the following modifications:",
+				{
+					"type": "list",
+					"items": [
+						"HP equal to half of the target's current HP",
+						"No legendary or mythic traits",
+						"Cannot access any ability with limited uses or recharge",
+						"Cannot gain hit points or temporary hit points",
+						"Has none of the target's resistances or immunities, and cannot gain any.",
+						"Vulnerable to radiant, fire, and lightning damage. Vulnerable to all damage while in bright light."
+					]
+				},
+				"The Shadow acts immediately after the target's turn, and attempts to follow and take the Attack action against the target. As a reaction to the shadow starting its turn, the caster can exert control over it, directing its movement and actions.",
+				"The Shadow disappears if its origin is killed. If the Shadow is killed, its origin doesn't cast a shadow for the next 8 hours."
 			],
 			"entriesHigherLevel": [
 				{
 					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
-						"When you cast this spell using a 5th- or 6th-level spell slot, the maximum CR of the target increases to CR 4. When you cast it using a 7th- or 8th-level spell slot, the maximum CR of the target increases to CR 5. When you cast it using a spell slot of 9th level or higher, the maximum CR of the target increases to CR 6."
+						"When you cast this spell using a higher level spell slot, the maximum CR you can effect is equal to 3 times the spell's level."
 					]
 				}
 			],
@@ -2997,8 +2946,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"amount": 60,
-					"type": "feet"
+					"type": "touch"
 				}
 			},
 			"components": {
@@ -3030,12 +2978,20 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You bind a creature to a point within 5 feet of it, causing a glowing chains of light to connect it to that point. For the duration of the spell, if the creature attempts to move away from that point, the must make a Wisdom saving throw, or be unable to move more than 5 feet away from from that point until the start of their next turn.",
-				"If a creature starts its turn more than 10 feet from the binding point, they must make a Strength saving throw are dragged 5 feet toward the binding point."
+				"You bind a creature to a point within 5 feet of it, causing a glowing chains of light to connect it to that point. ",
+				"{@b Target:} Touch",
+				"{@b Effect:} On cast, create a Nexus on the creature's current position. Whenever the creature attempts to move away from the Nexus, they must make a Strength save; on a failure, they cannot move more than 1 space away from the Nexus this turn.",
+				"Whenever the target starts its turn more than 2 spaces away from the Nexus, they must succeed a Strength save or be pulled 2 spaces toward the Nexus.",
+				{
+					"type": "inset",
+					"name": "Wording Clarification",
+					"entries": [
+						"\"Cannot move more than 1 space away from the Nexus\" means they cannot {@i increase} their distance from the Nexus by more than 1; it does not mean they are bound to only move next to the Nexus."
+					]
+				}
 			],
 			"page": 16,
 			"savingThrow": [
-				"wisdom",
 				"strength"
 			],
 			"areaTags": [
@@ -3180,7 +3136,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"amount": 60,
+					"amount": 30,
 					"type": "feet"
 				}
 			},
@@ -3213,7 +3169,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You curse a target creature, causing an overwhelming sense of powerlessness to wash over it. Any time the target creature attempts to attack, cast a spell that deals damage, or use an action that deals damage, it must make a Wisdom saving throw. On failure, they complete their action, but their action does no damage to any target."
+				"You curse a target creature, causing an overwhelming sense of powerlessness to wash over it.",
+				"{@b Target:} Range 6, Sight",
+				"{@b Restrictions:} The material component of this spell cannot be substituted by a focus or pouch.",
+				"{@b Effect:} You place a curse on the target. While cursed, any time the target creature attempts an action that deals damage, it must make a Wisdom saving throw. On failure, they complete their action, but their action does no damage to any target.",
+				"{@b Concentration:} Whenever you take damage while maintaining concentration on this spell, you must make a Concentration save."
 			],
 			"page": 16,
 			"savingThrow": [
@@ -3266,8 +3226,21 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You can inflict crippling agony on a foe. Choose one creature that you can see within range to make a Constitution saving throw. If the target fails, it becomes crippled with horrific pain. Whenever the creation moves more than half of it's movement speed or takes an action, the crippling pain causes it to take {@damage 1d6} necrotic damage.",
-				"It can repeat the saving throw at the end of each of its turns, the target can make a Constitution saving throw. On a success, the spell ends."
+				"You inflict crippling agony on a foe, causing it to take damage whenever it exerts itself.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Save:} Constitution",
+				"{@b Fail:} Until the spell ends, whenever the target uses more than half of its standard movement or takes any action, it takes 1d6 necrotic damage.",
+				"{@b Pass:} Target suffers the above effects until the end of their next turn.",
+				"{@b End:} Target repeats the save at end of its turns, ending the spell on a success."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When upcast, increase the cold damage by {@scaledamage 1d6|3,5,7,9|1d6} for every two levels above 1st."
+					]
+				}
 			],
 			"page": 17,
 			"damageInflict": [
@@ -4003,7 +3976,9 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"Targeting a creature with 6 or more intelligence, you inflict an instantaneous headache on it. The target takes 1 psychic damage at the start of its turn, and has disadvantage on Constitution saving throws to maintain Concentration or Intelligence ability checks."
+				"{@b Target:} Range 12",
+				"{@b Restrictions:} Must have at least 6 Intelligence",
+				"{@b Effect:} The target takes {@damage 1} psychic damage at the start of its turns; this damage provokes concentration saves. Additionally, the target has disadvantage on all Intelligence checks and saves."
 			],
 			"page": 19,
 			"damageInflict": [
@@ -4026,7 +4001,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"amount": 60,
+					"amount": 30,
 					"type": "feet"
 				}
 			},
@@ -4075,9 +4050,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You curse a target to die. The targets current and maximum hit points is reduced by {@damage 3d10 + 10}. If this causes a creatures to have zero hit points, the creature dies.",
-				"For the duration of the spell, the target cannot regain hit points unless from a magical effect cast by a spell slot of higher level than this spell slot this curse was cast with, and any death saving throw they roll is automatically considered a 1.",
-				"At the start of a creatures turn while they are under the effect of this spell, they make a Charsima saving throw. On failure, their current and maximum hit points is reduced by {@damage 1d10 + 10}. On a successful save, the spell ends. A creature's maximum hit points are restored when it takes a long rest."
+				"You curse a target to die.",
+				"{@b Target:} Range 6, Sight",
+				"{@b Restrictions:} The material component of this spell cannot be substituted by a focus or pouch.",
+				"{@b Effect:} You curse your target for the duration of this spell. The targets current and maximum hit points is reduced by {@damage 3d10 + 10}. If this causes a creatures to have zero or negative hit points, the creature dies.",
+				"While cursed, the target cannot regain hit points unless from a magical effect cast by a spell slot of higher level than this spell slot this curse was cast with, and any death save they roll is automatically considered a 1.",
+				"At the start of a creatures turn while cursed, they make a Charsima saving throw. On failure, their current and maximum hit points is reduced by {@damage 1d10 + 10}. On a successful save, the spell ends. A creature's maximum hit points are restored when it takes a long rest."
 			],
 			"page": 19,
 			"areaTags": [
@@ -4377,16 +4355,20 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You cast a curse targeting two individuals. Both targets must make a Charisma saving throw (which they can choose to fail). If both targets fail their saving throws, for the duration of the spell their souls are swapped. A soul controls the body it inhabits. It gains any ability score or action the body had (besides legendary actions or legendary resistance), but retains it's own spell casting (if it has the spellcasting, innate or otherwise), and has disadvantage on all attack rolls and strength, dexterity, and constitution saving throws for 1d4 turns after swapping bodies.",
-				"At the end of a swapped creatures turn, it can choose to repeat the saving throw, ending the effect on a successful save. It its CR (or character level if it has no CR) is higher than the body of the creature it is, it has advantage on the save.",
-				"If a creature dies while while it's soul is swapped, the souls return to their original bodies. If a soul was in a dying creature that returns to a living body, that creature takes {@damage 5d10} necrotic damage."
+				"{@b Target:} Range 12, two creatures",
+				"{@b Restrictions:} The material component of this spell cannot be substituted by a focus or pouch.",
+				"{@b Save:} Intelligence; targets may choose to fail",
+				"{@b Effect:} You curse both targets, swapping their minds. If both targets fail their saving throws, while cursed their souls are swapped. A soul controls the body it inhabits. It gains any ability score or action the body had (except for legendary/mythic traits) and has disadvantage on all attack rolls and Strength, Dexterity, and Constitution saving throws for 1d4 turns after swapping bodies. While swapped in this manner, a creature cannot take actions that are directly harmful to itself (stabbing itself, etc).",
+				"If a creature dies (or makes a Mortality Roll) while while it's soul is swapped, the souls return to their original bodies. If a soul was in a dying creature that returns to a living body, that creature takes {@damage 5d10} necrotic damage.",
+				"{@b End:} At the end of a swapped creatures turn, it can choose to repeat the saving throw, ending the curse on a successful save. If its CR (or character level if it has no CR) is higher than the body of the creature it is, it has advantage on the save. Legendary and Mythic creatures automatically pass end-of-turn saves.",
+				"{@b Special:} You may instead cast this spell as a 1-hour ritual, with a range of 10 feet. Both targets must remain within the range for the entire ritual. If a target is incapacitated or at 0 hit points for the entire casting time, they automatically fail the initial save. When ritual cast in this manner, this spell's duration increases to 8 hours (concentration), and the targets no longer repeat the saving throw at the end of their turns. The curse ends if the targets are more than 1 mile apart. Legendary and Mythic creatures cannot be targeted in this manner."
 			],
 			"page": 20,
 			"damageInflict": [
 				"necrotic"
 			],
 			"savingThrow": [
-				"charisma"
+				"intelligence"
 			],
 			"areaTags": [
 				"MT"
@@ -4435,10 +4417,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You target a point and call forth tendrils, twisted vines, and gnarled roots of dark energy that erupt from the ground in a 60 foot radius. All creatures of your choice must make a Dexterity saving throw or be {@condition restrained} as the shadowy plant tendrils grasp and drain the life from it.",
-				"At start of a creature's turn, if it is restrained by the spell, it takes {@damage 2d10} bludgeoning damage, and {@damage 2d10} necrotic damage. Each time a creature takes necrotic damage from this spell, the caster regains 1d4 hit points.",
-				"A creature restrained by the tendrils can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself. A tendril can be destroyed, freeing a creature from its grasp. They have an AC of 10, 20 hit point, and are immune to all damage besides radiant and fire. Spells that deal radiant or fire damage to creatures in an area of effect also affect tendrils in that area.",
-				"Creatures that end their turn within the radius while not restrained must make a Dexterity saving throw or become restrained by the tendrils."
+				"You conjure a massive region of tendrils, twisted vines, and gnarled roots of dark energy, which restrain and drain the life from all those within.",
+				"{@b Target:} Range 24 Circle 12 (Affects ground only)",
+				"{@b Save:} Strength; Creatures make this save on cast and whenever they end their turn in the area.",
+				"{@b Fail:} Create a Totem (Tendril) which {@condition restrained||restrains} the target. The Totem has AC 10, HP 20, immunity to all damage except radiant/fire. A creature can only be {@condition restrained} by one Tendril at a time.",
+				"{@b Effect:} Whenever a creature starts their turn {@condition restrained} by a Tendril, they take {@damage 2d10} bludgeoning damage, and {@damage 2d10} necrotic damage, and the caster regains 1d4 hit points.",
+				"{@b End:} A creature can escape a Tendril by making a Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check against your spell save DC, or by killing the Tendril. If a creature escapes its Tendril, the Tendril is reabsorbed into the mass of vines and is removed."
 			],
 			"page": 20,
 			"conditionInflict": [
@@ -4449,7 +4433,7 @@
 				"necrotic"
 			],
 			"savingThrow": [
-				"dexterity"
+				"strength"
 			],
 			"miscTags": [
 				"HL"
@@ -4756,7 +4740,7 @@
 			"header": 1,
 			"entries": [
 				"{@i 1st-level Tradition of the Witch feature}",
-				"When you select this Tradition at first level you learn the spell {@spell find familiar}, and when you summon a familiar with this spell, it acts on your initiative. Additionally, can select 2 additional cantrips of your choice from the Occultist spell list."
+				"When you select this Tradition at first level you learn the spell {@spell find familiar|MOD}, and when you summon a familiar with this spell, it acts on your initiative. Additionally, can select 2 additional cantrips of your choice from the Occultist spell list."
 			]
 		},
 		{
@@ -4788,7 +4772,7 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell rotting curse|OCC}, {@spell arms of hadar}"
+							"{@spell rotting curse|OCC}, {@spell arms of hadar|MOD}"
 						],
 						[
 							"3rd",
@@ -4800,11 +4784,11 @@
 						],
 						[
 							"7th",
-							"{@spell blight}, {@spell evard's black tentacles}"
+							"{@spell blight}, {@spell black tentacles|MOD}"
 						],
 						[
 							"9th",
-							"{@spell killing curse|OCC}, {@spell contagion}"
+							"{@spell killing curse|OCC}, {@spell contagion|MOD}"
 						]
 					]
 				},
@@ -4830,11 +4814,11 @@
 						],
 						[
 							"5th",
-							"{@spell revivify}, {@spell mass healing word}"
+							"{@spell revivify|MOD}, {@spell mass healing word}"
 						],
 						[
 							"7th",
-							"{@spell banishment}, {@spell otiluke's resilient sphere}"
+							"{@spell banishment}, {@spell resilient sphere|MOD}"
 						],
 						[
 							"9th",
@@ -4868,7 +4852,7 @@
 						],
 						[
 							"7th",
-							"{@spell greater invisibility}, {@spell polymorph}"
+							"{@spell greater invisibility}, {@spell polymorph|MOD}"
 						],
 						[
 							"9th",
@@ -4890,7 +4874,7 @@
 			"header": 2,
 			"entries": [
 				"{@i 3rd-level Tradition of the Witch feature}",
-				"At 3rd level, when you cast {@spell find familiar}, your familiar gains an Intelligence, Wisdom and Charisma of 10, and the ability to speak any languages you speak.",
+				"At 3rd level, when you cast {@spell find familiar|MOD}, your familiar gains an Intelligence, Wisdom and Charisma of 10, and the ability to speak any languages you speak.",
 				{
 					"type": "entries",
 					"name": "Black Coven",
@@ -5072,7 +5056,7 @@
 			"header": 1,
 			"entries": [
 				"{@i 1st-level Tradition of the Oracle feature}",
-				"At 1st level when you select this Tradition, you have been touched by a divine revelation that has given you a gift of insight and a dramatic flair to deliver it - you learn the cantrips {@spell guidance} and {@spell thaumaturgy}.",
+				"At 1st level when you select this Tradition, you have been touched by a divine revelation that has given you a gift of insight and a dramatic flair to deliver it - you learn the cantrips {@spell guidance|MOD} and {@spell thaumaturgy}.",
 				"You learn the following spells at the following levels. These are occultist spells for you.",
 				{
 					"type": "table",
@@ -5087,7 +5071,7 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell identify}"
+							"{@spell identify|MOD}"
 						],
 						[
 							"3rd",
@@ -5095,15 +5079,15 @@
 						],
 						[
 							"5th",
-							"{@spell clairvoyance}"
+							"{@spell clairvoyance|MOD}"
 						],
 						[
 							"7th",
-							"{@spell locate creature}"
+							"{@spell locate creature|MOD}"
 						],
 						[
 							"9th",
-							"{@spell legend lore}"
+							"{@spell legend lore|MOD}"
 						]
 					]
 				}
@@ -5172,7 +5156,7 @@
 			"entries": [
 				"{@i 3rd-level Tradition of the Oracle feature}",
 				"Starting at 3rd level, your connection to the flow of fate gives you the ability to read from it, tracing outcomes and glimpsing the unknowable future. When you are hit by an attack, you can use your reaction to add your Wisdom modifier to your AC until the start of your next turn (including against the triggering attack). You can do this a number of times equal to your proficienecy bonus, regaining all uses on a long rest.",
-				"Additionally, you learn the spell {@spell augury} and can cast it at will without expending spell slot.",
+				"Additionally, you learn the spell {@spell augury|MOD} and can cast it at will without expending spell slot.",
 				{
 					"type": "inset",
 					"name": "Winding Paths of Fate",
@@ -5209,7 +5193,7 @@
 			"header": 2,
 			"entries": [
 				"{@i 14th-level Tradition of the Oracle feature}",
-				"Starting at 14th level, you can cast {@spell augury} a number of times equal to your Wisdom modifier before per day before it starts having a chance to return random answers.",
+				"Starting at 14th level, you can cast {@spell augury|MOD} a number of times equal to your Wisdom modifier before per day before it starts having a chance to return random answers.",
 				"Additionally, when you divine the future with augury, you can issue a cryptic prophecy, with three specific points for rolls that may occur within the next 30 minutes. For each specific point you prophesize, if you specify only the type of roll (for example, an attack, a Strength ({@skill Athletics}) check, or an initiative roll, etc), a d4 is reserved (example \"someone will be particularly quick when rolling initiative\").",
 				"If you specify a specific action and a specific person, a d6 is reserved (for example, \"when the wizard Caius rolls for initiative, he will be unusually quick\"). If you give it a specific unlikely condition, a d8 can be reserved at the discretion of the DM.",
 				"A specific action or person can only have one prophesized event. If that prophesized event takes place (at the discretion of the DM it has occurred), the oracle can spend the reserved die and add it to the roll; if multiple events trigger the prophecy, the oracle can select which of them is effected by the reserved die."

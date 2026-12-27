@@ -1,4 +1,11 @@
 {
+	"_meta": {
+		"otherSources": {
+			"monster": {
+				"MM": "HoL"
+			}
+		}
+	},
 	"monster": [
 		{
 			"name": "Apprentice",
@@ -39,13 +46,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"You cast one of the following wizard spells (spell save {@dc 11}), using Intelligence as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell minor illusion}",
 						{
-							"entry": "{@spell Fire Bolt}",
+							"entry": "{@spell Fire Bolt|MOD}",
 							"hidden": true
 						}
 					],
@@ -84,6 +92,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -100,10 +112,17 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true
 		},
@@ -151,13 +170,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"You cast one the following cleric spells (spell save {@dc 11}), using Wisdom as the spellcasting ability:"
 					],
 					"will": [
-						"{@spell guidance}",
+						"{@spell guidance|MOD}",
 						{
-							"entry": "{@spell Sacred Flame}",
+							"entry": "{@spell Sacred Flame|MOD}",
 							"hidden": true
 						}
 					],
@@ -184,6 +204,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"mace|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -199,7 +223,14 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true
 		},
@@ -256,9 +287,13 @@
 				{
 					"name": "Disengage",
 					"entries": [
-						"You take the Disengage action."
+						"You take the {@action Disengage} action."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"languageTags": [
 				"C",
@@ -268,6 +303,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -330,6 +366,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -338,6 +378,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true

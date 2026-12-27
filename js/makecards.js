@@ -47,10 +47,10 @@ class MakeCards extends BaseComponent {
 	}
 
 	_render_configSection () {
-		const $wrpConfig = $(`#wrp_config`).empty();
+		const wrpConfig = es(`#wrp_config`).empty();
 
-		const $btnResetDefaults = $(`<button class="btn btn-default btn-xs">Reset</button>`)
-			.click(() => {
+		const btnResetDefaults = ee`<button class="ve-btn ve-btn-default ve-btn-xs">Reset</button>`
+			.onn("click", () => {
 				Object.entries(MakeCards._AVAILABLE_TYPES)
 					.forEach(([entityType, typeMeta]) => {
 						const kColor = `color_${entityType}`;
@@ -61,57 +61,57 @@ class MakeCards extends BaseComponent {
 					});
 			});
 
-		$$($wrpConfig)`<h5 class="split-v-center"><div>New Card Defaults</div>${$btnResetDefaults}</h5>
+		ee(wrpConfig)`<h5 class="split-v-center"><div>New Card Defaults</div>${btnResetDefaults}</h5>
 		<div class="ve-flex-v-center bold">
-			<div class="col-4 text-center pr-2">Type</div>
-			<div class="col-4 text-center p-2">Color</div>
-			<div class="col-4 text-center pl-2">Icon</div>
+			<div class="ve-col-4 ve-text-center pr-2">Type</div>
+			<div class="ve-col-4 ve-text-center p-2">Color</div>
+			<div class="ve-col-4 ve-text-center pl-2">Icon</div>
 		</div>`;
 
-		const $getColorIconConfigRow = (entityType) => {
+		const getColorIconConfigRow = (entityType) => {
 			const entityMeta = MakeCards._AVAILABLE_TYPES[entityType];
 
 			const kColor = `color_${entityType}`;
 			const kIcon = `icon_${entityType}`;
-			const $iptColor = ComponentUiUtil.$getIptColor(this, kColor).addClass("cards-cfg__ipt-color");
-			const $dispIcon = $(`<div class="cards__disp-btn-icon"/>`);
-			const $btnChooseIcon = $$`<button class="btn btn-xs btn-default cards__btn-choose-icon">${$dispIcon}</button>`
-				.click(async () => {
+			const iptColor = ComponentUiUtil.getIptColor(this, kColor).addClass("cards-cfg__ipt-color");
+			const dispIcon = ee`<div class="cards__disp-btn-icon"></div>`;
+			const btnChooseIcon = ee`<button class="ve-btn ve-btn-xs ve-btn-default cards__btn-choose-icon">${dispIcon}</button>`
+				.onn("click", async () => {
 					const icon = await MakeCards._pGetUserIcon(this._state[kIcon]);
 					if (icon) this._state[kIcon] = icon;
 				});
-			const hkIcon = () => $dispIcon.css("background-image", `url('${MakeCards._getIconPath(this._state[kIcon])}')`);
+			const hkIcon = () => dispIcon.css({backgroundImage: `url('${MakeCards._getIconPath(this._state[kIcon])}')`});
 			this._addHookBase(kIcon, hkIcon);
 			hkIcon();
 
-			return $$`<div class="ve-flex-v-center stripe-even m-1">
-				<div class="col-4 ve-flex-vh-center pr-2">${entityMeta.searchTitle}</div>
-				<div class="col-4 ve-flex-vh-center p-2">${$iptColor}</div>
-				<div class="col-4 ve-flex-vh-center pl-2">${$btnChooseIcon}</div>
+			return ee`<div class="ve-flex-v-center stripe-even m-1">
+				<div class="ve-col-4 ve-flex-vh-center pr-2">${entityMeta.searchTitle}</div>
+				<div class="ve-col-4 ve-flex-vh-center p-2">${iptColor}</div>
+				<div class="ve-col-4 ve-flex-vh-center pl-2">${btnChooseIcon}</div>
 			</div>`;
 		};
 
-		Object.keys(MakeCards._AVAILABLE_TYPES).forEach(it => $getColorIconConfigRow(it).appendTo($wrpConfig));
+		Object.keys(MakeCards._AVAILABLE_TYPES).forEach(it => getColorIconConfigRow(it).appendTo(wrpConfig));
 	}
 
 	_render_cardList () {
-		const $wrpContainer = $(`#wrp_main`).empty();
+		const wrpContainer = es(`#wrp_main`).empty();
 
 		// region Search bar/add button
 		const menuSearch = ContextUtil.getMenu(this._render_getContextMenuOptions());
 
-		const $iptSearch = $(`<input type="search" class="form-control mr-2" placeholder="Search cards...">`);
-		const $btnAdd = $(`<button class="btn btn-primary mr-2"><span class="glyphicon glyphicon-plus"/> Add</button>`)
-			.click(evt => ContextUtil.pOpenMenu(evt, menuSearch));
-		const $btnReset = $(`<button class="btn btn-danger mr-2"><span class="glyphicon glyphicon-trash"/> Reset</button>`)
-			.click(() => {
-				if (!confirm("Are you sure?")) return;
+		const iptSearch = ee`<input type="search" class="form-control mr-2" placeholder="Search cards...">`;
+		const btnAdd = ee`<button class="ve-btn ve-btn-primary mr-2"><span class="glyphicon glyphicon-plus"></span> Add</button>`
+			.onn("click", evt => ContextUtil.pOpenMenu(evt, menuSearch));
+		const btnReset = ee`<button class="ve-btn ve-btn-danger mr-2"><span class="glyphicon glyphicon-trash"></span> Reset</button>`
+			.onn("click", async () => {
+				if (!await InputUiUtil.pGetUserBoolean({title: "Reset", htmlDescription: "Are you sure?", textYes: "Yes", textNo: "Cancel"})) return;
 				this._list.removeAllItems();
 				this._list.update();
 				this._doSaveStateDebounced();
 			});
-		const $btnExport = $(`<button class="btn btn-default"><span class="glyphicon glyphicon-download"/> Export JSON</button>`)
-			.click(() => {
+		const btnExport = ee`<button class="ve-btn ve-btn-default"><span class="glyphicon glyphicon-download"></span> Export JSON</button>`
+			.onn("click", () => {
 				const toDownload = this._list.items.map(it => {
 					const entityMeta = MakeCards._AVAILABLE_TYPES[it.values.entityType];
 					return {
@@ -126,12 +126,12 @@ class MakeCards extends BaseComponent {
 				});
 				DataUtil.userDownload("rpg-cards", toDownload, {isSkipAdditionalMetadata: true});
 			});
-		$$`<div class="w-100 no-shrink ve-flex-v-center mb-3">${$iptSearch}${$btnAdd}${$btnReset}${$btnExport}</div>`.appendTo($wrpContainer);
+		ee`<div class="w-100 no-shrink ve-flex-v-center mb-3">${iptSearch}${btnAdd}${btnReset}${btnExport}</div>`.appendTo(wrpContainer);
 		// endregion
 
 		// region Mass operations bar
 		const getSelCards = () => {
-			const out = this._list.visibleItems.filter(it => it.data.$cbSel.prop("checked"));
+			const out = this._list.visibleItems.filter(it => it.data.cbSel.prop("checked"));
 			if (!out.length) {
 				JqueryUtil.doToast({content: "Please select some cards first!", type: "warning"});
 				return null;
@@ -170,33 +170,32 @@ class MakeCards extends BaseComponent {
 			),
 		]);
 
-		const $btnMass = $(`<button class="btn btn-xs btn-default" title="Carry out actions on selected cards">Mass...</button>`)
-			.click(evt => ContextUtil.pOpenMenu(evt, menuMass));
-		$$`<div class="w-100 no-shrink ve-flex-v-center mb-2">${$btnMass}</div>`.appendTo($wrpContainer);
+		const btnMass = ee`<button class="ve-btn ve-btn-xs ve-btn-default" title="Carry out actions on selected cards">Mass...</button>`
+			.onn("click", evt => ContextUtil.pOpenMenu(evt, menuMass));
+		ee`<div class="w-100 no-shrink ve-flex-v-center mb-2">${btnMass}</div>`.appendTo(wrpContainer);
 		// endregion
 
 		// region Main content
 		// Headers
-		const $cbSelAll = $(`<input type="checkbox" title="Select All">`)
-			.click(() => {
-				const isSel = $cbSelAll.prop("checked");
-				this._list.visibleItems.forEach(it => it.data.$cbSel.prop("checked", isSel));
+		const cbSelAll = ee`<input type="checkbox" title="Select All">`
+			.onn("click", () => {
+				const isSel = cbSelAll.prop("checked");
+				this._list.visibleItems.forEach(it => it.data.cbSel.prop("checked", isSel));
 			});
-		$$`<div class="w-100 no-shrink ve-flex-v-center bold">
-			<div class="col-1 mr-2 ve-flex-vh-center">${$cbSelAll}</div>
-			<div class="col-3 mr-2 ve-flex-vh-center">Name</div>
-			<div class="col-1-5 mr-2 ve-flex-vh-center">Source</div>
-			<div class="col-1-5 mr-2 ve-flex-vh-center">Type</div>
-			<div class="col-1-1 mr-2 ve-flex-vh-center">Color</div>
-			<div class="col-1-1 mr-2 ve-flex-vh-center">Icon</div>
-			<div class="col-1 mr-2 ve-flex-vh-center">Count</div>
-			<div class="col-1-1 ve-flex-v-center ve-flex-h-right"/>
-		</div>`.appendTo($wrpContainer);
+		ee`<div class="w-100 no-shrink ve-flex-v-center bold">
+			<div class="ve-col-1 mr-2 ve-flex-vh-center">${cbSelAll}</div>
+			<div class="ve-col-3 mr-2 ve-flex-vh-center">Name</div>
+			<div class="ve-col-1-5 mr-2 ve-flex-vh-center">Source</div>
+			<div class="ve-col-1-5 mr-2 ve-flex-vh-center">Type</div>
+			<div class="ve-col-1-1 mr-2 ve-flex-vh-center">Color</div>
+			<div class="ve-col-1-1 mr-2 ve-flex-vh-center">Icon</div>
+			<div class="ve-col-1 mr-2 ve-flex-vh-center">Count</div>
+			<div class="ve-col-1-1 ve-flex-v-center ve-flex-h-right"></div>
+		</div>`.appendTo(wrpContainer);
 
-		const $wrpList = $(`<div class="w-100 h-100"/>`);
-		$$`<div class="ve-flex-col h-100 w-100 overflow-y-auto mt-2 overflow-x-hidden">${$wrpList}</div>`.appendTo($wrpContainer);
-
-		this._list = new List({$iptSearch, $wrpList, isUseJquery: true});
+		const wrpList = ee`<div class="w-100 h-100"></div>`;
+		ee`<div class="ve-flex-col h-100 w-100 ve-overflow-y-auto mt-2 ve-overflow-x-hidden">${wrpList}</div>`.appendTo(wrpContainer);
+		this._list = new List({iptSearch, wrpList});
 		this._list.init();
 		// endregion
 	}
@@ -221,7 +220,7 @@ class MakeCards extends BaseComponent {
 				const existing = this._list.items.find(it => it.values.page === fromSearch.page && it.values.source === fromSearch.source && it.values.hash === fromSearch.hash);
 				if (existing) {
 					existing.values.count++;
-					existing.data.$iptCount.val(existing.values.count);
+					existing.data.iptCount.val(existing.values.count);
 					return this._doSaveStateDebounced();
 				}
 
@@ -308,41 +307,41 @@ class MakeCards extends BaseComponent {
 
 		const loaded = await DataLoader.pCacheAndGet(cardMeta.page, cardMeta.source, cardMeta.hash);
 
-		const $cbSel = $(`<input type="checkbox">`);
+		const cbSel = ee`<input type="checkbox">`;
 
-		const $iptRgb = $(`<input type="color" class="form-control input-xs form-control--minimal">`)
+		const iptRgb = ee`<input type="color" class="form-control input-xs form-control--minimal">`
 			.val(cardMeta.color)
-			.change(() => setColor($iptRgb.val()));
+			.onn("change", () => setColor(iptRgb.val()));
 		const setColor = (rgb) => {
-			$iptRgb.val(rgb);
+			iptRgb.val(rgb);
 			listItem.values.color = rgb;
 			this._doSaveStateDebounced();
 		};
 
-		const $dispIcon = $(`<div class="cards__disp-btn-icon"/>`)
-			.css("background-image", `url('${MakeCards._getIconPath(cardMeta.icon)}')`);
-		const $btnIcon = $$`<button class="btn btn-default btn-xs cards__btn-choose-icon">${$dispIcon}</button>`
-			.click(async () => {
-				const icon = await MakeCards._pGetUserIcon();
+		const dispIcon = ee`<div class="cards__disp-btn-icon"></div>`
+			.css({backgroundImage: `url('${MakeCards._getIconPath(cardMeta.icon)}')`});
+		const btnIcon = ee`<button class="ve-btn ve-btn-default ve-btn-xs cards__btn-choose-icon">${dispIcon}</button>`
+			.onn("click", async () => {
+				const icon = await MakeCards._pGetUserIcon(listItem.values.icon);
 				if (icon) setIcon(icon);
 			});
 		const setIcon = (icon) => {
 			listItem.values.icon = icon;
-			$dispIcon.css("background-image", `url('${MakeCards._getIconPath(icon)}')`);
+			dispIcon.css({backgroundImage: `url('${MakeCards._getIconPath(icon)}')`});
 			this._doSaveStateDebounced();
 		};
 
-		const $iptCount = $(`<input class="form-control form-control--minimal input-xs text-center">`)
-			.change(() => {
-				const asNum = UiUtil.strToInt($iptCount.val(), 1, {min: 1, fallbackOnNaN: 1});
+		const iptCount = ee`<input class="form-control form-control--minimal input-xs ve-text-center">`
+			.onn("change", () => {
+				const asNum = UiUtil.strToInt(iptCount.val(), 1, {min: 1, fallbackOnNaN: 1});
 				listItem.values.count = asNum;
-				$iptCount.val(asNum);
+				iptCount.val(asNum);
 				this._doSaveStateDebounced();
 			})
 			.val(cardMeta.count);
 
-		const $btnCopy = $(`<button class="btn btn-default btn-xs mr-2" title="Copy JSON (SHIFT to view JSON)"><span class="glyphicon glyphicon-copy"/></button>`)
-			.click(async evt => {
+		const btnCopy = ee`<button class="ve-btn ve-btn-default ve-btn-xs mr-2" title="Copy JSON (SHIFT to view JSON)"><span class="glyphicon glyphicon-copy"></span></button>`
+			.onn("click", async evt => {
 				const entityMeta = MakeCards._AVAILABLE_TYPES[listItem.values.entityType];
 				const toCopy = {
 					count: listItem.values.count,
@@ -355,10 +354,13 @@ class MakeCards extends BaseComponent {
 				};
 
 				if (evt.shiftKey) {
-					const $content = Renderer.hover.$getHoverContent_statsCode(toCopy);
+					// eslint-disable-next-line vet-jquery/jquery
+					const content = Renderer.hover.$getHoverContent_statsCode(toCopy)[0];
 
 					Renderer.hover.getShowWindow(
-						$content,
+
+						// eslint-disable-next-line vet-jquery/jquery
+						$(content),
 						Renderer.hover.getWindowPositionFromEvent(evt),
 						{
 							title: `Card Data \u2014 ${listItem.name}`,
@@ -368,30 +370,30 @@ class MakeCards extends BaseComponent {
 					);
 				} else {
 					await MiscUtil.pCopyTextToClipboard(JSON.stringify(toCopy, null, 2));
-					JqueryUtil.showCopiedEffect($btnCopy, "Copied JSON!");
+					JqueryUtil.showCopiedEffect(btnCopy, {text: "Copied JSON!"});
 				}
 			});
-		const $btnDelete = $(`<button class="btn btn-danger btn-xs" title="Remove"><span class="glyphicon glyphicon-trash"/></button>`)
-			.click(() => {
+		const btnDelete = ee`<button class="ve-btn ve-btn-danger ve-btn-xs" title="Remove"><span class="glyphicon glyphicon-trash"></span></button>`
+			.onn("click", () => {
 				this._list.removeItemByIndex(uid);
 				this._list.update();
 				this._doSaveStateDebounced();
 			});
 
-		const $ele = $$`<label class="ve-flex-v-center my-1 w-100 lst__row lst--border lst__row-inner">
-			<div class="col-1 mr-2 ve-flex-vh-center">${$cbSel}</div>
-			<div class="col-3 mr-2 ve-flex-v-center">${loaded.name}</div>
-			<div class="col-1-5 mr-2 ve-flex-vh-center ${Parser.sourceJsonToColor(loaded.source)}" title="${Parser.sourceJsonToFull(loaded.source)}" ${Parser.sourceJsonToStyle(loaded.source)}>${Parser.sourceJsonToAbv(loaded.source)}</div>
-			<div class="col-1-5 mr-2 ve-flex-vh-center">${Parser.getPropDisplayName(cardMeta.entityType)}</div>
-			<div class="col-1-1 mr-2 ve-flex-vh-center">${$iptRgb}</div>
-			<div class="col-1-1 mr-2 ve-flex-vh-center">${$btnIcon}</div>
-			<div class="col-1 mr-2 ve-flex-vh-center">${$iptCount}</div>
-			<div class="col-1-1 ve-flex-v-center ve-flex-h-right">${$btnCopy}${$btnDelete}</div>
+		const ele = ee`<label class="ve-flex-v-center my-1 w-100 lst__row lst__row-border lst__row-inner">
+			<div class="ve-col-1 mr-2 ve-flex-vh-center">${cbSel}</div>
+			<div class="ve-col-3 mr-2 ve-flex-v-center">${Renderer.get().render(`{@${Parser.getPropTag(cardMeta.entityType)} ${DataUtil.proxy.getUid(loaded.__prop, loaded, {isMaintainCase: true})}}`)}</div>
+			<div class="ve-col-1-5 mr-2 ve-flex-vh-center ${Parser.sourceJsonToSourceClassname(loaded.source)}" title="${Parser.sourceJsonToFull(loaded.source)}">${Parser.sourceJsonToAbv(loaded.source)}</div>
+			<div class="ve-col-1-5 mr-2 ve-flex-vh-center">${Parser.getPropDisplayName(cardMeta.entityType)}</div>
+			<div class="ve-col-1-1 mr-2 ve-flex-vh-center">${iptRgb}</div>
+			<div class="ve-col-1-1 mr-2 ve-flex-vh-center">${btnIcon}</div>
+			<div class="ve-col-1 mr-2 ve-flex-vh-center">${iptCount}</div>
+			<div class="ve-col-1-1 ve-flex-v-center ve-flex-h-right">${btnCopy}${btnDelete}</div>
 		</label>`;
 
 		const listItem = new ListItem(
 			uid,
-			$ele,
+			ele,
 			loaded.name,
 			{
 				page: cardMeta.page,
@@ -405,8 +407,8 @@ class MakeCards extends BaseComponent {
 				entity: loaded,
 			},
 			{
-				$cbSel,
-				$iptCount,
+				cbSel,
+				iptCount,
 				setColor,
 				setIcon,
 			},
@@ -427,7 +429,7 @@ class MakeCards extends BaseComponent {
 	static _ct_dndstats (...attrs) { return `dndstats | ${attrs.join(" | ")}`; }
 
 	static _ct_htmlToText (html) {
-		return $(`<div>${html}</div>`).text().trim();
+		return ee`<div>${html}</div>`.txt().trim();
 	}
 	static _ct_renderEntries (entries, depth = 0) {
 		if (!entries || !entries.length) return [];
@@ -440,42 +442,50 @@ class MakeCards extends BaseComponent {
 
 	static _getCardContents_creature (mon) {
 		const renderer = RendererCard.get();
-		const fnGetSpellTraits = Renderer.monster.getSpellcastingRenderedTraits.bind(Renderer.monster, renderer);
-		const allTraits = Renderer.monster.getOrderedTraits(mon, {fnGetSpellTraits});
-		const allActions = Renderer.monster.getOrderedActions(mon, {fnGetSpellTraits});
+
+		const {
+			entsTrait,
+			entsAction,
+			entsBonusAction,
+			entsReaction,
+			entsLegendaryAction,
+			entsMythicAction,
+		} = Renderer.monster.getSubEntries(mon, {renderer});
 
 		return [
 			this._ct_subtitle(Renderer.monster.getTypeAlignmentPart(mon)),
 			this._ct_rule(),
 			this._ct_property("Armor class", this._ct_htmlToText(Parser.acToFull(mon.ac))),
 			this._ct_property("Hit points", this._ct_htmlToText(Renderer.monster.getRenderedHp(mon.hp))),
+			...(mon.resource || []).map(res => this._ct_property(res.name, this._ct_htmlToText(Renderer.monster.getRenderedResource(res)))),
 			this._ct_property("Speed", this._ct_htmlToText(Parser.getSpeedString(mon))),
 			this._ct_rule(),
 			this._ct_dndstats(...Parser.ABIL_ABVS.map(it => mon[it])),
 			this._ct_rule(),
 			mon.save ? this._ct_property("Saving Throws", this._ct_htmlToText(Renderer.monster.getSavesPart(mon))) : null,
 			mon.skill ? this._ct_property("Skills", this._ct_htmlToText(Renderer.monster.getSkillsString(Renderer.get(), mon))) : null,
+			mon.tool ? this._ct_property("Skills", this._ct_htmlToText(Renderer.monster.getToolsString(Renderer.get(), mon))) : null,
 			mon.vulnerable ? this._ct_property("Damage Vulnerabilities", this._ct_htmlToText(Parser.getFullImmRes(mon.vulnerable))) : null,
 			mon.resist ? this._ct_property("Damage Resistances", this._ct_htmlToText(Parser.getFullImmRes(mon.resist))) : null,
 			mon.immune ? this._ct_property("Damage Immunities", this._ct_htmlToText(Parser.getFullImmRes(mon.immune))) : null,
 			mon.conditionImmune ? this._ct_property("Condition Immunities", this._ct_htmlToText(Parser.getFullCondImm(mon.conditionImmune))) : null,
-			this._ct_property("Senses", this._ct_htmlToText(Renderer.monster.getSensesPart(mon))),
+			this._ct_property("Senses", this._ct_htmlToText(Renderer.monster.getSensesPart(mon, {isForcePassive: true}))),
 			this._ct_property("Languages", this._ct_htmlToText(Renderer.monster.getRenderedLanguages(mon.languages))),
-			this._ct_property("Challenge", this._ct_htmlToText(Parser.monCrToFull(mon.cr, {isMythic: !!mon.mythic}))),
+			this._ct_property("Challenge", this._ct_htmlToText(Renderer.monster.getChallengeRatingPart(mon))),
 			this._ct_rule(),
-			...(allTraits ? this._ct_renderEntries(allTraits, 2) : []),
-			allActions ? this._ct_section("Actions") : null,
-			...(allActions ? this._ct_renderEntries(allActions, 2) : []),
-			mon.bonus ? this._ct_section("Bonus Actions") : null,
-			...(mon.bonus ? this._ct_renderEntries(mon.bonus, 2) : []),
-			mon.reaction ? this._ct_section("Reactions") : null,
-			...(mon.reaction ? this._ct_renderEntries(mon.reaction, 2) : []),
-			mon.legendary ? this._ct_section("Legendary Actions") : null,
-			mon.legendary ? this._ct_text(this._ct_htmlToText(Renderer.monster.getLegendaryActionIntro(mon, {renderer}))) : null,
-			...(mon.legendary ? this._ct_renderEntries(mon.legendary, 2) : []),
-			mon.mythic ? this._ct_section("Mythic Actions") : null,
-			mon.mythic ? this._ct_text(this._ct_htmlToText(Renderer.monster.getSectionIntro(mon, {renderer, prop: "mythic"}))) : null,
-			...(mon.mythic ? this._ct_renderEntries(mon.mythic, 2) : []),
+			...(entsTrait?.length ? this._ct_renderEntries(entsTrait, 2) : []),
+			entsAction?.length ? this._ct_section("Actions") : null,
+			...(entsAction?.length ? this._ct_renderEntries(entsAction, 2) : []),
+			entsBonusAction?.length ? this._ct_section("Bonus Actions") : null,
+			...(entsBonusAction?.length ? this._ct_renderEntries(entsBonusAction, 2) : []),
+			entsReaction?.length ? this._ct_section("Reactions") : null,
+			...(entsReaction?.length ? this._ct_renderEntries(entsReaction, 2) : []),
+			entsLegendaryAction?.length ? this._ct_section("Legendary Actions") : null,
+			entsLegendaryAction?.length ? this._ct_text(this._ct_htmlToText(Renderer.monster.getLegendaryActionIntro(mon, {renderer}))) : null,
+			...(entsLegendaryAction?.length ? this._ct_renderEntries(entsLegendaryAction, 2) : []),
+			entsMythicAction?.length ? this._ct_section("Mythic Actions") : null,
+			entsMythicAction ? this._ct_text(this._ct_htmlToText(Renderer.monster.getSectionIntro(mon, {renderer, prop: "mythic"}))) : null,
+			...(entsMythicAction?.length ? this._ct_renderEntries(entsMythicAction, 2) : []),
 		].filter(Boolean);
 	}
 
@@ -491,15 +501,18 @@ class MakeCards extends BaseComponent {
 			];
 		})() : null;
 
+		const {entryTarget, entriesPlain} = Renderer.spell.getLayoutMeta(sp);
+
 		return [
 			this._ct_subtitle(Parser.spLevelSchoolMetaToFull(sp.level, sp.school, sp.meta, sp.subschools)),
 			this._ct_rule(),
-			this._ct_property("Casting Time", Parser.spTimeListToFull(sp.time)),
+			this._ct_property("Casting Time", Parser.spTimeListToFull(sp.time, sp.meta)),
 			this._ct_property("Range", Parser.spRangeToFull(sp.range)),
 			this._ct_property("Components", Parser.spComponentsToFull(sp.components, sp.level, {isPlainText: true})),
-			this._ct_property("Duration", Parser.spDurationToFull(sp.duration)),
+			this._ct_property("Duration", Parser.spDurationToFull(sp.duration, {isPlainText: true})),
+			entryTarget ? this._ct_property("Target", Renderer.stripTags(entryTarget)) : null,
 			this._ct_rule(),
-			...this._ct_renderEntries(sp.entries, 2),
+			...this._ct_renderEntries(entriesPlain, 2),
 			...(higherLevel || []),
 		].filter(Boolean);
 	}
@@ -507,12 +520,13 @@ class MakeCards extends BaseComponent {
 	static _getCardContents_item (item) {
 		MakeCards.utils.enhanceItemAlt(item);
 
-		const [typeRarityText, subTypeText, tierText] = Renderer.item.getTypeRarityAndAttunementText(item);
-		const [damage, damageType, propertiesTxt] = Renderer.item.getDamageAndPropertiesText(item);
+		const {typeRarityHtml, subTypeHtml, tierHtml} = Renderer.item.getTypeRarityAndAttunementHtmlParts(item);
+		const [ptDamage, ptProperties] = Renderer.item.getRenderedDamageAndProperties(item);
+		const ptMastery = Renderer.item.getRenderedMastery(item, {isSkipPrefix: true});
 		const ptWeight = Parser.itemWeightToFull(item);
 		const ptValue = Parser.itemValueToFullMultiCurrency(item);
-		const ptDamage = this._ct_htmlToText([damage, damageType].filter(Boolean).join(" "));
-		const ptProperties = this._ct_htmlToText([propertiesTxt].filter(Boolean)).substring(2);
+		const ptDamageCt = this._ct_htmlToText(ptDamage);
+		const ptPropertiesCt = this._ct_htmlToText(ptProperties);
 
 		const itemEntries = [];
 		if (item._fullEntries || (item.entries && item.entries.length)) {
@@ -524,11 +538,12 @@ class MakeCards extends BaseComponent {
 		}
 
 		return [
-			typeRarityText ? this._ct_htmlToText(this._ct_subtitle(typeRarityText.uppercaseFirst())) : null,
-			ptDamage ? this._ct_property(ptDamage.startsWith("AC") ? "Armor Class" : "Damage", ptDamage) : null,
-			ptProperties ? this._ct_property("Properties", ptProperties.uppercaseFirst()) : null,
-			subTypeText ? this._ct_property("Type", subTypeText.uppercaseFirst()) : null,
-			tierText ? this._ct_property("Tier", tierText.uppercaseFirst()) : null,
+			typeRarityHtml ? this._ct_htmlToText(this._ct_subtitle(typeRarityHtml)) : null,
+			ptDamageCt ? this._ct_property(ptDamageCt.startsWith("AC") ? "Armor Class" : "Damage", ptDamageCt) : null,
+			ptPropertiesCt ? this._ct_property("Properties", ptPropertiesCt.uppercaseFirst()) : null,
+			ptMastery ? this._ct_property("Mastery", ptMastery) : null,
+			subTypeHtml ? this._ct_property("Type", subTypeHtml) : null,
+			tierHtml ? this._ct_property("Tier", tierHtml) : null,
 			ptWeight ? this._ct_property("Weight", ptWeight) : null,
 			ptValue ? this._ct_property("Value", ptValue) : null,
 			itemEntries.length ? this._ct_rule() : null,
@@ -554,11 +569,14 @@ class MakeCards extends BaseComponent {
 	}
 
 	static _getCardContents_feat (feat) {
-		const prerequisite = Renderer.utils.prerequisite.getHtml(feat.prerequisite, {isListMode: true});
+		const prerequisite = Renderer.feat.getJoinedCategoryPrerequisites(
+			feat.category,
+			Renderer.utils.prerequisite.getHtml(feat.prerequisite, {isListMode: true}),
+		);
 		const ptRepeatable = Renderer.utils.getRepeatableHtml(feat, {isListMode: true});
 		Renderer.feat.initFullEntries(feat);
 		return [
-			(prerequisite && prerequisite !== "\u2014") ? this._ct_property("Prerequisites", prerequisite) : null,
+			(prerequisite && prerequisite !== "\u2014") ? this._ct_property("Type/Prerequisites", prerequisite) : null,
 			(ptRepeatable && ptRepeatable !== "\u2014") ? this._ct_property("Repeatable", ptRepeatable) : null,
 			(prerequisite || ptRepeatable) ? this._ct_rule() : null,
 			...this._ct_renderEntries(feat._fullEntries || feat.entries, 2),
@@ -612,42 +630,67 @@ class MakeCards extends BaseComponent {
 
 	static _pGetUserIcon (initialVal) {
 		return new Promise(resolve => {
-			const $iptStr = $(`<input class="form-control mb-2">`)
-				.keydown(async evt => {
-					// prevent double-binding the return key if we have autocomplete enabled
-					await MiscUtil.pDelay(17); // arbitrary delay to allow dropdown to render (~1000/60, i.e. 1 60 FPS frame)
-					if ($modalInner.find(`.typeahead.dropdown-menu`).is(":visible")) return;
-					// return key
-					if (evt.which === 13) doClose(true);
-					evt.stopPropagation();
-				});
-
-			if (initialVal) $iptStr.val(initialVal);
-
-			$iptStr.typeahead({
-				source: icon_names,
-				items: "16",
-				fnGetItemPrefix: (iconName) => {
-					return `<span class="cards__disp-typeahead-icon mr-2" style="background-image: url('${MakeCards._getIconPath(iconName)}')"/> `;
-				},
+			const comp = BaseComponent.fromObject({
+				selectedIcon: initialVal || null,
+				searchTerm: "",
 			});
 
-			const $btnOk = $(`<button class="btn btn-default">Confirm</button>`)
-				.click(() => doClose(true));
-			const {$modalInner, doClose} = UiUtil.getShowModal({
-				title: "Enter Icon",
-				isMinHeight0: true,
+			const btnMetas = icon_names
+				.reduce((accum, iconName) => {
+					const btn = ee`<button class="ve-btn ve-btn-default m-2 no-grow ve-self-flex-start">
+						<img src="${MakeCards._getIconPath(iconName)}" title="${iconName}" loading="lazy" class="w-50p h-50p">
+					</button>`
+						.onn("click", () => {
+							comp._state.selectedIcon = iconName;
+						});
+
+					comp._addHookBase("selectedIcon", () => {
+						btn.toggleClass("active", comp._state.selectedIcon === iconName);
+					})();
+
+					accum[iconName] = {btn};
+
+					return accum;
+				}, {});
+
+			comp._addHookBase("searchTerm", () => {
+				Object.entries(btnMetas)
+					.forEach(([iconName, btnMeta]) => {
+						btnMeta.btn.toggleVe(iconName.includes(comp._state.searchTerm) || iconName === comp._state.selectedIcon);
+					});
+			});
+
+			const iptSearch = ee`<input class="form-control mb-2">`;
+
+			UiUtil.bindTypingEnd({
+				ipt: iptSearch,
+				fnKeyup: () => comp._state.searchTerm = iptSearch.val().trim().toLowerCase(),
+			});
+
+			const btnOk = ee`<button class="ve-btn ve-btn-default">Confirm</button>`
+				.onn("click", () => doClose(true));
+
+			const {eleModalInner, doClose} = UiUtil.getShowModal({
+				title: "Select Icon",
 				cbClose: (isDataEntered) => {
 					if (!isDataEntered) return resolve(null);
-					const raw = $iptStr.val();
-					if (!raw.trim()) return resolve(null);
-					else return resolve(raw);
+					if (!comp._state.selectedIcon) return resolve(null);
+					else return resolve(comp._state.selectedIcon);
 				},
+				isHeight100: true,
+				isMaxWidth640p: true,
 			});
-			$iptStr.appendTo($modalInner);
-			$$`<div class="ve-flex-vh-center">${$btnOk}</div>`.appendTo($modalInner);
-			$iptStr.focus();
-			$iptStr.select();
+
+			ee(eleModalInner)`
+				<div>${iptSearch}</div>
+				<div class="ve-overflow-y-auto ve-flex ve-flex-wrap w-100 min-h-0 h-100 py-1 bb-1p mb-1 smooth-scroll">
+					${Object.values(btnMetas).map(({btn}) => btn)}
+				</div>
+				<div class="ve-flex-vh-center">${btnOk}</div>
+			`;
+
+			iptSearch.focus();
+			iptSearch.select();
 		});
 	}
 
@@ -719,7 +762,7 @@ MakeCards._AVAILABLE_TYPES = {
 		fnGetTags: (mon) => {
 			const types = Parser.monTypeToFullObj(mon.type);
 			const cr = mon.cr == null ? "unknown CR" : `CR ${(mon.cr.cr || mon.cr)}`;
-			return ["creature", Parser.sourceJsonToAbv(mon.source), types.type, cr, Renderer.utils.getRenderedSize(mon.size)];
+			return ["creature", Parser.sourceJsonToAbv(mon.source), ...types.types, cr, Renderer.utils.getRenderedSize(mon.size)];
 		},
 	},
 	item: {
@@ -731,8 +774,8 @@ MakeCards._AVAILABLE_TYPES = {
 		pFnSearch: SearchWidget.pGetUserItemSearch,
 		fnGetContents: MakeCards._getCardContents_item.bind(MakeCards),
 		fnGetTags: (item) => {
-			const [typeListText] = Renderer.item.getHtmlAndTextTypes(item);
-			return ["item", Parser.sourceJsonToAbv(item.source), ...typeListText];
+			const {textTypes} = Renderer.item.getRenderableTypeEntriesMeta(item);
+			return ["item", Parser.sourceJsonToAbv(item.source), ...textTypes];
 		},
 	},
 	spell: {
@@ -766,8 +809,8 @@ MakeCards._AVAILABLE_TYPES = {
 		},
 	},
 	race: {
-		searchTitle: "Race",
-		pageTitle: "Races",
+		searchTitle: "Species",
+		pageTitle: "Species",
 		page: UrlUtil.PG_RACES,
 		colorDefault: "#a7894b",
 		iconDefault: "family-tree",
@@ -823,9 +866,10 @@ MakeCards.utils = class {
 		const data = await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/makecards.json`);
 		data.reducedItemProperty.forEach(p => MakeCards.utils._addItemProperty(p));
 		data.reducedItemType.forEach(t => {
-			if (t.abbreviation === "SHP") {
+			if (t.abbreviation === Parser.ITM_TYP_ABV__VEHICLE_WATER && t.source === Parser.SRC_PHB) {
 				const cpy = MiscUtil.copy(t);
-				cpy.abbreviation = "AIR";
+				cpy.abbreviation = Parser.ITM_TYP_ABV__VEHICLE_AIR;
+				cpy.source = Parser.SRC_DMG;
 				MakeCards.utils._addItemType(cpy);
 			}
 			MakeCards.utils._addItemType(t);
@@ -833,51 +877,72 @@ MakeCards.utils = class {
 	}
 
 	// region items
-	static _addItemProperty (p) {
-		if (MakeCards.utils.itemPropertyMap[p.abbreviation]) return;
-		if (p.entries || p.entriesTemplate) {
-			const cpy = MiscUtil.copy(p);
-			MakeCards.utils.itemPropertyMap[p.abbreviation] = p.name ? cpy : {
+	static _addItemProperty (ent) {
+		const lookupSource = ent.source.toLowerCase();
+		const lookupAbv = ent.abbreviation.toLowerCase();
+
+		if (MiscUtil.get(MakeCards.utils._itemPropertyMap, lookupSource, lookupAbv)) return;
+
+		if (ent.entries || ent.entriesTemplate) {
+			const cpy = MiscUtil.copy(ent);
+			MiscUtil.set(MakeCards.utils._itemPropertyMap, lookupSource, lookupAbv, ent.name ? cpy : {
 				...cpy,
-				name: p.entries[0].name.toLowerCase(),
-			};
+				name: ent.entries[0].name.toLowerCase(),
+			});
 			return;
 		}
-		MakeCards.utils.itemPropertyMap[p.abbreviation] = {};
+
+		MiscUtil.set(MakeCards.utils._itemPropertyMap, lookupSource, lookupAbv, {});
 	}
 
-	static _addItemType (t) {
-		if (MakeCards.utils.itemTypeMap[t.abbreviation]?.entries || MakeCards.utils.itemTypeMap[t.abbreviation]?.entriesTemplate) return;
-		const cpy = MiscUtil.copy(t);
-		MakeCards.utils.itemTypeMap[t.abbreviation] = t.name ? cpy : {
+	static _addItemType (ent) {
+		const lookupSource = ent.source.toLowerCase();
+		const lookupAbv = ent.abbreviation.toLowerCase();
+
+		if (MiscUtil.get(MakeCards.utils._itemTypeMap, lookupSource, lookupAbv)) return;
+
+		const cpy = MiscUtil.copy(ent);
+		MiscUtil.set(MakeCards.utils._itemTypeMap, lookupSource, lookupAbv, ent.name ? cpy : {
 			...cpy,
-			name: t.entries[0].name.toLowerCase(),
-		};
+			name: ent.entries[0].name.toLowerCase(),
+		});
 	}
 
 	static enhanceItemAlt (item) {
 		delete item._fullEntries;
 
-		if (item.type && (MakeCards.utils.itemPropertyMap[item.type] || Renderer.item.typeMap[item.type])) {
-			Renderer.item._initFullEntries(item);
-			(((MakeCards.utils.itemTypeMap[item.type] || Renderer.item.typeMap[item.type]) || {}).entries || []).forEach(e => item._fullEntries.push(e));
+		if (item.type) {
+			const {abbreviation, source} = DataUtil.itemType.unpackUid(item.type, {isLower: true});
+			const fromCustom = MiscUtil.get(MakeCards.utils._itemTypeMap, source, abbreviation);
+			if (fromCustom || Renderer.item.getType(item.type)) {
+				Renderer.item._initFullEntries(item);
+				(((fromCustom || Renderer.item.getType(item.type)) || {}).entries || []).forEach(e => item._fullEntries.push(e));
+			}
 		}
 
 		if (item.property) {
 			item.property.forEach(p => {
-				if (MakeCards.utils.itemPropertyMap[p]) {
-					if (MakeCards.utils.itemPropertyMap[p].entries) {
+				const uid = p?.uid || p;
+				const {abbreviation, source} = DataUtil.itemProperty.unpackUid(uid, {isLower: true});
+
+				const fromCustom = MiscUtil.get(MakeCards.utils._itemPropertyMap, source, abbreviation);
+				if (fromCustom) {
+					if (fromCustom.entries) {
 						Renderer.item._initFullEntries(item);
-						MakeCards.utils.itemPropertyMap[p].entries.forEach(e => item._fullEntries.push(e));
+						fromCustom.entries.forEach(e => item._fullEntries.push(e));
 					}
-				} else if (Renderer.item.propertyMap[p].entries) {
+					return;
+				}
+
+				if (Renderer.item.getProperty(uid)?.entries) {
 					Renderer.item._initFullEntries(item);
-					Renderer.item.propertyMap[p].entries.forEach(e => item._fullEntries.push(e));
+					Renderer.item.getProperty(uid).entries.forEach(e => item._fullEntries.push(e));
 				}
 			});
 		}
 
-		if (item.type === "LA" || item.type === "MA" || item.type === "HA") {
+		const itemTypeAbv = item.type ? DataUtil.itemType.unpackUid(item.type).abbreviation : null;
+		if (itemTypeAbv === Parser.ITM_TYP_ABV__LIGHT_ARMOR || itemTypeAbv === Parser.ITM_TYP_ABV__MEDIUM_ARMOR || itemTypeAbv === Parser.ITM_TYP_ABV__HEAVY_ARMOR) {
 			if (item.resist) {
 				Renderer.item._initFullEntries(item);
 				item._fullEntries.push(`Resistance to ${item.resist} damage.`);
@@ -886,21 +951,21 @@ MakeCards.utils = class {
 				Renderer.item._initFullEntries(item);
 				item._fullEntries.push("Disadvantage on Stealth (Dexterity) checks.");
 			}
-			if (item.type === "HA" && item.strength) {
+			if (itemTypeAbv === Parser.ITM_TYP_ABV__HEAVY_ARMOR && item.strength) {
 				Renderer.item._initFullEntries(item);
 				item._fullEntries.push(`Speed reduced by 10 feet if Strength score less than ${item.strength}.`);
 			}
 		} else if (item.resist) {
-			if (item.type === "P") {
+			if (itemTypeAbv === Parser.ITM_TYP_ABV__POTION) {
 				Renderer.item._initFullEntries(item);
 				item._fullEntries.push(`Resistance to ${item.resist} damage for 1 hour.`);
 			}
-			if (item.type === "RG") {
+			if (itemTypeAbv === Parser.ITM_TYP_ABV__RING) {
 				Renderer.item._initFullEntries(item);
 				item._fullEntries.push(`Resistance to ${item.resist} damage.`);
 			}
 		}
-		if (item.type === "SCF") {
+		if (itemTypeAbv === Parser.ITM_TYP_ABV__SPELLCASTING_FOCUS) {
 			if (item.scfType === "arcane") {
 				Renderer.item._initFullEntries(item);
 				item._fullEntries.push("A sorcerer, warlock, or wizard can use this item as a spellcasting focus.");
@@ -917,5 +982,5 @@ MakeCards.utils = class {
 	}
 	// endregion
 };
-MakeCards.utils.itemTypeMap = {};
-MakeCards.utils.itemPropertyMap = {};
+MakeCards.utils._itemTypeMap = {};
+MakeCards.utils._itemPropertyMap = {};

@@ -35,7 +35,7 @@
 								{
 									"type": "entries",
 									"entries": [
-										"The stove was given a semblance of life through an {@spell animate objects} spell made permanent by a {@spell wish} spell."
+										"The stove was given a semblance of life through an {@spell animate objects|MOD} spell made permanent by a {@spell wish|MOD} spell."
 									]
 								}
 							]
@@ -65,8 +65,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Arcturia.jpg"
-					}
+						"path": "bestiary/WDMM/Arcturia.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -98,6 +99,16 @@
 						}
 					]
 				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/WDMM/Bore Worm.webp"
+					},
+					"credit": "Craig J Spearing"
+				}
 			]
 		},
 		{
@@ -111,8 +122,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Captain N'ghathrod.jpg"
-					}
+						"path": "bestiary/WDMM/Captain N'ghathrod.webp"
+					},
+					"credit": "Eric Belisle"
 				}
 			]
 		},
@@ -202,7 +214,7 @@
 								{
 									"type": "entries",
 									"entries": [
-										"This creature used to be two separate duergar, a male named Blork and a female named Muatha. Arcturia fused them together into a single creature by using magic that only a {@spell wish} spell can undo. Both skulls merged into one bulbous head that has three ears, three eyes, two noses, and two mouths. It has a third arm on the right side of its body, and its left leg splits into two at the knee, giving it three feet. The transformation drove the poor creature insane, and it regards all other creatures as threats that must be destroyed."
+										"This creature used to be two separate duergar, a male named Blork and a female named Muatha. Arcturia fused them together into a single creature by using magic that only a {@spell wish|MOD} spell can undo. Both skulls merged into one bulbous head that has three ears, three eyes, two noses, and two mouths. It has a third arm on the right side of its body, and its left leg splits into two at the knee, giving it three feet. The transformation drove the poor creature insane, and it regards all other creatures as threats that must be destroyed."
 									]
 								}
 							]
@@ -219,8 +231,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Dezmyr Shadowdusk.jpg"
-					}
+						"path": "bestiary/WDMM/Dezmyr Shadowdusk.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -247,6 +260,20 @@
 			]
 		},
 		{
+			"name": "Ezzat",
+			"source": "WDMM",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/WDMM/Ezzat.webp"
+					},
+					"credit": "Zoltan Boros"
+				}
+			]
+		},
+		{
 			"name": "Fazrian",
 			"source": "WDMM",
 			"entries": [
@@ -266,18 +293,15 @@
 						}
 					]
 				}
-			]
-		},
-		{
-			"name": "Gorka Tharn",
-			"source": "WDMM",
+			],
 			"images": [
 				{
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Gorka Tharn.jpg"
-					}
+						"path": "bestiary/WDMM/Fazrian.webp"
+					},
+					"credit": "Sam Keiser"
 				}
 			]
 		},
@@ -316,8 +340,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Halaster Blackcloak.png"
-					}
+						"path": "bestiary/WDMM/Halaster Blackcloak.webp"
+					},
+					"credit": "Clint Cearley"
 				}
 			]
 		},
@@ -378,8 +403,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Lava Child.png"
-					}
+						"path": "bestiary/WDMM/Lava Child.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -407,7 +433,7 @@
 									"type": "entries",
 									"name": "Magical Essence",
 									"entries": [
-										"The process that creates a living spell changes the nature of its magic. A living spell isn't subject to {@spell dispel magic} and isn't affected by an {@spell antimagic field}."
+										"The process that creates a living spell changes the nature of its magic. A living spell isn't subject to {@spell dispel magic|MOD} and isn't affected by an {@spell antimagic field}."
 									]
 								}
 							]
@@ -415,7 +441,7 @@
 						{
 							"type": "entries",
 							"entries": [
-								"Like an overzealous butler or maid, a living {@spell unseen servant} spell busies itself with tasks in hopes of pleasing its creator. It can wield simple weapons but prefers not to. {@spell See invisibility}, {@spell true seeing}, and similar effects reveal that the servant has a shape similar to that of a slender humanoid adult."
+								"Like an overzealous butler or maid, a living {@spell unseen servant} spell busies itself with tasks in hopes of pleasing its creator. It can wield simple weapons but prefers not to. {@spell See invisibility}, {@spell true seeing|MOD}, and similar effects reveal that the servant has a shape similar to that of a slender humanoid adult."
 							]
 						}
 					]
@@ -498,8 +524,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Muiral.png"
-					}
+						"path": "bestiary/WDMM/Muiral.webp"
+					},
+					"credit": "Sidharth Chaturvedi"
 				}
 			]
 		},
@@ -579,8 +606,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Scaladar.jpg"
-					}
+						"path": "bestiary/WDMM/Scaladar.webp"
+					},
+					"credit": "Leesha Hannigan"
 				}
 			]
 		},
@@ -619,7 +647,7 @@
 								{
 									"type": "entries",
 									"entries": [
-										"A drow priestess of Lolth placed a curse on Shunn and forced him into exile after he displeased her. The curse partially transformed him into a spider, giving him eight red arachnid eyes, a mouth full of fangs, and black bristles sprouting from his slender limbs. A remove curse or {@spell greater restoration} spell restores Shunn's natural form, but Shunn doesn't want the curse lifted. His horrific appearance strikes fear into the hearts of his comrades-in-arms and has earned him favor with Xanathar. Shunn believes that returning to his normal form might weaken his influence over his gang and diminish his status in the Xanathar Guild."
+										"A drow priestess of Lolth placed a curse on Shunn and forced him into exile after he displeased her. The curse partially transformed him into a spider, giving him eight red arachnid eyes, a mouth full of fangs, and black bristles sprouting from his slender limbs. A remove curse or {@spell greater restoration|MOD} spell restores Shunn's natural form, but Shunn doesn't want the curse lifted. His horrific appearance strikes fear into the hearts of his comrades-in-arms and has earned him favor with Xanathar. Shunn believes that returning to his normal form might weaken his influence over his gang and diminish his status in the Xanathar Guild."
 									]
 								}
 							]
@@ -752,8 +780,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Trobriand.jpg"
-					}
+						"path": "bestiary/WDMM/Trobriand.webp"
+					},
+					"credit": "Scott Murphy"
 				}
 			]
 		},
@@ -765,8 +794,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Umbraxakar.jpg"
-					}
+						"path": "bestiary/WDMM/Umbraxakar.webp"
+					},
+					"credit": "Eric Belisle"
 				}
 			]
 		},
@@ -846,8 +876,9 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "bestiary/WDMM/Werebat.png"
-					}
+						"path": "bestiary/WDMM/Werebat.webp"
+					},
+					"credit": "Shawn Wood"
 				}
 			]
 		},
@@ -892,6 +923,16 @@
 							]
 						}
 					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "bestiary/WDMM/Wyllow.webp"
+					},
+					"credit": "Zoltan Boros"
 				}
 			]
 		}

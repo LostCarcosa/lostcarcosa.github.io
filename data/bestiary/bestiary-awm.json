@@ -49,10 +49,11 @@
 				{
 					"name": "Constrict",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, one target. {@h}13 ({@damage 3d6+3}) bludgeoning damage. If the target is Medium or smaller, it is {@condition grappled} (escape {@dc 13}) and pulled 5 feet toward the big water slurpent. Until this grapple ends, the target is {@condition restrained}, the big water slurpent tries to drown it, and the big water slurpent can't constrict another target."
+						"{@atk mw} {@hit 5} to hit, one target. {@h}13 ({@damage 3d6+3}) bludgeoning damage. If the target is Medium or smaller, it is {@condition grappled} (escape {@dc 13}) and pulled 5 feet toward the big water slurpent. Until this {@action grapple} ends, the target is {@condition restrained}, the big water slurpent tries to drown it, and the big water slurpent can't constrict another target."
 					]
 				}
 			],
+			"tokenCustom": true,
 			"damageTags": [
 				"B"
 			],
@@ -61,7 +62,6 @@
 			],
 			"conditionInflict": [
 				"grappled",
-				"invisible",
 				"restrained"
 			],
 			"hasToken": true,
@@ -117,13 +117,13 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}3 ({@damage 1d6+2}) piercing damage."
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6+2}) piercing damage."
 					]
 				},
 				{
 					"name": "Claws",
 					"entries": [
-						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}1 ({@damage 1d4+2}) slashing damage."
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4+2}) slashing damage."
 					]
 				}
 			],
@@ -185,12 +185,17 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 1} to hit, reach 5 ft., one target. {@h}1 ({@damage 1d4 ‒1}) piercing damage."
+						"{@atk mw} {@hit 1} to hit, reach 5 ft., one target. {@h}1 ({@damage 1d4 - 1}) piercing damage."
 					]
 				}
 			],
+			"familiar": true,
+			"tokenCustom": true,
 			"traitTags": [
 				"Pack Tactics"
+			],
+			"damageTags": [
+				"P"
 			],
 			"miscTags": [
 				"MW"
@@ -254,6 +259,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Amphibious"
 			],
@@ -262,6 +268,12 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"conditionInflict": [
+				"charmed"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -298,14 +310,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"The hag's spellcasting ability is Charisma (spell save {@dc 12}). It can innately cast the following spells:"
+					],
 					"will": [
 						"{@spell dancing lights}",
 						"{@spell minor illusion}",
-						"{@spell vicious mockery}"
-					],
-					"footerEntries": [
-						"The hag's spellcasting ability is Charisma",
-						"(spell save {@dc 12}). It can innately cast the following spells:"
+						"{@spell vicious mockery|MOD}"
 					]
 				}
 			],
@@ -327,13 +339,13 @@
 				{
 					"name": "Illusory Appearance",
 					"entries": [
-						"The hag covers herself with a magical illusion that allows her to look like another creature of her general size and shape. The illusion ends when the hag chooses, or if she dies. A {@dc 20} Intelligence (Investigation) check will expose the hag's disguise."
+						"The hag covers herself with a magical illusion that allows her to look like another creature of her general size and shape. The illusion ends when the hag chooses, or if she dies. A {@dc 20} Intelligence ({@skill Investigation}) check will expose the hag's disguise."
 					]
 				},
 				{
 					"name": "Invisible Passage",
 					"entries": [
-						"The hag magically turns {@condition invisible} until she attacks or casts a spell, or until her concentration ends. While {@condition invisible}, she leaves no physical evidence of her passage, and can only be tracked by magic."
+						"The hag magically turns {@condition invisible} until she attacks or casts a spell, or until her {@status concentration} ends. While {@condition invisible}, she leaves no physical evidence of her passage, and can only be tracked by magic."
 					]
 				},
 				{
@@ -343,8 +355,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
-				"Amphibious"
+				"Amphibious",
+				"Mimicry"
 			],
 			"damageTags": [
 				"S"
@@ -358,8 +372,8 @@
 			"miscTags": [
 				"MW"
 			],
-			"conditionInflict": [
-				"invisible"
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -426,11 +440,16 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb",
+				"shortbow|phb"
+			],
 			"damageTags": [
 				"P",
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -449,7 +468,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"Dwarf"
+					"dwarf"
 				]
 			},
 			"alignment": [
@@ -472,6 +491,9 @@
 			"wis": 11,
 			"cha": 10,
 			"passive": 0,
+			"resist": [
+				"poison"
+			],
 			"cr": "1/4",
 			"trait": [
 				{
@@ -489,6 +511,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortbow|phb"
+			],
 			"damageTags": [
 				"S"
 			],
@@ -502,6 +527,7 @@
 		},
 		{
 			"name": "Great Kroom, Purple Worm",
+			"shortName": "Great Kroom",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "AWM",
@@ -560,24 +586,19 @@
 				{
 					"name": "Tail Stinger",
 					"entries": [
-						"{@atk mw} {@hit 14} to hit, one creature. {@h}19 ({@damage 3d6 + 9}) piercing damage Target must make a {@dc 19} Constitution save, or take 42",
-						"({@dice 12d6}) poison damage."
+						"{@atk mw} {@hit 14} to hit, one creature. {@h}19 ({@damage 3d6 + 9}) piercing damage Target must make a {@dc 19} Constitution save, or take 42 ({@damage 12d6}) poison damage."
 					]
 				}
 			],
-			"environment": [
-				"desert",
-				"underdark"
+			"traitTags": [
+				"Tunneler"
 			],
-			"soundClip": {
-				"type": "external",
-				"url": "https://5e.tools/audio/bestiary/purple-worm.mp3"
-			},
 			"actionTags": [
 				"Multiattack",
 				"Swallow"
 			],
 			"damageTags": [
+				"I",
 				"P"
 			],
 			"miscTags": [
@@ -633,19 +654,17 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d8 + 3}) piercing damage. Target must make a {@dc 15} Constitution save, or take d",
-						"({@dice 1d10}) poison damage until cured."
+						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d8 + 3}) piercing damage. Target must make a {@dc 15} Constitution save, or take 6 ({@damage 1d10}) poison damage until cured."
 					]
 				},
 				{
 					"name": "Tentacle",
 					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 10 ft., one target. {@h}7 ({@damage 1d8 + 3}) bludgeoning damage ,Target must make a {@dc 19} Constitution save, or take 42",
-						"({@dice 12d6}) poison damage"
+						"{@atk mw} {@hit 6} to hit, reach 10 ft., one target. {@h}7 ({@damage 1d8 + 3}) bludgeoning damage. Target must make a {@dc 19} Constitution save, or take 42 ({@damage 12d6}) poison damage."
 					]
 				},
 				{
-					"name": "Slam",
+					"name": "Slam!",
 					"entries": [
 						"Target must make a {@dc 14} Constitution save, or be {@condition grappled}."
 					]
@@ -654,23 +673,29 @@
 			"environment": [
 				"underdark"
 			],
+			"tokenCustom": true,
 			"actionTags": [
 				"Multiattack",
 				"Tentacles"
 			],
 			"damageTags": [
 				"B",
+				"I",
 				"P"
 			],
 			"miscTags": [
 				"MW",
 				"RCH"
 			],
+			"conditionInflict": [
+				"grappled"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Hill Giant, Blorbo",
+			"shortName": "Blorbo",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "AWM",
@@ -720,6 +745,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatclub|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -727,6 +755,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
 			],
@@ -736,6 +765,7 @@
 		},
 		{
 			"name": "Saleeth the Couatl",
+			"shortName": "Saleeth",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "AWM",
@@ -774,12 +804,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The couatl's spellcasting ability is Charisma (spell save {@dc 14}). It can innately cast the following spells, requiring only verbal components:"
 					],
 					"will": [
-						"{@spell detect evil and good}",
-						"{@spell detect magic}",
+						"{@spell detect extraplanar beings|MOD}",
+						"{@spell detect magic|MOD}",
 						"{@spell detect thoughts}"
 					],
 					"daily": {
@@ -794,8 +825,8 @@
 						],
 						"1e": [
 							"{@spell dream}",
-							"{@spell greater restoration}",
-							"{@spell scrying}"
+							"{@spell greater restoration|MOD}",
+							"{@spell scrying|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -811,7 +842,7 @@
 				{
 					"name": "Shielded Mind",
 					"entries": [
-						"The couatl is immune to scrying and to any effect that would sense its emotions, read its thoughts, or detect its location."
+						"The couatl is immune to {@spell scrying|MOD} and to any effect that would sense its emotions, read its thoughts, or detect its location."
 					]
 				}
 			],
@@ -819,23 +850,24 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 8} to hit, reach 5 ft., one creature. {@h}8 ({@damage 1d6 + 5}) piercing damage, Target must make a {@dc 13} Constitution save, or fall {@condition unconscious}. Another creature can use an action to shake the target awake."
+						"{@atk mw} {@hit 8} to hit, reach 5 ft., one creature. {@h}8 ({@damage 1d6 + 5}) piercing damage. Target must make a {@dc 13} Constitution save, or fall {@condition unconscious}. Another creature can use an action to shake the target awake."
 					]
 				},
 				{
 					"name": "Constrict",
 					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 10 ft., one Medium or smaller creature. {@h}10 ({@damage 2d6 + 3}) bludgeoning damage, Target is {@condition grappled} (escape {@dc 15}). The couatl can constrain only one target at a time."
+						"{@atk mw} {@hit 6} to hit, reach 10 ft., one Medium or smaller creature. {@h}10 ({@damage 2d6 + 3}) bludgeoning damage. Target is {@condition grappled} (escape {@dc 15}). The couatl can constrain only one target at a time."
 					]
 				},
 				{
 					"name": "Change Shape",
 					"entries": [
-						"The couatl magically polymorphs into a humanoid or beast that has a challenge rating equal to or less than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the couatl's choice).",
+						"The couatl magically polymorphs into {@filter a humanoid or beast that has a challenge rating equal to or less than its own|bestiary|Challenge Rating=[&0;&4]|type=beast;humanoid}, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the couatl's choice).",
 						"In a new form, the couatl retains its game statistics and ability to speak, but its AC, movement modes, Strength, Dexterity, and other actions are replaced by those of the new form, and it gains any statistics and capabilities (except class features, legendary actions, and lair actions) that the new form has but that it lacks. If the new form has a bite attack, the couatl can use its bite in that form."
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Magic Weapons"
 			],
@@ -857,7 +889,11 @@
 				"RCH"
 			],
 			"conditionInflict": [
-				"grappled"
+				"grappled",
+				"unconscious"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true

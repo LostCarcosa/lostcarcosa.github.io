@@ -403,7 +403,7 @@
 									"type": "entries",
 									"name": "Quick Build",
 									"entries": [
-										"You can make a warlock quickly by following these suggestions. First, Intelligence should be your highest ability score, followed by Constitution. Second, choose the {@background charlatan} background. Third, choose the {@spell eldritch blast} and {@spell chill touch} cantrips, along with the 1st-level spells {@spell charm person} and {@spell witch bolt}."
+										"You can make a warlock quickly by following these suggestions. First, Intelligence should be your highest ability score, followed by Constitution. Second, choose the {@background charlatan} background. Third, choose the {@spell eldritch blast|MOD} and {@spell grave assault|MOD} cantrips, along with the 1st-level spells {@spell charm person|MOD} and {@spell witch bolt|MOD}."
 									]
 								}
 							]
@@ -643,7 +643,7 @@
 					"expanded": {
 						"s1": [
 							"create or destroy water",
-							"thunderwave"
+							"thunderwave|mod"
 						],
 						"s2": [
 							"gust of wind",
@@ -651,14 +651,14 @@
 						],
 						"s3": [
 							"lightning bolt",
-							"sleet storm"
+							"sleet storm|mod"
 						],
 						"s4": [
 							"control water",
 							"summon elemental|tce"
 						],
 						"s5": [
-							"Bigby's hand",
+							"arcane hand|mod",
 							"cone of cold"
 						]
 					}
@@ -691,11 +691,11 @@
 							"phantasmal force"
 						],
 						"s3": [
-							"phantom steed",
+							"phantom steed|mod",
 							"speak with dead"
 						],
 						"s4": [
-							"death ward",
+							"death ward|mod",
 							"greater invisibility"
 						],
 						"s5": [
@@ -748,7 +748,7 @@
 					"name": "Spell Slots",
 					"entries": [
 						"The Warlock table shows how many spell slots you have to cast your {@filter warlock spells|spells|class=warlock} of 1st through 5th level. The table also shows what the level of those slots is; all of your spell slots are the same level. To cast one of your warlock spells of 1st level or higher, you must expend a spell slot. You regain all expended spell slots when you finish a short or long rest.",
-						"For example, when you are 5th level, you have two 3rd-level spell slots. To cast the 1st-level spell {@spell witch bolt}, you must spend one of those slots, and you cast it as a 3rd-level spell."
+						"For example, when you are 5th level, you have two 3rd-level spell slots. To cast the 1st-level spell {@spell witch bolt|MOD}, you must spend one of those slots, and you cast it as a 3rd-level spell."
 					]
 				},
 				{
@@ -1073,7 +1073,7 @@
 								],
 								[
 									"5th",
-									"{@spell dominate person}, {@spell seeming}"
+									"{@spell dominate person|MOD}, {@spell seeming}"
 								]
 							]
 						}
@@ -1185,7 +1185,7 @@
 								],
 								[
 									"3rd",
-									"{@spell fireball}, {@spell stinking cloud}"
+									"{@spell fireball|MOD}, {@spell stinking cloud}"
 								],
 								[
 									"4th",
@@ -1193,7 +1193,7 @@
 								],
 								[
 									"5th",
-									"{@spell flame strike}, {@spell hallow}"
+									"{@spell flame strike}, {@spell hallow|MOD}"
 								]
 							]
 						}
@@ -1306,15 +1306,15 @@
 								],
 								[
 									"3rd",
-									"{@spell clairvoyance}, {@spell sending}"
+									"{@spell clairvoyance|MOD}, {@spell sending|MOD}"
 								],
 								[
 									"4th",
-									"{@spell dominate beast}, {@spell Evard's black tentacles}"
+									"{@spell dominate beast}, {@spell Black Tentacles|MOD}"
 								],
 								[
 									"5th",
-									"{@spell dominate person}, {@spell telekinesis}"
+									"{@spell dominate person|MOD}, {@spell telekinesis}"
 								]
 							]
 						}
@@ -1427,11 +1427,11 @@
 								],
 								[
 									"4th",
-									"{@spell aura of life}, {@spell death ward}"
+									"{@spell aura of life|MOD}, {@spell death ward|MOD}"
 								],
 								[
 									"5th",
-									"{@spell contagion}, {@spell legend lore}"
+									"{@spell contagion|MOD}, {@spell legend lore|MOD}"
 								]
 							]
 						}
@@ -1454,8 +1454,8 @@
 			"level": 1,
 			"header": 1,
 			"entries": [
-				"Starting at 1st level, you learn the {@spell spare the dying} cantrip, which counts as a warlock cantrip for you. You also have advantage on saving throws against any disease.",
-				"Additionally, undead have difficulty harming you. If an undead targets you directly with an attack or a harmful spell, that creature must make a Wisdom saving throw against your spell save DC (an undead needn't make the save when it includes you in an area effect, such as the explosion of {@spell fireball}). On a failed save, the creature must choose a new target or forfeit targeting someone instead of you, potentially wasting the attack or spell. On a successful save, the creature is immune to this effect for 24 hours. An undead is also immune to this effect for 24 hours if you target it with an attack or a harmful spell."
+				"Starting at 1st level, you learn the {@spell spare the dying|MOD} cantrip, which counts as a warlock cantrip for you. You also have advantage on saving throws against any disease.",
+				"Additionally, undead have difficulty harming you. If an undead targets you directly with an attack or a harmful spell, that creature must make a Wisdom saving throw against your spell save DC (an undead needn't make the save when it includes you in an area effect, such as the explosion of {@spell fireball|MOD}). On a failed save, the creature must choose a new target or forfeit targeting someone instead of you, potentially wasting the attack or spell. On a successful save, the creature is immune to this effect for 24 hours. An undead is also immune to this effect for 24 hours if you target it with an attack or a harmful spell."
 			]
 		},
 		{
@@ -1469,7 +1469,7 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"Starting at 6th level, you can give yourself vitality when you cheat death or when you help someone else cheat it. You can regain hit points equal to {@dice 1d8} + your Constitution modifier (minimum of 1 hit point) when you succeed on a death saving throw or when you stabilize a creature with {@spell spare the dying}.",
+				"Starting at 6th level, you can give yourself vitality when you cheat death or when you help someone else cheat it. You can regain hit points equal to {@dice 1d8} + your Constitution modifier (minimum of 1 hit point) when you succeed on a death saving throw or when you stabilize a creature with {@spell spare the dying|MOD}.",
 				"Once you use this feature, you can't use it again until you finish a long rest."
 			]
 		},
@@ -1536,7 +1536,7 @@
 							"rows": [
 								[
 									"1st",
-									"{@spell create or destroy water}, {@spell thunderwave}"
+									"{@spell create or destroy water}, {@spell thunderwave|MOD}"
 								],
 								[
 									"2nd",
@@ -1544,7 +1544,7 @@
 								],
 								[
 									"3rd",
-									"{@spell lightning bolt}, {@spell sleet storm}"
+									"{@spell lightning bolt}, {@spell sleet storm|MOD}"
 								],
 								[
 									"4th",
@@ -1552,7 +1552,7 @@
 								],
 								[
 									"5th",
-									"{@spell Bigby's hand} (appears as a tentacle), {@spell cone of cold}"
+									"{@spell Arcane Hand|MOD} (appears as a tentacle), {@spell cone of cold}"
 								]
 							]
 						}
@@ -1643,7 +1643,7 @@
 			"header": 2,
 			"entries": [
 				"{@i 10th-level Fathomless feature}",
-				"You learn the spell {@spell Evard's black tentacles}. It counts as a warlock spell for you, but it doesn't count against the number of spells you know. You can also cast it once without a spell slot, and you regain the ability to do so when you finish a long rest.",
+				"You learn the spell {@spell Black Tentacles|MOD}. It counts as a warlock spell for you, but it doesn't count against the number of spells you know. You can also cast it once without a spell slot, and you regain the ability to do so when you finish a long rest.",
 				"Whenever you cast this spell, your patron's magic bolsters you, granting you a number of temporary hit points equal to your warlock level. Moreover, damage can't break your concentration on this spell."
 			]
 		},
@@ -1739,9 +1739,9 @@
 							"rows": [
 								[
 									"1st",
-									"{@spell detect evil and good}",
+									"{@spell detect extraplanar beings|MOD}",
 									"{@spell sanctuary}",
-									"{@spell thunderwave}",
+									"{@spell thunderwave|MOD}",
 									"{@spell burning hands}",
 									"{@spell fog cloud}"
 								],
@@ -1758,8 +1758,8 @@
 									"{@spell create food and water}",
 									"{@spell meld into stone}",
 									"{@spell wind wall}",
-									"{@spell fireball}",
-									"{@spell sleet storm}"
+									"{@spell fireball|MOD}",
+									"{@spell sleet storm|MOD}"
 								],
 								[
 									"4th",
@@ -1779,7 +1779,7 @@
 								],
 								[
 									"9th",
-									"{@spell wish}",
+									"{@spell wish|MOD}",
 									"\u2014",
 									"\u2014",
 									"\u2014",
@@ -1954,11 +1954,11 @@
 								],
 								[
 									"3rd",
-									"{@spell phantom steed}, {@spell speak with dead}"
+									"{@spell phantom steed|MOD}, {@spell speak with dead}"
 								],
 								[
 									"4th",
-									"{@spell death ward}, {@spell greater invisibility}"
+									"{@spell death ward|MOD}, {@spell greater invisibility}"
 								],
 								[
 									"5th",
@@ -2015,7 +2015,7 @@
 			"header": 1,
 			"entries": [
 				"{@i 1st-level Undead feature}",
-				"Should you perish, the power of your patron can drag you back from the grave- once. If you remain dead for one minute or longer, you are automatically resurrected as if by the {@spell revivify} spell, and your creature type becomes undead (though you also retain any other types you had previously). Any effect that can affect any of your creature types affects you.",
+				"Should you perish, the power of your patron can drag you back from the grave- once. If you remain dead for one minute or longer, you are automatically resurrected as if by the {@spell revivify|MOD} spell, and your creature type becomes undead (though you also retain any other types you had previously). Any effect that can affect any of your creature types affects you.",
 				"Once you are brought back to life by this feature, your patron's mercy is exhausted, and it cannot be used again."
 			]
 		},
@@ -2117,7 +2117,7 @@
 								],
 								[
 									"3rd",
-									"{@spell daylight}, {@spell revivify}"
+									"{@spell illuminate|MOD}, {@spell revivify|MOD}"
 								],
 								[
 									"4th",
@@ -2125,7 +2125,7 @@
 								],
 								[
 									"5th",
-									"{@spell flame strike}, {@spell greater restoration}"
+									"{@spell flame strike}, {@spell greater restoration|MOD}"
 								]
 							]
 						}
@@ -2152,7 +2152,7 @@
 			"level": 1,
 			"header": 1,
 			"entries": [
-				"At 1st level, you learn the {@spell sacred flame} and {@spell light} cantrips. They count as warlock cantrips for you, but they don't count against your number of cantrips known."
+				"At 1st level, you learn the {@spell sacred flame|MOD} and {@spell light} cantrips. They count as warlock cantrips for you, but they don't count against your number of cantrips known."
 			]
 		},
 		{
@@ -2253,7 +2253,7 @@
 								],
 								[
 									"3rd",
-									"{@spell blink}, {@spell elemental weapon}"
+									"{@spell blink}, {@spell elemental weapon|MOD}"
 								],
 								[
 									"4th",

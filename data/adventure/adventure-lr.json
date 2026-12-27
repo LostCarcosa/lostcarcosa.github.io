@@ -62,10 +62,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/000-caylz-lr-001-flip.png"
+										"path": "adventure/LR/000-caylz-lr-001-flip.webp"
 									},
 									"width": 1000,
-									"height": 960
+									"height": 960,
+									"credit": "Slawomir Maniak"
 								},
 								"Unfortunately for Gar, his newfound power has drawn the attention of wizards of both Turmish and Thay. More fortunately for Gar, these two great nations are so embroiled in their own conflict with one another that neither has the resources to devote to exploring this newly charted area of danger. Instead, their ships choose to chart a course around the area, avoiding it altogether for the time being.",
 								"Who might stand against the might of the elemental prophet? Perhaps new heroes will come to surface and seek out the source of these calamities. Coming from a quiet race of fish-folk, the locathah are indeed alarmed at the violent turn the waves have taken so near their home. Even now, champions rise from their ranks to seek answers and make the Sea of Fallen Stars safe once more for their people. This adventure includes the use of locathah as a playable character race, presented here for your enjoyment.",
@@ -95,10 +96,11 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "adventure/LR/001-9ogdg-lr-002.png"
+						"path": "adventure/LR/001-9ogdg-lr-002.webp"
 					},
 					"width": 1533,
-					"height": 956
+					"height": 956,
+					"credit": "Raymond Swanland"
 				},
 				"At the beginning of the adventure, set the scene by reading following boxed text aloud:",
 				{
@@ -180,7 +182,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/002-rkwsk-lr-004.jpg"
+										"path": "adventure/LR/002-rkwsk-lr-004.webp"
 									},
 									"title": "Map 1: Umberlee's Maw",
 									"width": 1301,
@@ -3472,13 +3474,14 @@
 									"hrefThumbnail": {
 										"type": "internal",
 										"path": "adventure/LR/thumbnail/002-rkwsk-lr-004.webp"
-									}
+									},
+									"credit": "Dyson Logos"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/003-hbo0x-lr-004-player.jpg"
+										"path": "adventure/LR/003-hbo0x-lr-004-player.webp"
 									},
 									"title": "Player Version",
 									"width": 1301,
@@ -3493,7 +3496,8 @@
 									},
 									"mapParent": {
 										"id": "05d"
-									}
+									},
+									"credit": "Dyson Logos"
 								}
 							]
 						},
@@ -3514,8 +3518,8 @@
 								"There are three different ways to descend into the coral structure from this point. There is a gaping hole in the hull of the caravel at the fore that leads directly into the lower deck, and from there into Umberlee's Maw.",
 								"The characters can pass through the doors that would normally lead to the captain's cabin aft, to discover that the floor has collapsed there leaving a crude set of stairs as well as a gaping hole to swim through, also to the lower deck.",
 								"Lastly, the characters can attempt to smash their way through the metal grate affixed to the floor of the upper deck (AC 19, 27 hit points, and immunity to poison and psychic damage) that also leads directly to the lower deck. It hasn't been here long, so it has only just begun to corrode.",
-								"There are four padlocks keeping the grate bolted down. Each grate can be opened with a successful DC 15 Dexterity check using {@item thieves' tools|PHB}. Three of the four must be unlocked in order to open the grate wide enough for the characters to pass through.",
-								"Lastly, a character with a crowbar can attempt to pry the grate open with a successful DC 20 Strength ({@skill Athletics}) check. If multiple characters have crowbars, and want to work together, then one of them can make a single check at advantage, representing their combined efforts."
+								"There are four padlocks keeping the grate bolted down. Each grate can be opened with a successful {@dc 15} Dexterity check using {@item thieves' tools|PHB}. Three of the four must be unlocked in order to open the grate wide enough for the characters to pass through.",
+								"Lastly, a character with a crowbar can attempt to pry the grate open with a successful {@dc 20} Strength ({@skill Athletics}) check. If multiple characters have crowbars, and want to work together, then one of them can make a single check at advantage, representing their combined efforts."
 							]
 						},
 						{
@@ -3537,10 +3541,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/004-hzcsk-lr-003.png"
+										"path": "adventure/LR/004-hzcsk-lr-003.webp"
 									},
 									"width": 760,
-									"height": 1000
+									"height": 1000,
+									"credit": "Conceptopolis"
 								},
 								"The fresh foodstuffs, including fruits, vegetables, breads, and hardtack, have been destroyed by sea water. Heavily salted meats that have been cured are salvageable, as is the ale, whose barrels are coated in a thick layer of tar to keep water out. Additionally, there are twenty {@item Healer's Kit|PHB|healer's kits}, closed in small iron boxes sealed with wax, 200 ballista bolts, 1000 yards of sailcloth, 500 feet of uncut silk rope, and four kegs of resin.",
 								"Two {@creature Drowned Blade|GoS|drowned blades} and two {@creature Drowned Ascetic|GoS|drowned ascetics} wait for intruders toward the ship's aft end on the lower deck of the caravel. As soon as any of the characters makes their way below deck, the undead attempt to ambush the party.",
@@ -3607,7 +3612,7 @@
 										"This area extends well beyond where you can see, stretching into the darkness. Thousands of humanoid corpses (humans, elves, dwarves, halflings, gnomes, and the odd half-orc) are neatly arranged in lines along the sea floor beneath the ceiling of the coral mountain, in some kind of macabre underwater morgue. Most of them are dressed in uniforms common among surface-dwellers traveling at sea."
 									]
 								},
-								"For the most part, the corpses are unmarred. Some bear the odd bump, bruise, or scrape, but it's obvious that wasn't the source of their demise. A successful DC 12 Wisdom ({@skill Medicine}) check allows a character to recognize that these sailors died by drowning.",
+								"For the most part, the corpses are unmarred. Some bear the odd bump, bruise, or scrape, but it's obvious that wasn't the source of their demise. A successful {@dc 12} Wisdom ({@skill Medicine}) check allows a character to recognize that these sailors died by drowning.",
 								{
 									"type": "entries",
 									"name": "Development",
@@ -3670,7 +3675,7 @@
 									"page": 8,
 									"id": "020",
 									"entries": [
-										"{@creature Amble|LR} speaks with a slow, deep resonance, and their head slowly gyrates when they get excited or want to make a point. The tortle has a gentle demeanor and loves to experience unfamiliar cultures that are peaceful. As a druid, {@creature Amble|LR} reveres both Selune and Eldath, and has a marked fondness for the Seldarine as well. It is important to note that as a tortle, {@creature Amble|LR} doesn't self-identify as either male or female. They are a member of the Circle of Dreams and has laid several clutches of eggs while traveling the Feywild.",
+										"{@creature Amble|LR} speaks with a slow, deep resonance, and their head slowly gyrates when they get excited or want to make a point. The tortle has a gentle demeanor and loves to experience unfamiliar cultures that are peaceful. As a druid, {@creature Amble|LR} reveres both Selûne and Eldath, and has a marked fondness for the Seldarine as well. It is important to note that as a tortle, {@creature Amble|LR} doesn't self-identify as either male or female. They are a member of the Circle of Dreams and has laid several clutches of eggs while traveling the Feywild.",
 										{
 											"type": "entries",
 											"name": "Amble's Rule",
@@ -3701,8 +3706,8 @@
 									]
 								},
 								"Nestled into the cracks of the coral throughout this chamber are four {@creature Sahuagin Hatchling Swarm|GoS|sahuagin hatchling swarms}. Characters with a passive Wisdom ({@skill Perception}) of 15 or higher spot tiny movements hidden deep within the walls.",
-								"Likewise, characters who succeed on an active DC 15 Wisdom ({@skill Perception}) check as they enter the chamber will also spot the movements. Let the players make this check if they wish, but don't prompt them to do so.",
-								"Otherwise, the characters are {@quickref Surprise|PHB|3|0|surprised} as the sahuagin hatchling swarms attack when they enter the chamber."
+								"Likewise, characters who succeed on an active {@dc 15} Wisdom ({@skill Perception}) check as they enter the chamber will also spot the movements. Let the players make this check if they wish, but don't prompt them to do so.",
+								"Otherwise, the characters are {@status surprised} as the sahuagin hatchling swarms attack when they enter the chamber."
 							]
 						},
 						{
@@ -3720,8 +3725,8 @@
 									]
 								},
 								"This area is occupied by three {@creature Drowned Ascetic|GoS|drowned ascetics}. As they don't have anything to do until they receive orders from the drowned master, or directly from {@creature Gar Shatterkeel|LR}, they all lay inert in a bunk, covered with a pile of blankets\u2014a force of habit from before they were undead.",
-								"It may not immediately be obvious that these creatures are in the cabin. Any character with a passive Wisdom ({@skill Perception}) of 15 or higher, or a character who succeeds on a DC 15 Wisdom ({@skill Perception}) check prior to entering will notice them. Otherwise, the characters may not recognize the threat until they've disturbed the creatures by making noise or by pulling back the blankets under which they lay.",
-								"Characters who are aware of the undead, or that want to remain undetected in general, must succeed on a DC 13 Dexterity ({@skill Stealth}) check upon entering the cabin, to avoid \"waking\" the drowned ascetics. If the creatures are alerted, they attack immediately. Otherwise, the characters can proceed through this area without conflict, assuming they don't search the bunks or move the blankets.",
+								"It may not immediately be obvious that these creatures are in the cabin. Any character with a passive Wisdom ({@skill Perception}) of 15 or higher, or a character who succeeds on a {@dc 15} Wisdom ({@skill Perception}) check prior to entering will notice them. Otherwise, the characters may not recognize the threat until they've disturbed the creatures by making noise or by pulling back the blankets under which they lay.",
+								"Characters who are aware of the undead, or that want to remain undetected in general, must succeed on a {@dc 13} Dexterity ({@skill Stealth}) check upon entering the cabin, to avoid \"waking\" the drowned ascetics. If the creatures are alerted, they attack immediately. Otherwise, the characters can proceed through this area without conflict, assuming they don't search the bunks or move the blankets.",
 								"The creatures were sailors when they were alive, so they are dressed in the uniforms commonly worn by sailors in the Turmish navy. Since they died suddenly from drowning, their clothing is only slightly worn from exposure to the briny depths.",
 								"Any conflict in this area will also attract the attention of the drowned undead in area 7, who join the fight at the end of the second round."
 							]
@@ -3748,7 +3753,7 @@
 									"page": 9,
 									"id": "028",
 									"entries": [
-										"Any character who takes a minute or more to study the maps on the wall, and who makes a successful DC 13 Intelligence ({@skill Investigation}) check, determines that they show detailed plans for a massive assault on key locations along the Turmish coastline. A character who exceeds the DC by 5 or more can tell from the strange markings and notes along the edges of the maps that someone intends to use the blood of a kraken to animate the legion of corpses inside the coral mountain."
+										"Any character who takes a minute or more to study the maps on the wall, and who makes a successful {@dc 13} Intelligence ({@skill Investigation}) check, determines that they show detailed plans for a massive assault on key locations along the Turmish coastline. A character who exceeds the DC by 5 or more can tell from the strange markings and notes along the edges of the maps that someone intends to use the blood of a kraken to animate the legion of corpses inside the coral mountain."
 									]
 								}
 							]
@@ -3779,7 +3784,7 @@
 											"page": 9,
 											"id": "02c",
 											"entries": [
-												"There are two ballistae traps hidden behind the fish in the back of this chamber. Thin tripwires have been strung up throughout the area, with the intent of protecting the stores from the nearby undead creatures that are sometimes attracted to any freshly caught fish. When entering the area, any character with a passive Wisdom ({@skill Perception}) of at least 15, or a character that makes a successful DC 15 Intelligence ({@skill Investigation}) check, notices the tripwires, and can avoid them. Failure means the trap is sprung.",
+												"There are two ballistae traps hidden behind the fish in the back of this chamber. Thin tripwires have been strung up throughout the area, with the intent of protecting the stores from the nearby undead creatures that are sometimes attracted to any freshly caught fish. When entering the area, any character with a passive Wisdom ({@skill Perception}) of at least 15, or a character that makes a successful {@dc 15} Intelligence ({@skill Investigation}) check, notices the tripwires, and can avoid them. Failure means the trap is sprung.",
 												"The tripwires spring the trap, but the kraken priests in the chamber nearby also have hidden triggers that allow them to fire both ballistae once from their side.",
 												{
 													"type": "inset",
@@ -3812,7 +3817,7 @@
 															"page": 9,
 															"id": "030",
 															"entries": [
-																"Ranged Weapon Attack: +8 to hit, range 120/480 ft., one or two targets. Hit: 16 ({@dice 3d10}) piercing damage plus 9 ({@dice 2d8}) poison damage, and the target must succeed on a DC 12 Constitution saving throw or contract {@disease bluerot|GoS} (see the \"{@condition Bluerot|GoS}\" sidebar). This attack can't gain advantage or disadvantage."
+																"Ranged Weapon Attack: +8 to hit, range 120/480 ft., one or two targets. Hit: 16 ({@dice 3d10}) piercing damage plus 9 ({@dice 2d8}) poison damage, and the target must succeed on a {@dc 12} Constitution saving throw or contract {@disease bluerot|GoS} (see the \"{@condition Bluerot|GoS}\" sidebar). This attack can't gain advantage or disadvantage."
 															]
 														}
 													]
@@ -3835,14 +3840,15 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/005-pmamp-lr-005.png"
+										"path": "adventure/LR/005-pmamp-lr-005.webp"
 									},
 									"width": 785,
-									"height": 1000
+									"height": 1000,
+									"credit": "Shawn Wood"
 								},
 								"In their last weary moments, an aged kraken rose to the surface nearby, and spoke to them telepathically. The creature was actually on its final swim: a group of powerful adventurers sought it out for its treasure, and though they failed to slay the kraken, it was so badly wounded in the fight that the rest of the sea life around it began to strike at it, taking advantage of its greatly weakened state.",
 								"Just before passing away, though, it transformed {@creature Fhenimore|LR} and {@creature Whymsee|LR} into kraken priests so they could protect its only offspring. Thankful for another chance at some kind of life, the two have embarked on this mission with great enthusiasm and have spent the last ten years looking for a place where they might protect the young titan from the world, so that it might grow in power.",
-								"{@creature Fhenimore|LR} is a tall, lanky human woman with a toowide mouth filled with rows and rows of sharp teeth, like a shark. To accommodate her life underwater, {@creature Fhenimore|LR}'s hands and feet are both webbed and, like a shark, she has an angular dorsal fin that protrudes from the middle of her back.",
+								"{@creature Fhenimore|LR} is a tall, lanky human woman with a too-wide mouth filled with rows and rows of sharp teeth, like a shark. To accommodate her life underwater, {@creature Fhenimore|LR}'s hands and feet are both webbed and, like a shark, she has an angular dorsal fin that protrudes from the middle of her back.",
 								"{@creature Whymsee|LR} is a shorter woman with broad shoulders. Her legs have been replaced with tentacles, and her upper torso is covered in some kind of tough, conical shell. When startled, she can tuck in her head and pull her tentacles up into the shell protectively, like a strange hermit crab.",
 								"When the characters peer into these chambers, read or paraphrase the following boxed text:",
 								{
@@ -3872,7 +3878,7 @@
 									]
 								},
 								"Assuming {@creature Fhenimore|LR} and {@creature Whymsee|LR} were alerted to the characters' presence, they're in this chamber when the party approaches. When the characters move into the space between {@area areas 8|029|x} and {@area 9|031|x}, {@creature Fhenimore|LR} speaks aloud to them, asking them to halt and turn around. She is strangely audible underwater.",
-								"Unless convinced otherwise, {@creature Fhenimore|LR} and {@creature Whymsee|LR} do their absolute best to keep from showing themselves, and remain protective of the area. If the characters want to proceed into area 10 without angering the kraken priests, they must succeed on DC 15 Charisma ({@skill Persuasion}) check and promise not to harm {@creature Fhenimore|LR} and {@creature Whymsee|LR}, or any other creature in their care.",
+								"Unless convinced otherwise, {@creature Fhenimore|LR} and {@creature Whymsee|LR} do their absolute best to keep from showing themselves, and remain protective of the area. If the characters want to proceed into area 10 without angering the kraken priests, they must succeed on {@dc 15} Charisma ({@skill Persuasion}) check and promise not to harm {@creature Fhenimore|LR} and {@creature Whymsee|LR}, or any other creature in their care.",
 								{
 									"type": "inset",
 									"name": "Roleplaying Fhenimore & Whymsee",
@@ -3886,12 +3892,13 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/006-4te04-lr-006.png"
+										"path": "adventure/LR/006-4te04-lr-006.webp"
 									},
 									"width": 914,
-									"height": 1000
+									"height": 1000,
+									"credit": "Joachim Barrum"
 								},
-								"Otherwise, as the characters pass between (or into) {@area areas 8|029|x} and {@area 9|031|x}, one of the kraken priests triggers the ballistae trap, firing both siege weapons simultaneously, while the other casts {@spell Evard's black tentacles}, effectively blocking off the entrance to area 10. On the following round, the other kraken priest will also cast {@spell Evard's black tentacles}, and the two of them will proceed to do whatever they can (such as casting command) to keep the characters caught up in those spell areas.",
+								"Otherwise, as the characters pass between (or into) {@area areas 8|029|x} and {@area 9|031|x}, one of the kraken priests triggers the ballistae trap, firing both siege weapons simultaneously, while the other casts {@spell Black Tentacles|MOD}, effectively blocking off the entrance to area 10. On the following round, the other kraken priest will also cast {@spell Black Tentacles|MOD}, and the two of them will proceed to do whatever they can (such as casting command) to keep the characters caught up in those spell areas.",
 								"Once the characters emerge from those areas, or manage to remove the spells altogether, the kraken priests cast {@spell lightning bolt} and then move to use their thunderous touch attack, as they have no choice but to engage in melee combat.",
 								"When both kraken priests have been reduced to half their hit points, they call for the {@creature young kraken|LR} to attack the characters. Likewise, if one or more of the kraken priests falls in combat, the creature emerges from its enclosure in the rear of the chamber to assault the party.",
 								{
@@ -3938,18 +3945,18 @@
 											"page": 11,
 											"id": "03b",
 											"entries": [
-												"When a character crosses the threshold of the bulkhead between the back and the front of the ship, the trap is triggered. When that occurs, refer to the \"Olhydra's Gambit\" sidebar. {@spell Dispel magic}, successfully cast against a 6th level spell, suppresses this trap for 1 minute.",
+												"When a character crosses the threshold of the bulkhead between the back and the front of the ship, the trap is triggered. When that occurs, refer to the \"Olhydra's Gambit\" sidebar. {@spell Dispel magic|MOD}, successfully cast against a 6th level spell, suppresses this trap for 1 minute.",
 												{
 													"type": "inset",
 													"name": "Olhydra's Gambit",
 													"page": 11,
 													"id": "03c",
 													"entries": [
-														"Tendrils of water surge from the hull of the ship, attempting to seize intruders. Any creature inside the ship must succeed on a DC 15 Strength saving throw or become {@condition grappled} and pulled to the closest wall inside the vessel, where they are {@condition restrained}.",
+														"Tendrils of water surge from the hull of the ship, attempting to seize intruders. Any creature inside the ship must succeed on a {@dc 15} Strength saving throw or become {@condition grappled} and pulled to the closest wall inside the vessel, where they are {@condition restrained}.",
 														{
 															"type": "list",
 															"items": [
-																"Restrained characters can use an action on their turn to make either a DC 15 Strength ({@skill Athletics}) check or a Dexterity ({@skill Acrobatics}) check to escape the grapple.",
+																"Restrained characters can use an action on their turn to make either a {@dc 15} Strength ({@skill Athletics}) check or a Dexterity ({@skill Acrobatics}) check to escape the grapple.",
 																"Unrestrained characters in the area must save against this effect at the beginning of their turn each round."
 															]
 														},
@@ -3973,10 +3980,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/007-ugyzu-lr-007.png"
+										"path": "adventure/LR/007-ugyzu-lr-007.webp"
 									},
 									"width": 1533,
-									"height": 327
+									"height": 327,
+									"credit": "Franz Vohwinkel"
 								},
 								"When the characters enter or look into this area, read or paraphrase the following boxed text:",
 								{
@@ -3990,7 +3998,7 @@
 								},
 								"This is {@creature Shoalar Quanderil|LR}, who was reincarnated by Gar to serve him in his new mission.",
 								"Once jovial and quick to laugh, Shoalar has grown quiet, bitter, and apprehensive. He doesn't understand how Gar can serve both Olhydra and Umberlee, and has developed an extreme mistrust of his morose benefactor. Because of this, it wouldn't take a great deal of effort to talk Shoalar down.",
-								"Any character who succeeds on a DC 13 Charisma ({@skill Intimidation}) check can get Shoalar to not immediately attack the party. Likewise, a successful DC 15 Charisma ({@skill Persuasion}) check will prompt the water genasi will tell the characters that he recently returned to life at the behest of his lord, {@creature Gar Shatterkeel|LR}. Shoalar can impart the following information to the characters:",
+								"Any character who succeeds on a {@dc 13} Charisma ({@skill Intimidation}) check can get Shoalar to not immediately attack the party. Likewise, a successful {@dc 15} Charisma ({@skill Persuasion}) check will prompt the water genasi will tell the characters that he recently returned to life at the behest of his lord, {@creature Gar Shatterkeel|LR}. Shoalar can impart the following information to the characters:",
 								{
 									"type": "list",
 									"items": [
@@ -4028,7 +4036,7 @@
 							"page": 12,
 							"id": "041",
 							"entries": [
-								" Accompanied by two {@creature Sea Lion|TftYP|sea lions} that he keeps as pets, {@creature Gar Shatterkeel|LR} resides in this underwater cave while he contemplates his next move and communes with Umberlee.",
+								"Accompanied by two {@creature Sea Lion|TftYP|sea lions} that he keeps as pets, {@creature Gar Shatterkeel|LR} resides in this underwater cave while he contemplates his next move and communes with Umberlee.",
 								"When the characters enter the chamber, read or paraphrase the following boxed text:",
 								{
 									"type": "insetReadaloud",
@@ -4039,7 +4047,7 @@
 									]
 								},
 								"Gar's power has grown by no small measure since he last encountered adventurers. Though he remains sullen and morose, he simultaneously projects an air of strength and confidence.",
-								"With the exception of anyone under the effect of a {@spell nondetection} spell, Gar is aware of every inhabitant within the coral mountain and has been tracking the characters' progress through his domain. While he doesn't know precisely what they've accomplished, outside of any creatures they might have killed or destroyed, he is ready for their arrival.",
+								"With the exception of anyone under the effect of a {@spell nondetection|MOD} spell, Gar is aware of every inhabitant within the coral mountain and has been tracking the characters' progress through his domain. While he doesn't know precisely what they've accomplished, outside of any creatures they might have killed or destroyed, he is ready for their arrival.",
 								"After everyone has entered the chamber, Gar surreptitiously (but rapidly) grows the coral over the entrance, blocking them in. If anyone is hesitant to enter, he'll beckon for them to come forward, asking them to converse with him. In this regard, his demeanor is regal, but gracious and non-hostile.",
 								{
 									"type": "insetReadaloud",
@@ -4054,10 +4062,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/008-lb7ay-lr-008.png"
+										"path": "adventure/LR/008-lb7ay-lr-008.webp"
 									},
 									"width": 742,
-									"height": 1000
+									"height": 1000,
+									"credit": "Filip Burburan"
 								},
 								"If the characters are peaceful and speak with Gar, he's happy to hear them out, listening intently, with no show of defensiveness or remorse for any accusations they might direct his way. Nor does he offer an apology or reparations for damages they might describe.",
 								"When they're done speaking, Gar will explain his newly found devotion to Umberlee, including his \"resurrection\" and newly discovered purpose. He'll even tell the characters what he plans to do, and how he plans to do it. While Gar doesn't gloat, he will speak of his intentions as though his success is inevitable.",
@@ -4068,7 +4077,7 @@
 										"If at any point the characters act in a manner unbecoming to a peaceful conversation (cast a spell, move to attack, attempt to circle to his flank or behind him, etc.) Gar sighs, and disappears from the chamber."
 									]
 								},
-								"In both instances, Gar teleports using the coral as a means of transport, similar to the tree stride spell. He casts no spell to do this, so {@spell counterspell} cannot be used to prevent his departure.",
+								"In both instances, Gar teleports using the coral as a means of transport, similar to the tree stride spell. He casts no spell to do this, so {@spell counterspell|MOD} cannot be used to prevent his departure.",
 								{
 									"type": "inset",
 									"name": "The Final Countdown",
@@ -4079,11 +4088,11 @@
 									]
 								},
 								"When Gar leaves this area, the {@creature Sea Lion|TftYP|sea lions} attack the characters, and the entire room is flooded with magic that acts like an {@spell entangle} spell of massive proportions.",
-								"Each round the characters are in the room, the coral attempts to grow up and around them, forcing them to make a DC 18 Strength saving throw or be {@condition restrained}.",
-								"A character who is restrained by the coral can use their action to make a DC 18 Strength ({@skill Athletics}) check or Dexterity ({@skill Acrobatics}) check to free themselves. The sea lions are immune to this effect.",
-								"A character who successfully casts {@spell dispel magic} against a 6th level spell suppresses this effect for 1 minute.",
+								"Each round the characters are in the room, the coral attempts to grow up and around them, forcing them to make a {@dc 18} Strength saving throw or be {@condition restrained}.",
+								"A character who is restrained by the coral can use their action to make a {@dc 18} Strength ({@skill Athletics}) check or Dexterity ({@skill Acrobatics}) check to free themselves. The sea lions are immune to this effect.",
+								"A character who successfully casts {@spell dispel magic|MOD} against a 6th level spell suppresses this effect for 1 minute.",
 								"To leave this chamber, the characters will have to cut their way out or move through the coral blocking the entrance. The coral covering the entrance has has AC 15, 40 hit points, immunity to psychic and poison damage, and resistance to piercing and slashing damage.",
-								"It's possible to push through the coral, but doing so requires a successful DC 18 Dexterity saving throw. A creature who fails this saving throw takes {@dice 7d8} slashing damage, or half as much on a success. The wall is 5 feet thick and every 1 foot costs 5 feet of movement. Characters stuck in the wall are considered restrained until they push through, and are required to make the above Dexterity saving throw on their turn each round."
+								"It's possible to push through the coral, but doing so requires a successful {@dc 18} Dexterity saving throw. A creature who fails this saving throw takes {@dice 7d8} slashing damage, or half as much on a success. The wall is 5 feet thick and every 1 foot costs 5 feet of movement. Characters stuck in the wall are considered restrained until they push through, and are required to make the above Dexterity saving throw on their turn each round."
 							]
 						}
 					]
@@ -4136,7 +4145,7 @@
 															"page": 13,
 															"id": "04b",
 															"entries": [
-																"Not suspecting treachery, the kraken priests aren't prepared when Gar casts {@spell charm person} as a 2nd level spell, charming them both."
+																"Not suspecting treachery, the kraken priests aren't prepared when Gar casts {@spell charm person|MOD} as a 2nd level spell, charming them both."
 															]
 														},
 														{
@@ -4274,10 +4283,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "adventure/LR/009-twm3q-lr-009.png"
+										"path": "adventure/LR/009-twm3q-lr-009.webp"
 									},
 									"width": 1533,
-									"height": 888
+									"height": 888,
+									"credit": "Eric Belisle"
 								},
 								"Whatever the opposition looks like, and regardless of which allies they bring with them, when the characters encounter {@creature Gar Shatterkeel|LR} they're in for the fight of their lives.",
 								"Each round after the young kraken is slain, Gar can harvest five gallons of blood from the creature. It takes another two rounds for him to switch from a full bladder to an empty one, so for twenty bladders it will take Gar a total of 60 rounds (6 minutes) to complete his work with the kraken's corpse. He'll only need ten bladders of blood to animate the corpses present in the coral mountain, but he hopes to perform the ritual again at a later date.",
@@ -4293,7 +4303,7 @@
 											"type": "list",
 											"items": [
 												"Gar may teleport anywhere within the coral mountain, bringing up to five willing creatures with him.",
-												"The coral in a 60-foot radius grows rapidly around creatures inside the coral mountain. Each creature must succeed on a DC 18 Strength saving throw or become {@condition restrained}. Restrained creatures can take an action on their turn to make a DC 18 Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check to free themselves. This effect lasts for 1 minute unless dispelled (it counts as a 6th level spell), and doesn't require Gar to maintain concentration. {@creature Gar Shatterkeel|LR} and any creatures he designates are immune to this effect.",
+												"The coral in a 60-foot radius grows rapidly around creatures inside the coral mountain. Each creature must succeed on a {@dc 18} Strength saving throw or become {@condition restrained}. Restrained creatures can take an action on their turn to make a {@dc 18} Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check to free themselves. This effect lasts for 1 minute unless dispelled (it counts as a 6th level spell), and doesn't require Gar to maintain concentration. {@creature Gar Shatterkeel|LR} and any creatures he designates are immune to this effect.",
 												"Up to five corpses that Gar can see within 60 feet rise up as {@creature Drowned Blade|GoS|drowned blades} and attack anyone Gar directs them to on his turn."
 											]
 										}
@@ -4356,6 +4366,75 @@
 			"entries": [
 				"See the {@race Locathah|LR} entry for information on locathah characters."
 			]
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Designer",
+							"entries": [
+								"Chris Lindsay"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Developer",
+							"entries": [
+								"Shawn Merwin"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Editor",
+							"entries": [
+								"Hannah Rose"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Cartographer",
+							"entries": [
+								"Dyson Logos"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Graphic Designer",
+							"entries": [
+								"Rich Lescouflair"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Cover illustrator",
+							"entries": [
+								"Shawn Wood"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Interior Illustrators",
+							"entries": [
+								"Joachim Barrum, Eric Belisle, Filip Burburan, Aaron Hubrich, Raymond Swanland, Shawn Wood"
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						"{@note A SUCCESSFUL adventure is REALLY more about the FRIENDS you make along the way, than it is the monsters you slay while you PLAY!}"
+					],
+					"id": "05f"
+				}
+			],
+			"id": "05e"
 		}
 	]
 }

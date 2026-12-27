@@ -6,6 +6,9 @@
 				"ToA"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "IDRotF",
@@ -13,10 +16,7 @@
 				"SKT": "IDRotF",
 				"VRGR": "IDRotF"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -46,8 +46,39 @@
 					]
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
+		},
+		{
+			"name": "Arveiaturace",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "IDRotF",
+			"page": 105,
+			"_copy": {
+				"name": "Ancient White Dragon",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the dragon",
+						"with": "Arveiaturace",
+						"flags": "i"
+					}
+				}
+			},
+			"senses": [
+				"blindsight 60 ft. (blind beyond this radius)",
+				"darkvision 60 ft."
+			],
+			"senseTags": [
+				"B",
+				"D"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Auril (First Form)",
@@ -119,12 +150,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Auril's innate spellcasting ability is Charisma (spell save {@dc 21}, {@hit 13} to hit with spell attacks). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell chromatic orb} (cold orb only; see \"Actions\" below)",
-						"{@spell detect magic}",
+						"{@spell chromatic orb|MOD} (cold orb only; see \"Actions\" below)",
+						"{@spell detect magic|MOD}",
 						"{@spell misty step}"
 					],
 					"daily": {
@@ -141,13 +173,13 @@
 				{
 					"name": "Divine Being",
 					"entries": [
-						"Auril can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against her will."
+						"Auril can't be {@status surprised} and can't be changed into another form against her will."
 					]
 				},
 				{
 					"name": "Divine Rejuvenation",
 					"entries": [
-						"When Auril drops to 0 hit points, her body turns to slush and melts away. Auril instantly reappears in her {@creature Auril (second form)|idrotf|second form}, in an unoccupied space within 60 feet of where her first form disappeared. Her initiative count doesn't change."
+						"When Auril drops to 0 hit points, her body turns to slush and melts away. Auril instantly reappears in her {@creature Auril (second form)|IDRotF|second form}, in an unoccupied space within 60 feet of where her first form disappeared. Her initiative count doesn't change."
 					]
 				},
 				{
@@ -250,6 +282,10 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -329,13 +365,13 @@
 				{
 					"name": "Divine Being",
 					"entries": [
-						"Auril can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against her will."
+						"Auril can't be {@status surprised} and can't be changed into another form against her will."
 					]
 				},
 				{
 					"name": "Divine Rejuvenation",
 					"entries": [
-						"When Auril drops to 0 hit points, her body collapses into shards of ice, whereupon Auril instantly reappears in her {@creature Auril (third form)|idrotf|third form}, in an unoccupied space within 60 feet of where her second form was destroyed. Her initiative count doesn't change."
+						"When Auril drops to 0 hit points, her body collapses into shards of ice, whereupon Auril instantly reappears in her {@creature Auril (third form)|IDRotF|third form}, in an unoccupied space within 60 feet of where her second form was destroyed. Her initiative count doesn't change."
 					]
 				},
 				{
@@ -391,7 +427,7 @@
 				{
 					"name": "Ice Stasis {@recharge 5}",
 					"entries": [
-						"Auril magically creates a gem-sized ice crystal that hovers in a space within 5 feet of her. Auril then targets a creature she can see within 60 feet of the crystal. The target must succeed on a {@dc 21} Charisma saving throw or become trapped in the crystal, which is immovable. If the saving throw succeeds, the crystal shatters and nothing else happens. A creature trapped in the crystal is {@condition stunned}, has total cover against attacks and other effects outside the crystal, and takes 21 ({@damage 6d6}) cold damage at the start of each of its turns. The creature can repeat the saving throw at the end of each of its turns, freeing itself on a success. The creature is also freed if the crystal is destroyed, which is a Tiny object with AC 18, 9 hit points, and immunity to all damage except fire damage. The freed creature appears in an unoccupied space of its choice within 30 feet of the shattered crystal."
+						"Auril magically creates a gem-sized ice crystal that hovers in a space within 5 feet of her. Auril then targets a creature she can see within 60 feet of the crystal. The target must succeed on a {@dc 21} Charisma saving throw or become trapped in the crystal, which is immovable. If the saving throw succeeds, the crystal shatters and nothing else happens. A creature trapped in the crystal is {@condition stunned}, has {@quickref Cover||3||total cover} against attacks and other effects outside the crystal, and takes 21 ({@damage 6d6}) cold damage at the start of each of its turns. The creature can repeat the saving throw at the end of each of its turns, freeing itself on a success. The creature is also freed if the crystal is destroyed, which is a Tiny object with AC 18, 9 hit points, and immunity to all damage except fire damage. The freed creature appears in an unoccupied space of its choice within 30 feet of the shattered crystal."
 					]
 				}
 			],
@@ -437,9 +473,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -526,7 +568,7 @@
 				{
 					"name": "Divine Being",
 					"entries": [
-						"Auril can't be {@quickref Surprise|PHB|3|0|surprised} and can't be changed into another form against her will."
+						"Auril can't be {@status surprised} and can't be changed into another form against her will."
 					]
 				},
 				{
@@ -576,7 +618,7 @@
 				{
 					"name": "Blizzard Veil",
 					"entries": [
-						"Auril creates a magical blizzard in a 30-foot-radius sphere centered on herself. The area within the sphere is heavily obscured, and the sphere moves with Auril. The effect lasts until Auril drops to 0 hit points in this form, until she chooses to end the effect (no action required), or until her concentration is broken (as if concentrating on a spell)."
+						"Auril creates a magical blizzard in a 30-foot-radius sphere centered on herself. The area within the sphere is heavily obscured, and the sphere moves with Auril. The effect lasts until Auril drops to 0 hit points in this form, until she chooses to end the effect (no action required), or until her {@status concentration} is broken (as if {@status concentration||concentrating} on a spell)."
 					]
 				}
 			],
@@ -625,6 +667,9 @@
 			"conditionInflict": [
 				"blinded"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -632,6 +677,7 @@
 		{
 			"name": "Avarice",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 269,
 			"size": [
@@ -690,15 +736,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Avarice is a 10th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}; {@hit 6} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt} (see \"Actions\" below)",
+								"{@spell fire bolt|MOD} (see \"Actions\" below)",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}"
 							]
@@ -706,24 +753,24 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell flaming sphere}",
-								"{@spell knock}",
+								"{@spell knock|MOD}",
 								"{@spell scorching ray}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
@@ -737,8 +784,8 @@
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell Bigby's hand}",
-								"{@spell Rary's telepathic bond}"
+								"{@spell Arcane Hand|MOD}",
+								"{@spell Telepathic Bond|MOD}"
 							]
 						}
 					},
@@ -769,7 +816,7 @@
 				{
 					"name": "Staff of Frost",
 					"entries": [
-						"While holding this staff, Avarice can expend 1 or more of its charges to cast one of the following spells from it (spell save {@dc 14}): {@spell cone of cold} (5 charges), {@spell fog cloud} (1 charge), {@spell ice storm} (4 charges), or {@spell wall of ice} (4 charges). The staff regains {@dice 1d6 + 4} charges daily at dawn. If its last charge is expended, roll a {@dice d20}; on a 1, the staff turns to water and is destroyed."
+						"While holding this staff, Avarice can expend 1 or more of its charges to cast one of the following spells from it (spell save {@dc 14}): {@spell cone of cold} (5 charges), {@spell fog cloud} (1 charge), {@spell ice storm} (4 charges), or {@spell wall of ice|MOD} (4 charges). The staff regains {@dice 1d6 + 4} charges daily at dawn. If its last charge is expended, roll a {@dice d20}; on a 1, the staff turns to water and is destroyed."
 					]
 				}
 			],
@@ -809,6 +856,13 @@
 			],
 			"conditionInflictSpell": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -905,22 +959,26 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Battlehammer Dwarf",
-			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 107,
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -955,6 +1013,7 @@
 				"L",
 				"G"
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -1050,6 +1109,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb",
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -1063,6 +1126,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1161,12 +1225,16 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1332,6 +1400,10 @@
 			"conditionInflict": [
 				"charmed"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1356,6 +1428,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1370,6 +1443,7 @@
 				"blindsight 60 ft.",
 				"tremorsense 60 ft."
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"B",
 				"T"
@@ -1396,6 +1470,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -1412,6 +1487,7 @@
 				"burrow": 5,
 				"fly": 30
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -1434,6 +1510,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1465,6 +1542,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"miscTags": [
 				"AOE",
 				"MW"
@@ -1596,6 +1674,9 @@
 			"conditionInflict": [
 				"blinded"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1687,6 +1768,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"light crossbow|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Unusual Nature"
@@ -1702,6 +1787,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1711,8 +1797,112 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Dzaan",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "IDRotF",
+			"page": 271,
+			"_copy": {
+				"name": "Dzaan's Simulacrum",
+				"source": "IDRotF",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the simulacrum",
+						"with": "Dzaan",
+						"flags": "i"
+					}
+				}
+			},
+			"hp": {
+				"average": 49,
+				"formula": "9d8 + 9"
+			},
+			"cr": "4",
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Dzaan is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following wizard spells prepared:"
+					],
+					"will": [
+						{
+							"entry": "{@spell Shocking Grasp}",
+							"hidden": true
+						},
+						{
+							"entry": "{@spell Acid Splash|MOD}",
+							"hidden": true
+						}
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell acid splash|MOD} *",
+								"{@spell light}",
+								"{@spell minor illusion}",
+								"{@spell shocking grasp} *"
+							]
+						},
+						"1": {
+							"slots": 4,
+							"spells": [
+								"{@spell detect magic|MOD}",
+								"{@spell disguise self}",
+								"{@spell magic missile|MOD} *"
+							]
+						},
+						"2": {
+							"slots": 3,
+							"spells": [
+								"{@spell invisibility}",
+								"{@spell levitate|MOD}",
+								"{@spell phantasmal force}"
+							]
+						},
+						"3": {
+							"slots": 3,
+							"spells": [
+								"{@spell fireball|MOD}",
+								"{@spell sending|MOD}",
+								"{@spell slow|MOD}"
+							]
+						},
+						"4": {
+							"slots": 3,
+							"spells": [
+								"{@spell arcane eye}",
+								"{@spell confusion}"
+							]
+						},
+						"5": {
+							"slots": 1,
+							"spells": [
+								"{@spell animate objects|MOD}"
+							]
+						}
+					},
+					"footerEntries": [
+						"*See \"Actions\" below."
+					],
+					"ability": "int"
+				}
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Dzaan's Simulacrum",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 270,
 			"size": [
@@ -1759,13 +1949,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The simulacrum is a 9th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}*",
+								"{@spell acid splash|MOD}*",
 								"{@spell light}",
 								"{@spell minor illusion}",
 								"{@spell shocking grasp}*"
@@ -1774,16 +1965,16 @@
 						"1": {
 							"slots": 2,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell disguise self}",
-								"{@spell magic missile}*"
+								"{@spell magic missile|MOD}*"
 							]
 						},
 						"2": {
 							"slots": 2,
 							"spells": [
 								"{@spell invisibility}",
-								"{@spell levitate}",
+								"{@spell levitate|MOD}",
 								"{@spell phantasmal force}"
 							]
 						}
@@ -1837,6 +2028,14 @@
 			"conditionInflictSpell": [
 				"invisible"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"intelligence"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1869,6 +2068,7 @@
 			"cr": "0",
 			"spellcasting": null,
 			"action": null,
+			"tokenCustom": true,
 			"actionTags": [],
 			"spellcastingTags": [],
 			"miscTags": [],
@@ -1917,7 +2117,7 @@
 				{
 					"name": "Keen Hearing",
 					"entries": [
-						"The fox has advantage on Wisdom (Perception) checks that rely on hearing."
+						"The fox has advantage on Wisdom ({@skill Perception}) checks that rely on hearing."
 					]
 				}
 			],
@@ -2022,6 +2222,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Humanoid Form Only)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The druid is a 9th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 14}; {@hit 6} to hit with spell attacks). It has the following druid spells prepared:"
 					],
@@ -2029,8 +2230,8 @@
 						"0": {
 							"spells": [
 								"{@spell druidcraft}",
-								"{@spell guidance}",
-								"{@spell resistance}"
+								"{@spell guidance|MOD}",
+								"{@spell resistance|MOD}"
 							]
 						},
 						"1": {
@@ -2045,15 +2246,15 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animal messenger}",
-								"{@spell moonbeam}",
-								"{@spell pass without trace}"
+								"{@spell moonbeam|MOD}",
+								"{@spell pass without trace|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell conjure animals}",
-								"{@spell sleet storm}",
+								"{@spell sleet storm|MOD}",
 								"{@spell wind wall}"
 							]
 						},
@@ -2067,7 +2268,7 @@
 						"5": {
 							"slots": 1,
 							"spells": [
-								"{@spell awaken}"
+								"{@spell awaken|MOD}"
 							]
 						}
 					},
@@ -2100,6 +2301,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"maul|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2126,11 +2330,18 @@
 				"F"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"charmed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2216,6 +2427,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Unusual Nature"
 			],
@@ -2234,11 +2448,15 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2347,6 +2565,9 @@
 			],
 			"miscTags": [
 				"AOE"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2500,7 +2721,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The vampire has advantage on Wisdom (Perception) checks that rely on smell."
+						"The vampire has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				},
 				{
@@ -2533,10 +2754,32 @@
 					"name": "Vampire Weaknesses",
 					"entries": [
 						"The vampire has the following flaws:",
-						"{@i Enraged by Celestial.} If it hears words of Celestial spoken, the vampire must try to attack the source of those spoken words on its next turn. If these words come from multiple sources and from opposite directions, the vampire is {@condition restrained}. Otherwise, it moves to attack what it perceives to be the closest source.",
-						"{@i Repulsed by Perfume.} The vampire has disadvantage on melee attack rolls made against any creature wearing perfume or carrying an open container of it.",
-						"{@i Stake to the Heart.} If a piercing weapon made of wood is driven into the vampire's heart while the vampire is {@condition incapacitated} in its resting place, the vampire is {@condition paralyzed} until the stake is removed.",
-						"{@i Sunlight Hypersensitivity.} The vampire takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+						{
+							"type": "list",
+							"style": "list-hang-subtrait",
+							"items": [
+								{
+									"type": "itemSub",
+									"name": "Enraged by Celestial",
+									"entry": "If it hears words of Celestial spoken, the vampire must try to attack the source of those spoken words on its next turn. If these words come from multiple sources and from opposite directions, the vampire is {@condition restrained}. Otherwise, it moves to attack what it perceives to be the closest source."
+								},
+								{
+									"type": "itemSub",
+									"name": "Repulsed by Perfume",
+									"entry": "The vampire has disadvantage on melee attack rolls made against any creature wearing perfume or carrying an open container of it."
+								},
+								{
+									"type": "itemSub",
+									"name": "Stake to the Heart",
+									"entry": "If a piercing weapon made of wood is driven into the vampire's heart while the vampire is {@condition incapacitated} in its resting place, the vampire is {@condition paralyzed} until the stake is removed."
+								},
+								{
+									"type": "itemSub",
+									"name": "Sunlight Hypersensitivity",
+									"entry": "The vampire takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+								}
+							]
+						}
 					]
 				}
 			],
@@ -2603,6 +2846,10 @@
 				"frightened",
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2666,17 +2913,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ceremorph's innate spellcasting ability is Intelligence (spell save {@dc 15}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
 						"{@spell detect thoughts}",
-						"{@spell levitate}"
+						"{@spell levitate|MOD}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell dominate monster}",
-							"{@spell plane shift} (self only)"
+							"{@spell dominate monster|MOD}",
+							"{@spell plane shift|MOD} (self only)"
 						]
 					},
 					"ability": "int"
@@ -2716,6 +2964,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"laser pistol|dmg"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -2751,6 +3002,14 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2795,11 +3054,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
-						"The squidling's innate spellcasting ability is Intelligence (spell save {@dc 7}). It can innately cast {@spell levitate} at will, requiring no components."
+						"The squidling's innate spellcasting ability is Intelligence (spell save {@dc 7}). It can innately cast {@spell levitate|MOD} at will, requiring no components."
 					],
 					"will": [
-						"{@spell levitate}"
+						"{@spell levitate|MOD}"
 					],
 					"ability": "int",
 					"hidden": [
@@ -2865,6 +3125,12 @@
 			"conditionInflict": [
 				"grappled",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2963,6 +3229,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb",
+				"javelin|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2975,6 +3245,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3062,7 +3333,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The werebear has advantage on Wisdom (Perception) checks that rely on smell."
+						"The werebear has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				},
 				{
@@ -3118,6 +3389,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Keen Senses",
 				"Shapechanger"
@@ -3135,7 +3409,12 @@
 				"S"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3192,6 +3471,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Grandolpha's innate spellcasting ability is Wisdom (spell save {@dc 13}). She can innately cast the following spells, requiring no material components:"
 					],
@@ -3202,12 +3482,12 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell detect magic}",
+							"{@spell detect magic|MOD}",
 							"{@spell enlarge/reduce} (self only)",
 							"{@spell faerie fire}",
 							"{@spell invisibility} (self only)",
-							"{@spell polymorph}",
-							"{@spell stoneskin} (self only)"
+							"{@spell polymorph|MOD}",
+							"{@spell stoneskin|MOD} (self only)"
 						]
 					},
 					"ability": "wis"
@@ -3223,7 +3503,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, Grandolpha has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, Grandolpha has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -3258,6 +3538,14 @@
 			],
 			"conditionInflictSpell": [
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3353,6 +3641,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"battleaxe|phb",
+				"javelin|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3364,12 +3657,16 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3412,7 +3709,7 @@
 				{
 					"name": "Escape",
 					"entries": [
-						"The hare can take the Dash, Disengage, or Hide action as a bonus action on each of its turns."
+						"The hare can take the {@action Dash}, {@action Disengage}, or {@action Hide} action as a bonus action on each of its turns."
 					]
 				}
 			],
@@ -3493,6 +3790,7 @@
 				"N",
 				"G"
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -3569,7 +3867,7 @@
 				{
 					"name": "Suggestion",
 					"entries": [
-						"The magen casts the {@spell suggestion} spell (save {@dc 12}), requiring no material components. The target must be a creature that the magen can communicate with telepathically. If it succeeds on its saving throw, the target is immune to this magen's {@spell suggestion} spell for the next 24 hours. The magen's spellcasting ability is Intelligence."
+						"The magen casts the {@spell suggestion|MOD} spell (save {@dc 12}), requiring no material components. The target must be a creature that the magen can communicate with telepathically. If it succeeds on its saving throw, the target is immune to this magen's {@spell suggestion|MOD} spell for the next 24 hours. The magen's spellcasting ability is Intelligence."
 					]
 				}
 			],
@@ -3583,6 +3881,9 @@
 			],
 			"damageTags": [
 				"Y"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3676,7 +3977,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The ice troll has advantage on Wisdom (Perception) checks that rely on smell."
+						"The ice troll has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				},
 				{
@@ -3726,6 +4027,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3797,7 +4101,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -3815,6 +4119,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Sunlight Sensitivity"
@@ -3830,6 +4138,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3910,6 +4219,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Undead Fortitude",
 				"Unusual Nature"
@@ -3926,6 +4239,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -4002,7 +4316,7 @@
 				{
 					"name": "Keen Hearing and Smell",
 					"entries": [
-						"Isarr has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+						"Isarr has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or smell."
 					]
 				}
 			],
@@ -4026,6 +4340,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"sickle|phb"
+			],
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -4042,6 +4361,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -4138,6 +4458,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"javelin|phb",
+				"warhammer|phb"
+			],
 			"traitTags": [
 				"Brute"
 			],
@@ -4153,6 +4478,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -4169,10 +4495,12 @@
 			"_copy": {
 				"name": "Cult Fanatic",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4201,8 +4529,7 @@
 				"R"
 			],
 			"spellcastingTags": [
-				"CC",
-				"I"
+				"CC"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4211,6 +4538,7 @@
 		{
 			"name": "Kingsport",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 243,
 			"size": [
@@ -4261,6 +4589,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -4303,6 +4632,7 @@
 				"Common",
 				"Infernal"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"I"
@@ -4365,6 +4695,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"traitTags": [
 				"Water Breathing"
 			],
@@ -4463,10 +4794,32 @@
 					"name": "Vampire Weaknesses",
 					"entries": [
 						"The vampire has the following flaws:",
-						"{@i Forbiddance.} The vampire can't enter a residence without an invitation from one of the occupants.",
-						"{@i Harmed by Running Water.} The vampire takes 20 acid damage when it starts its turn in running water.",
-						"{@i Stake to the Heart.} The vampire is destroyed if a piercing weapon made of wood is driven into its heart while it is {@condition incapacitated} in its resting place.",
-						"{@i Sunlight Hypersensitivity.} The vampire takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+						{
+							"type": "list",
+							"style": "list-hang-subtrait",
+							"items": [
+								{
+									"type": "itemSub",
+									"name": "Forbiddance",
+									"entry": "The vampire can't enter a residence without an invitation from one of the occupants."
+								},
+								{
+									"type": "itemSub",
+									"name": "Harmed by Running Water",
+									"entry": "The vampire takes 20 acid damage when it starts its turn in running water."
+								},
+								{
+									"type": "itemSub",
+									"name": "Stake to the Heart",
+									"entry": "The vampire is destroyed if a piercing weapon made of wood is driven into its heart while it is {@condition incapacitated} in its resting place."
+								},
+								{
+									"type": "itemSub",
+									"name": "Sunlight Hypersensitivity",
+									"entry": "The vampire takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+								}
+							]
+						}
 					]
 				}
 			],
@@ -4608,6 +4961,9 @@
 			],
 			"conditionInflict": [
 				"grappled"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4819,6 +5175,9 @@
 			"senseTags": [
 				"D"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4884,6 +5243,7 @@
 			"alignment": [
 				"N"
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -4951,6 +5311,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4958,6 +5321,7 @@
 		{
 			"name": "Nass Lantomir's Ghost",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 272,
 			"size": [
@@ -5030,6 +5394,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ghost is a 6th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 14}). The ghost has the following wizard spells prepared:"
 					],
@@ -5037,7 +5402,7 @@
 						"0": {
 							"spells": [
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}"
 							]
@@ -5045,8 +5410,8 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell thunderwave}"
+								"{@spell detect magic|MOD}",
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -5056,7 +5421,7 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}"
+								"{@spell counterspell|MOD}"
 							]
 						}
 					},
@@ -5093,7 +5458,7 @@
 				{
 					"name": "Horrifying Visage",
 					"entries": [
-						"Each non-undead creature within 60 feet of the ghost that can see it must succeed on a {@dc 14} Wisdom saving throw or be {@condition frightened} for 1 minute. If the save fails by 5 or more, the target also ages {@dice 1d4 × 10} years. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the {@condition frightened} condition on itself on a success. If the target's saving throw is successful or the effect ends for it, the target is immune to this ghost's Horrifying Visage for the next 24 hours. The aging effect can be reversed by a {@spell greater restoration} spell, but only if it is cast within 24 hours."
+						"Each non-undead creature within 60 feet of the ghost that can see it must succeed on a {@dc 14} Wisdom saving throw or be {@condition frightened} for 1 minute. If the save fails by 5 or more, the target also ages {@dice 1d4 × 10} years. A {@condition frightened} target can repeat the saving throw at the end of each of its turns, ending the {@condition frightened} condition on itself on a success. If the target's saving throw is successful or the effect ends for it, the target is immune to this ghost's Horrifying Visage for the next 24 hours. The aging effect can be reversed by a {@spell greater restoration|MOD} spell, but only if it is cast within 24 hours."
 					]
 				},
 				{
@@ -5133,6 +5498,13 @@
 				"frightened",
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5140,6 +5512,7 @@
 		{
 			"name": "Prisoner 237",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 160,
 			"size": [
@@ -5190,6 +5563,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Prisoner 237 is a 5th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}; {@hit 5} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
@@ -5197,7 +5571,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}*",
-								"{@spell message}*",
+								"{@spell message|MOD}*",
 								"{@spell prestidigitation}",
 								"{@spell shocking grasp} (see \"Actions\" below)"
 							]
@@ -5213,15 +5587,15 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell arcane lock}*",
+								"{@spell arcane lock|MOD}*",
 								"{@spell detect thoughts}*",
-								"{@spell suggestion}*"
+								"{@spell suggestion|MOD}*"
 							]
 						},
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell lightning bolt}*"
 							]
 						}
@@ -5258,6 +5632,10 @@
 			"conditionInflictSpell": [
 				"unconscious"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5287,6 +5665,7 @@
 					]
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -5315,6 +5694,7 @@
 					]
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -5347,6 +5727,7 @@
 				"Common",
 				"Druidic"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"C",
 				"DU"
@@ -5409,6 +5790,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -5455,7 +5837,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The seal has advantage on Wisdom (Perception) checks that rely on smell."
+						"The seal has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				}
 			],
@@ -5467,6 +5849,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"traitTags": [
 				"Hold Breath",
 				"Keen Senses"
@@ -5533,6 +5916,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Sephek can innately cast {@spell misty step} up to three times per day, requiring no components. His innate spellcasting ability is Charisma."
 					],
@@ -5573,6 +5957,9 @@
 					]
 				}
 			],
+			"traitTags": [
+				"Regeneration"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -5588,6 +5975,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5740,6 +6128,7 @@
 		{
 			"name": "Spellix Romwod",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 144,
 			"size": [
@@ -5796,11 +6185,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Spellix's spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell fire bolt}*",
+						"{@spell fire bolt|MOD}*",
 						"{@spell mage hand}",
 						"{@spell shocking grasp}*"
 					],
@@ -5809,7 +6199,7 @@
 							"{@spell silent image}"
 						],
 						"1e": [
-							"{@spell chromatic orb}",
+							"{@spell chromatic orb|MOD}",
 							"{@spell crown of madness}",
 							"{@spell shield}"
 						]
@@ -5870,6 +6260,9 @@
 			"conditionInflictSpell": [
 				"charmed"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
@@ -5927,7 +6320,7 @@
 				{
 					"name": "Keen Hearing",
 					"entries": [
-						"The whale has advantage on Wisdom (Perception) checks that rely on hearing."
+						"The whale has advantage on Wisdom ({@skill Perception}) checks that rely on hearing."
 					]
 				}
 			],
@@ -5941,7 +6334,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 11} to hit, reach 5 ft., one target. {@h}21 ({@damage 3d8 + 8}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 14} Dexterity saving throw or be swallowed by the whale. A swallowed creature has total cover against attacks and other effects outside the whale, and it takes 3 ({@damage 1d6}) acid damage at the start of each of the whale's turns. If the whale takes 30 damage or more on a single turn from a creature inside it, the whale must succeed on a {@dc 16} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the whale. If the whale dies, a swallowed creature can escape from the corpse by using 20 feet of movement, exiting {@condition prone}."
+						"{@atk mw} {@hit 11} to hit, reach 5 ft., one target. {@h}21 ({@damage 3d8 + 8}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 14} Dexterity saving throw or be swallowed by the whale. A swallowed creature has {@quickref Cover||3||total cover} against attacks and other effects outside the whale, and it takes 3 ({@damage 1d6}) acid damage at the start of each of the whale's turns. If the whale takes 30 damage or more on a single turn from a creature inside it, the whale must succeed on a {@dc 16} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the whale. If the whale dies, a swallowed creature can escape from the corpse by using 20 feet of movement, exiting {@condition prone}."
 					]
 				},
 				{
@@ -5970,6 +6363,9 @@
 			"miscTags": [
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6107,6 +6503,9 @@
 			"conditionInflict": [
 				"grappled"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6131,6 +6530,7 @@
 				"swim": 30,
 				"climb": 30
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -6244,6 +6644,7 @@
 				}
 			],
 			"traitTags": [
+				"Tunneler",
 				"Unusual Nature"
 			],
 			"senseTags": [
@@ -6313,6 +6714,7 @@
 			],
 			"languages": null,
 			"trait": null,
+			"tokenCustom": true,
 			"traitTags": [],
 			"senseTags": [
 				"B"
@@ -6323,6 +6725,7 @@
 		{
 			"name": "Vellynne Harpell",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "IDRotF",
 			"page": 273,
 			"size": [
@@ -6378,24 +6781,25 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Vellynne is an 8th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch} (see \"Actions\" below)",
+								"{@spell grave assault|MOD} (see \"Actions\" below)",
 								"{@spell light}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell comprehend languages}",
-								"{@spell detect magic}",
+								"{@spell comprehend languages|MOD}",
+								"{@spell detect magic|MOD}",
 								"{@spell ray of sickness}",
 								"{@spell Tasha's hideous laughter}"
 							]
@@ -6403,7 +6807,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell darkvision}",
+								"{@spell darkvision|MOD}",
 								"{@spell hold person}",
 								"{@spell ray of enfeeblement}"
 							]
@@ -6431,7 +6835,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Vellynne wears bracers of defense and carries a wand of magic missiles (see \"Actions\" below)."
+						"Vellynne wears {@item bracers of defense} and carries a {@item wand of magic missiles} (see \"Actions\" below)."
 					]
 				}
 			],
@@ -6439,7 +6843,7 @@
 				{
 					"name": "Vampiric Touch (3rd-Level Spell; Requires a Spell Slot)",
 					"entries": [
-						"{@atk ms} {@hit 6} to hit, reach 5 ft., one creature. {@h}10 ({@damage 3d6}) necrotic damage, and Vellynne regains hit points equal to half the necrotic damage dealt. If Vellynne casts this spell using a spell slot of 4th level or higher, the necrotic damage increases by {@dice 1d6} for each slot level above 3rd."
+						"{@atk ms} {@hit 6} to hit, reach 5 ft., one creature. {@h}10 ({@damage 3d6}) necrotic damage, and Vellynne regains hit points equal to half the necrotic damage dealt. If Vellynne casts this spell using a spell slot of 4th level or higher, the necrotic damage increases by {@damage 1d6} for each slot level above 3rd."
 					]
 				},
 				{
@@ -6451,7 +6855,7 @@
 				{
 					"name": "Wand of Magic Missiles",
 					"entries": [
-						"While holding this wand, Vellynne can expend 1 or more of its 7 charges to cast the {@spell magic missile} spell from it. She can expend 1 charge to cast the 1st-level version of the spell. She can increase the spell slot level by one for each additional charge she expends. The wand regains {@dice 1d6 + 1} expended charges daily at dawn. If the wand's last charge is expended, roll a {@dice d20}; on a 1, the wand crumbles into ashes and is destroyed."
+						"While holding this wand, Vellynne can expend 1 or more of its 7 charges to cast the {@spell magic missile|MOD} spell from it. She can expend 1 charge to cast the 1st-level version of the spell. She can increase the spell slot level by one for each additional charge she expends. The wand regains {@dice 1d6 + 1} expended charges daily at dawn. If the wand's last charge is expended, roll a {@dice d20}; on a 1, the wand crumbles into ashes and is destroyed."
 					]
 				}
 			],
@@ -6477,6 +6881,11 @@
 				"paralyzed",
 				"poisoned",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6533,6 +6942,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The verbeeg's innate spellcasting ability is Wisdom. It can innately cast the following spells, requiring no components:"
 					],
@@ -6541,7 +6951,7 @@
 							"{@spell animal messenger}",
 							"{@spell fog cloud}",
 							"{@spell freedom of movement}",
-							"{@spell pass without trace}",
+							"{@spell pass without trace|MOD}",
 							"{@spell silence}",
 							"{@spell water walk}"
 						]
@@ -6577,6 +6987,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"sling|phb",
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -6592,6 +7006,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW",
@@ -6602,6 +7017,9 @@
 			],
 			"conditionInflictSpell": [
 				"deafened"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6677,6 +7095,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -6688,6 +7109,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -6742,6 +7164,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -6818,17 +7241,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Xardorok's innate spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell eldritch blast} (see \"Actions\" below)",
+						"{@spell eldritch blast|MOD} (see \"Actions\" below)",
 						"{@spell mage hand}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell hold person}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -6844,7 +7268,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, Xardorok has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, Xardorok has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -6852,7 +7276,7 @@
 				{
 					"name": "Multiattack",
 					"entries": [
-						"Xardorok attacks twice with a weapon or casts {@spell eldritch blast} twice."
+						"Xardorok attacks twice with a weapon or casts {@spell eldritch blast|MOD} twice."
 					]
 				},
 				{
@@ -6876,7 +7300,7 @@
 				{
 					"name": "Invisibility {@recharge 4}",
 					"entries": [
-						"Xardorok magically turns {@condition invisible} until he attacks, he casts a spell, he uses his Enlarge, or his concentration is broken (as if concentrating on a spell). Any equipment Xardorok wears or carries is {@condition invisible} with him."
+						"Xardorok magically turns {@condition invisible} until he attacks, he casts a spell, he uses his Enlarge, or his {@status concentration} is broken (as if {@status concentration||concentrating} on a spell). Any equipment Xardorok wears or carries is {@condition invisible} with him."
 					]
 				}
 			],
@@ -6920,6 +7344,12 @@
 			],
 			"conditionInflictSpell": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6974,13 +7404,13 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The yeti has advantage on Wisdom (Perception) checks that rely on smell."
+						"The yeti has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				},
 				{
 					"name": "Snow Camouflage",
 					"entries": [
-						"The yeti has advantage on Dexterity (Stealth) checks made to hide in snowy terrain."
+						"The yeti has advantage on Dexterity ({@skill Stealth}) checks made to hide in snowy terrain."
 					]
 				}
 			],
@@ -6993,6 +7423,7 @@
 				}
 			],
 			"traitTags": [
+				"Camouflage",
 				"Keen Senses"
 			],
 			"senseTags": [

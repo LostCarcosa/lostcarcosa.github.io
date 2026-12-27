@@ -342,7 +342,7 @@
 			"subclassSpells": [
 				"Color Spray",
 				"Silent Image",
-				"Magic Mouth",
+				"Magic Mouth|MOD",
 				"Enthrall|MOD",
 				"Major Image",
 				"Hypnotic Pattern",
@@ -383,7 +383,7 @@
 			"shortName": "Flametouched",
 			"subclassSpells": [
 				"hellish rebuke",
-				"fire bomb|BDPC",
+				"Fire Bombs|BDPC",
 				"flaming serpent|BDPC",
 				"mindfire|BDPC",
 				"magma burst|BDPC",
@@ -433,11 +433,11 @@
 			"page": 25,
 			"shortName": "Divine Hand",
 			"subclassSpells": [
-				"guidance",
+				"Guidance|MOD",
 				"thaumaturgy",
-				"detect magic",
+				"Detect Magic|MOD",
 				"detect poison and disease",
-				"augury"
+				"Augury|MOD"
 			],
 			"subclassFeatures": [
 				"Divine Hand|Rogue||Divine Hand|BDPC|3|BDPC",
@@ -455,13 +455,13 @@
 			"subclassSpells": [
 				"color spray",
 				"faerie fire",
-				"moonbeam",
+				"Moonbeam|MOD",
 				"see invisibility",
 				"illuminate|MOD",
 				"spirit guardians",
 				"arcane eye",
 				"guardian of faith",
-				"dawn|xge",
+				"Dawn|MOD",
 				"holy weapon|xge"
 			],
 			"additionalSpells": [
@@ -472,7 +472,7 @@
 							"faerie fire"
 						],
 						"5": [
-							"moonbeam",
+							"moonbeam|mod",
 							"see invisibility"
 						],
 						"9": [
@@ -484,7 +484,7 @@
 							"guardian of faith"
 						],
 						"17": [
-							"dawn|XGE",
+							"dawn|mod",
 							"holy weapon|XGE"
 						]
 					}
@@ -507,9 +507,9 @@
 				"burning hands",
 				"searing smite",
 				"flaming sphere",
-				"pyrotechnics|xge",
-				"fireball",
-				"melf's minute meteors|xge",
+				"Pyrotechnics|MOD",
+				"Fireball|MOD",
+				"Minute Meteors|MOD",
 				"fire shield",
 				"wall of fire",
 				"flame strike",
@@ -524,11 +524,11 @@
 						],
 						"5": [
 							"flaming sphere",
-							"pyrotechnics|XGE"
+							"pyrotechnics|mod"
 						],
 						"9": [
-							"fireball",
-							"melf's minute meteors|XGE"
+							"fireball|mod",
+							"minute meteors|mod"
 						],
 						"13": [
 							"fire shield",
@@ -574,11 +574,11 @@
 				"detect extraplanar beings|MOD",
 				"detect poison and disease",
 				"branding smite",
-				"zone of truth",
-				"clairvoyance",
+				"Zone of Truth|MOD",
+				"Clairvoyance|MOD",
 				"speak with dead",
 				"arcane eye",
-				"locate creature",
+				"Locate Creature|MOD",
 				"commune",
 				"dispel evil and good"
 			],
@@ -594,7 +594,7 @@
 							"zone of truth|MOD"
 						],
 						"5": [
-							"clairvoyance",
+							"clairvoyance|mod",
 							"speak with dead"
 						],
 						"7": [
@@ -630,7 +630,7 @@
 				"spiritual weapon",
 				"beacon of hope",
 				"crusader's mantle",
-				"aura of purity",
+				"Aura of Purity|MOD",
 				"staggering smite",
 				"circle of power",
 				"holy weapon|xge"
@@ -697,15 +697,14 @@
 				"destructive wave",
 				"divine favor",
 				"flame strike",
-				"forbiddance",
+				"Forbiddance|MOD",
 				"guardian of faith",
-				"holy weapon",
+				"Holy Weapon|XGE",
 				"guiding bolt",
-				"holy weapon",
-				"moonbeam",
-				"sacred flame",
+				"Moonbeam|MOD",
+				"Sacred Flame|MOD",
 				"spirit guardians",
-				"word of radiance|xge"
+				"Word of Radiance|MOD"
 			],
 			"subclassFeatures": [
 				"School of Heliomancy|Wizard||Heliomancy|BDPC|2|BDPC",
@@ -925,7 +924,7 @@
 						],
 						[
 							"9th",
-							"{@spell summon elemental}, {@spell control winds|XGE}"
+							"{@spell summon elemental|TCE}, {@spell control winds|XGE}"
 						]
 					]
 				},
@@ -1135,7 +1134,7 @@
 						],
 						[
 							"9th",
-							"{@spell conjure volley|MOD}, {@spell scrying}"
+							"{@spell conjure volley|MOD}, {@spell scrying|MOD}"
 						]
 					]
 				},
@@ -1289,7 +1288,7 @@
 						],
 						[
 							"5th",
-							"{@spell clairvoyance}, {@spell speak with dead}"
+							"{@spell clairvoyance|MOD}, {@spell speak with dead}"
 						],
 						[
 							"7th",
@@ -1353,7 +1352,7 @@
 			"header": 2,
 			"entries": [
 				"Starting at 2nd level, you can use your Channel Divinity to assist you in investigating deaths.",
-				"By performing a minute-long ritual on the remains of a creature that has been dead for no more than 7 days and hasn't been targeted by this feature before, you can learn its cause of death. If the creature was killed by another creature, you can also learn details about the creature's killer by making a Wisdom ({@skill Insight}) check with a DC equal to the killer's passive Charisma ({@skill Deception}) score. You automatically fail this check if the killer is protected from divination magic, such as through the {@spell nondetection} spell. On a success, you learn the killer's creature type, and the distance and direction to its location as of the completion of the ritual. On a failed check, the killer knows that divination magic was attempted on it, but it doesn't know its source.",
+				"By performing a minute-long ritual on the remains of a creature that has been dead for no more than 7 days and hasn't been targeted by this feature before, you can learn its cause of death. If the creature was killed by another creature, you can also learn details about the creature's killer by making a Wisdom ({@skill Insight}) check with a DC equal to the killer's passive Charisma ({@skill Deception}) score. You automatically fail this check if the killer is protected from divination magic, such as through the {@spell nondetection|MOD} spell. On a success, you learn the killer's creature type, and the distance and direction to its location as of the completion of the ritual. On a failed check, the killer knows that divination magic was attempted on it, but it doesn't know its source.",
 				"The DM might allow you to use this feature to investigate events other than deaths. For example, scenes of a recent robbery or evidence of an assault might be viable targets for this Channel Divinity, at your DM's discretion. In these cases, you would discover information about the main perpetrator of that event, rather than a \"killer.\""
 			]
 		},
@@ -1438,7 +1437,7 @@
 			"level": 2,
 			"header": 1,
 			"entries": [
-				"When you choose this circle at 2nd level, you learn either the {@spell create bonfire} cantrip or the {@spell fire bolt} cantrip (your choice). The spell you choose is a druid spell for you."
+				"When you choose this circle at 2nd level, you learn either the {@spell create bonfire|XGE} cantrip or the {@spell fire bolt|MOD} cantrip (your choice). The spell you choose is a druid spell for you."
 			]
 		},
 		{
@@ -1496,7 +1495,7 @@
 						],
 						[
 							"5th",
-							"{@spell Melf's minute meteors|xge}, {@spell protection from energy}"
+							"{@spell minute meteors|MOD}, {@spell protection from energy}"
 						],
 						[
 							"7th",
@@ -2176,11 +2175,11 @@
 						],
 						[
 							"5th",
-							"{@spell flaming sphere}, {@spell pyrotechnics|XGE}"
+							"{@spell flaming sphere}, {@spell pyrotechnics|MOD}"
 						],
 						[
 							"9th",
-							"{@spell fireball}, {@spell melf's minute meteors|XGE}"
+							"{@spell fireball|MOD}, {@spell minute meteors|MOD}"
 						],
 						[
 							"13th",
@@ -2377,7 +2376,7 @@
 						],
 						[
 							"5th",
-							"{@spell moonbeam}, {@spell see invisibility}"
+							"{@spell moonbeam|MOD}, {@spell see invisibility}"
 						],
 						[
 							"9th",
@@ -2389,7 +2388,7 @@
 						],
 						[
 							"17th",
-							"{@spell dawn|XGE}, {@spell holy weapon|XGE}"
+							"{@spell dawn|MOD}, {@spell holy weapon|XGE}"
 						]
 					]
 				}
@@ -2674,7 +2673,7 @@
 			"level": 9,
 			"header": 2,
 			"entries": [
-				"At 9th level, your deity bestows divine magic upon you. You learn the {@spell guidance} and {@spell thaumaturgy} cantrips. Also, you can cast {@spell detect magic}, {@spell detect poison and disease}, and {@spell augury}, but only as rituals. Your spellcasting ability for these spells is Wisdom."
+				"At 9th level, your deity bestows divine magic upon you. You learn the {@spell guidance|MOD} and {@spell thaumaturgy} cantrips. Also, you can cast {@spell detect magic|MOD}, {@spell detect poison and disease}, and {@spell augury|MOD}, but only as rituals. Your spellcasting ability for these spells is Wisdom."
 			]
 		},
 		{
@@ -2798,7 +2797,7 @@
 			"level": 1,
 			"header": 1,
 			"entries": [
-				"Starting at 1st level, you can cause your magic to leave behind magical embers in its wake. Whenever you cast a spell of 1st level or higher, you can conjure a cloud of embers that fills a 10-foot radius extending out from your body. Alternatively, if the spell you cast deals fire damage and has an area of effect (such as {@spell burning hands} or {@spell fireball}), you can choose to have the cloud cover the area of the spell, rather than manifest around you. Either way, the cloud remains in the place it was conjured, and lasts for 1 minute or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. The area of the cloud is lightly obscured, and you gain the following benefits while you are within a cloud conjured by this feature:",
+				"Starting at 1st level, you can cause your magic to leave behind magical embers in its wake. Whenever you cast a spell of 1st level or higher, you can conjure a cloud of embers that fills a 10-foot radius extending out from your body. Alternatively, if the spell you cast deals fire damage and has an area of effect (such as {@spell burning hands} or {@spell fireball|MOD}), you can choose to have the cloud cover the area of the spell, rather than manifest around you. Either way, the cloud remains in the place it was conjured, and lasts for 1 minute or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. The area of the cloud is lightly obscured, and you gain the following benefits while you are within a cloud conjured by this feature:",
 				{
 					"type": "list",
 					"items": [
@@ -2930,12 +2929,12 @@
 						[
 							"9th",
 							"5th",
-							"{@spell legend lore}"
+							"{@spell legend lore|MOD}"
 						],
 						[
 							"11th",
 							"6th",
-							"{@spell Heroes' Feast}"
+							"{@spell Heroes' Feast|MOD}"
 						]
 					]
 				}
@@ -3105,11 +3104,11 @@
 						],
 						[
 							"2nd",
-							"{@spell lesser restoration}, {@spell pyrotechnics|xge}"
+							"{@spell lesser restoration}, {@spell pyrotechnics|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell boil|BDPC}, {@spell fireball}"
+							"{@spell boil|BDPC}, {@spell fireball|MOD}"
 						],
 						[
 							"4th",
@@ -3117,7 +3116,7 @@
 						],
 						[
 							"5th",
-							"{@spell greater restoration}, {@spell immolation|xge}"
+							"{@spell greater restoration|MOD}, {@spell immolation|xge}"
 						]
 					]
 				}
@@ -3249,23 +3248,23 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell detect extraplanar beings|MOD}, {@spell detect magic}"
+							"{@spell detect extraplanar beings|MOD}, {@spell detect magic|MOD}"
 						],
 						[
 							"2nd",
-							"{@spell lesser restoration}, {@spell zone of truth}"
+							"{@spell lesser restoration}, {@spell zone of truth|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell clairvoyance}, {@spell create food and water}"
+							"{@spell clairvoyance|MOD}, {@spell create food and water}"
 						],
 						[
 							"4th",
-							"{@spell divination}, {@spell freedom of movement}"
+							"{@spell divination|MOD}, {@spell freedom of movement}"
 						],
 						[
 							"5th",
-							"{@spell greater restoration}, {@spell legend lore}"
+							"{@spell greater restoration|MOD}, {@spell legend lore|MOD}"
 						]
 					]
 				}
@@ -3631,7 +3630,7 @@
 						],
 						[
 							"9th",
-							"{@spell fireball}, {@spell lightning bolt}"
+							"{@spell fireball|MOD}, {@spell lightning bolt}"
 						],
 						[
 							"13th",
@@ -3639,7 +3638,7 @@
 						],
 						[
 							"17th",
-							"{@spell dawn|XGE}, {@spell immolation|XGE}"
+							"{@spell dawn|MOD}, {@spell immolation|XGE}"
 						]
 					]
 				}
@@ -3796,7 +3795,7 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"Beginning at 6th level, you can cut a deal with a hostile creature as it falls\u2014sparing its life, in return for its cooperation. When a hostile creature within 60 feet of you that is capable of speaking a language is reduced to 0 hit points, you can use your reaction to speak with it telepathically in the moments before it passes on. The message you give it must be 25 words or less, you must share at least one language with the creature, and it must include some kind of deal that it can agree or disagree with, in exchange for its life. For example, if you were to use this feature on a mysterious assassin, you could state \"Tell me who hired you, and I will spare your life.\" If it disagrees with your terms or is unable to fulfill them, its death completes as normal. If it agrees with them, however, it is left unconscious at 0 hit points, yet stable. When it awakens, it is forced to comply with whatever it agreed to. This forced compliance ends after 30 days, when you choose to end it, or if {@spell wish} is cast on the target.",
+				"Beginning at 6th level, you can cut a deal with a hostile creature as it falls\u2014sparing its life, in return for its cooperation. When a hostile creature within 60 feet of you that is capable of speaking a language is reduced to 0 hit points, you can use your reaction to speak with it telepathically in the moments before it passes on. The message you give it must be 25 words or less, you must share at least one language with the creature, and it must include some kind of deal that it can agree or disagree with, in exchange for its life. For example, if you were to use this feature on a mysterious assassin, you could state \"Tell me who hired you, and I will spare your life.\" If it disagrees with your terms or is unable to fulfill them, its death completes as normal. If it agrees with them, however, it is left unconscious at 0 hit points, yet stable. When it awakens, it is forced to comply with whatever it agreed to. This forced compliance ends after 30 days, when you choose to end it, or if {@spell wish|MOD} is cast on the target.",
 				"For the next 45 days, you are also expected to hold up your end of the deal. If during this duration you or your companions damage or cast a harmful spell upon the creature without first being attacked by it, your maximum hit points are halved, you cannot use this feature again for 30 days, and the forced compliance ends.",
 				"As soon as the creature receives the message, it is granted all the information on this feature it would need to make an informed decision. Most importantly, it knows that it will be forced to comply if it accepts, and it knows that you will be negatively impacted if you don't hold up your end of the deal.",
 				"Once you use this feature, you can't use it again until you finish a short or long rest. You also can't use the feature if you already have another creature under forced compliance."
@@ -3892,7 +3891,7 @@
 						],
 						[
 							"5th",
-							"{@spell branding smite}, {@spell moonbeam}"
+							"{@spell branding smite}, {@spell moonbeam|MOD}"
 						],
 						[
 							"9th",
@@ -3904,7 +3903,7 @@
 						],
 						[
 							"17th",
-							"{@spell dawn|XGE}, {@spell wall of light|XGE}"
+							"{@spell dawn|MOD}, {@spell wall of light|XGE}"
 						]
 					]
 				}
@@ -4131,7 +4130,7 @@
 						],
 						[
 							"3rd",
-							"{@spell magic mouth}, {@spell enthrall|MOD}"
+							"{@spell magic mouth|MOD}, {@spell enthrall|MOD}"
 						],
 						[
 							"5th",
@@ -4276,7 +4275,7 @@
 			"level": 17,
 			"header": 2,
 			"entries": [
-				"Starting at 17th level, certain spells you cast will create auras of divine magic. Whenever you cast an enchantment or illusion spell, you can cause magical energy to radiate from you in an aura with a 10-foot radius. For 1 minute or until you use this feature again, the aura moves with you, centered on you. The effects of the aura depend on the spell’s school of magic:",
+				"Starting at 17th level, certain spells you cast will create auras of divine magic. Whenever you cast an enchantment or illusion spell, you can cause magical energy to radiate from you in an aura with a 10-foot radius. For 1 minute or until you use this feature again, the aura moves with you, centered on you. The effects of the aura depend on the spell's school of magic:",
 				"Enchantment. The aura is filled with inspiring music. A friendly creature that starts its turn within the aura gains 2d6 temporary hit points that last until it leaves the aura.",
 				"Illusion. The aura is filled with illusory images and sounds that distract opponents. Hostile creatures within the aura have disadvantage on attack rolls."
 			]
@@ -4360,7 +4359,7 @@
 			"level": 10,
 			"header": 2,
 			"entries": [
-				"At 10th level, you learn to form the radiance and fire of your soul into a separate entity\u2014a mighty steed. You can cast the {@spell phantom steed} spell at-will, without expending a spell slot. For you, this spell summons a semi-transparent steed made from light and fire. The steed sheds bright light in a 10-foot radius, and dim light 10 feet beyond that."
+				"At 10th level, you learn to form the radiance and fire of your soul into a separate entity\u2014a mighty steed. You can cast the {@spell phantom steed|MOD} spell at-will, without expending a spell slot. For you, this spell summons a semi-transparent steed made from light and fire. The steed sheds bright light in a 10-foot radius, and dim light 10 feet beyond that."
 			]
 		},
 		{
@@ -4475,7 +4474,7 @@
 			"header": 2,
 			"entries": [
 				"{@i 10th level Celestial Avatar feature}",
-				"You can cast the {@spell divination} spell, but only as a ritual. The entity you are put in contact with for this spell is a being from the Celestial Tide."
+				"You can cast the {@spell divination|MOD} spell, but only as a ritual. The entity you are put in contact with for this spell is a being from the Celestial Tide."
 			]
 		},
 		{
@@ -4490,7 +4489,7 @@
 			"header": 2,
 			"entries": [
 				"{@i 10th level Celestial Avatar feature}",
-				"You now cast all the spells associated with your Avatar of Might feature at 2nd level, and you gain access to the following additional spells: {@spell silence}, {@spell spiritual weapon}, and {@spell warding bond}.",
+				"You now cast all the spells associated with your Avatar of Might feature at 2nd level, and you gain access to the following additional spells: {@spell silence}, {@spell spiritual weapon}, and {@spell warding bond|MOD}.",
 				"If you would cast a spell that doesn't benefit from being cast at a higher level, you gain 5 temporary hit points for each slot above the spell's base level. These temporary hit points disappear at the end of your rage."
 			]
 		},
@@ -4596,7 +4595,7 @@
 				}
 			],
 			"entries": [
-				"Whenever you cast a warlock spell that targets you or has a range of self, you can have the spell also target your familiar if it is within 100 feet of you. Additionally, you can cast {@spell warding bond} once on your familiar without expending a spell slot. You regain the ability to do so when you finish a long rest."
+				"Whenever you cast a warlock spell that targets you or has a range of self, you can have the spell also target your familiar if it is within 100 feet of you. Additionally, you can cast {@spell warding bond|MOD} once on your familiar without expending a spell slot. You regain the ability to do so when you finish a long rest."
 			],
 			"featureType": [
 				"EI"
@@ -4607,7 +4606,7 @@
 						"_": {
 							"daily": {
 								"1e": [
-									"warding bond"
+									"warding bond|mod"
 								]
 							}
 						}
@@ -4630,7 +4629,7 @@
 				}
 			],
 			"entries": [
-				"When you cast {@spell eldritch blast}, you can have the cantrip create one less beam to allow your familiar to make an attack using its reaction. Also, your familiar adds your proficiency bonus to its attack rolls, AC, and saving throws."
+				"When you cast {@spell eldritch blast|MOD}, you can have the cantrip create one less beam to allow your familiar to make an attack using its reaction. Also, your familiar adds your proficiency bonus to its attack rolls, AC, and saving throws."
 			],
 			"featureType": [
 				"EI"
@@ -4688,7 +4687,7 @@
 				}
 			],
 			"entries": [
-				"You can cast {@spell dominate person} at will, without expending a spell slot. You must finish a long rest before you can use this invocation on the same creature again."
+				"You can cast {@spell dominate person|MOD} at will, without expending a spell slot. You must finish a long rest before you can use this invocation on the same creature again."
 			],
 			"featureType": [
 				"EI"
@@ -4699,7 +4698,7 @@
 						"_": {
 							"daily": {
 								"1e": [
-									"dominate person"
+									"dominate person|mod"
 								]
 							}
 						}
@@ -4940,10 +4939,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Cleric",
 						"source": "PHB"
 					},
@@ -5127,9 +5122,13 @@
 				}
 			],
 			"entries": [
-				"You cause an array of flaming, spectral weaponry to spark into existence, and begin to assault your foes. Choose up to six creatures you can see within range. For each creature you target, you conjure a flaming weapon in an unoccupied space within 5 feet of the target. Each weapon then makes a melee spell attack against its target using your spell attack modifier, dealing {@damage 5d6} fire damage on a hit.",
-				"At the start of each of your turns, each weapon attempts to move up to 30 feet closer to its target if the target is outside of its 5-foot reach, and then repeats its attack if it successfully reached its target. Also, if a weapon's target leaves its 5-foot reach, the weapon can make an opportunity attack against the target, following the regular rules for opportunity attacks. Each weapon can only make one opportunity attack per round.",
-				"If a weapon's target dies, that weapon dissipates into ash."
+				"You cause an array of flaming, spectral weaponry to spark into existence, and begin to assault your foes.",
+				"{@b Target:} Range 12, Sight, 6 creatures",
+				"{@b Effect:} Create a Nexus (Flaming Weapon) adjacent to each target. Each Weapon immediately makes a melee spell attack against its target using your spell attack modifier, dealing {@damage 5d6} fire damage on hit.",
+				"At the start of your turns, each weapon moves up to 30 feet directly toward its target. Each Weapon has a reach of 5 feet.",
+				"If a target moves out of the range of its Weapon, the Weapon can make an opportunity attack. Each Weapon may only make one opportunity attack per round.",
+				"If a Weapon's target dies, that Weapon dissipates into ash.",
+				"{@b Concentration:} Whenever you take damage, you must make a Concentration save. If you fail a Concentration save, the spell doesn't end, but one Weapon of your choice dissipates into ash."
 			],
 			"entriesHigherLevel": [
 				{
@@ -5348,10 +5347,14 @@
 				}
 			],
 			"entries": [
-				"You conjure a cord of light, and throw it at a creature you can see within range. The target must make a Strength saving throw. On a failed save, the target takes {@damage 2d6} radiant damage and is {@condition restrained} for the spell's duration as the cord ensnares it. On a successful save, the cord of light falls to the ground below the target's space. On a subsequent turn during the duration, you can use your action to pick up the fallen cord if you are within 5 feet of it, and you can start carrying it or throw the cord again at a target within 60 feet of you as part of the same action.",
-				"If you are within 60 feet of the {@condition restrained} target, you can use your action to move it up to 30 feet in a direction of your choice (even vertically), stopping early if it impacts against a solid surface or would move to be more than 60 feet away from you. If the target would strike a creature, that creature must make a Dexterity saving throw. On a failed save, the target strikes the other creature and stops moving. When the target strikes something, the target and what it strikes each take {@damage 2d6} bludgeoning damage and {@damage 1d6} radiant damage.",
-				"To break out, the {@condition restrained} target can use its action to make a Strength check against your spell save DC. On a success, the target escapes and the cord falls to the ground, where it can be picked up and thrown again as described above.",
-				"Also, the bonds shed bright light in a 10-foot radius and dim light 10 feet beyond that."
+				"You conjure a cord of light and throw it to restrain a foe.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Restrictions:} Target must be Huge or smaller.",
+				"{@b Effect:} Create a Cord of light. When you cast this spell, or on subsequent turns as an action, you may throw the Cord at a target within Range 12, Sight. The Cord also shines bright light in a 2-space radius.",
+				"{@b Save:} Strength",
+				"{@b Fail:} Target is {@condition restrained} by the cord and takes {@damage 2d6} radiant damage. If you are within Range 12 of a target {@condition restrained} by the cord, you can use your {@b action} to pull them 30 feet in any valid horizontal direction. If this would cause the target to collide with an obstruction, they stop moving and take {@damage 2d6} bludgeoning and {@damage 1d6} radiant damage. If the target collides with a creature, that creature must make a Dexterity save or take the same amount of damage.",
+				"{@b Pass:} The cord falls to the ground in the target's space. The cord can be picked up as a free action while adjacent to its space; while carrying the cord, you may use an action to throw the cord again.",
+				"{@b End:} The target may make a Strength ({@skill Athletics}) check to escape the Cord; on a success, the Cord falls to the ground in their space."
 			],
 			"damageInflict": [
 				"bludgeoning",
@@ -5374,10 +5377,6 @@
 			],
 			"classes": {
 				"fromClassList": [
-					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
 					{
 						"name": "Sorcerer",
 						"source": "PHB"
@@ -5515,10 +5514,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Cleric",
 						"source": "PHB"
 					},
@@ -5617,7 +5612,7 @@
 				"type": "point",
 				"distance": {
 					"type": "feet",
-					"amount": 60
+					"amount": 40
 				}
 			},
 			"components": {
@@ -5636,17 +5631,10 @@
 				}
 			],
 			"entries": [
-				"You significantly reduce the oxygen content of the air in a 30-foot radius area centered on a point you can see within range. Due to the lack of oxygen, any fires within the area near instantly go out, and creatures within the area have resistance to fire damage.",
-				"The area is also dangerous for breathing creatures. When a creature starts its turn in the area without holding its breath or if it stops holding its breath in the area for the first time in a round, roll {@dice 6d8}. For each round that the creature has consecutively remained in the area without holding its breath, add a +10 bonus to this roll. If the creature's current hit points are lower than the total, the creature falls {@condition unconscious} until it is removed from the area and then damaged or shaken awake. Creatures that don't need to breathe are unaffected by this part of the spell. ",
-				"When the spell is cast, a creature within the area can use its reaction to begin holding its breath before the air becomes too dangerous to breathe. A creature can also hold its breath before entering the area, as normal, but it is impossible for a creature to start holding its breath inside the area, and it is especially difficult for a creature to hold its breath in the area for long periods. A creature that holds its breath while in the area must maintain its concentration on doing so, as if it were concentrating on a spell."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the roll increases by {@dice 1d8} and the radius of the area increases by 10 feet for each slot level above 3rd."
-					]
-				}
+				"You drain most of the air out of a region, extinguishing flames and suffocating creatures within the area.",
+				"{@b Target:} Range 8 Sphere 6, Sight",
+				"{@b Restrictions:} Targeted area must have an atmosphere (doesn't work underwater)",
+				"{@b Effect:} All fires in the area go out, and creatures in the area have resistance to fire and thunder damage. Creatures within the area are {@condition suffocating|MOD}; however, if they would be reduced to 0 hit points from {@condition drowning|MOD}, they are instead rendered {@condition unconscious} until removed from the area and woken as an action or through damage."
 			],
 			"areaTags": [
 				"R"
@@ -6226,14 +6214,18 @@
 				}
 			],
 			"entries": [
-				"Molten lava begins to burst out of a point on the ground that you can see within range, creating a 1-foot thick layer of lava on the ground that fills a 30-foot radius area centered on that point. The lava spreads around corners, and is difficult terrain. ",
-				"When a creature enters the spell's area for the first time on a turn or starts its turn there, that creature must make a Dexterity saving throw. On a failed save, a creature takes {@damage 10d6} fire damage, and is ignited for the duration. On a successful save, a creature takes half as much damage and is not ignited. The lava also damages objects in its area, and ignites flammable objects that aren't being worn or carried.",
-				"An ignited creature suffers no additional effect while it remains in the lava. However, if an ignited creature starts its turn outside of the lava, it takes {@damage 2d6} fire damage as it continues to burn. To end this effect, the ignited creature or another creature within 5 feet of it can use an action to douse the flames.",
-				"At the start of each of your turns, the lava spreads out further, increasing the radius of the area by 10 feet. The lava spreading into a creature's space does not damage that creature until it starts its turn in the lava."
+				"Molten lava begins to erupt out of the ground",
+				"{@b Target:} Range 20 Circle 2, Sight, on the ground",
+				"{@b Effect:} Lava covers the ground. The lava spreads around corners and cover, and is difficult terrain.",
+				"1/round when a creature enters or starts its turn in the lava, they must make a Dexterity save. On failure, they take {@damage 10d6} fire damage and catch on fire; on success, they take half damage and are not ignited.",
+				"Whenever an ignited creature starts its turn outside of the lava, they take {@damage 2d6} fire damage. The flames can be doused as an action by the target or an adjacent creature.",
+				"{@b Circle:} At the start of your turns, the radius of the Circle increases by 2 spaces.",
+				"{@b End:} When the spell ends, the lava persists until the end of your next turn."
 			],
 			"entriesHigherLevel": [
 				{
 					"name": "At Higher Levels",
+					"type": "entries",
 					"entries": [
 						"When you cast this spell using a spell slot of 8th level or higher, the damage increases by {@dice 1d6} for each slot level above 7th."
 					]
@@ -6319,10 +6311,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Bard",
 						"source": "PHB"
 					},
@@ -6399,10 +6387,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Sorcerer",
 						"source": "PHB"
 					},
@@ -6447,10 +6431,11 @@
 				}
 			],
 			"entries": [
-				"The ground in a 150-foot-square centered on a point within range cracks and churns, turning the ground in that area into difficult terrain until cleared. Each 5-foot-square portion of the area requires at least 1 minute to clear by hand.",
-				"When you cast this spell and at the start of each of your turns for as long as this spell lasts, choose up to four 5-foot-square portions of this difficult terrain. From each square chosen, a 5-foot-wide, 300-foot-long line of fire is expelled vertically from the ground. Each creature within a line must make a Dexterity saving throw. A creature takes {@damage 7d10} fire damage on a failed save, or half as much damage on a successful one. If a creature would be in the area of multiple lines, it only makes one saving throw. The damage roll of that saving throw is increased by {@dice 1d10} for each line the creature is in beyond the first.",
-				"Each of these lines then become filled with dark, toxic smoke until the start of your next turn, heavily obscuring the areas. A creature that enters the smoke for the first time on a turn or ends its turn there must succeed on a Constitution saving throw or become {@condition poisoned} until the end of its next turn.",
-				"Any line of fire that goes its full distance without stopping on a solid surface explodes in a blast of scintillating colors. These blasts emit thunderous booms audible out to 1000 feet."
+				"{@b Target:} Square 30, centered on Self",
+				"{@b Effect:} The area becomes difficult terrain, which lasts even after the spell ends. Each space of difficult terrain requires 1 minute to clear by hand.",
+				"When you cast this spell and at the start of your turns, you can choose 4 spaces in the area and cause explosive sparks to erupt upward, projecting a Line 60 vertically. Any creature within at least one Line must make a Dexterity save; on a failure they take {@damage 7d10} fire damage (half on success). A creature can only be damaged once even if they are in multiple lines.",
+				"Each Line then becomes a column of dark, noxious smoke which blocks vision. A creature who enters or starts their turn in the smoke must make a Constitution save or be {@condition poisoned} until the end of their next turn.",
+				"{@b Extra:} Any Line that reaches the full length without hitting an obstruction explodes in a blast of scintillating colors, which can be seen and heard from many miles away."
 			],
 			"damageInflict": [
 				"fire"
@@ -6626,16 +6611,18 @@
 				}
 			],
 			"entries": [
-				"A ring of radiant energy forms along the edge of a 20-foot radius, 10-foot high cylinder centered on a point within range. Until the spell ends, bright light fills the cylinder, and dim light extends 10 feet byond it.",
-				"When a hostile creature enters the spell's area for the first time on a turn or starts its turn there, it must make a Constitution saving throw. The creature takes 3d10 radiant damage on a failed save or half as much damage on a successful one.",
-				"When a friendly creature enters the spell's area for the first time on a turn or starts its turn there, it gains 3d4 temporary hit points. These temporary hit points last for as long as the creature remains within the area.",
-				"The outer edge of the cylinder forms a wall that traps hostile creatures within. A hostile creature within 5 feet of the edge of the cylinder can use its action to attempt to push through the cylinder's wall. It must make a Strength check against your spell save DC. On a success, it moves 5 feet outside of the cylinder."
+				"A great ring of radiant energy hovers above the battlefield, searing your foes and bolstering your allies.",
+				"{@b Target:} Range 0 Cylinder 4 Height 2",
+				"{@b Effect:} Bright light fills the Cylinder.",
+				"When a hostile creature starts their turn in the cylinder or enters it for the first time in a turn, they must make a Constitution save; on a fail, they take {@damage 3d10} radiant damage (half on success).",
+				"Additionally, the boundary of the cylinder traps hostile creatures inside. Hostile creatures cannot physically pass through the boundary of the Cylinder. A hostile creature at the boundary can spend an action to make a Strength save against your spell save DC, moving out of the Cylinder on a success.",
+				"When a friendly creature starts their turn in the Cylinder or enters it for the first time ina turn, they gain 8 temporary hit points. These temporary hit points expire if they leave the Cylinder."
 			],
 			"entriesHigherLevel": [
 				{
 					"name": "At Higher Levels",
 					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d10 and the temporary hit points increase by 1d4 for each slot level above 5th."
+						"When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d10 and the temporary hit points increase by 3 for each slot level above 5th."
 					]
 				}
 			],
@@ -6733,6 +6720,19 @@
 						"name": "Sorcerer",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Weeping Sun",
+							"shortName": "Weeping Sun",
+							"source": "PHB"
+						}
+					}
 				]
 			},
 			"eldritchInvocations": [
@@ -6758,7 +6758,7 @@
 				"type": "point",
 				"distance": {
 					"type": "feet",
-					"amount": 120
+					"amount": 60
 				}
 			},
 			"components": {
@@ -6777,10 +6777,12 @@
 				}
 			],
 			"entries": [
-				"Until the spell ends, a light rain falls in a 60-foot-tall cylinder with a 30-foot radius centered on a point you choose within range. The area is dim light, and exposed flames within the area are doused.",
-				"This rain is holy water. An undead or fiend that starts its turn within the area or enters it for the first time on a turn must make a Constitution saving throw, taking {@damage 3d6} radiant damage on a failed save or half as much damage on a successful one.",
-				"The rain also has healing properties. Any corpse within this area can't become undead, and any nonhostile, living creature within the area that starts its turn with 0 hit points is stabilized. A nonhostile creature that remains within the area regains {@dice 1d4} hit points for every 10 minutes it remains there.",
-				"Lastly, if you maintain your concentration on this spell for its whole duration, plants within the area become enriched. For the next 10 days, these plants grow twice as fast."
+				"You conjure a light rain of holy water to sear undeads and fiends and bolster your allies.",
+				"{@b Target:} Range 12 Cylinder 6 Height 12",
+				"{@b Effect:} A light rain of holy water falls in the area. The area is dim light, and exposed flames are doused.",
+				"When an undead or fiend starts their turn in the rain, or enters it for the first time in a round, they must make a Constitution save, taking {@damage 3d6} radiant damage on fail (half on success).",
+				"Any nonhostile living creature within the area that starts its turn on {@condition death's door|MOD} heals by {@dice 1d8} hit points, to a maximum of 1. Corpses in the area cannot become undead.",
+				"Outside of combat, creatures gain {@dice 1d4} hit points for every 10 minutes they spend within the rain."
 			],
 			"damageInflict": [
 				"radiant"
@@ -7165,12 +7167,23 @@
 			],
 			"entries": [
 				"You call upon radiant magic, and imbue it into your quiver. For the duration, your quiver produces an endless supply of radiant arrows or crossbow bolts that you can use for any weapon you wield that requires those ammunitions.",
-				" When you attack with this ammunition, your attacks deal {@dice 1d8} additional radiant damage on a hit, have triple their normal range, and their damage type becomes radiant. Also, once per turn when you hit a creature with this ammunition, you can force it to make a Constitution saving throw. On a failed save, it is {@condition blinded} until the start of your next turn, and its speed is halved for the same duration.",
-				"If the quiver leaves your possession, the spell ends."
+				"{@b Target:} Self",
+				"{@b Restrictions:} You must have a quiver.",
+				"{@b Effect:} Your quiver generates an endless supply of radiant ammunition. Your ranged weapon attacks that use this ammunition gain the following effects:",
+				{
+					"type": "list",
+					"items": [
+						"They deal radiant damage instead of their normal damage type.",
+						"They deal {@damage 1d8} radiant bonus damage on hit.",
+						"The attack's range is doubled."
+					]
+				},
+				"{@b End:} If you end your turn without the quiver, this spell ends."
 			],
 			"entriesHigherLevel": [
 				{
 					"name": "At Higher Levels",
+					"type": "entries",
 					"entries": [
 						"When you cast this spell using a 5th level spell slot, the bonus radiant damage becomes {@dice 1d12}."
 					]
@@ -7307,13 +7320,18 @@
 				}
 			],
 			"entries": [
-				"A mass of magma explodes into existence at a point you can see within range. Each creature in a 10-foot-radius sphere centered on that point must make a Dexterity saving throw. On a failed save, a target takes {@damage 5d10} fire damage, and is enveloped in magma for the duration. On a successful save, a target takes half as much damage and is not enveloped.",
-				"An enveloped creature's speed is halved, and it takes {@damage 2d10} fire damage at the end of each of its turns. As an action, an enveloped creature can make a Strength check against your spell save DC. On a success, the target is no longer enveloped.",
-				"As a bonus action on your turn, you can choose one creature you can see within 60 feet of you that is enveloped by this magma, and cause that magma to harden. Beginning at the end of that creature's next turn, it stops taking fire damage from this spell and instead becomes {@condition restrained} for as long as it remains enveloped by the hardened magma."
+				"A mass of magma explodes into existence at a point you can see within range.",
+				"{@b Target:} Range 12 Sphere 2, Sight",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} Target takes {@damage 5d10} fire damage, and is enveloped in magma for the duration. While enveloped, they take {@damage 2d10} fire damage at the end of their turns.",
+				"{@b Pass:} half damage, no other effects.",
+				"{@b Bonus:} You can use a bonus action to cause the magma around one evenloped creature to harden. They become {@condition restrained} while enveloped, but stop taking fire damage from the spell.",
+				"{@b End:} An enveloped target can use an action to make a Strength save; on success, they are no longer enveloped."
 			],
 			"entriesHigherLevel": [
 				{
 					"name": "At Higher Levels",
+					"type": "entries",
 					"entries": [
 						"When you cast this spell using a spell slot of 6th level or higher, the initial damage increases by {@dice 1d10} for each slot level above 5th."
 					]
@@ -7462,12 +7480,16 @@
 				}
 			],
 			"entries": [
-				"You point at a creature you can see within range, and inflict upon it a painful burning sensation that it can feel yet not see. The target must make a Wisdom saving throw, taking {@damage 8d4} fire damage on a failed save or half as much damage on a successful one. On a failed save, the target's mind also burns for the duration.",
-				"A burning target takes {@damage 2d4} fire damage at the start of each of its turns, has disadvantage on concentration checks, and takes additional fire damage whenever it casts a spell. The fire damage is {@dice 2d4} if the creature casts a 1st level spell or a cantrip, and is increased by {@dice 1d4} for each slot level above 1st if the creature casts a higher level spell."
+				"{@b Target:} Range 20, Sight",
+				"{@b Save:} Wisdom",
+				"{@b Fail:} {@damage 8d4} fire damage, and their mind begins burning. While burning, they take {@damage 2d4} fire damage at the start of their turns, and whenever it casts a spell it takes {@damage 1d4} fire damage per level of the spell (minimum 2d4). Whenever a target takes damage from Mindfire, they must make a Concentration save.",
+				"{@b Pass:} Half damage, no further effects.",
+				"{@b End:} The target may repeat the save at the end of their turns, ending the effect on a success."
 			],
 			"entriesHigherLevel": [
 				{
 					"name": "At Higher Levels",
+					"type": "entries",
 					"entries": [
 						"When you cast this spell using a spell slot of 5th level or higher, the initial damage increases by {@dice 2d4} for each slot level above 4th."
 					]
@@ -7539,9 +7561,12 @@
 				}
 			],
 			"entries": [
-				"You transmute your shield, strengthening it and causing its front to take on a mirror-like luster. If the shield isn't magical already, it grants a +1 bonus to AC while you wield it. This bonus is in addition to the shield's normal bonus to AC.",
-				"Also when you cast this spell, you must choose one of the following damage types: acid, cold, fire, lightning, or thunder. When you would take damage of the choose type while the spell lasts, you can use your reaction to gain resistance to that instance of damage, and cause the shield to reflect a bolt of radiant energy at the creature that damaged you if you can see it and it is within 60 feet of you. That creature must succeed on a Dexterity saving throw or take {@damage 1d8} radiant damage. You can reflect this bolt even if the triggering damage causes you to lose concentration.",
-				"If the shield leaves your possession, the spell ends."
+				"You transmute your shield, strengthening it and causing its face to take on a mirror-like luster.",
+				"{@b Target:} Self",
+				"{@b Restrictions:} Must be wielding a shield",
+				"{@b Effect:} If your shield doesn't already have a static bonus, it gains a +1 bonus to AC, and you gain access to the following reaction:",
+				"{@b Reaction:} When you take cold, fire, force, lightning, thunder, or radiant damage from a creature, you can use your reaction to gain reaction to the damage and cause the shield to reflect a bolt of radiant energy back at the creature who damaged you (as long as they are within Range 24). That creature must succeed on a Dexterity saving throw or take radiant damage equal to the damage you took (after resistances/reductions), up to a maximum of three times your level.",
+				"{@b End:} If you end the turn without holding the shield, the spell ends."
 			],
 			"entriesHigherLevel": [
 				{
@@ -7716,8 +7741,7 @@
 					"duration": {
 						"type": "hour",
 						"amount": 8
-					},
-					"concentration": true
+					}
 				}
 			],
 			"meta": {
@@ -7736,10 +7760,6 @@
 			],
 			"classes": {
 				"fromClassList": [
-					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
 					{
 						"name": "Cleric",
 						"source": "PHB"
@@ -7870,7 +7890,7 @@
 			],
 			"entries": [
 				"During the casting time, you and up to eight willing creatures who link hands in a circle take part in an oath to not harm the other oath-takers. For the duration, a creature affected by this spell is unable to directly harm or damage any other creature affected by this casting of the spell. Such a creature is unable to even attempt to perform such an act\u2014any harmful action it attempts against another oath-taker is stopped before it can be completed, causing the creature to waste its action. This spell does not protect against more indirect forms of harm, such as lying or leading others into a trap.",
-				"If this effect ends early on a creature, such as through the {@spell dispel magic} spell, all the other oath-takers immediately know that the effect has ended on that creature."
+				"If this effect ends early on a creature, such as through the {@spell dispel magic|MOD} spell, all the other oath-takers immediately know that the effect has ended on that creature."
 			],
 			"entriesHigherLevel": [
 				{
@@ -8365,10 +8385,6 @@
 						"source": "PHB"
 					},
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Bard",
 						"source": "PHB"
 					},
@@ -8424,10 +8440,6 @@
 			],
 			"classes": {
 				"fromClassList": [
-					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
 					{
 						"name": "Druid",
 						"source": "PHB"
@@ -8510,6 +8522,19 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Weeping Sun",
+							"shortName": "Weeping Sun",
+							"source": "PHB"
+						}
 					}
 				]
 			},
@@ -8795,10 +8820,6 @@
 						"source": "PHB"
 					},
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Cleric",
 						"source": "PHB"
 					},
@@ -8997,8 +9018,8 @@
 				"When you cast the spell, you decide which creatures will be affected by it. There are no limitations on this decision\u2014it can be as specific or as broad as you'd like. You might have the spell affect creatures that are of a certain alignment or creature type, that follow a certain deity or leader, or that have done a specific crime or deed. These are just examples\u2014there are many more options that you could choose.",
 				"An affected creature that starts its turn within the bright light or enters it for the first time on a turn must make a Constitution saving throw. A creature takes {@damage 8d8} radiant damage on a failed save, or half as much damage on a successful one.",
 				"On each of your turns after you cast this spell, you can use your action to move the sphere up to 120 feet in a straight line in any direction. If you ram the sphere into a creature, that creature must make a Constitution saving throw, and the sphere stops moving this turn. The creature takes {@damage 5d8} bludgeoning damage plus {@damage 5d8} radiant damage on a failed save, or half as much damage on a successful one.",
-				"Whenever an affected creature dies while within the area of bright light, its essence is absorbed into the sphere. While the spell lasts, the creature can be restored to life only through the casting of {@spell wish}.",
-				"If you maintain your concentration on this spell for its whole duration, the absorbed creatures are relocated into the opal used as this spell's material component. Until the opal is destroyed or {@spell dispel magic} is cast upon it at 9th level, the creatures can be restored to life only through the casting of {@spell wish}."
+				"Whenever an affected creature dies while within the area of bright light, its essence is absorbed into the sphere. While the spell lasts, the creature can be restored to life only through the casting of {@spell wish|MOD}.",
+				"If you maintain your concentration on this spell for its whole duration, the absorbed creatures are relocated into the opal used as this spell's material component. Until the opal is destroyed or {@spell dispel magic|MOD} is cast upon it at 9th level, the creatures can be restored to life only through the casting of {@spell wish|MOD}."
 			],
 			"damageInflict": [
 				"bludgeoning",
@@ -9064,8 +9085,7 @@
 					"duration": {
 						"type": "hour",
 						"amount": 1
-					},
-					"concentration": true
+					}
 				}
 			],
 			"entries": [
@@ -9190,14 +9210,15 @@
 					"duration": {
 						"type": "hour",
 						"amount": 1
-					},
-					"concentration": true
+					}
 				}
 			],
 			"entries": [
-				"You conjure six motes of sunlight that orbit around you until the spell ends. You can use a bonus action to send up to two of the motes streaking towards creatures you can see within 60 feet of you. Each mote must be sent to a separate creature. Once a mote reaches its target, its magic is imbued into the target until the end of your next turn, or until the spell ends. Then, the mote is expended. The spell ends early if you expend the last mote.",
-				"If a mote is imbued into a friendly target, the next attack made against the target while the imbuement lasts is made with disadvantage. If a mote is imbued into a hostile target, the next attack made against the target while the imbuement lasts is made with advantage.",
-				"The motes shed dim light in a 5-foot radius around you and around any creatures imbued by a mote."
+				"You conjure motes of sunlight that orbit around you.",
+				"{@b Target:} Self",
+				"{@b Effect:} Gain 6 Charges (Motes), and the listed bonus action. The spell ends after all Motes are used.",
+				"{@b Bonus:} Expend 1 Mote and choose a creature within Range 12, imbuing them with the mote. If the target is friendly, the next attack against them has disadvantage. If hostile, they next attack made against them has advantage. After taking effect, the mote expires.",
+				"{@b Light:}: The Motes shed dim light in an Aura 1 area around you and any creature currently imbued with a Mote."
 			],
 			"entriesHigherLevel": [
 				{
@@ -9257,12 +9278,16 @@
 				}
 			],
 			"entries": [
-				"You conjure a whip of solidified light in one of your hands, which lasts until the spell ends. It counts as a simple melee weapon with which you are proficient. It deals {@damage 3d8} radiant damage on a hit, has a reach of 15 feet, and has the finesse property. When you hit a creature with this weapon, that creature has disadvantage on the next attack roll it would make before the start of your next turn, and also can't take reactions until the start of your next turn.",
-				"If you drop the weapon or throw it, it dissipates at the end of the turn. Thereafter, while the spell persists, you can use a bonus action to cause the whip to reappear in your hand."
+				"You conjure a whip of solidified light.",
+				"{@b Target:} Self",
+				"{@b Effect:} Conjure a sunwhip, which is a simple melee weapon with which you are proficient. The sunwhip has Reach 15 and Finesse, and has a base damage of {@damage 3d8} radiant.",
+				"When you hit a creature with this weapon, they have disadvantage on the next attack roll they make before the start of your next turn, and also cannot make reactions before the start of your next turn.",
+				"If you lose possession of the weapon, it dissipates; you may use a bonus action to re-conjure the whip into your hand."
 			],
 			"entriesHigherLevel": [
 				{
 					"name": "At Higher Levels",
+					"type": "entries",
 					"entries": [
 						"When you cast this spell using a 5th- or 6th-level spell slot, the damage increases to {@dice 4d8}. When you cast it using a 7th- or 8th-level spell slot, the damage increases to {@dice 5d8}. When you cast it using a spell slot of 9th level, the damage increases to {@dice 6d8}."
 					]
@@ -9343,10 +9368,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -9450,7 +9471,9 @@
 				}
 			],
 			"entries": [
-				"A thin veil of magical smoke appears at a point you choose within range, forming a wall. You can make the wall up to 30 feet long, 10 feet high, and 1 inch thick, or a ringed wall up to 10 feet in diameter, 10 feet high, and 1 inch thick. The wall blocks line of sight but not movement, and vanishes when the spell ends."
+				"You conjure forth a wall of magical smoke.",
+				"{@b Target:} Range 12, Wall 6 Height 2",
+				"{@b Effect:} The Wall blocks sight but not movement."
 			],
 			"entriesHigherLevel": [
 				{
@@ -9476,10 +9499,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}

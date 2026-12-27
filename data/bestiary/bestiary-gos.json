@@ -11,7 +11,8 @@
 				"TftYP": "GoS",
 				"PotA": "GoS",
 				"ToA": "GoS",
-				"MTF": "GoS"
+				"MTF": "GoS",
+				"MM": "GoS"
 			}
 		}
 	},
@@ -23,6 +24,9 @@
 			"otherSources": [
 				{
 					"source": "MOT"
+				},
+				{
+					"source": "TftYP-THSoT"
 				}
 			],
 			"size": [
@@ -61,7 +65,7 @@
 				{
 					"name": "Two Heads",
 					"entries": [
-						"The amphisbaena has advantage on Wisdom (Perception) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
+						"The amphisbaena has advantage on Wisdom ({@skill Perception}) checks and on saving throws against being {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition stunned}, and knocked {@condition unconscious}."
 					]
 				}
 			],
@@ -98,12 +102,17 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Barnacle Bess",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 220,
 			"_copy": {
@@ -205,7 +214,7 @@
 				{
 					"name": "Swamp Camouflage",
 					"entries": [
-						"The croaker has advantage on Dexterity (Stealth) checks made to hide in swampy terrain."
+						"The croaker has advantage on Dexterity ({@skill Stealth}) checks made to hide in swampy terrain."
 					]
 				}
 			],
@@ -235,8 +244,12 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
-				"Amphibious"
+				"Amphibious",
+				"Camouflage"
 			],
 			"languageTags": [
 				"OTH"
@@ -246,9 +259,13 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -346,7 +363,7 @@
 				{
 					"name": "Swamp Camouflage",
 					"entries": [
-						"The royal has advantage on Dexterity (Stealth) checks made to hide in swampy terrain."
+						"The royal has advantage on Dexterity ({@skill Stealth}) checks made to hide in swampy terrain."
 					]
 				}
 			],
@@ -378,7 +395,8 @@
 			],
 			"traitTags": [
 				"Amphibious",
-				"Brute"
+				"Brute",
+				"Camouflage"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -390,6 +408,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW",
@@ -397,6 +416,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -411,10 +433,12 @@
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Tiefling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Tiefling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -442,10 +466,10 @@
 				"R"
 			],
 			"spellcastingTags": [
-				"CC",
-				"I"
+				"CC"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Drowned Ascetic",
@@ -558,6 +582,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -646,7 +673,7 @@
 				{
 					"name": "Multiattack",
 					"entries": [
-						"The drowned assassin makes two hand crossbow attacks or two dagger attacks. It can then take the Dash, Disengage, or Hide action."
+						"The drowned assassin makes two hand crossbow attacks or two dagger attacks. It can then take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -668,6 +695,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"hand crossbow|phb"
+			],
 			"traitTags": [
 				"Undead Fortitude"
 			],
@@ -686,12 +717,17 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -800,7 +836,11 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -911,6 +951,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"traitTags": [
 				"Undead Fortitude"
 			],
@@ -931,11 +974,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1021,6 +1068,9 @@
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1265,6 +1315,9 @@
 				"charmed",
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -1368,7 +1421,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}20 ({@damage 3d8 + 7}) piercing damage. If the target is a Medium or smaller creature {@condition grappled} by the kraken, that creature is swallowed and the grapple ends. While swallowed, the creature is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the kraken, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the kraken's turns. One Medium or two smaller creatures can be swallowed at the same time.",
+						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}20 ({@damage 3d8 + 7}) piercing damage. If the target is a Medium or smaller creature {@condition grappled} by the kraken, that creature is swallowed and the grapple ends. While swallowed, the creature is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the kraken, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the kraken's turns. One Medium or two smaller creatures can be swallowed at the same time.",
 						"If the kraken takes 35 damage or more on a single turn from a creature inside it, the kraken must succeed on a {@dc 23} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in spaces within 10 feet of the kraken. If the kraken dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse using 10 feet of movement, exiting {@condition prone}."
 					]
 				},
@@ -1448,6 +1501,10 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1517,7 +1574,7 @@
 				{
 					"name": "Martial Advantage",
 					"entries": [
-						"Once per turn, the koalinth can deal an extra 7 ({@dice 2d6}) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the koalinth that isn't {@condition incapacitated}."
+						"Once per turn, the koalinth can deal an extra 7 ({@damage 2d6}) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the koalinth that isn't {@condition incapacitated}."
 					]
 				}
 			],
@@ -1528,6 +1585,9 @@
 						"{@atk mw,rw} {@hit 3} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}4 ({@damage 1d6 + 1}) piercing damage, or 5 ({@damage 1d8 + 1}) piercing damage if used with two hands to make a melee attack."
 					]
 				}
+			],
+			"attachedItems": [
+				"trident|phb"
 			],
 			"traitTags": [
 				"Amphibious"
@@ -1543,6 +1603,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1617,7 +1678,7 @@
 				{
 					"name": "Martial Advantage",
 					"entries": [
-						"Once per turn, the sergeant can deal an extra 7 ({@dice 2d6}) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the sergeant that isn't {@condition incapacitated}."
+						"Once per turn, the sergeant can deal an extra 7 ({@damage 2d6}) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the sergeant that isn't {@condition incapacitated}."
 					]
 				}
 			],
@@ -1649,6 +1710,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"trident|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -1667,6 +1731,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1681,15 +1746,18 @@
 		{
 			"name": "Krell Grohlg",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 92,
 			"_copy": {
 				"name": "Druid",
 				"source": "MM",
-				"_trait": {
-					"name": "Half-Orc",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Half-Orc",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1727,6 +1795,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1734,11 +1805,16 @@
 				"C",
 				"O"
 			],
-			"hasToken": true
+			"miscTags": [
+				"MLW"
+			],
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kysh",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 240,
 			"size": [
@@ -1787,6 +1863,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kysh's spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). He can cast the following spell, requiring only verbal components:"
 					],
@@ -1826,6 +1903,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -1846,6 +1926,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1963,6 +2044,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2162,6 +2246,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2257,6 +2344,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -2270,6 +2360,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2334,6 +2425,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The subchief is a 5th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It has the following cleric spells prepared:"
 					],
@@ -2341,8 +2433,8 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}",
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2366,7 +2458,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell bestow curse}",
-								"{@spell dispel magic}"
+								"{@spell dispel magic|MOD}"
 							]
 						}
 					},
@@ -2412,6 +2504,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -2421,6 +2514,13 @@
 				"deafened",
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2509,6 +2609,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2520,6 +2623,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -2614,6 +2718,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2626,11 +2733,15 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
 			],
 			"conditionInflict": [
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2639,6 +2750,7 @@
 		{
 			"name": "Master Refrum",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 165,
 			"_copy": {
@@ -2669,6 +2781,7 @@
 		{
 			"name": "Maw of Sekolah",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 244,
 			"size": [
@@ -2756,7 +2869,7 @@
 				{
 					"name": "Detect",
 					"entries": [
-						"The maw of Sekolah makes a Wisdom (Perception) check."
+						"The maw of Sekolah makes a Wisdom ({@skill Perception}) check."
 					]
 				},
 				{
@@ -2794,6 +2907,9 @@
 			"miscTags": [
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2885,8 +3001,14 @@
 			"damageTags": [
 				"P"
 			],
+			"miscTags": [
+				"MLW"
+			],
 			"conditionInflict": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2898,10 +3020,12 @@
 			"_copy": {
 				"name": "Scout",
 				"source": "MM",
-				"_trait": {
-					"name": "Merfolk",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Merfolk",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"action": {
 						"mode": "removeArr",
@@ -3024,6 +3148,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Immutable Form"
 			],
@@ -3041,6 +3168,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -3106,7 +3234,7 @@
 				{
 					"name": "Keen Sight and Smell",
 					"entries": [
-						"The peryton has advantage on Wisdom (Perception) checks that rely on sight or smell."
+						"The peryton has advantage on Wisdom ({@skill Perception}) checks that rely on sight or smell."
 					]
 				},
 				{
@@ -3146,7 +3274,7 @@
 				{
 					"name": "Detect",
 					"entries": [
-						"The peryton makes a Wisdom (Perception) check."
+						"The peryton makes a Wisdom ({@skill Perception}) check."
 					]
 				},
 				{
@@ -3183,7 +3311,11 @@
 				"S"
 			],
 			"miscTags": [
+				"CUR",
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3192,6 +3324,7 @@
 		{
 			"name": "Mr. Dory",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 246,
 			"size": [
@@ -3250,18 +3383,19 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Mr. Dory's innate spellcasting ability is Charisma (save {@dc 15}, {@hit 7} to hit with spell attacks). Mr. Dory can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell detect thoughts}",
 						"{@spell invisibility} (self only)"
 					],
 					"daily": {
 						"2e": [
 							"{@spell fear}",
-							"{@spell fireball}",
+							"{@spell fireball|MOD}",
 							"{@spell fly}"
 						],
 						"1e": [
@@ -3306,6 +3440,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -3336,7 +3473,16 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3345,6 +3491,7 @@
 		{
 			"name": "Oceanus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 246,
 			"size": [
@@ -3426,6 +3573,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"light crossbow|phb",
+				"trident|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -3440,6 +3592,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW",
@@ -3451,6 +3604,7 @@
 		{
 			"name": "Othokent",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 81,
 			"_copy": {
@@ -3474,6 +3628,7 @@
 				"Abyssal",
 				"Draconic"
 			],
+			"tokenCustom": true,
 			"languageTags": [
 				"AB",
 				"C",
@@ -3555,6 +3710,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"light hammer|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -3564,6 +3722,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3578,6 +3737,9 @@
 			"name": "Pirate Captain",
 			"source": "GoS",
 			"page": 247,
+			"reprintedAs": [
+				"Pirate Captain|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -3662,6 +3824,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3674,6 +3840,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -3730,6 +3897,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The deck wizard is a 4th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
@@ -3748,7 +3916,7 @@
 								"{@spell disguise self}",
 								"{@spell fog cloud}",
 								"{@spell mage armor}",
-								"{@spell witch bolt}"
+								"{@spell witch bolt|MOD}"
 							]
 						},
 						"2": {
@@ -3779,6 +3947,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -3795,7 +3966,11 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3868,6 +4043,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3879,7 +4057,11 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3936,13 +4118,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The priest is a 5th-level spellcaster. Its spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell chill touch}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}",
@@ -3953,7 +4136,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell expeditious retreat}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -3967,7 +4150,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell sleet storm}"
+								"{@spell sleet storm|MOD}"
 							]
 						}
 					},
@@ -3981,6 +4164,10 @@
 						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d8 + 2}) bludgeoning damage."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"quarterstaff|phb"
 			],
 			"languageTags": [
 				"AQ",
@@ -3998,7 +4185,13 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4228,6 +4421,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"senseTags": [
 				"SD"
 			],
@@ -4242,6 +4438,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -4351,6 +4548,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"warhammer|phb"
+			],
 			"traitTags": [
 				"Siege Monster"
 			],
@@ -4369,6 +4569,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -4444,7 +4645,7 @@
 				{
 					"name": "Brine Lurker",
 					"entries": [
-						"The deep diver has advantage on Dexterity (Stealth) checks made while submerged in water."
+						"The deep diver has advantage on Dexterity ({@skill Stealth}) checks made while submerged in water."
 					]
 				},
 				{
@@ -4498,6 +4699,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"glaive|phb"
+			],
 			"senseTags": [
 				"SD"
 			],
@@ -4513,11 +4717,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4691,15 +4899,16 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The high priestess is a 7th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 14}, {@hit 6} to hit with spell attacks). She has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell mending}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -4707,7 +4916,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell bless}",
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell guiding bolt}"
 							]
 						},
@@ -4807,6 +5016,10 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -4868,15 +5081,16 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The wave shaper's spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It can cast the following spells, requiring only verbal components:"
 					],
 					"will": [
-						"{@spell message}"
+						"{@spell message|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell comprehend languages}"
+							"{@spell comprehend languages|MOD}"
 						]
 					},
 					"ability": "int"
@@ -4924,8 +5138,8 @@
 				{
 					"name": "Whirlpool (1/Day)",
 					"entries": [
-						"The wave shaper targets a body of water at least 50 feet square and 25 feet deep, causing a whirlpool to form in the center of the area. The whirlpool forms a vortex that is 5 feet wide at the base, up to 50 feet wide at the top, 25 feet tall, and lasts for 1 minute or until the wave shaper is {@condition incapacitated}. Any creature or object in the water and within 25 feet of the vortex is pulled 10 feet toward it. A creature can swim away from the vortex by succeeding on a {@dc 14} Strength (Athletics) check.",
-						"When a creature enters the vortex for the first time on a turn or starts its turn there, it must make a {@dc 14} Strength saving throw. On a failed save, the creature takes 9 ({@damage 2d8}) bludgeoning damage and is caught in the vortex until it ends. On a success, the creature takes half damage and isn't caught in the vortex. A creature caught in the vortex can use its action to try to swim away from the vortex as described above, but it has disadvantage on the Strength (Athletics) check to do so.",
+						"The wave shaper targets a body of water at least 50 feet square and 25 feet deep, causing a whirlpool to form in the center of the area. The whirlpool forms a vortex that is 5 feet wide at the base, up to 50 feet wide at the top, 25 feet tall, and lasts for 1 minute or until the wave shaper is {@condition incapacitated}. Any creature or object in the water and within 25 feet of the vortex is pulled 10 feet toward it. A creature can swim away from the vortex by succeeding on a {@dc 14} Strength ({@skill Athletics}) check.",
+						"When a creature enters the vortex for the first time on a turn or starts its turn there, it must make a {@dc 14} Strength saving throw. On a failed save, the creature takes 9 ({@damage 2d8}) bludgeoning damage and is caught in the vortex until it ends. On a success, the creature takes half damage and isn't caught in the vortex. A creature caught in the vortex can use its action to try to swim away from the vortex as described above, but it has disadvantage on the Strength ({@skill Athletics}) check to do so.",
 						"The first time each turn that an object enters the vortex, the object takes 9 ({@damage 2d8}) bludgeoning damage. This damage occurs each round it remains in the vortex."
 					]
 				}
@@ -4951,12 +5165,16 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Sanbalet",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 252,
 			"size": [
@@ -4999,6 +5217,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Sanbalet is a 3rd-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
@@ -5013,16 +5232,16 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell color spray}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell silent image}"
 							]
 						},
 						"2": {
 							"slots": 2,
 							"spells": [
-								"{@spell magic mouth}",
+								"{@spell magic mouth|MOD}",
 								"{@spell scorching ray}"
 							]
 						}
@@ -5037,6 +5256,10 @@
 						"{@atk mw,rw} {@hit 3} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}3 ({@damage 1d4 + 1}) piercing damage."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"languageTags": [
 				"C"
@@ -5053,9 +5276,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5063,15 +5290,18 @@
 		{
 			"name": "Sauriv",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 79,
 			"_copy": {
 				"name": "Noble",
 				"source": "MM",
-				"_trait": {
-					"name": "Lizardfolk",
-					"source": "DMG"
-				},
+				"_templates": [
+					{
+						"name": "Lizardfolk",
+						"source": "DMG"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -5192,6 +5422,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Magic Resistance",
 				"Water Breathing"
@@ -5411,8 +5642,12 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5617,6 +5852,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"trident|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -5637,6 +5875,7 @@
 				"Y"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -5728,7 +5967,7 @@
 				{
 					"name": "Detect",
 					"entries": [
-						"Thousand Teeth makes a Wisdom (Perception) check."
+						"Thousand Teeth makes a Wisdom ({@skill Perception}) check."
 					]
 				},
 				{
@@ -5761,6 +6000,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5875,6 +6117,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Immutable Form",
 				"Legendary Resistances"
@@ -5902,6 +6145,7 @@
 		{
 			"name": "Yalaga Maladwyn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "GoS",
 			"page": 226,
 			"_copy": {
@@ -5925,6 +6169,7 @@
 				}
 			},
 			"type": "undead",
+			"tokenCustom": true,
 			"traitTags": [
 				"Sunlight Sensitivity"
 			],

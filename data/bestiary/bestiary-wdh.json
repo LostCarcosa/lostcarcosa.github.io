@@ -20,6 +20,7 @@
 		{
 			"name": "Ahmaergo",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 193,
 			"size": [
@@ -114,7 +115,7 @@
 				{
 					"name": "Greataxe",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}11 ({@damage 1d12 + 5}) slashing damage"
+						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}11 ({@damage 1d12 + 5}) slashing damage."
 					]
 				},
 				{
@@ -123,6 +124,10 @@
 						"{@atk rw} {@hit 6} to hit, range 100/400 ft., one target. {@h}7 ({@damage 1d10 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"greataxe|phb",
+				"heavy crossbow|phb"
 			],
 			"senseTags": [
 				"D"
@@ -140,6 +145,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -151,6 +157,7 @@
 		{
 			"name": "Ammalia Cassalanter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 193,
 			"size": [
@@ -214,6 +221,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ammalia is a 9th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
@@ -223,15 +231,15 @@
 								"{@spell friends}",
 								"{@spell mage hand}",
 								"{@spell mending}",
-								"{@spell message}"
+								"{@spell message|MOD}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}"
+								"{@spell magic missile|MOD}"
 							]
 						},
 						"2": {
@@ -239,13 +247,13 @@
 							"spells": [
 								"{@spell hold person}",
 								"{@spell invisibility}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell fireball}",
+								"{@spell fireball|MOD}",
 								"{@spell haste}",
 								"{@spell tongues}"
 							]
@@ -254,7 +262,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell confusion}",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
@@ -275,6 +283,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C",
 				"DR",
@@ -292,7 +303,12 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -316,11 +332,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Avi",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 32,
 			"_copy": {
@@ -358,7 +376,7 @@
 				"G"
 			],
 			"speed": {
-				"walk": 25,
+				"walk": 30,
 				"swim": 30
 			},
 			"resist": [
@@ -430,6 +448,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"soundClip": {
 				"type": "internal",
 				"path": "bestiary/rat.mp3"
@@ -454,6 +473,7 @@
 		{
 			"name": "Barnibus Blastwind",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 195,
 			"size": [
@@ -511,6 +531,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Barnibus is a 7th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks) He has the following wizard spells prepared:"
 					],
@@ -520,15 +541,15 @@
 								"{@spell blade ward}",
 								"{@spell light}",
 								"{@spell mage hand}",
-								"{@spell message}"
+								"{@spell message|MOD}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell comprehend languages}",
-								"{@spell identify}",
-								"{@spell detect magic}",
+								"{@spell comprehend languages|MOD}",
+								"{@spell identify|MOD}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
 								"{@spell shield}"
 							]
@@ -537,21 +558,21 @@
 							"slots": 3,
 							"spells": [
 								"{@spell detect thoughts}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell clairvoyance}",
-								"{@spell sending}"
+								"{@spell clairvoyance|MOD}",
+								"{@spell sending|MOD}"
 							]
 						},
 						"4": {
 							"slots": 1,
 							"spells": [
-								"{@spell locate creature}",
-								"{@spell Otiluke's resilient sphere}"
+								"{@spell locate creature|MOD}",
+								"{@spell Resilient Sphere|MOD}"
 							]
 						}
 					},
@@ -574,6 +595,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"D",
@@ -587,9 +611,14 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -598,60 +627,41 @@
 		{
 			"name": "Bepis Honeymaker",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 112,
+			"_copy": {
+				"name": "Commoner",
+				"source": "MM",
+				"_templates": [
+					{
+						"name": "Strongheart Halfling",
+						"source": "PHB"
+					}
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the commoner",
+						"with": "Bepis",
+						"flags": "i"
+					}
+				}
+			},
 			"size": [
 				"S"
 			],
-			"type": {
-				"type": "humanoid",
-				"tags": [
-					{
-						"tag": "halfling",
-						"prefix": "Strongheart"
-					}
-				]
-			},
 			"alignment": [
 				"L",
 				"G"
 			],
-			"ac": [
-				10
-			],
 			"hp": {
-				"average": 4,
-				"formula": "1d8"
+				"average": 3,
+				"formula": "1d6"
 			},
 			"speed": {
 				"walk": 25
 			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 10,
-			"wis": 10,
-			"cha": 10,
-			"passive": 10,
-			"languages": [
-				"Common",
-				"Halfling"
-			],
-			"cr": "0",
-			"trait": [
-				{
-					"name": "Halfling Nimbleness",
-					"entries": [
-						"Bepis can move through a space occupied by a creature of a size larger than him"
-					]
-				},
-				{
-					"name": "Brave",
-					"entries": [
-						"Bepis has advantage on saving throws against being {@condition frightened}."
-					]
-				}
-			],
 			"languageTags": [
 				"C",
 				"H"
@@ -662,6 +672,7 @@
 		{
 			"name": "Black Viper",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 196,
 			"size": [
@@ -719,7 +730,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of her turns, the Black Viper can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of her turns, the Black Viper can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -731,7 +742,7 @@
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"The Black Viper deals an extra 14 ({@dice 4d6}) damage when she hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the Black Viper that isn't {@condition incapacitated} and the Black Viper doesn't have disadvantage on the attack roll."
+						"The Black Viper deals an extra 14 ({@damage 4d6}) damage when she hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the Black Viper that isn't {@condition incapacitated} and the Black Viper doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -763,6 +774,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Sneak Attack"
 			],
@@ -777,6 +792,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -814,6 +830,7 @@
 		{
 			"name": "Bonnie",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 20,
 			"_copy": {
@@ -832,11 +849,14 @@
 				"walk": 20
 			},
 			"cr": "4",
-			"hasToken": true
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Davil Starsong",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 199,
 			"size": [
@@ -897,6 +917,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Davil is a 12th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks) He has the following bard spells prepared:"
 					],
@@ -906,7 +927,7 @@
 								"{@spell mage hand}",
 								"{@spell mending}",
 								"{@spell minor illusion}",
-								"{@spell vicious mockery}"
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"1": {
@@ -922,36 +943,36 @@
 							"spells": [
 								"{@spell crown of madness}",
 								"{@spell invisibility}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell nondetection}",
-								"{@spell sending}",
+								"{@spell nondetection|MOD}",
+								"{@spell sending|MOD}",
 								"{@spell tongues}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell compulsion}",
+								"{@spell compulsion|MOD}",
 								"{@spell freedom of movement}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell dominate person}",
-								"{@spell greater restoration}"
+								"{@spell dominate person|MOD}",
+								"{@spell greater restoration|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell Otto's irresistible dance}"
+								"{@spell Irresistible Dance|MOD}"
 							]
 						}
 					},
@@ -973,6 +994,9 @@
 						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage. Or Ranged Weapon Attack: {@hit 5} to hit, range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"traitTags": [
 				"Fey Ancestry"
@@ -996,12 +1020,16 @@
 				"CB"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"charmed",
 				"invisible",
 				"unconscious"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1165,7 +1193,11 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"elf"
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
 				]
 			},
 			"alignment": [
@@ -1214,6 +1246,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The drow's spellcasting ability is Charisma (spell save {@dc 12}) It can innately cast the following spells, requiring no material components:"
 					],
@@ -1224,7 +1257,7 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
@@ -1240,13 +1273,13 @@
 				{
 					"name": "Gunslinger",
 					"entries": [
-						"Being within 5 feet of a hostile creature or attacking at long range doesn't impose disadvantage on the drow's ranged attack rolls with a pistol. In addition, the drow ignores half cover and three-quarters cover when making ranged attacks with a pistol."
+						"Being within 5 feet of a hostile creature or attacking at long range doesn't impose disadvantage on the drow's ranged attack rolls with a pistol. In addition, the drow ignores {@quickref Cover||3||half cover} and {@quickref Cover||3||three-quarters cover} when making ranged attacks with a pistol."
 					]
 				},
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the drow has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the drow has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -1270,6 +1303,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sunlight Sensitivity"
@@ -1292,8 +1328,13 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1302,6 +1343,7 @@
 		{
 			"name": "Durnan",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 203,
 			"size": [
@@ -1413,6 +1455,7 @@
 		{
 			"name": "Elzerina Cassalanter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 115,
 			"size": [
@@ -1424,37 +1467,13 @@
 					"human"
 				]
 			},
-			"alignment": [
-				"N"
-			],
-			"ac": [
-				10
-			],
-			"hp": {
-				"special": "1"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 10,
-			"wis": 10,
-			"cha": 10,
-			"passive": 10,
-			"languages": [
-				"Common"
-			],
-			"cr": "Unknown",
-			"languageTags": [
-				"C"
-			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Embric",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 32,
 			"_copy": {
@@ -1492,6 +1511,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Embric's spellcasting ability is Constitution ({@hit 4} to hit with spell attacks). He can innately cast the following spells, requiring no material components:"
 					],
@@ -1520,6 +1540,7 @@
 		{
 			"name": "Emmek Frewn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 42,
 			"_copy": {
@@ -1536,98 +1557,41 @@
 				"N",
 				"E"
 			],
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Engineer",
 			"source": "WDH",
 			"page": 141,
-			"size": [
-				"S"
-			],
-			"type": {
-				"type": "humanoid",
-				"tags": [
+			"_copy": {
+				"name": "Apprentice Wizard",
+				"source": "VGM",
+				"_templates": [
 					{
-						"tag": "gnome",
-						"prefix": "Rock"
+						"name": "Rock Gnome",
+						"source": "PHB"
 					}
-				]
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "apprentice",
+						"with": "engineer"
+					}
+				}
 			},
 			"alignment": [
 				"N",
 				"G"
 			],
-			"ac": [
-				10
-			],
 			"hp": {
 				"average": 7,
 				"formula": "2d6"
 			},
-			"speed": {
-				"walk": 25
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 14,
-			"wis": 10,
-			"cha": 11,
-			"skill": {
-				"arcana": "+4",
-				"history": "+4"
-			},
-			"senses": [
-				"darkvision 60 ft."
-			],
-			"passive": 10,
 			"languages": [
 				"Common",
 				"Gnomish"
-			],
-			"cr": "1/4",
-			"spellcasting": [
-				{
-					"name": "Spellcasting",
-					"headerEntries": [
-						"The gnome is a 1st-level spellcaster. Its spellcasting ability is Intelligence. It has the following wizard spells prepared:"
-					],
-					"spells": {
-						"0": {
-							"spells": [
-								"{@spell fire bolt}",
-								"{@spell mending}",
-								"{@spell prestidigitation}"
-							]
-						},
-						"1": {
-							"slots": 2,
-							"spells": [
-								"{@spell burning hands}",
-								"{@spell disguise self}",
-								"{@spell shield}"
-							]
-						}
-					},
-					"ability": "int"
-				}
-			],
-			"trait": [
-				{
-					"name": "Gnome Cunning",
-					"entries": [
-						"The gnome has advantage on all Intelligence, Wisdom and Charisma saving throws against magic."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Dagger",
-					"entries": [
-						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}2 ({@damage 1d4}) piercing damage. Or Ranged Weapon Attack: {@hit 2} to hit, range 20/60 ft., one target. {@h}2 ({@damage 1d4}) piercing damage."
-					]
-				}
 			],
 			"senseTags": [
 				"D"
@@ -1636,127 +1600,44 @@
 				"C",
 				"G"
 			],
-			"damageTags": [
-				"P"
-			],
-			"damageTagsSpell": [
-				"F"
-			],
-			"spellcastingTags": [
-				"CW"
-			],
-			"miscTags": [
-				"MW"
-			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Fala Lefaliir",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 32,
+			"_copy": {
+				"name": "Druid",
+				"source": "MM",
+				"_templates": [
+					{
+						"name": "Wood Elf",
+						"source": "PHB"
+					}
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the druid",
+						"with": "Fala",
+						"flags": "i"
+					}
+				}
+			},
 			"size": [
 				"M"
 			],
-			"type": {
-				"type": "humanoid",
-				"tags": [
-					{
-						"tag": "elf",
-						"prefix": "Wood"
-					}
-				]
-			},
 			"alignment": [
 				"C",
 				"G"
 			],
-			"ac": [
-				11,
-				{
-					"ac": 16,
-					"condition": "with {@spell barkskin}",
-					"braces": true
-				}
-			],
-			"hp": {
-				"average": 27,
-				"formula": "5d8 + 5"
-			},
-			"speed": {
-				"walk": 35
-			},
-			"str": 10,
-			"dex": 12,
-			"con": 13,
-			"int": 12,
-			"wis": 15,
-			"cha": 11,
-			"skill": {
-				"medicine": "+4",
-				"nature": "+3",
-				"perception": "+4"
-			},
-			"senses": [
-				"darkvision 60 ft."
-			],
-			"passive": 14,
 			"languages": [
 				"Druidic",
 				"Common",
 				"Elvish"
-			],
-			"cr": "2",
-			"spellcasting": [
-				{
-					"name": "Spellcasting",
-					"headerEntries": [
-						"Fala is a 4th-level spellcaster. Their spellcasting ability is Wisdom. They have the following druid spells prepared:"
-					],
-					"spells": {
-						"0": {
-							"spells": [
-								"{@spell druidcraft}",
-								"{@spell produce flame}",
-								"{@spell shillelagh}"
-							]
-						},
-						"1": {
-							"slots": 4,
-							"spells": [
-								"{@spell entangle}",
-								"{@spell longstrider}",
-								"{@spell speak with animals}",
-								"{@spell thunderwave}"
-							]
-						},
-						"2": {
-							"slots": 3,
-							"spells": [
-								"{@spell animal messenger}",
-								"{@spell barkskin}"
-							]
-						}
-					},
-					"ability": "wis"
-				}
-			],
-			"trait": [
-				{
-					"name": "Fey Ancestry",
-					"entries": [
-						"Fala has advantage on saving throws against being {@condition charmed}, and magic can't put them to sleep."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Quarterstaff",
-					"entries": [
-						"{@atk mw} {@hit 2} to hit or Melee Weapon Attack {@hit 4} to hit with shillelagh, reach 5 ft., one target. {@h}3 ({@damage 1d6}) bludgeoning damage, or 6 ({@damage 1d8 + 2}) bludgeoning damage with shillelagh or if wielded with two hands."
-					]
-				}
 			],
 			"traitTags": [
 				"Fey Ancestry"
@@ -1768,22 +1649,6 @@
 				"C",
 				"DU",
 				"E"
-			],
-			"damageTags": [
-				"B"
-			],
-			"damageTagsSpell": [
-				"F",
-				"T"
-			],
-			"spellcastingTags": [
-				"CD"
-			],
-			"miscTags": [
-				"MW"
-			],
-			"conditionInflictSpell": [
-				"restrained"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -1809,6 +1674,7 @@
 		{
 			"name": "Fel'rekt Lafeen",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 67,
 			"_copy": {
@@ -1832,6 +1698,7 @@
 		{
 			"name": "Floon Blagmaar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 202,
 			"_copy": {
@@ -1850,6 +1717,7 @@
 			],
 			"int": 7,
 			"cha": 13,
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -1917,7 +1785,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The staff is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the staff must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
+						"The staff is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the staff must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
 					]
 				},
 				{
@@ -2017,6 +1885,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"lance|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -2025,6 +1897,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -2035,6 +1908,7 @@
 		{
 			"name": "Grinda Garloth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 65,
 			"_copy": {
@@ -2071,11 +1945,13 @@
 				"H",
 				"U"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Grum'shar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 29,
 			"size": [
@@ -2123,13 +1999,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Grum'shar is a 1st-level spellcaster. His spellcasting ability is Intelligence. He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mending}",
 								"{@spell prestidigitation}"
 							]
@@ -2162,6 +2039,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2179,7 +2059,11 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2187,6 +2071,7 @@
 		{
 			"name": "Hester Barch",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 83,
 			"_copy": {
@@ -2216,6 +2101,7 @@
 				"religion": "+2",
 				"insight": "+4"
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -2273,7 +2159,8 @@
 			"conditionImmune": [
 				"charmed",
 				"frightened",
-				"poisoned"
+				"poisoned",
+				"disease"
 			],
 			"languages": [
 				"all spoken languages"
@@ -2282,22 +2169,23 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Hlam is a 5th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 18}, {@hit 10} to hit with spell attacks) He has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}"
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect evil and good}",
+								"{@spell detect extraplanar beings|MOD}",
 								"{@spell healing word}",
 								"{@spell sanctuary}",
 								"{@spell shield of faith}"
@@ -2316,7 +2204,7 @@
 							"spells": [
 								"{@spell protection from energy}",
 								"{@spell remove curse}",
-								"{@spell sending}"
+								"{@spell sending|MOD}"
 							]
 						}
 					},
@@ -2353,7 +2241,7 @@
 				{
 					"name": "Unarmed Strike",
 					"entries": [
-						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}12 ({@dice 1d10 + 7}) bludgeoning, magic damage. If the target is a creature, Hlam can choose one of the following additional effects:",
+						"{@atk mw} {@hit 12} to hit, reach 5 ft., one target. {@h}12 ({@damage 1d10 + 7}) bludgeoning, magic damage. If the target is a creature, Hlam can choose one of the following additional effects:",
 						"The target must succeed on a {@dc 18} Strength saving throw or drop one item it is holding (Hlam's choice).",
 						"The target must succeed on a {@dc 18} Dexterity saving throw or be knocked {@condition prone}.",
 						"The target must succeed on a {@dc 18} Constitution saving throw or be {@condition stunned} until the end of Hlam's next turn."
@@ -2412,6 +2300,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dart|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2440,6 +2331,16 @@
 			"conditionInflictSpell": [
 				"deafened"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2447,6 +2348,7 @@
 		{
 			"name": "Hrabbaz",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 205,
 			"size": [
@@ -2512,7 +2414,7 @@
 				{
 					"name": "Extra Damage",
 					"entries": [
-						"As long as Hrabbaz has more than half his hit points left he deals an extra 3 ({@dice 1d6}) damage on all hits."
+						"As long as Hrabbaz has more than half his hit points left he deals an extra 3 ({@damage 1d6}) damage on all hits."
 					]
 				}
 			],
@@ -2530,6 +2432,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"morningstar|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2544,6 +2449,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2553,6 +2459,7 @@
 		{
 			"name": "Istrid Horn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 199,
 			"size": [
@@ -2612,6 +2519,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Istrid is a 9th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 14}, {@hit 6} to hit with spell attacks) She has the following cleric spells prepared:"
 					],
@@ -2620,8 +2528,8 @@
 							"spells": [
 								"{@spell light}",
 								"{@spell mending}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}"
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}"
 							]
 						},
 						"1": {
@@ -2648,8 +2556,8 @@
 							"spells": [
 								"{@spell beacon of hope}",
 								"{@spell crusader's mantle}",
-								"{@spell dispel magic}",
-								"{@spell revivify}",
+								"{@spell dispel magic|MOD}",
+								"{@spell revivify|MOD}",
 								"{@spell spirit guardians}",
 								"{@spell water walk}"
 							]
@@ -2660,7 +2568,7 @@
 								"{@spell banishment}",
 								"{@spell freedom of movement}",
 								"{@spell guardian of faith}",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
@@ -2703,6 +2611,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"maul|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2726,12 +2637,18 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"deafened",
 				"incapacitated",
 				"paralyzed"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2740,6 +2657,7 @@
 		{
 			"name": "Jalester Silvermane",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 205,
 			"size": [
@@ -2833,6 +2751,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2845,6 +2767,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2854,6 +2777,7 @@
 		{
 			"name": "Jandar Chergoba",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 116,
 			"size": [
@@ -2910,6 +2834,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Jandar's spellcasting ability is Charisma. He can innately cast the following spells, requiring no material components:"
 					],
@@ -2920,6 +2845,7 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Jandar is a 4th-level spellcaster. His spellcasting ability is Wisdom. Jandar has the following cleric spells prepared:"
 					],
@@ -2927,7 +2853,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -2972,6 +2898,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2995,11 +2924,16 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3073,6 +3007,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Jarlaxle's innate spellcasting ability is Charisma (spell save {@dc 17}, {@hit 9} to hit with spell attacks) He can innately cast the following spells, requiring no material components:"
 					],
@@ -3083,7 +3018,7 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
@@ -3123,7 +3058,7 @@
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"Jarlaxle deals an extra 24 ({@dice 7d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Jarlaxle's that isn't {@condition incapacitated} and Jarlaxle doesn't have disadvantage on the attack roll."
+						"Jarlaxle deals an extra 24 ({@damage 7d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Jarlaxle's that isn't {@condition incapacitated} and Jarlaxle doesn't have disadvantage on the attack roll."
 					]
 				},
 				{
@@ -3135,7 +3070,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"When not wearing his knave's eye patch, Jarlaxle has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"When not wearing his knave's eye patch, Jarlaxle has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -3173,6 +3108,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+3 rapier|dmg"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Legendary Resistances",
@@ -3200,9 +3138,14 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3211,6 +3154,7 @@
 		{
 			"name": "Jenks",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 63,
 			"size": [
@@ -3222,42 +3166,54 @@
 					"human"
 				]
 			},
-			"alignment": [
-				"N"
-			],
-			"ac": [
-				10
-			],
-			"hp": {
-				"special": "1"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 10,
-			"wis": 10,
-			"cha": 10,
-			"passive": 10,
-			"cr": "Unknown",
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kaevja Cynavern",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 158,
-			"size": [
-				"M"
-			],
+			"_copy": {
+				"name": "Mage",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the mage",
+						"with": "Kaevja",
+						"flags": "i"
+					},
+					"_": {
+						"mode": "replaceSpells",
+						"spells": {
+							"3": [
+								{
+									"replace": "{@spell fly}",
+									"with": "{@spell sending|MOD}"
+								}
+							]
+						}
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Special Equipment",
+							"entries": [
+								"Kaevja carries a yellow {@item elemental gem}. As an action she can break the gem releasing an earth elemental under her command."
+							]
+						}
+					}
+				}
+			},
 			"type": {
 				"type": "humanoid",
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Mulan"
+						"prefix": "Mulan",
+						"prefixHidden": true
 					}
 				]
 			},
@@ -3265,135 +3221,11 @@
 				"L",
 				"E"
 			],
-			"ac": [
-				12,
-				{
-					"ac": 15,
-					"condition": "with {@spell mage armor}",
-					"braces": true
-				}
-			],
-			"hp": {
-				"average": 40,
-				"formula": "9d8"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 9,
-			"dex": 14,
-			"con": 11,
-			"int": 17,
-			"wis": 12,
-			"cha": 11,
-			"save": {
-				"int": "+6",
-				"wis": "+4"
-			},
-			"skill": {
-				"arcana": "+6",
-				"history": "+6"
-			},
-			"passive": 11,
 			"languages": [
 				"Common",
 				"Draconic",
 				"Dwarvish",
 				"Elvish"
-			],
-			"cr": "6",
-			"spellcasting": [
-				{
-					"name": "Spellcasting",
-					"headerEntries": [
-						"Kaevja is a 9th-level spellcaster. Her spellcasting ability is Intelligence. Kaevja has the following wizard spells prepared:"
-					],
-					"spells": {
-						"0": {
-							"spells": [
-								"{@spell fire bolt}",
-								"{@spell light}",
-								"{@spell mage hand}",
-								"{@spell prestidigitation}"
-							]
-						},
-						"1": {
-							"slots": 4,
-							"spells": [
-								"{@spell detect magic}",
-								"{@spell mage armor}",
-								"{@spell magic missile}",
-								"{@spell shield}"
-							]
-						},
-						"2": {
-							"slots": 3,
-							"spells": [
-								"{@spell misty step}",
-								"{@spell suggestion}"
-							]
-						},
-						"3": {
-							"slots": 3,
-							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
-								"{@spell sending}"
-							]
-						},
-						"4": {
-							"slots": 3,
-							"spells": [
-								"{@spell greater invisibility}",
-								"{@spell ice storm}"
-							]
-						},
-						"5": {
-							"slots": 1,
-							"spells": [
-								"{@spell cone of cold}"
-							]
-						}
-					},
-					"ability": "int"
-				}
-			],
-			"trait": [
-				{
-					"name": "Special Equipment",
-					"entries": [
-						"Kaevja carries a yellow elemental gem. As an action she can break the gem releasing an earth elemental under her command."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Dagger",
-					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage. Or Ranged Weapon Attack: {@hit 5} to hit, range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
-					]
-				}
-			],
-			"languageTags": [
-				"C",
-				"D",
-				"DR",
-				"E"
-			],
-			"damageTags": [
-				"P"
-			],
-			"damageTagsSpell": [
-				"B",
-				"C",
-				"F",
-				"O"
-			],
-			"spellcastingTags": [
-				"CW"
-			],
-			"miscTags": [
-				"MW"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3401,6 +3233,7 @@
 		{
 			"name": "Kalain",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 89,
 			"size": [
@@ -3458,6 +3291,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kalain is a 4th-level spellcaster. Her spellcasting ability is Charisma. She has the following bard spells prepared:"
 					],
@@ -3466,17 +3300,17 @@
 							"spells": [
 								"{@spell friends}",
 								"{@spell mage hand}",
-								"{@spell vicious mockery}"
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell healing word}",
 								"{@spell heroism}",
 								"{@spell sleep}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -3524,6 +3358,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -3545,6 +3383,7 @@
 				"CB"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -3554,12 +3393,20 @@
 				"invisible",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Krebbyg Masq'il'yr",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 67,
 			"_copy": {
@@ -3583,6 +3430,7 @@
 		{
 			"name": "Lady Gondafrey",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 152,
 			"size": [
@@ -3695,6 +3543,7 @@
 		{
 			"name": "Laeral Silverhand",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 207,
 			"size": [
@@ -3767,6 +3616,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Laeral is a 19th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 21}, {@hit 13} to hit with spell attacks). Laeral has the following wizard spells prepared:"
 					],
@@ -3782,9 +3632,9 @@
 						},
 						"1": {
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell disguise self}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -3798,9 +3648,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
-								"{@spell sending}",
+								"{@spell sending|MOD}",
 								"{@spell tongues}"
 							]
 						},
@@ -3809,22 +3659,22 @@
 							"spells": [
 								"{@spell banishment}",
 								"{@spell greater invisibility}",
-								"{@spell Otiluke's resilient sphere}"
+								"{@spell Resilient Sphere|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
 								"{@spell cone of cold}",
-								"{@spell geas}",
-								"{@spell Rary's telepathic bond}"
+								"{@spell geas|MOD}",
+								"{@spell Telepathic Bond|MOD}"
 							]
 						},
 						"6": {
 							"slots": 2,
 							"spells": [
 								"{@spell globe of invulnerability}",
-								"{@spell mass suggestion}"
+								"{@spell mass suggestion|MOD}"
 							]
 						},
 						"7": {
@@ -3844,7 +3694,7 @@
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell time stop}"
+								"{@spell time stop|MOD}"
 							]
 						}
 					},
@@ -3902,7 +3752,7 @@
 							"type": "list",
 							"items": [
 								"Cast the {@spell cure wounds} spell. The target regains {@dice 1d8 + 5} hit points. After Laeral takes this action, roll a {@dice d6}. On a roll of 1, the silver fire disappears.",
-								"Cast the {@spell revivify} spell without material components. After Laeral takes this action, roll a {@dice d6}. On a roll of 1-2, the silver fire disappears.",
+								"Cast the {@spell revivify|MOD} spell without material components. After Laeral takes this action, roll a {@dice d6}. On a roll of 1-2, the silver fire disappears.",
 								"Release a 60-foot line of silver fire that is 5 feet wide or a 30-foot cone of silver fire. Objects in the area that aren't being worn or carried take 26 ({@damage 4d12}) fire damage. Each creature in the area must succeed on a {@dc 21} Dexterity saving throw, taking 26 ({@damage 4d12}) fire damage on a failed save, or half as much damage on a successful one. After Laeral takes this action, roll a {@dice d6}. On a roll of 1-3, the silver fire disappears."
 							]
 						}
@@ -3959,6 +3809,17 @@
 				"restrained",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3966,6 +3827,7 @@
 		{
 			"name": "Laiba \"Nana\" Rosse",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 116,
 			"size": [
@@ -4022,6 +3884,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Laiba's spellcasting ability is Charisma. She can innately cast the following spells, requiring no material components:"
 					],
@@ -4032,6 +3895,7 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Laiba is a 4th-level spellcaster. Her spellcasting ability is Wisdom. Laiba has the following cleric spells prepared:"
 					],
@@ -4039,7 +3903,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -4084,6 +3948,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -4107,11 +3974,16 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4119,156 +3991,55 @@
 		{
 			"name": "Losser Mirklav",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 85,
-			"size": [
-				"S"
-			],
-			"type": {
-				"type": "humanoid",
-				"tags": [
+			"_copy": {
+				"name": "Mage",
+				"source": "MM",
+				"_templates": [
 					{
-						"tag": "halfling",
-						"prefix": "Lightfoot"
+						"name": "Lightfoot Halfling",
+						"source": "PHB"
 					}
-				]
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the mage",
+						"with": "Losser",
+						"flags": "i"
+					},
+					"_": {
+						"mode": "replaceSpells",
+						"spells": {
+							"3": [
+								{
+									"replace": "{@spell counterspell|MOD}",
+									"with": "{@spell animate dead}"
+								}
+							],
+							"4": [
+								{
+									"replace": "{@spell greater invisibility}",
+									"with": "{@spell blight}"
+								}
+							]
+						}
+					}
+				}
 			},
 			"alignment": [
 				"C",
 				"E"
 			],
-			"ac": [
-				12,
-				{
-					"ac": 15,
-					"condition": "with {@spell mage armor}",
-					"braces": true
-				}
-			],
 			"hp": {
 				"average": 31,
 				"formula": "9d6"
 			},
-			"speed": {
-				"walk": 25
-			},
-			"str": 9,
-			"dex": 14,
-			"con": 11,
-			"int": 17,
-			"wis": 12,
-			"cha": 11,
-			"save": {
-				"int": "+6",
-				"wis": "+4"
-			},
-			"skill": {
-				"arcana": "+6",
-				"history": "+6"
-			},
-			"passive": 11,
-			"languages": [
-				"Common",
-				"Halfling"
-			],
-			"cr": "6",
-			"spellcasting": [
-				{
-					"name": "Spellcasting",
-					"headerEntries": [
-						"The mage is a 9th-level spellcaster. Its spellcasting ability is Intelligence. The mage has the following wizard spells prepared:"
-					],
-					"spells": {
-						"0": {
-							"spells": [
-								"{@spell fire bolt}",
-								"{@spell light}",
-								"{@spell mage hand}",
-								"{@spell prestidigitation}"
-							]
-						},
-						"1": {
-							"slots": 4,
-							"spells": [
-								"{@spell detect magic}",
-								"{@spell mage armor}",
-								"{@spell magic missile}",
-								"{@spell shield}"
-							]
-						},
-						"2": {
-							"slots": 3,
-							"spells": [
-								"{@spell misty step}",
-								"{@spell suggestion}"
-							]
-						},
-						"3": {
-							"slots": 3,
-							"spells": [
-								"{@spell animate dead}",
-								"{@spell fireball}",
-								"{@spell fly}"
-							]
-						},
-						"4": {
-							"slots": 3,
-							"spells": [
-								"{@spell blight}",
-								"{@spell ice storm}"
-							]
-						},
-						"5": {
-							"slots": 1,
-							"spells": [
-								"{@spell cone of cold}"
-							]
-						}
-					},
-					"ability": "int"
-				}
-			],
-			"trait": [
-				{
-					"name": "Halfling Nimbleness",
-					"entries": [
-						"Losser can move through the space of a creature that is a size bigger than him."
-					]
-				},
-				{
-					"name": "Brave",
-					"entries": [
-						"Losser has advantage on saving throws against being {@condition frightened}."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Dagger",
-					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage. Or Ranged Weapon Attack: {@hit 5} to hit, range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
-					]
-				}
-			],
 			"languageTags": [
 				"C",
 				"H"
-			],
-			"damageTags": [
-				"P"
-			],
-			"damageTagsSpell": [
-				"B",
-				"C",
-				"F",
-				"N",
-				"O"
-			],
-			"spellcastingTags": [
-				"CW"
-			],
-			"miscTags": [
-				"MW"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4276,6 +4047,7 @@
 		{
 			"name": "Magister Umbero Zastro",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 82,
 			"size": [
@@ -4345,6 +4117,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -4362,6 +4137,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -4370,158 +4146,51 @@
 		{
 			"name": "Manafret Cherryport",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 149,
-			"size": [
-				"S"
-			],
-			"type": {
-				"type": "humanoid",
-				"tags": [
+			"_copy": {
+				"name": "Mage",
+				"source": "MM",
+				"_templates": [
 					{
-						"tag": "halfling",
-						"prefix": "Lightfoot"
+						"name": "Lightfoot Halfling",
+						"source": "PHB"
 					}
-				]
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the mage",
+						"with": "Manafret",
+						"flags": "i"
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Special Equipment",
+							"entries": [
+								"Manafret wears a {@item teleporter ring|WDH}."
+							]
+						}
+					}
+				}
 			},
 			"alignment": [
 				"L",
 				"E"
 			],
-			"ac": [
-				12,
-				{
-					"ac": 15,
-					"condition": "with {@spell mage armor}",
-					"braces": true
-				}
-			],
 			"hp": {
 				"average": 31,
 				"formula": "9d6"
 			},
-			"speed": {
-				"walk": 25
-			},
-			"str": 9,
-			"dex": 14,
-			"con": 11,
-			"int": 17,
-			"wis": 12,
-			"cha": 11,
-			"save": {
-				"int": "+6",
-				"wis": "+4"
-			},
-			"skill": {
-				"arcana": "+6",
-				"history": "+6"
-			},
-			"passive": 11,
 			"languages": [
 				"Common",
 				"Halfling"
 			],
-			"cr": "6",
-			"spellcasting": [
-				{
-					"name": "Spellcasting",
-					"headerEntries": [
-						"The mage is a 9th-level spellcaster. Its spellcasting ability is Intelligence. The mage has the following wizard spells prepared:"
-					],
-					"spells": {
-						"0": {
-							"spells": [
-								"{@spell fire bolt}",
-								"{@spell light}",
-								"{@spell mage hand}",
-								"{@spell prestidigitation}"
-							]
-						},
-						"1": {
-							"slots": 4,
-							"spells": [
-								"{@spell detect magic}",
-								"{@spell mage armor}",
-								"{@spell magic missile}",
-								"{@spell shield}"
-							]
-						},
-						"2": {
-							"slots": 3,
-							"spells": [
-								"{@spell misty step}",
-								"{@spell suggestion}"
-							]
-						},
-						"3": {
-							"slots": 3,
-							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
-								"{@spell fly}"
-							]
-						},
-						"4": {
-							"slots": 3,
-							"spells": [
-								"{@spell greater invisibility}",
-								"{@spell ice storm}"
-							]
-						},
-						"5": {
-							"slots": 1,
-							"spells": [
-								"{@spell cone of cold}"
-							]
-						}
-					},
-					"ability": "int"
-				}
-			],
-			"trait": [
-				{
-					"name": "Halfling Nimbleness",
-					"entries": [
-						"Manafret can move through a space of a Medium or larger creature."
-					]
-				},
-				{
-					"name": "Brave",
-					"entries": [
-						"Manafret has advantage on saving throws against being {@condition frightened}."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Dagger",
-					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage. Or Ranged Weapon Attack: {@hit 5} to hit, range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
-					]
-				}
-			],
 			"languageTags": [
 				"C",
 				"H"
-			],
-			"damageTags": [
-				"P"
-			],
-			"damageTagsSpell": [
-				"B",
-				"C",
-				"F",
-				"O"
-			],
-			"spellcastingTags": [
-				"CW"
-			],
-			"miscTags": [
-				"MW"
-			],
-			"conditionInflictSpell": [
-				"invisible"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4529,8 +4198,12 @@
 		{
 			"name": "Manshoon",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 209,
+			"reprintedAs": [
+				"Manshoon|FRAiF"
+			],
 			"size": [
 				"M"
 			],
@@ -4594,13 +4267,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Manshoon is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 21}, {@hit 15} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
@@ -4610,9 +4284,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -4627,9 +4301,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell lightning bolt}",
-								"{@spell sending}"
+								"{@spell sending|MOD}"
 							]
 						},
 						"4": {
@@ -4637,14 +4311,14 @@
 							"spells": [
 								"{@spell fire shield}",
 								"{@spell greater invisibility}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell Bigby's hand}",
-								"{@spell scrying}",
+								"{@spell Arcane Hand|MOD}",
+								"{@spell scrying|MOD}",
 								"{@spell wall of force}"
 							]
 						},
@@ -4672,7 +4346,7 @@
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell imprisonment}",
+								"{@spell imprisonment|MOD}",
 								"{@spell power word kill}"
 							]
 						}
@@ -4741,6 +4415,12 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4780,12 +4460,8 @@
 			"wis": 15,
 			"cha": 16,
 			"save": {
-				"str": "+3",
-				"dex": "+5",
-				"con": "+4",
-				"int": "+12",
-				"wis": "+8",
-				"cha": "+6"
+				"int": "+11",
+				"wis": "+7"
 			},
 			"skill": {
 				"arcana": "+12",
@@ -4807,13 +4483,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"Manshoon is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 21}, {@hit 15} to hit with spell attacks). He has the following wizard spells prepared:"
+						"Manshoon is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 19}, {@hit 11} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
@@ -4823,9 +4500,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -4840,9 +4517,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell lightning bolt}",
-								"{@spell sending}"
+								"{@spell sending|MOD}"
 							]
 						},
 						"4": {
@@ -4850,14 +4527,14 @@
 							"spells": [
 								"{@spell fire shield}",
 								"{@spell greater invisibility}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell Bigby's hand}",
-								"{@spell scrying}",
+								"{@spell Arcane Hand|MOD}",
+								"{@spell scrying|MOD}",
 								"{@spell wall of force}"
 							]
 						}
@@ -4900,6 +4577,10 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4907,6 +4588,7 @@
 		{
 			"name": "Mattrim \"Threestrings\" Mereg",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 20,
 			"_copy": {
@@ -4931,11 +4613,14 @@
 				"L",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Maxeene",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 37,
 			"size": [
@@ -5039,6 +4724,7 @@
 		{
 			"name": "Melannor Fellbranch",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 36,
 			"size": [
@@ -5058,7 +4744,7 @@
 				11,
 				{
 					"ac": 16,
-					"condition": "with {@spell barkskin}",
+					"condition": "with {@spell barkskin|MOD}",
 					"braces": true
 				}
 			],
@@ -5092,6 +4778,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Melannor is a 4th-level spellcaster. His spellcasting ability is Wisdom. He has the following druid spells prepared:"
 					],
@@ -5107,16 +4794,16 @@
 							"slots": 4,
 							"spells": [
 								"{@spell entangle}",
-								"{@spell longstrider}",
+								"{@spell longstrider|MOD}",
 								"{@spell speak with animals}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell animal messenger}",
-								"{@spell barkskin}"
+								"{@spell barkskin|MOD}"
 							]
 						}
 					},
@@ -5139,6 +4826,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -5160,10 +4850,15 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5171,6 +4866,7 @@
 		{
 			"name": "Meloon Wardragon",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 210,
 			"size": [
@@ -5259,6 +4955,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"azuredge|wdh"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -5280,6 +4979,7 @@
 		{
 			"name": "Mirt",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 211,
 			"size": [
@@ -5355,7 +5055,7 @@
 				{
 					"name": "Sneak Attack (1/Turn)",
 					"entries": [
-						"Mirt deals an extra 14 ({@dice 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Mirt's that isn't {@condition incapacitated} and Mirt doesn't have disadvantage on the attack roll."
+						"Mirt deals an extra 14 ({@damage 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Mirt's that isn't {@condition incapacitated} and Mirt doesn't have disadvantage on the attack roll."
 					]
 				}
 			],
@@ -5387,6 +5087,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 dagger|dmg",
+				"+1 longsword|dmg"
+			],
 			"traitTags": [
 				"Brute",
 				"Sneak Attack"
@@ -5404,6 +5108,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -5413,6 +5118,7 @@
 		{
 			"name": "Nar'l Xibrindas",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 211,
 			"_copy": {
@@ -5430,7 +5136,7 @@
 						"items": {
 							"name": "Special Equipment",
 							"entries": [
-								"Nar'l carries a vial containing three doses of eyescratch, a contact poison. A creature that comes into contact with the poison must succeed on a {@dc 14} Constitution saving throw or be {@condition poisoned} for 1 hour and {@condition blinded} while {@condition poisoned} in this way. A {@spell lesser restoration} spell or similar magic ends the effect."
+								"Nar'l carries a vial containing three doses of {@item eyescratch|WDH}, a contact poison. A creature that comes into contact with the poison must succeed on a {@dc 14} Constitution saving throw or be {@condition poisoned} for 1 hour and {@condition blinded} while {@condition poisoned} in this way. A {@spell lesser restoration} spell or similar magic ends the effect."
 							]
 						}
 					}
@@ -5443,6 +5149,7 @@
 		{
 			"name": "Nat",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 63,
 			"size": [
@@ -5454,31 +5161,13 @@
 					"human"
 				]
 			},
-			"alignment": [
-				"N"
-			],
-			"ac": [
-				10
-			],
-			"hp": {
-				"special": "1"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 10,
-			"wis": 10,
-			"cha": 10,
-			"passive": 10,
-			"cr": "Unknown",
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Nihiloor",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 212,
 			"_copy": {
@@ -5493,7 +5182,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Nimblewright",
@@ -5613,6 +5303,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Magic Weapons"
@@ -5631,6 +5325,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -5640,6 +5335,7 @@
 		{
 			"name": "Noska Ur'gray",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 213,
 			"size": [
@@ -5731,6 +5427,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"mace|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -5749,6 +5449,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -5760,6 +5461,7 @@
 		{
 			"name": "Obaya Uday",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 20,
 			"_copy": {
@@ -5784,11 +5486,14 @@
 				"N",
 				"G"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Obliteros",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 66,
 			"size": [
@@ -5875,82 +5580,41 @@
 		{
 			"name": "Orond Gralhund",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 213,
-			"size": [
-				"M"
-			],
+			"_copy": {
+				"name": "Noble",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the noble",
+						"with": "Orond",
+						"flags": "i"
+					}
+				}
+			},
 			"type": {
 				"type": "humanoid",
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Tethyrian"
+						"prefix": "Tethyrian",
+						"prefixHidden": true
 					}
 				]
 			},
 			"alignment": [
-				"L",
+				"N",
 				"E"
 			],
-			"ac": [
-				{
-					"ac": 15,
-					"from": [
-						"{@item breastplate|phb}"
-					]
-				}
-			],
-			"hp": {
-				"average": 9,
-				"formula": "2d8"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 11,
-			"dex": 12,
-			"con": 11,
 			"int": 9,
-			"wis": 14,
-			"cha": 16,
-			"skill": {
-				"deception": "+5",
-				"insight": "+4",
-				"persuasion": "+5"
-			},
-			"passive": 12,
 			"languages": [
 				"Common"
 			],
-			"cr": "1/8",
-			"action": [
-				{
-					"name": "Rapier",
-					"entries": [
-						"{@atk mw} {@hit 3} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d8 + 1}) piercing damage."
-					]
-				}
-			],
-			"reaction": [
-				{
-					"name": "Parry",
-					"entries": [
-						"Orond adds 2 to its AC against one melee attack that would hit it. To do so, Orond must see the attacker and be wielding a melee weapon."
-					]
-				}
-			],
-			"actionTags": [
-				"Parry"
-			],
 			"languageTags": [
 				"C"
-			],
-			"damageTags": [
-				"P"
-			],
-			"miscTags": [
-				"MW"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5959,6 +5623,7 @@
 		{
 			"name": "Osvaldo Cassalanter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 124,
 			"_copy": {
@@ -5973,11 +5638,13 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Ott Steeltoes",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 214,
 			"size": [
@@ -6052,6 +5719,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -6063,6 +5733,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -6117,13 +5788,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Dwarf is a 1st-level spellcaster. Its spellcasting ability is Intelligence. It has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mending}",
 								"{@spell prestidigitation}"
 							]
@@ -6156,6 +5828,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"D"
@@ -6170,7 +5845,11 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6178,6 +5857,7 @@
 		{
 			"name": "Remallia Haventree",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 214,
 			"size": [
@@ -6239,6 +5919,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Remallia is a 13th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
@@ -6248,7 +5929,7 @@
 								"{@spell dancing lights}",
 								"{@spell mage hand}",
 								"{@spell mending}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell ray of frost}"
 							]
 						},
@@ -6257,30 +5938,30 @@
 							"spells": [
 								"{@spell alarm}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell arcane lock}",
+								"{@spell arcane lock|MOD}",
 								"{@spell invisibility}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell banishment}",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
@@ -6300,7 +5981,7 @@
 						"7": {
 							"slots": 1,
 							"spells": [
-								"{@spell symbol}",
+								"{@spell symbol|MOD}",
 								"{@spell teleport}"
 							]
 						}
@@ -6324,7 +6005,7 @@
 				{
 					"name": "Arcane Ward",
 					"entries": [
-						"Remallia has a magical ward that has 30 hit points. Whenever she takes damage, the ward takes the damage instead. If the ward is reduced to 0 hit points, Remallia takes any remaining damage. When Remallia casts an abjuration spell of 1st level or higher, the ward regains a number of hit points equal to twice the level of the spell. This applies to any of the following spells she casts: {@spell alarm}, {@spell mage armor}, {@spell shield}, {@spell arcane lock}, {@spell counterspell}, {@spell dispel magic}, {@spell banishment}, {@spell stoneskin}, {@spell globe of invulnerability} and {@spell symbol}."
+						"Remallia has a magical ward that has 30 hit points. Whenever she takes damage, the ward takes the damage instead. If the ward is reduced to 0 hit points, Remallia takes any remaining damage. When Remallia casts an abjuration spell of 1st level or higher, the ward regains a number of hit points equal to twice the level of the spell. This applies to any of the following spells she casts: {@spell alarm}, {@spell mage armor}, {@spell shield}, {@spell arcane lock|MOD}, {@spell counterspell|MOD}, {@spell dispel magic|MOD}, {@spell banishment}, {@spell stoneskin|MOD}, {@spell globe of invulnerability} and {@spell symbol|MOD}."
 					]
 				}
 			],
@@ -6335,6 +6016,9 @@
 						"{@atk mw} {@hit 6} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"traitTags": [
 				"Fey Ancestry"
@@ -6362,6 +6046,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
@@ -6373,23 +6058,41 @@
 				"stunned",
 				"unconscious"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"intelligence",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Renaer Neverember",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 215,
-			"size": [
-				"M"
-			],
+			"_copy": {
+				"name": "Swashbuckler",
+				"source": "VGM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the swashbuckler",
+						"with": "Renaer",
+						"flags": "i"
+					}
+				}
+			},
 			"type": {
 				"type": "humanoid",
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Illuskan"
+						"prefix": "Illuskan",
+						"prefixHidden": true
 					}
 				]
 			},
@@ -6397,82 +6100,11 @@
 				"C",
 				"G"
 			],
-			"ac": [
-				{
-					"ac": 17,
-					"from": [
-						"{@item leather armor|phb}"
-					]
-				}
-			],
-			"hp": {
-				"average": 66,
-				"formula": "12d8 + 12"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 12,
-			"dex": 18,
-			"con": 12,
-			"int": 14,
-			"wis": 11,
-			"cha": 15,
-			"skill": {
-				"acrobatics": "+8",
-				"athletics": "+5",
-				"persuasion": "+6"
-			},
-			"passive": 10,
 			"languages": [
 				"Common"
 			],
-			"cr": "3",
-			"trait": [
-				{
-					"name": "Lightfooted",
-					"entries": [
-						"The swashbuckler can take the Dash or Disengage action as a bonus action on each of its turns."
-					]
-				},
-				{
-					"name": "Suave Defense",
-					"entries": [
-						"While the swashbuckler is wearing light or no armor and wielding no shield, its AC includes its Charisma modifier."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Multiattack",
-					"entries": [
-						"The swashbuckler makes three attacks: one with a dagger and two with its rapier."
-					]
-				},
-				{
-					"name": "Dagger",
-					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d4 + 4}) piercing damage. Or Ranged Weapon Attack: {@hit 6} to hit, range 20/60 ft., one target. {@h}6 ({@damage 1d4 + 4}) piercing damage."
-					]
-				},
-				{
-					"name": "Rapier",
-					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}8 ({@damage 1d8 + 4}) piercing damage."
-					]
-				}
-			],
-			"actionTags": [
-				"Multiattack"
-			],
 			"languageTags": [
 				"C"
-			],
-			"damageTags": [
-				"P"
-			],
-			"miscTags": [
-				"MW"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6481,6 +6113,7 @@
 		{
 			"name": "Rishaal the Page-Turner",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 33,
 			"size": [
@@ -6538,13 +6171,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rishaal is a 9th-level spellcaster. His spellcasting ability is Intelligence. Rishaal has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -6553,9 +6187,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -6563,14 +6197,14 @@
 							"slots": 3,
 							"spells": [
 								"{@spell misty step}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
@@ -6595,7 +6229,7 @@
 				{
 					"name": "Breath Weapon",
 					"entries": [
-						"Rishaal can use his action to exhale a 15-foot cone of fire (but can't do this again until he finishes a short or long rest); each creature in the cone must make a {@dc 10} Dexterity saving throw, taking {@dice 2d6} fire damage on a failed save, or half as much damage on a successful one."
+						"Rishaal can use his action to exhale a 15-foot cone of fire (but can't do this again until he finishes a short or long rest); each creature in the cone must make a {@dc 10} Dexterity saving throw, taking {@damage 2d6} fire damage on a failed save, or half as much damage on a successful one."
 					]
 				},
 				{
@@ -6604,6 +6238,9 @@
 						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage. Or Ranged Weapon Attack: {@hit 5} to hit, range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"actionTags": [
 				"Breath Weapon"
@@ -6628,7 +6265,16 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6636,95 +6282,45 @@
 		{
 			"name": "Saeth Cromley",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 216,
-			"size": [
-				"M"
-			],
+			"_copy": {
+				"name": "Veteran",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the veteran",
+						"with": "Saeth",
+						"flags": "i"
+					},
+					"_": [
+						{
+							"mode": "addSkills",
+							"skills": {
+								"intimidation": 1
+							}
+						}
+					]
+				}
+			},
 			"type": {
 				"type": "humanoid",
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Illuskan"
+						"prefix": "Illuskan",
+						"prefixHidden": true
 					}
 				]
 			},
-			"alignment": [
-				"L",
-				"G"
-			],
-			"ac": [
-				{
-					"ac": 17,
-					"from": [
-						"{@item splint armor|phb}"
-					]
-				}
-			],
-			"hp": {
-				"average": 58,
-				"formula": "9d8 + 18"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 16,
-			"dex": 13,
-			"con": 14,
-			"int": 10,
-			"wis": 11,
 			"cha": 14,
-			"skill": {
-				"athletics": "+5",
-				"perception": "+2",
-				"intimidation": "+4"
-			},
-			"passive": 12,
 			"languages": [
 				"Common"
 			],
-			"cr": "3",
-			"action": [
-				{
-					"name": "Multiattack",
-					"entries": [
-						"Saeth makes two longsword attacks. If he has a shortsword drawn, he can also make a shortsword attack."
-					]
-				},
-				{
-					"name": "Longsword",
-					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}7 ({@damage 1d8 + 3}) slashing damage, or 8 ({@damage 1d10 + 3}) slashing damage if used with two hands."
-					]
-				},
-				{
-					"name": "Shortsword",
-					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage."
-					]
-				},
-				{
-					"name": "Heavy Crossbow",
-					"entries": [
-						"{@atk rw} {@hit 3} to hit, range 100/400 ft., one target. {@h}6 ({@damage 1d10 + 1}) piercing damage."
-					]
-				}
-			],
-			"actionTags": [
-				"Multiattack"
-			],
 			"languageTags": [
 				"C"
-			],
-			"damageTags": [
-				"P",
-				"S"
-			],
-			"miscTags": [
-				"MW",
-				"RNG",
-				"RW"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6733,15 +6329,18 @@
 		{
 			"name": "Samara Strongbones",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 104,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Stout Halfling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Stout Halfling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -6751,6 +6350,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"languageTags": [
 				"H",
 				"X"
@@ -6836,7 +6436,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The Shard Shunner has advantage on Wisdom (Perception) checks that rely on smell."
+						"The Shard Shunner has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				},
 				{
@@ -6878,6 +6478,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Keen Senses",
 				"Shapechanger"
@@ -6897,9 +6501,14 @@
 				"P"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6907,6 +6516,7 @@
 		{
 			"name": "Skeemo Weirdbottle",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 200,
 			"size": [
@@ -6967,13 +6577,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Skeemo is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks) He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}"
@@ -6982,9 +6593,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}"
 							]
 						},
@@ -6992,14 +6603,14 @@
 							"slots": 3,
 							"spells": [
 								"{@spell misty step}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell fly}"
 							]
 						},
@@ -7036,6 +6647,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -7058,7 +6672,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7067,6 +6687,7 @@
 		{
 			"name": "Soluun Xibrindas",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 202,
 			"size": [
@@ -7125,6 +6746,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Soluun's spellcasting ability is Charisma. It can innately cast the following spells, requiring no material components:"
 					],
@@ -7135,7 +6757,7 @@
 						"1e": [
 							"{@spell darkness}",
 							"{@spell faerie fire}",
-							"{@spell levitate} (self only)"
+							"{@spell levitate|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
@@ -7151,13 +6773,13 @@
 				{
 					"name": "Gunslinger",
 					"entries": [
-						"Being within 5 feet of a hostile creature or attacking at long range doesn't impose disadvantage on Soluun's ranged attack rolls with a pistol. In addition, Soluun ignores half cover and three-quarters cover when making ranged attacks with a pistol."
+						"Being within 5 feet of a hostile creature or attacking at long range doesn't impose disadvantage on Soluun's ranged attack rolls with a pistol. In addition, Soluun ignores {@quickref Cover||3||half cover} and {@quickref Cover||3||three-quarters cover} when making ranged attacks with a pistol."
 					]
 				},
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, Soluun has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, Soluun has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				},
 				{
@@ -7169,7 +6791,7 @@
 				{
 					"name": "Boots of Elvenkind",
 					"entries": [
-						"Whilst wearing these boots Soluun's steps make no sound and he has advantage on any Dexterity (Stealth) checks that rely on moving silently."
+						"Whilst wearing these boots Soluun's steps make no sound and he has advantage on any Dexterity ({@skill Stealth}) checks that rely on moving silently."
 					]
 				}
 			],
@@ -7192,6 +6814,9 @@
 						"{@atk rw} {@hit 6} to hit, range 30/90 ft., one target. {@h}9 ({@damage 1d10 + 4}) piercing damage plus 11 ({@damage 2d10}) poison damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"scimitar|phb"
 			],
 			"traitTags": [
 				"Fey Ancestry",
@@ -7216,8 +6841,13 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -7225,6 +6855,7 @@
 		{
 			"name": "Squiddly",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 63,
 			"size": [
@@ -7236,27 +6867,11 @@
 					"tiefling"
 				]
 			},
-			"alignment": [
-				"N"
+			"senses": [
+				"darkvision 60 ft."
 			],
-			"ac": [
-				10
-			],
-			"hp": {
-				"special": "1"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 10,
-			"wis": 10,
-			"cha": 10,
-			"passive": 10,
-			"cr": "Unknown",
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Swarm of Books",
@@ -7458,6 +7073,7 @@
 		{
 			"name": "Sylgar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 220,
 			"size": [
@@ -7505,6 +7121,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"traitTags": [
 				"Water Breathing"
 			],
@@ -7523,6 +7140,7 @@
 		{
 			"name": "Talisolvanar \"Tally\" Fellbranch",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 32,
 			"size": [
@@ -7579,6 +7197,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -7593,6 +7214,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -7601,6 +7223,7 @@
 		{
 			"name": "Tashlyn Yafeera",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 200,
 			"size": [
@@ -7666,7 +7289,7 @@
 				{
 					"name": "Extra Damage",
 					"entries": [
-						"Tashlyn deals an extra 7 ({@dice 2d6}) damage to every hit if she has more than half her hit points remaining."
+						"Tashlyn deals an extra 7 ({@damage 2d6}) damage to every hit if she has more than half her hit points remaining."
 					]
 				}
 			],
@@ -7690,6 +7313,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"shortbow|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -7701,6 +7328,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -7712,6 +7340,7 @@
 		{
 			"name": "Terenzio Cassalanter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 115,
 			"size": [
@@ -7723,37 +7352,12 @@
 					"human"
 				]
 			},
-			"alignment": [
-				"N"
-			],
-			"ac": [
-				10
-			],
-			"hp": {
-				"special": "1"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 10,
-			"wis": 10,
-			"cha": 10,
-			"passive": 10,
-			"languages": [
-				"Common"
-			],
-			"cr": "Unknown",
-			"languageTags": [
-				"C"
-			],
 			"hasToken": true
 		},
 		{
 			"name": "Thorvin Twinbeard",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 216,
 			"size": [
@@ -7813,6 +7417,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -7824,6 +7431,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -7833,6 +7441,7 @@
 		{
 			"name": "Thrakkus",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 89,
 			"size": [
@@ -7900,6 +7509,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Reckless"
 			],
@@ -7916,7 +7528,11 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -7924,6 +7540,7 @@
 		{
 			"name": "Tissina Khyret",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 116,
 			"size": [
@@ -7980,6 +7597,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Tissina's spellcasting ability is Charisma. She can innately cast the following spells, requiring no material components:"
 					],
@@ -7990,6 +7608,7 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Tissina is a 4th-level spellcaster. Her spellcasting ability is Wisdom. Tissina has the following cleric spells prepared:"
 					],
@@ -7997,7 +7616,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -8042,6 +7661,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -8065,11 +7687,16 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8077,17 +7704,28 @@
 		{
 			"name": "Urstul Floxin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 216,
-			"size": [
-				"M"
-			],
+			"_copy": {
+				"name": "Assassin",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the assassin",
+						"with": "Urstul",
+						"flags": "i"
+					}
+				}
+			},
 			"type": {
 				"type": "humanoid",
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Illuskan"
+						"prefix": "Illuskan",
+						"prefixHidden": true
 					}
 				]
 			},
@@ -8095,106 +7733,15 @@
 				"L",
 				"E"
 			],
-			"ac": [
-				{
-					"ac": 15,
-					"from": [
-						"{@item studded leather armor|phb|studded leather}"
-					]
-				}
-			],
-			"hp": {
-				"average": 78,
-				"formula": "12d8 + 24"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 11,
-			"dex": 16,
-			"con": 14,
-			"int": 13,
-			"wis": 11,
-			"cha": 10,
-			"save": {
-				"dex": "+6",
-				"int": "+4"
-			},
-			"skill": {
-				"acrobatics": "+6",
-				"deception": "+3",
-				"perception": "+3",
-				"stealth": "+9"
-			},
-			"passive": 13,
-			"resist": [
-				"poison"
-			],
 			"languages": [
 				"Common",
 				"Orc",
 				"Thieves' cant"
 			],
-			"cr": "8",
-			"trait": [
-				{
-					"name": "Assassinate",
-					"entries": [
-						"During its first turn, Urstul has advantage on attack rolls against any creature that hasn't taken a turn. Any hit Urstul scores against a {@quickref Surprise|PHB|3|0|surprised} creature is a critical hit."
-					]
-				},
-				{
-					"name": "Evasion",
-					"entries": [
-						"If Urstul is subjected to an effect that allows him to make a Dexterity saving throw to take only half damage, Urstul instead takes no damage if he succeeds on the saving throw, and only half damage if it fails."
-					]
-				},
-				{
-					"name": "Sneak Attack (1/Turn)",
-					"entries": [
-						"Urstul deals an extra 14 ({@dice 4d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Urstul that isn't {@condition incapacitated} and Urstul doesn't have disadvantage on the attack roll."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Multiattack",
-					"entries": [
-						"Urstul makes two shortsword attacks."
-					]
-				},
-				{
-					"name": "Shortsword",
-					"entries": [
-						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage, and the target must make a {@dc 15} Constitution saving throw, taking 24 ({@damage 7d6}) poison damage on a failed save, or half as much damage on a successful one."
-					]
-				},
-				{
-					"name": "Light Crossbow",
-					"entries": [
-						"{@atk rw} {@hit 6} to hit, range 80/320 ft., one target. {@h}7 ({@damage 1d8 + 3}) piercing damage, and the target must make a {@dc 15} Constitution saving throw, taking 24 ({@damage 7d6}) poison damage on a failed save, or half as much damage on a successful one."
-					]
-				}
-			],
-			"traitTags": [
-				"Sneak Attack"
-			],
-			"actionTags": [
-				"Multiattack"
-			],
 			"languageTags": [
 				"C",
 				"O",
 				"TC"
-			],
-			"damageTags": [
-				"I",
-				"P"
-			],
-			"miscTags": [
-				"MW",
-				"RNG",
-				"RW"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8203,6 +7750,7 @@
 		{
 			"name": "Vajra Safahr",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 217,
 			"size": [
@@ -8264,26 +7812,27 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Vajra is an 18th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 18}, {@hit 12} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell prestidigitation}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell identify}",
+								"{@spell detect magic|MOD}",
+								"{@spell identify|MOD}",
 								"{@spell mage armor}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -8291,15 +7840,15 @@
 							"spells": [
 								"{@spell invisibility}",
 								"{@spell misty step}",
-								"{@spell web}"
+								"{@spell web|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
-								"{@spell sending}"
+								"{@spell sending|MOD}"
 							]
 						},
 						"4": {
@@ -8307,14 +7856,14 @@
 							"spells": [
 								"{@spell banishment}",
 								"{@spell fire shield}",
-								"{@spell stoneskin}"
+								"{@spell stoneskin|MOD}"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
-								"{@spell Bigby's hand}",
-								"{@spell geas}",
+								"{@spell Arcane Hand|MOD}",
+								"{@spell geas|MOD}",
 								"{@spell telekinesis}"
 							]
 						},
@@ -8342,7 +7891,7 @@
 						"9": {
 							"slots": 1,
 							"spells": [
-								"{@spell imprisonment}"
+								"{@spell imprisonment|MOD}"
 							]
 						}
 					},
@@ -8353,7 +7902,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Vajra wields the {@item Blackstaff|wdh}, accounted for in her statistics. Roll {@dice 2d10} to determine how many charges the staff has remaining."
+						"Vajra wields the {@item Blackstaff|WDH}, accounted for in her statistics. Roll {@dice 2d10} to determine how many charges the staff has remaining."
 					]
 				},
 				{
@@ -8365,7 +7914,7 @@
 				{
 					"name": "Staff Spells",
 					"entries": [
-						"While holding the blackstaff, Vajra can use an action to expend 1 or more of its charges to cast one of the following spells from it, using her spell save DC and spell attack bonus: {@spell cone of cold} (5 charges), {@spell fireball} (5th-level version, 5 charges), {@spell globe of invulnerability} (6 charges), {@spell hold monster} (5 charges), {@spell levitate} (2 charges), {@spell lightning bolt} (5th-level version, 5 charges), {@spell magic missile} (1 charge), {@spell ray of enfeeblement} (1 charge), or {@spell wall of force} (5 charges)."
+						"While holding the {@item Blackstaff|WDH}, Vajra can use an action to expend 1 or more of its charges to cast one of the following spells from it, using her spell save DC and spell attack bonus: {@spell cone of cold} (5 charges), {@spell fireball|MOD} (5th-level version, 5 charges), {@spell globe of invulnerability} (6 charges), {@spell hold monster} (5 charges), {@spell levitate|MOD} (2 charges), {@spell lightning bolt} (5th-level version, 5 charges), {@spell magic missile|MOD} (1 charge), {@spell ray of enfeeblement} (1 charge), or {@spell wall of force} (5 charges)."
 					]
 				}
 			],
@@ -8373,7 +7922,7 @@
 				{
 					"name": "Blackstaff",
 					"entries": [
-						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}5 ({@dice 1d6 + 2}) bludgeoning, magic damage, or 6 ({@dice 1d8 + 2}) bludgeoning, magic damage when used with two hands. Vajra can expend 1 of the staff's charges to deal an extra 3 ({@damage 1d6}) force damage on a hit."
+						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) bludgeoning, magic damage, or 6 ({@damage 1d8 + 2}) bludgeoning, magic damage when used with two hands. Vajra can expend 1 of the staff's charges to deal an extra 3 ({@damage 1d6}) force damage on a hit."
 					]
 				}
 			],
@@ -8408,6 +7957,12 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8415,6 +7970,7 @@
 		{
 			"name": "Valetta",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 47,
 			"size": [
@@ -8467,6 +8023,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Valetta is a 5th-level spellcaster. Her spellcasting ability is Wisdom. Valetta has the following cleric spells prepared:"
 					],
@@ -8474,7 +8031,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -8496,7 +8053,7 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell spirit guardians}"
 							]
 						}
@@ -8508,7 +8065,7 @@
 				{
 					"name": "Divine Eminence",
 					"entries": [
-						"As a bonus action, Valetta can expend a spell slot to cause her melee weapon attacks to magically deal an extra 10 ({@damage 3d6}) radiant damage to a target on a hit. This benefit lasts until the end of the turn. If Valetta expends a spell slot of 2nd level or higher, the extra damage increases by {@dice 1d6} for each level above 1st."
+						"As a bonus action, Valetta can expend a spell slot to cause her melee weapon attacks to magically deal an extra 10 ({@damage 3d6}) radiant damage to a target on a hit. This benefit lasts until the end of the turn. If Valetta expends a spell slot of 2nd level or higher, the extra damage increases by {@damage 1d6} for each level above 1st."
 					]
 				}
 			],
@@ -8516,7 +8073,7 @@
 				{
 					"name": "Breathe Weapon",
 					"entries": [
-						"Valetta can use her action to exhale a 5-foot-wide, 30-foot line of lightning (but can't do this again until she finishes a short or long rest); each creature in the line must make a {@dc 11} Dexterity saving throw, taking {@dice 2d6} lightning damage on a failed save, or half as much damage on a successful one."
+						"Valetta can use her action to exhale a 5-foot-wide, 30-foot line of lightning (but can't do this again until she finishes a short or long rest); each creature in the line must make a {@dc 11} Dexterity saving throw, taking {@damage 2d6} lightning damage on a failed save, or half as much damage on a successful one."
 					]
 				},
 				{
@@ -8525,6 +8082,9 @@
 						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}3 ({@damage 1d6}) bludgeoning damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"mace|phb"
 			],
 			"languageTags": [
 				"C",
@@ -8544,7 +8104,15 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8552,6 +8120,7 @@
 		{
 			"name": "Victoro Cassalanter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 218,
 			"size": [
@@ -8619,37 +8188,38 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Victoro is a 15th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 15}, {@hit 7} to hit with spell attacks). Victoro has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
 								"{@spell mending}",
-								"{@spell spare the dying}",
+								"{@spell spare the dying|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
+								"{@spell charm person|MOD}",
 								"{@spell command}",
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell disguise self}",
-								"{@spell protection from evil and good}",
+								"{@spell protection from extraplanar beings|MOD}",
 								"{@spell sanctuary}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell augury}",
+								"{@spell augury|MOD}",
 								"{@spell lesser restoration}",
 								"{@spell mirror image}",
-								"{@spell pass without trace}",
+								"{@spell pass without trace|MOD}",
 								"{@spell spiritual weapon}"
 							]
 						},
@@ -8657,9 +8227,9 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blink}",
-								"{@spell clairvoyance}",
-								"{@spell dispel magic}",
-								"{@spell magic circle}",
+								"{@spell clairvoyance|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell magic circle|MOD}",
 								"{@spell protection from energy}"
 							]
 						},
@@ -8668,15 +8238,15 @@
 							"spells": [
 								"{@spell banishment}",
 								"{@spell dimension door}",
-								"{@spell divination}",
+								"{@spell divination|MOD}",
 								"{@spell freedom of movement}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell dominate person}",
+								"{@spell dominate person|MOD}",
 								"{@spell flame strike}",
 								"{@spell modify memory}",
 								"{@spell insect plague}"
@@ -8750,6 +8320,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -8779,6 +8352,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -8792,6 +8366,15 @@
 				"prone",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8799,6 +8382,7 @@
 		{
 			"name": "Vincent Trench",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 32,
 			"_copy": {
@@ -8943,6 +8527,9 @@
 				"MW",
 				"RW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8950,6 +8537,7 @@
 		{
 			"name": "Willifort Crowelle",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 62,
 			"_copy": {
@@ -8964,11 +8552,13 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
 			"name": "Xanathar",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 220,
 			"_copy": {
@@ -8996,11 +8586,13 @@
 				}
 			},
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Yagra Stonefist",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 20,
 			"size": [
@@ -9088,6 +8680,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"mace|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -9106,6 +8702,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -9117,84 +8714,39 @@
 		{
 			"name": "Yalah Gralhund",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 220,
-			"size": [
-				"M"
-			],
+			"_copy": {
+				"name": "Noble",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the noble",
+						"with": "Yalah",
+						"flags": "i"
+					}
+				}
+			},
 			"type": {
 				"type": "humanoid",
 				"tags": [
 					{
 						"tag": "human",
-						"prefix": "Tethyrian"
+						"prefix": "Tethyrian",
+						"prefixHidden": true
 					}
 				]
 			},
-			"alignment": [
-				"L",
-				"E"
-			],
-			"ac": [
-				{
-					"ac": 15,
-					"from": [
-						"{@item breastplate|phb}"
-					]
-				}
-			],
-			"hp": {
-				"average": 9,
-				"formula": "2d8"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 11,
-			"dex": 12,
-			"con": 11,
-			"int": 12,
-			"wis": 16,
-			"cha": 16,
-			"skill": {
-				"deception": "+5",
-				"insight": "+5",
-				"persuasion": "+5"
-			},
-			"passive": 13,
+			"int": 16,
 			"languages": [
 				"Common",
 				"Infernal"
 			],
-			"cr": "1/8",
-			"action": [
-				{
-					"name": "Rapier",
-					"entries": [
-						"{@atk mw} {@hit 3} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d8 + 1}) piercing damage."
-					]
-				}
-			],
-			"reaction": [
-				{
-					"name": "Parry",
-					"entries": [
-						"Yalah adds 2 to its AC against one melee attack that would hit it. To do so, Yalah must see the attacker and be wielding a melee weapon."
-					]
-				}
-			],
-			"actionTags": [
-				"Parry"
-			],
 			"languageTags": [
 				"C",
 				"I"
-			],
-			"damageTags": [
-				"P"
-			],
-			"miscTags": [
-				"MW"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9203,6 +8755,7 @@
 		{
 			"name": "Yorn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 150,
 			"size": [
@@ -9285,6 +8838,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"heavy crossbow|phb",
+				"mace|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -9303,6 +8860,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -9312,126 +8870,49 @@
 		},
 		{
 			"name": "Zhent Martial Arts Adept",
+			"shortName": "Adept",
+			"alias": [
+				"Havia Quickknife",
+				"Mookie Plush"
+			],
 			"source": "WDH",
 			"page": 160,
-			"size": [
-				"S"
-			],
-			"type": {
-				"type": "humanoid",
-				"tags": [
+			"_copy": {
+				"name": "Martial Arts Adept",
+				"source": "VGM",
+				"_templates": [
 					{
-						"tag": "halfling",
-						"prefix": "Lightfoot"
+						"name": "Lightfoot Halfling",
+						"source": "PHB"
 					}
-				]
+				],
+				"_mod": {
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Special Equipment",
+							"entries": [
+								"The adept wears a {@item teleporter ring|WDH}."
+							]
+						}
+					}
+				}
 			},
 			"alignment": [
 				"L",
 				"E"
 			],
-			"ac": [
-				16
-			],
 			"hp": {
 				"average": 49,
 				"formula": "11d6 + 11"
 			},
-			"speed": {
-				"walk": 25
-			},
-			"str": 11,
-			"dex": 17,
-			"con": 13,
-			"int": 11,
-			"wis": 16,
-			"cha": 10,
-			"skill": {
-				"acrobatics": "+5",
-				"insight": "+5",
-				"stealth": "+5"
-			},
-			"passive": 13,
 			"languages": [
 				"Common",
 				"Halfling"
 			],
-			"cr": "3",
-			"trait": [
-				{
-					"name": "Halfling Nimbleness",
-					"entries": [
-						"The adept can move through the space of a medium of larger creature."
-					]
-				},
-				{
-					"name": "Brave",
-					"entries": [
-						"The adept has advantage on any saving throws against being {@condition frightened}."
-					]
-				},
-				{
-					"name": "Unarmored Defense",
-					"entries": [
-						"While the adept is wearing no armor and wielding no shield, their AC includes their Wisdom modifier."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Multiattack",
-					"entries": [
-						"The adept makes three unarmed strikes or three dart attacks."
-					]
-				},
-				{
-					"name": "Unarmed Strike",
-					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}7 ({@damage 1d8 + 3}) bludgeoning damage. If the target is a creature, the adept can choose one of the following additional effects:",
-						{
-							"type": "list",
-							"items": [
-								"The target must succeed on a {@dc 13} Strength saving throw or drop one item it is holding (adept's choice).",
-								"The target must succeed on a {@dc 13} Dexterity saving throw or be knocked {@condition prone}.",
-								"The target must succeed on a {@dc 13} Constitution saving throw or be {@condition stunned} until the end of the adept's next turn."
-							]
-						}
-					]
-				},
-				{
-					"name": "Dart",
-					"entries": [
-						"{@atk rw} {@hit 5} to hit, range 20/60 ft., one target. {@h}5 ({@damage 1d4 + 3}) piercing damage."
-					]
-				}
-			],
-			"reaction": [
-				{
-					"name": "Deflect Missile",
-					"entries": [
-						"In response to being hit by a ranged weapon attack, the adept deflects the missile. The damage it takes from the attack is reduced by {@dice 1d10 + 3}. If the damage is reduced to 0, the adept catches the missile if it's small enough to hold in one hand and the adept has a hand free."
-					]
-				}
-			],
-			"actionTags": [
-				"Multiattack"
-			],
 			"languageTags": [
 				"C",
 				"H"
-			],
-			"damageTags": [
-				"B",
-				"P"
-			],
-			"miscTags": [
-				"MW",
-				"RW",
-				"THW"
-			],
-			"conditionInflict": [
-				"prone",
-				"stunned"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -9439,6 +8920,7 @@
 		{
 			"name": "Ziraj the Hunter",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WDH",
 			"page": 201,
 			"size": [
@@ -9497,6 +8979,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ziraj is a 10th-level spellcaster. His spellcasting ability is Charisma. He has the following paladin spells prepared:"
 					],
@@ -9505,7 +8988,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell command}",
-								"{@spell protection from evil and good}",
+								"{@spell protection from extraplanar beings|MOD}",
 								"{@spell thunderous smite}"
 							]
 						},
@@ -9520,7 +9003,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell blinding smite}",
-								"{@spell dispel magic}"
+								"{@spell dispel magic|MOD}"
 							]
 						}
 					},
@@ -9553,6 +9036,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"glaive|phb",
+				"oversized longbow|wdh"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -9575,6 +9062,7 @@
 				"CP"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -9585,6 +9073,14 @@
 			"conditionInflictSpell": [
 				"blinded",
 				"prone"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

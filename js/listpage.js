@@ -11,7 +11,7 @@ class _UtilListPage {
 
 			const page = UrlUtil.getCurrentPage();
 			Renderer.hover.getShowWindow(
-				Renderer.hover.$getHoverContent_stats(page, entity),
+				Renderer.hover.getHoverContent_stats(page, entity),
 				Renderer.hover.getWindowPositionExact(
 					elePos.x + posOffset,
 					elePos.y + posOffset,
@@ -29,17 +29,93 @@ class _UtilListPage {
 	}
 }
 
+class SublistCellTemplate {
+	constructor (
+		{
+			name,
+			css,
+			colStyle,
+		},
+	) {
+		this._name = name;
+		this._css = css;
+		this._colStyle = colStyle || "";
+	}
+
+	get name () { return this._name; }
+	get colStyle () { return this._colStyle; }
+
+	getCss (text) {
+		return [
+			this._css,
+			text === VeCt.STR_NONE
+				? "italic"
+				: "",
+		]
+			.filter(Boolean)
+			.join(" ");
+	}
+}
+
+class SublistCell {
+	constructor (
+		{
+			text,
+			title,
+			css,
+			style,
+		},
+	) {
+		this._text = text;
+		this._title = title;
+		this._css = css;
+		this._style = style;
+	}
+
+	static renderHtml ({templates, cell, ix}) {
+		const text = cell instanceof SublistCell ? cell._text : cell;
+		const title = cell instanceof SublistCell ? cell._title : null;
+		const cssCell = cell instanceof SublistCell ? cell._css : null;
+		const style = cell instanceof SublistCell ? cell._style : null;
+
+		const css = [
+			templates[ix].getCss(text),
+			cssCell,
+		]
+			.filter(Boolean)
+			.join(" ");
+
+		const attrs = [
+			`class="${css}"`,
+			title ? `title="${title.qq()}"` : "",
+			style ? `style="${style}"` : "",
+		]
+			.filter(Boolean)
+			.join(" ");
+
+		return `<span ${attrs}>${text}</span>`;
+	}
+
+	static renderMarkdown ({listItem, cell}) {
+		cell = (typeof cell === "function") ? cell({listItem}) : cell;
+		return (cell instanceof SublistCell) ? cell._text : cell;
+	}
+}
+
 class SublistManager {
 	static _SUB_HASH_PREFIX = "sublistselected";
 
 	/**
-	 * @param opts.sublistClass Sublist class.
+	 * @param [opts]
 	 * @param [opts.sublistListOptions] Other sublist options.
 	 * @param [opts.isSublistItemsCountable] If the sublist items should be countable, i.e. have a quantity.
 	 * @param [opts.shiftCountAddSubtract] If the sublist items should be countable, i.e. have a quantity.
 	 */
 	constructor (opts) {
-		this._sublistClass = opts.sublistClass;
+		opts = opts || {};
+
+		this._styleHint = VetoolsConfig.get("styleSwitcher", "style");
+
 		this._sublistListOptions = opts.sublistListOptions || {};
 		this._isSublistItemsCountable = !!opts.isSublistItemsCountable;
 		this._shiftCountAddSubtract = opts.shiftCountAddSubtract ?? 20;
@@ -58,10 +134,12 @@ class SublistManager {
 
 		this._contextMenuListSub = null;
 
-		this._$wrpContainer = null;
-		this._$wrpSummaryControls = null;
+		this._wrpContainer = null;
+		this._wrpSummaryControls = null;
 
 		this._pSaveSublistDebounced = MiscUtil.debounce(this._pSaveSublist.bind(this), 50);
+
+		this._hkOnListUpdated = null;
 	}
 
 	set listPage (val) { this._listPage = val; }
@@ -80,41 +158,47 @@ class SublistManager {
 	}
 
 	async pCreateSublist () {
-		this._$wrpContainer = $("#sublistcontainer");
+		this._wrpContainer = e_(document.getElementById("sublistcontainer"));
 
 		this._listSub = new List({
 			...this._sublistListOptions,
-			$wrpList: $(`.${this._sublistClass}`),
-			isUseJquery: true,
+			wrpList: e_(document.getElementById("sublist")),
 		});
 
-		const $wrpBtnsSortSublist = $("#sublistsort");
-		if ($wrpBtnsSortSublist.length) SortUtil.initBtnSortHandlers($wrpBtnsSortSublist, this._listSub);
+		const wrpBtnsSortSublist = e_(document.getElementById("sublistsort"));
+		if (wrpBtnsSortSublist) SortUtil.initBtnSortHandlers(wrpBtnsSortSublist, this._listSub);
 
-		if (this._$wrpContainer.hasClass(`sublist--resizable`)) this._pBindSublistResizeHandlers();
+		if (this._wrpContainer.hasClass(`sublist--resizable`)) this._pBindSublistResizeHandlers();
 
-		this._$wrpSummaryControls = this._saveManager.$getRenderedSummary({
+		const {wrp: wrpSummaryControls, cbOnListUpdated} = this._saveManager.getRenderedSummary({
 			cbOnNew: (evt) => this.pHandleClick_new(evt),
+			cbOnDuplicate: (evt) => this.pHandleClick_duplicate(evt),
 			cbOnSave: (evt) => this.pHandleClick_save(evt),
 			cbOnLoad: (evt) => this.pHandleClick_load(evt),
 			cbOnReset: (evt, exportedSublist) => this.pDoLoadExportedSublist(exportedSublist),
 			cbOnUpload: (evt) => this.pHandleClick_upload({isAdditive: evt.shiftKey}),
 		});
 
-		this._$wrpContainer.after(this._$wrpSummaryControls);
+		this._wrpSummaryControls = wrpSummaryControls;
+
+		this._hkOnListUpdated = () => cbOnListUpdated({cntVisibleItems: this._listSub.visibleItems.length});
+		this._listSub.on("updated", this._hkOnListUpdated);
+		this._hkOnListUpdated();
+
+		this._wrpContainer.aftere(this._wrpSummaryControls);
 
 		this._initContextMenu();
 
 		this._listSub
 			.on("updated", () => {
-				this._plugins.forEach(plugin => plugin.doPulseSublistUpdate());
+				this._plugins.forEach(plugin => plugin.onSublistUpdate());
 			});
 	}
 
 	async _pBindSublistResizeHandlers () {
 		const STORAGE_KEY = "SUBLIST_RESIZE";
 
-		const $handle = $(`<div class="sublist__ele-resize mobile__hidden">...</div>`).appendTo(this._$wrpContainer);
+		const eleHandle = ee`<div class="sublist__ele-resize mobile-sm__hidden">...</div>`.appendTo(this._wrpContainer);
 
 		let mousePos;
 		const resize = (evt) => {
@@ -122,12 +206,12 @@ class SublistManager {
 			evt.stopPropagation();
 			const dx = EventUtil.getClientY(evt) - mousePos;
 			mousePos = EventUtil.getClientY(evt);
-			this._$wrpContainer.css("height", parseInt(this._$wrpContainer.css("height")) + dx);
+			this._wrpContainer.style.height = `${this._wrpContainer.getBoundingClientRect().height + dx}px`;
 		};
 
-		$handle
-			.on("mousedown", (evt) => {
-				if (evt.which !== 1) return;
+		eleHandle
+			.onn("mousedown", (evt) => {
+				if (evt.button !== 0) return;
 
 				evt.preventDefault();
 				mousePos = evt.clientY;
@@ -136,17 +220,17 @@ class SublistManager {
 			});
 
 		document.addEventListener("mouseup", evt => {
-			if (evt.which !== 1) return;
+			if (evt.button !== 0) return;
 
 			document.removeEventListener("mousemove", resize);
-			StorageUtil.pSetForPage(STORAGE_KEY, this._$wrpContainer.css("height"));
+			StorageUtil.pSetForPage(STORAGE_KEY, this._wrpContainer.css("height").slice(0, -2));
 		});
 
 		// Avoid setting the height on mobile, as we force the sublist to a static size
 		if (JqueryUtil.isMobile()) return;
 
 		const storedHeight = await StorageUtil.pGetForPage(STORAGE_KEY);
-		if (storedHeight) this._$wrpContainer.css("height", storedHeight);
+		if (storedHeight) this._wrpContainer.css("height", `${storedHeight}px`);
 	}
 
 	_onSublistChange () { /* Implement as required */ }
@@ -158,7 +242,7 @@ class SublistManager {
 		return this._isSublistItemsCountable
 			? new ContextUtil.Action(
 				"Remove",
-				async (evt, userData) => {
+				async (evt, {userData}) => {
 					const {selection} = userData;
 					await Promise.all(selection.map(item => this.pDoSublistRemove({entity: item.data.entity, doFinalize: false})));
 					await this._pFinaliseSublist();
@@ -166,7 +250,7 @@ class SublistManager {
 			)
 			: new ContextUtil.Action(
 				"Unpin",
-				async (evt, userData) => {
+				async (evt, {userData}) => {
 					const {selection} = userData;
 					for (const item of selection) {
 						await this.pDoSublistRemove({entity: item.data.entity, doFinalize: false});
@@ -180,7 +264,7 @@ class SublistManager {
 		const subActions = [
 			new ContextUtil.Action(
 				"Popout",
-				(evt, userData) => {
+				(evt, {userData}) => {
 					const {ele, selection} = userData;
 					const entities = selection.map(listItem => ({entity: listItem.data.entity, hash: listItem.values.hash}));
 					return _UtilListPage.pDoMassPopout(evt, ele, entities);
@@ -207,12 +291,22 @@ class SublistManager {
 				? new ContextUtil.Action(
 					"Send to Foundry",
 					() => this._pDoSendSublistToFoundry(),
+					{title: "A Rivet import will be run for each entry."},
 				)
 				: undefined,
 			null,
 			new ContextUtil.Action(
 				"Download JSON Data",
 				() => this._pHandleJsonDownload(),
+			),
+			new ContextUtil.Action(
+				"Download Markdown Data",
+				() => this._pHandleMarkdownDownload(),
+			),
+			null,
+			new ContextUtil.Action(
+				"Copy as Markdown Table",
+				() => this._pHandleCopyAsMarkdownTable(),
 			),
 		].filter(it => it !== undefined);
 		this._contextMenuListSub = ContextUtil.getMenu(subActions);
@@ -229,8 +323,7 @@ class SublistManager {
 			this._listSub.doSelect(listItem);
 		}
 
-		const ele = listItem.ele instanceof $ ? listItem.ele[0] : listItem.ele;
-		ContextUtil.pOpenMenu(evt, menu, {ele: ele, selection});
+		ContextUtil.pOpenMenu(evt, menu, {userData: {ele: listItem.ele, selection}}).then(null);
 	}
 
 	pGetSublistItem () { throw new Error(`Unimplemented!`); }
@@ -284,10 +377,6 @@ class SublistManager {
 		// Note that `exportedSublist` keys are case-insensitive here, as we can load from URL
 		await this._plugins.pSerialAwaitMap(plugin => plugin.pMutLegacyData({exportedSublist, isMemoryOnly}));
 
-		if (exportedSublist && !isAdditive) await this.pDoSublistRemoveAll({isNoSave: true});
-
-		await this._listPage.pDoLoadExportedSublistSources(exportedSublist);
-
 		// Do this in series to ensure sublist items are added before having their counts updated
 		//  This only becomes a problem when there are duplicate items in the list, but as we're not finalizing, the
 		//  performance implications are negligible.
@@ -295,6 +384,10 @@ class SublistManager {
 			exportedSublist,
 			dataList: this._listPage.dataList_,
 		});
+
+		if (exportedSublist && !isAdditive) await this.pDoSublistRemoveAll({isNoSave: true});
+
+		await this._listPage.pDoLoadExportedSublistSources(exportedSublist);
 
 		for (const entityInfo of entityInfos) {
 			const {count, entity, ser} = entityInfo;
@@ -332,11 +425,11 @@ class SublistManager {
 		await this.pDoSublistRemove({entity, doFinalize: true});
 	}
 
-	getTitleBtnAdd () { return `Add (SHIFT for ${this._shiftCountAddSubtract})`; }
-	getTitleBtnSubtract () { return `Subtract (SHIFT for ${this._shiftCountAddSubtract})`; }
+	getTitleBtnAdd () { return `Add (SHIFT for ${this._shiftCountAddSubtract}) (Hotkey: p)`; }
+	getTitleBtnSubtract () { return `Subtract (SHIFT for ${this._shiftCountAddSubtract}) (Hotkey: P)`; }
 
-	async pHandleClick_btnAdd ({evt, entity}) {
-		const addCount = evt.shiftKey ? this._shiftCountAddSubtract : 1;
+	async pHandleClick_btnAdd ({entity, isMultiple = false}) {
+		const addCount = isMultiple ? this._shiftCountAddSubtract : 1;
 		return this.pDoSublistAdd({
 			index: Hist.lastLoadedId,
 			entity,
@@ -345,8 +438,8 @@ class SublistManager {
 		});
 	}
 
-	async pHandleClick_btnSubtract ({evt, entity}) {
-		const subtractCount = evt.shiftKey ? this._shiftCountAddSubtract : 1;
+	async pHandleClick_btnSubtract ({entity, isMultiple = false}) {
+		const subtractCount = isMultiple ? this._shiftCountAddSubtract : 1;
 		return this.pDoSublistSubtract({
 			index: Hist.lastLoadedId,
 			entity,
@@ -366,15 +459,45 @@ class SublistManager {
 		await this._pFinaliseSublist();
 	}
 
-	getPinnedEntities () {
-		return this._listSub.items
-			.map(({data}) => data.entity);
+	async _pHandleJsonDownload () {
+		const entities = this.getSublistedEntities().map(ent => MiscUtil.copyFast(ent));
+		entities.forEach(ent => DataUtil.cleanJson(ent));
+		DataUtil.userDownload(`${this._getDownloadName()}-data`, entities);
 	}
 
-	async _pHandleJsonDownload () {
-		const entities = await this.getPinnedEntities();
-		entities.forEach(ent => DataUtil.cleanJson(MiscUtil.copyFast(ent)));
-		DataUtil.userDownload(`${this._getDownloadName()}-data`, entities);
+	async _pHandleMarkdownDownload () {
+		const markdown = this.getSublistedEntities()
+			.map(ent => {
+				return RendererMarkdown.get().render({
+					entries: [
+						{
+							type: "statblockInline",
+							dataType: ent.__prop,
+							data: ent,
+						},
+					],
+				})
+					.trim();
+			})
+			.join("\n\n---\n\n");
+
+		DataUtil.userDownloadText(`${this._getDownloadName()}.md`, markdown);
+	}
+
+	async _pHandleCopyAsMarkdownTable () {
+		await MiscUtil.pCopyTextToClipboard(
+			RendererMarkdown.get()
+				.render({
+					type: "table",
+					colStyles: this.constructor._getRowEntryColStyles(),
+					colLabels: this.constructor._getRowEntryColLabels(),
+					rows: this._listSub.items
+						.map(listItem => {
+							return listItem.data.mdRow
+								.map(cell => SublistCell.renderMarkdown({listItem, cell}));
+						}),
+				}),
+		);
 	}
 
 	async pHandleClick_new (evt) {
@@ -389,6 +512,12 @@ class SublistManager {
 			prevExportableSublist: exportableSublistMemory,
 			evt,
 		}));
+	}
+
+	async pHandleClick_duplicate (evt) {
+		await this._saveManager.pDoDuplicate(await this.pGetExportableSublist({isForceIncludePlugins: true}));
+		// Simulate a list update, as the list display itself does not change during duplication
+		this._hkOnListUpdated();
 	}
 
 	async pHandleClick_load (evt) {
@@ -409,7 +538,17 @@ class SublistManager {
 		return true;
 	}
 
-	async pHandleClick_download ({isUrl = false, $eleCopyEffect = null} = {}) {
+	/**
+	 * @param isUrl
+	 * @param {?HTMLElementExtended} eleCopyEffect
+	 * @return {Promise<void>}
+	 */
+	async pHandleClick_download (
+		{
+			isUrl = false,
+			eleCopyEffect = null,
+		} = {},
+	) {
 		const exportableSublist = await this.pGetExportableSublist();
 
 		if (isUrl) {
@@ -418,7 +557,7 @@ class SublistManager {
 				await this.pGetHashPartExport(),
 			];
 			await MiscUtil.pCopyTextToClipboard(parts.join(HASH_PART_SEP));
-			JqueryUtil.showCopiedEffect($eleCopyEffect);
+			JqueryUtil.showCopiedEffect(eleCopyEffect);
 			return;
 		}
 
@@ -428,7 +567,7 @@ class SublistManager {
 	}
 
 	async pHandleClick_upload ({isAdditive = false} = {}) {
-		const {jsons, errors} = await DataUtil.pUserUpload({expectedFileTypes: [this._getDownloadFileType()]});
+		const {jsons, errors} = await InputUiUtil.pGetUserUploadJson({expectedFileTypes: this._getUploadFileTypes()});
 
 		DataUtil.doHandleFileLoadErrorsGeneric(errors);
 
@@ -445,10 +584,22 @@ class SublistManager {
 		return `${UrlUtil.getCurrentPage().replace(".html", "")}-sublist`;
 	}
 
+	_getDownloadFileTypeBase () {
+		return `${UrlUtil.getCurrentPage().replace(".html", "")}-sublist`;
+	}
+
 	_getDownloadFileType () {
 		const fromPlugin = this._plugins.first(plugin => plugin.getDownloadFileType());
 		if (fromPlugin) return fromPlugin;
-		return `${UrlUtil.getCurrentPage().replace(".html", "")}-sublist`;
+		return this._getDownloadFileTypeBase();
+	}
+
+	_getUploadFileTypes () {
+		const fromPlugin = this._plugins.first(plugin => plugin.getUploadFileTypes({
+			downloadFileTypeBase: this._getDownloadFileTypeBase(),
+		}));
+		if (fromPlugin) return fromPlugin;
+		return [this._getDownloadFileType()];
 	}
 
 	async pSetFromSubHashes (subHashes, pFnPreLoad) {
@@ -510,17 +661,7 @@ class SublistManager {
 			return;
 		}
 
-		const sublistItem = await this.pGetSublistItem(
-			entity,
-			hash,
-			{
-				count: addCount,
-				customHashId: this._getCustomHashId({entity}),
-				initialData,
-			},
-		);
-		this._listSub.addItem(sublistItem);
-		if (doFinalize) await this._pFinaliseSublist();
+		await this._pDoSublistAddInitial({entity, hash, count: addCount, initialData, doFinalize});
 	}
 
 	_getSublistFullHash ({entity}) {
@@ -545,6 +686,41 @@ class SublistManager {
 		await this._pFinaliseSublist();
 	}
 
+	async pDoSublistSetCount ({entity, doFinalize = false, count, initialData = null}) {
+		if (entity == null) {
+			return JqueryUtil.doToast({
+				content: "Please first view something from the list.",
+				type: "danger",
+			});
+		}
+
+		const hash = this._getSublistFullHash({entity});
+
+		const existingSublistItem = this.getSublistListItem({hash});
+		if (existingSublistItem != null) {
+			existingSublistItem.data.count = count;
+			this._updateSublistItemDisplays(existingSublistItem);
+			if (doFinalize) await this._pFinaliseSublist();
+			return;
+		}
+
+		await this._pDoSublistAddInitial({entity, hash, count, initialData, doFinalize});
+	}
+
+	async _pDoSublistAddInitial ({entity, hash, count, initialData, doFinalize}) {
+		const sublistItem = await this.pGetSublistItem(
+			entity,
+			hash,
+			{
+				count: count,
+				customHashId: this._getCustomHashId({entity}),
+				initialData,
+			},
+		);
+		this._listSub.addItem(sublistItem);
+		if (doFinalize) await this._pFinaliseSublist();
+	}
+
 	async pSetDataEntry ({sublistItem, key, value}) {
 		sublistItem.data[key] = value;
 		this._updateSublistItemDisplays(sublistItem);
@@ -555,20 +731,29 @@ class SublistManager {
 		return this._listSub.items.map(({data}) => data.entity);
 	}
 
+	getSublistedEntityMetas () {
+		return this._listSub.items
+			.map(({data}) => ({entity: data.entity, count: data.count ?? 1}));
+	}
+
 	_updateSublistItemDisplays (sublistItem) {
-		(sublistItem.data.$elesCount || [])
-			.forEach($ele => {
-				if ($ele.is("input")) $ele.val(sublistItem.data.count);
-				else $ele.text(sublistItem.data.count);
+		(sublistItem.data.elesCount || [])
+			.forEach(ele => {
+				if (ele.is("input")) ele.val(sublistItem.data.count);
+				else ele.txt(sublistItem.data.count);
 			});
 
 		(sublistItem.data.fnsUpdate || [])
-			.forEach(fn => fn());
+			.forEach(fn => fn({sublistItem}));
 	}
 
 	async _pFinaliseSublist ({isNoSave = false} = {}) {
-		this._listSub.update();
-		this._updateSublistVisibility();
+		const isUpdateFired = this._listSub.update();
+
+		// Manually trigger plugin updates if the list failed to do so
+		if (!isUpdateFired) this._plugins.forEach(plugin => plugin.onSublistUpdate());
+
+		this.doUpdateSublistVisibility();
 		this._onSublistChange();
 		if (!isNoSave) await this._pSaveSublist();
 	}
@@ -584,9 +769,16 @@ class SublistManager {
 		return this._pSaveSublistDebounced();
 	}
 
-	_updateSublistVisibility () {
-		this._$wrpContainer.toggleClass("sublist--visible", !!this._listSub.items.length);
-		this._$wrpSummaryControls.toggleVe(!!this._listSub.items.length);
+	_isDisplaySublist () {
+		// Always show the controls (including the list's name) if we're editing a previously-saved
+		//   list, to differentiate between "new, unsaved list" and "editing existing list"
+		if (this._saveManager.isActiveListSaved()) return true;
+		return !!this._listSub.items.length;
+	}
+
+	doUpdateSublistVisibility () {
+		this._wrpContainer.toggleClass("sublist--visible", this._isDisplaySublist());
+		this._wrpSummaryControls.toggleVe(this._isDisplaySublist());
 	}
 
 	async pDoSublistRemove ({entity, doFinalize = true} = {}) {
@@ -653,15 +845,24 @@ class SublistManager {
 
 		const page = UrlUtil.getCurrentPage();
 
-		for (const it of list.items) {
-			let toSend = await DataLoader.pCacheAndGetHash(page, it.h);
-
-			toSend = await Renderer.hover.pApplyCustomHashId(UrlUtil.getCurrentPage(), toSend, it.customHashId);
-
-			await ExtensionUtil._doSend("entity", {page, entity: toSend});
+		for (const serialItem of list.items) {
+			const {entity} = await this.constructor.pDeserializeExportedSublistItem(serialItem);
+			await ExtensionUtil._doSend("entity", {page, entity});
 		}
 
 		JqueryUtil.doToast(`Attempted to send ${len} item${len === 1 ? "" : "s"} to Foundry.`);
+	}
+
+	static async pDeserializeExportedSublistItem (serialItem) {
+		const page = UrlUtil.getCurrentPage();
+		const entityBase = await DataLoader.pCacheAndGetHash(page, serialItem.h);
+		return {
+			entity: await Renderer.hover.pApplyCustomHashId(page, entityBase, serialItem.customHashId),
+			entityBase: serialItem.customHashId != null ? entityBase : null,
+			count: serialItem.c,
+			isLocked: !!serialItem.l,
+			customHashId: serialItem.customHashId,
+		};
 	}
 
 	_rollSubListed ({evt}) {
@@ -674,11 +875,16 @@ class SublistManager {
 			});
 		}
 
+		// FIXME(Future) update sublist from current hash state -> this becomes redundant
+		this._listSub.items
+			.forEach(listItem => listItem.isSelected = false);
+
 		// Skip animation if SHIFT is pressed
 		if (evt.shiftKey) {
 			evt.preventDefault();
 			const listItem = RollerUtil.rollOnArray(this._listSub.items);
-			$(listItem.ele).click();
+			listItem.isSelected = true;
+			window.location.hash = listItem.ele.find("a").attr("href");
 			return;
 		}
 
@@ -687,37 +893,70 @@ class SublistManager {
 			.map(it => it * timerMult)
 			.slice(0, -RollerUtil.randomise(4));
 
-		function generateSequence (array, length) {
-			const out = [RollerUtil.rollOnArray(array)];
-			for (let i = 0; i < length; ++i) {
-				let next = RollerUtil.rollOnArray(array);
-				while (next === out.last()) {
-					next = RollerUtil.rollOnArray(array);
-				}
-				out.push(next);
-			}
-			return out;
-		}
-
 		if (this._isRolling) return;
 
 		this._isRolling = true;
-		const $eles = this._listSub.items
-			.map(it => $(it.ele).find(`a`));
 
-		const $sequence = generateSequence($eles, timers.length);
+		const sequence = this._rollSubListed_getSequence(this._listSub.items, timers.length);
 
 		let total = 0;
 		timers.map((it, i) => {
 			total += it;
 			setTimeout(() => {
-				$sequence[i][0].click();
+				// FIXME(Future) update sublist from current hash state -> this becomes redundant
+				this._listSub.items
+					.forEach(listItem => listItem.isSelected = false);
+				const listItem = sequence[i];
+				listItem.isSelected = true;
+				window.location.hash = listItem.ele.find("a").attr("href");
 				if (i === timers.length - 1) this._isRolling = false;
 			}, total);
 		});
 	}
 
+	_rollSubListed_getSequence (array, length) {
+		const out = [RollerUtil.rollOnArray(array)];
+		for (let i = 0; i < length; ++i) {
+			let next = RollerUtil.rollOnArray(array);
+			while (next === out.last()) {
+				next = RollerUtil.rollOnArray(array);
+			}
+			out.push(next);
+		}
+		return out;
+	}
+
 	doSublistDeselectAll () { this._listSub.deselectAll(); }
+
+	/* -------------------------------------------- */
+
+	static _ROW_TEMPLATE_CACHE;
+
+	static get _ROW_TEMPLATE () {
+		this._ROW_TEMPLATE_CACHE ||= this._getRowTemplate();
+		return this._ROW_TEMPLATE_CACHE;
+	}
+
+	static _getRowTemplate () { throw new Error("Unimplemented!"); }
+
+	static _doValidateRowTemplateValues ({values, templates}) {
+		if (values.length !== templates.length) throw new Error(`Length of row template and row values did not match! This is a bug!`);
+	}
+
+	/**
+	 * @param values
+	 * @param {Array<SublistCellTemplate>} templates
+	 */
+	static _getRowCellsHtml ({values, templates = null}) {
+		templates = templates || this._ROW_TEMPLATE;
+		this._doValidateRowTemplateValues({values, templates});
+		return values
+			.map((val, i) => SublistCell.renderHtml({templates, cell: val, ix: i}))
+			.join("");
+	}
+
+	static _getRowEntryColLabels () { return this._ROW_TEMPLATE.map(it => it.name); }
+	static _getRowEntryColStyles () { return this._ROW_TEMPLATE.map(it => it.colStyle); }
 }
 
 class ListPageStateManager extends BaseComponent {
@@ -755,14 +994,14 @@ class ListPageSettingsManager extends ListPageStateManager {
 			.addEventListener(
 				"click",
 				() => {
-					const $btnReset = $(`<button class="btn btn-default btn-xs" title="Reset"><span class="glyphicon glyphicon-refresh"></span></button>`)
-						.click(() => {
+					const btnReset = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="Reset"><span class="glyphicon glyphicon-refresh"></span></button>`
+						.onn("click", () => {
 							this._proxyAssignSimple("state", this._getDefaultState(), true);
 							this._pPersistState()
 								.then(() => Hist.hashChange());
 						});
 
-					const {$modalInner} = UiUtil.getShowModal({
+					const {eleModalInner} = UiUtil.getShowModal({
 						isIndestructible: true,
 						isHeaderBorder: true,
 						title: "Settings",
@@ -770,23 +1009,23 @@ class ListPageSettingsManager extends ListPageStateManager {
 							this._pPersistState()
 								.then(() => Hist.hashChange());
 						},
-						$titleSplit: $btnReset,
+						eleTitleSplit: btnReset,
 					});
 
-					const $rows = Object.entries(this._getSettings())
+					const rows = Object.entries(this._getSettings())
 						.map(([prop, setting]) => {
 							switch (setting.type) {
 								case "boolean": {
-									return $$`<label class="split-v-center stripe-even py-1">
+									return ee`<label class="split-v-center stripe-even py-1">
 										<span>${setting.name}</span>
-										${ComponentUiUtil.$getCbBool(this, prop)}
+										${ComponentUiUtil.getCbBool(this, prop)}
 									</label>`;
 								}
 
 								case "enum": {
-									return $$`<label class="split-v-center stripe-even py-1">
+									return ee`<label class="split-v-center stripe-even py-1">
 										<span>${setting.name}</span>
-										${ComponentUiUtil.$getSelEnum(this, prop, {values: setting.enumVals})}
+										${ComponentUiUtil.getSelEnum(this, prop, {values: setting.enumVals})}
 									</label>`;
 								}
 
@@ -794,8 +1033,8 @@ class ListPageSettingsManager extends ListPageStateManager {
 							}
 						});
 
-					$$($modalInner)`<div class="ve-flex-col">
-						${$rows}
+					ee(eleModalInner)`<div class="ve-flex-col">
+						${rows}
 					</div>`;
 				},
 			);
@@ -818,75 +1057,66 @@ class ListPageSettingsManager extends ListPageStateManager {
 }
 
 class ListPage {
+	static _LAZY_ENTITY_COUNT_THRESHOLD = 20_000;
+
 	/**
 	 * @param opts Options object.
 	 * @param opts.dataSource Main JSON data url or function to fetch main data.
 	 * @param [opts.prereleaseDataSource] Function to fetch prerelease data.
 	 * @param [opts.brewDataSource] Function to fetch brew data.
 	 * @param [opts.pFnGetFluff] Function to fetch fluff for a given entity.
-	 * @param [opts.dataSourceFluff] Fluff JSON data url or function to fetch fluff data.
-	 * @param [opts.filters] Array of filters to use in the filter box. (Either `filters` and `filterSource` or
+	 * @param [opts.pageFilter] PageFilterBase implementation for this page. (Either `filters` and `filterSource` or
 	 * `pageFilter` must be specified.)
-	 * @param [opts.filterSource] Source filter. (Either `filters` and `filterSource` or
-	 * `pageFilter` must be specified.)
-	 * @param [opts.pageFilter] PageFilter implementation for this page. (Either `filters` and `filterSource` or
-	 * `pageFilter` must be specified.)
-	 * @param opts.listClass List class.
 	 * @param opts.listOptions Other list options.
 	 * @param opts.dataProps JSON data propert(y/ies).
+	 *
 	 * @param [opts.bookViewOptions] Book view options.
-	 * @param [opts.bookViewOptions.$btnOpen]
-	 * @param [opts.bookViewOptions.$eleNoneVisible]
+	 * @param [opts.bookViewOptions.ClsBookView]
 	 * @param [opts.bookViewOptions.pageTitle]
-	 * @param [opts.bookViewOptions.popTblGetNumShown]
-	 * @param [opts.bookViewOptions.fnSort]
-	 * @param [opts.bookViewOptions.fnGetMd]
+	 * @param [opts.bookViewOptions.namePlural]
+	 * @param [opts.bookViewOptions.propMarkdown]
+	 * @param [opts.bookViewOptions.fnPartition]
+	 *
 	 * @param [opts.tableViewOptions] Table view options.
 	 * @param [opts.hasAudio] True if the entities have pronunciation audio.
 	 * @param [opts.isPreviewable] True if the entities can be previewed in-line as part of the list.
 	 * @param [opts.isLoadDataAfterFilterInit] If the order of data loading and filter-state loading should be flipped.
-	 * @param [opts.isBindHashHandlerUnknown] If the "unknown hash" handler function should be bound.
-	 * @param [opts.isMarkdownPopout] If the sublist Popout button supports Markdown on CTRL.
 	 * @param [opts.propEntryData]
 	 * @param [opts.listSyntax]
 	 * @param [opts.compSettings]
 	 */
 	constructor (opts) {
+		this._styleHint = VetoolsConfig.get("styleSwitcher", "style");
+
 		this._dataSource = opts.dataSource;
 		this._prereleaseDataSource = opts.prereleaseDataSource;
 		this._brewDataSource = opts.brewDataSource;
 		this._pFnGetFluff = opts.pFnGetFluff;
-		this._dataSourcefluff = opts.dataSourceFluff;
-		this._filters = opts.filters;
-		this._filterSource = opts.filterSource;
 		this._pageFilter = opts.pageFilter;
-		this._listClass = opts.listClass;
 		this._listOptions = opts.listOptions || {};
 		this._dataProps = opts.dataProps;
 		this._bookViewOptions = opts.bookViewOptions;
 		this._tableViewOptions = opts.tableViewOptions;
 		this._hasAudio = opts.hasAudio;
 		this._isPreviewable = opts.isPreviewable;
-		this._isMarkdownPopout = !!opts.isMarkdownPopout;
 		this._isLoadDataAfterFilterInit = !!opts.isLoadDataAfterFilterInit;
-		this._isBindHashHandlerUnknown = !!opts.isBindHashHandlerUnknown;
 		this._propEntryData = opts.propEntryData;
 		this._listSyntax = opts.listSyntax || new ListUiUtil.ListSyntax({fnGetDataList: () => this._dataList, pFnGetFluff: opts.pFnGetFluff});
 		this._compSettings = opts.compSettings ? opts.compSettings : null;
 
+		this._lockHashchange = new VeLock({name: "hashchange"});
 		this._renderer = Renderer.get();
 		this._list = null;
 		this._filterBox = null;
 		this._dataList = [];
 		this._ixData = 0;
 		this._bookView = null;
-		this._bookViewToShow = null;
 		this._sublistManager = null;
 		this._btnsTabs = {};
 		this._lastRender = {};
 
-		this._$pgContent = null;
-		this._$wrpTabs = null;
+		this._pgContent = null;
+		this._wrpTabs = null;
 
 		this._contextMenuList = null;
 
@@ -931,8 +1161,6 @@ class ListPage {
 
 		this._pOnLoad_initVisibleItemsDisplay();
 
-		if (this._filterBox) this._filterBox.on(FilterBox.EVNT_VALCHANGE, this.handleFilterChange.bind(this));
-
 		if (this._sublistManager) {
 			if (this._sublistManager.isSublistItemsCountable) {
 				this._bindAddButton();
@@ -955,21 +1183,24 @@ class ListPage {
 
 		this._pOnLoad_bindMiscButtons();
 
-		this._pOnLoad_bookView();
+		this._pOnLoad_pBookView().then(null);
 		this._pOnLoad_tableView();
 
-		// bind hash-change functions for hist.js to use
-		window.loadHash = this.pDoLoadHash.bind(this);
-		window.loadSubHash = this.pDoLoadSubHash.bind(this);
-		if (this._isBindHashHandlerUnknown) window.pHandleUnknownHash = this.pHandleUnknownHash.bind(this);
+		Hist.setFnLoadHash(this.pDoLoadHash.bind(this));
+		Hist.setFnLoadSubhash(this.pDoLoadSubHash.bind(this));
+		Hist.setFnHandleUnknownHash(this.pHandleUnknownHash.bind(this));
 
-		this.primaryLists.forEach(list => list.init());
+		this.primaryLists.forEach(list => list.init({
+			// Throttle input changes if the user has an arbitrarily large number of items loaded
+			isLazySearch: this._dataList.length > this.constructor._LAZY_ENTITY_COUNT_THRESHOLD,
+		}));
 		if (this._sublistManager) this._sublistManager.init();
 
 		Hist.init(true);
 
-		ListPage._checkShowAllExcluded(this._dataList, this._$pgContent);
+		ListPage._checkShowAllExcluded(this._dataList, this._pgContent);
 
+		if (this._filterBox) this._filterBox.on(FILTER_BOX_EVNT_VALCHANGE, this.handleFilterChange.bind(this));
 		this.handleFilterChange();
 
 		await this._pOnLoad_pPostLoad();
@@ -978,8 +1209,8 @@ class ListPage {
 	}
 
 	_pOnLoad_findPageElements () {
-		this._$pgContent = $(`#pagecontent`);
-		this._$wrpTabs = $(`#stat-tabs`);
+		this._pgContent = e_(document.getElementById("pagecontent"));
+		this._wrpTabs = e_(document.getElementById("stat-tabs"));
 	}
 
 	async _pOnLoad_pInitSettingsManager () {
@@ -990,47 +1221,58 @@ class ListPage {
 	}
 
 	async _pOnLoad_pInitPrimaryLists () {
-		const $iptSearch = $("#lst__search");
-		const $btnReset = $("#reset");
+		const iptSearch = e_(document.getElementById("lst__search"));
+		const btnReset = e_(document.getElementById("reset"));
 		this._list = this._initList({
-			$iptSearch,
-			$wrpList: $(`.list.${this._listClass}`),
-			$btnReset,
-			$btnClear: $(`#lst__search-glass`),
-			dispPageTagline: document.getElementById(`page__subtitle`),
+			iptSearch,
+			wrpList: e_(document.getElementById("list")),
+			btnReset,
+			btnClear: e_(document.getElementById("lst__search-glass")),
+			dispPageTagline: e_(document.getElementById(`page__subtitle`)),
 			isPreviewable: this._isPreviewable,
 			syntax: this._listSyntax.build(),
 			isBindFindHotkey: true,
 			optsList: this._listOptions,
 		});
-		const $wrpBtnsSort = $("#filtertools");
-		SortUtil.initBtnSortHandlers($wrpBtnsSort, this._list);
-		if (this._isPreviewable) this._doBindPreviewAllButton($wrpBtnsSort.find(`[name="list-toggle-all-previews"]`));
+		const wrpBtnsSort = es("#filtertools");
+		SortUtil.initBtnSortHandlers(wrpBtnsSort, this._list);
+		if (this._isPreviewable) this._doBindPreviewAllButton(wrpBtnsSort.find(`[name="list-toggle-all-previews"]`));
 
 		this._filterBox = await this._pageFilter.pInitFilterBox({
-			$iptSearch,
-			$wrpFormTop: $(`#filter-search-group`),
-			$btnReset,
+			iptSearch,
+			wrpFormTop: e_(document.getElementById("filter-search-group")),
+			btnReset,
 		});
 	}
 
 	_pOnLoad_initVisibleItemsDisplay () {
-		const $outVisibleResults = $(`.lst__wrp-search-visible`);
-		this._list.on("updated", () => $outVisibleResults.html(`${this._list.visibleItems.length}/${this._list.items.length}`));
+		const outVisibleResults = es(`.lst__wrp-search-visible`);
+		this._list.on("updated", () => outVisibleResults.html(`${this._list.visibleItems.length}/${this._list.items.length}`));
 	}
 
 	async _pOnLoad_pLoadListState () {
 		await this._sublistManager.pLoadState();
+		this._sublistManager.doUpdateSublistVisibility();
 	}
 
 	_pOnLoad_bindMiscButtons () {
-		const $btnReset = $("#reset");
-		ManageBrewUi.bindBtnOpen($(`#manage-brew`));
-		this._renderListFeelingLucky({$btnReset});
+		this._bindPopoutButton();
+		this._bindLinkExportButton();
+		this._bindOtherButtons({
+			...(this._bindOtherButtonsOptions || {}),
+		});
+
+		const btnReset = e_(document.getElementById("reset"));
+		// TODO(MODULES) refactor
+		import("./utils-brew/utils-brew-ui-manage.js")
+			.then(({ManageBrewUi}) => {
+				ManageBrewUi.bindBtngroupManager(e_({id: "btngroup-manager"}));
+			});
+		this._renderListFeelingLucky({btnReset});
 		this._renderListShowHide({
-			$wrpList: $(`#listcontainer`),
-			$wrpContent: $(`#contentwrapper`),
-			$btnReset,
+			eleWrpList: e_(document.getElementById("listcontainer")),
+			wrpContent: e_(document.getElementById("contentwrapper")),
+			btnReset,
 		});
 		if (this._hasAudio) Renderer.utils.bindPronounceButtons();
 	}
@@ -1048,104 +1290,25 @@ class ListPage {
 		return BrewUtil2.getMergedData(PrereleaseUtil.getMergedData(data, prerelease), homebrew);
 	}
 
-	_pOnLoad_bookView () {
+	async _pOnLoad_pBookView () {
 		if (!this._bookViewOptions) return;
 
-		this._bookView = new BookModeView({
-			hashKey: "bookview",
-			$openBtn: this._bookViewOptions.$btnOpen,
-			$eleNoneVisible: this._bookViewOptions.$eleNoneVisible,
-			pageTitle: this._bookViewOptions.pageTitle || "Book View",
-			popTblGetNumShown: this._bookView_popTblGetNumShown.bind(this),
-			hasPrintColumns: true,
+		this._bookView = new (this._bookViewOptions.ClsBookView || ListPageBookView)({
+			...this._bookViewOptions,
+			sublistManager: this._sublistManager,
+			fnGetEntLastLoaded: () => this._dataList[Hist.lastLoadedId],
+			btnOpen: es(`#btn-book`),
 		});
+		await this._bookView.pInit();
 	}
 
-	_bookView_popTblGetNumShown ({$wrpContent, $dispName, $wrpControls, fnPartition}) {
-		if (this._bookViewOptions.fnGetMd) this._bookView_$getControlsMarkdown().appendTo($wrpControls);
-
-		this._bookViewToShow = this._sublistManager.getSublistedEntities();
-
-		const fnRender = Renderer.hover.getFnRenderCompact(UrlUtil.getCurrentPage(), {isStatic: true});
-
-		const stack = [];
-		const renderEnt = (p) => {
-			stack.push(`<div class="bkmv__wrp-item"><table class="w-100 stats stats--book stats--bkmv"><tbody>`);
-			stack.push(fnRender(p));
-			stack.push(`</tbody></table></div>`);
-		};
-
-		const renderPartition = (dataArr) => {
-			dataArr.forEach(it => renderEnt(it));
-		};
-
-		const partitions = [];
-		if (fnPartition) {
-			this._bookViewToShow.forEach(it => {
-				const partition = fnPartition(it);
-				(partitions[partition] = partitions[partition] || []).push(it);
-			});
-		} else partitions[0] = this._bookViewToShow;
-		partitions.filter(Boolean).forEach(arr => renderPartition(arr));
-
-		if (!this._bookViewToShow.length && Hist.lastLoadedId != null) {
-			renderEnt(this._dataList[Hist.lastLoadedId]);
-		}
-
-		$wrpContent.append(stack.join(""));
-		return this._bookViewToShow.length;
-	}
-
-	_bookView_getAsMarkdown () {
-		const fnSort = this._bookViewOptions.fnSort || ((a, b) => SortUtil.ascSortLower(a.name, b.name));
-
-		const toRender = this._bookViewToShow?.length ? this._bookViewToShow : [this._dataList[Hist.lastLoadedId]];
-		const parts = [...toRender]
-			.sort(fnSort)
-			.map(this._bookViewOptions.fnGetMd);
-
-		const out = [];
-		let charLimit = RendererMarkdown.CHARS_PER_PAGE;
-		for (let i = 0; i < parts.length; ++i) {
-			const part = parts[i];
-			out.push(part);
-
-			if (i < parts.length - 1) {
-				if ((charLimit -= part.length) < 0) {
-					if (RendererMarkdown.getSetting("isAddPageBreaks")) out.push("", "\\pagebreak", "");
-					charLimit = RendererMarkdown.CHARS_PER_PAGE;
-				}
-			}
-		}
-
-		return out.join("\n\n");
-	}
-
-	_bookView_$getControlsMarkdown () {
-		const $btnDownloadMarkdown = $(`<button class="btn btn-default btn-sm">Download as Markdown</button>`)
-			.click(() => DataUtil.userDownloadText(`${UrlUtil.getCurrentPage().replace(".html", "")}.md`, this._bookView_getAsMarkdown()));
-
-		const $btnCopyMarkdown = $(`<button class="btn btn-default btn-sm px-2" title="Copy Markdown to Clipboard"><span class="glyphicon glyphicon-copy"/></button>`)
-			.click(async () => {
-				await MiscUtil.pCopyTextToClipboard(this._bookView_getAsMarkdown());
-				JqueryUtil.showCopiedEffect($btnCopyMarkdown);
-			});
-
-		const $btnDownloadMarkdownSettings = $(`<button class="btn btn-default btn-sm px-2" title="Markdown Settings"><span class="glyphicon glyphicon-cog"/></button>`)
-			.click(async () => RendererMarkdown.pShowSettingsModal());
-
-		return $$`<div class="ve-flex-v-center btn-group ml-3">
-			${$btnDownloadMarkdown}
-			${$btnCopyMarkdown}
-			${$btnDownloadMarkdownSettings}
-		</div>`;
-	}
+	async _pGetTableViewAdditionalData () { return null; }
 
 	_pOnLoad_tableView () {
 		if (!this._tableViewOptions) return;
 
-		$(`#btn-show-table`)
-			.click(() => {
+		es(`#btn-show-table`)
+			.onn("click", async () => {
 				const sublisted = this._sublistManager.getSublistedEntities();
 				UtilsTableview.show({
 					entities: sublisted.length
@@ -1154,6 +1317,7 @@ class ListPage {
 							.map(list => list.visibleItems.map(({ix}) => this._dataList[ix]))
 							.flat(),
 					sorter: (a, b) => SortUtil.ascSort(a.name, b.name) || SortUtil.ascSort(a.source, b.source),
+					additionalData: await this._pGetTableViewAdditionalData(),
 					...this._tableViewOptions,
 				});
 			});
@@ -1161,13 +1325,25 @@ class ListPage {
 
 	async _pOnLoad_pPreDataAdd () { /* Implement as required */ }
 
+	static _MAX_DATA_CHUNK_SIZE = 4096;
+
 	_addData (data) {
 		if (!this._dataProps.some(prop => data[prop] && data[prop].length)) return;
 
-		this._dataProps.forEach(prop => {
-			if (!data[prop]) return;
-			this._dataList.push(...data[prop]);
-		});
+		for (const prop of this._dataProps) {
+			const len = data[prop]?.length || 0;
+			if (!len) continue;
+
+			// Conservatively chunk data before spreading, to (hopefully) avoid call stack errors
+			//   while maintaining speed for smaller datasets.
+			// See e.g.:
+			//   https://stackoverflow.com/a/67738439
+			//   https://stackoverflow.com/a/22747272
+			for (let i = 0; i < len; i += this.constructor._MAX_DATA_CHUNK_SIZE) {
+				const chunk = data[prop].slice(i, i + this.constructor._MAX_DATA_CHUNK_SIZE);
+				this._dataList.push(...chunk);
+			}
+		}
 
 		const len = this._dataList.length;
 		for (; this._ixData < len; this._ixData++) {
@@ -1182,23 +1358,38 @@ class ListPage {
 		this.primaryLists.forEach(list => list.update());
 		this._filterBox.render();
 		if (!Hist.initialLoad) this.handleFilterChange();
-
-		this._bindPopoutButton();
-		this._bindLinkExportButton(this._filterBox);
-		this._bindOtherButtons({
-			...(this._bindOtherButtonsOptions || {}),
-		});
 	}
 
 	/* Implement as required */
 	get _bindOtherButtonsOptions () { return null; }
 
-	_bindOtherButtonsOptions_openAsSinglePage ({slugPage, fnGetHash}) {
-		if (!IS_DEPLOYED) return null;
+	_bindOtherButtonsOptions_openAsSinglePage (
+		{
+			slugPage,
+			fnGetPageSourceHash = null,
+			fnIsNonSiteLink = null,
+		},
+	) {
+		fnGetPageSourceHash ||= () => ({page: UrlUtil.getCurrentPage(), source: SourceUtil.getEntitySource(this._lastRender.entity), hash: UrlUtil.autoEncodeHash(this._lastRender.entity)});
+		fnIsNonSiteLink ||= () => !SourceUtil.isSiteSource(SourceUtil.getEntitySource(this._lastRender.entity));
+
+		// We expect these pages when `Boolean(IS_DEPLOYED)`, but, enable for local testing
 		return {
 			name: "Open Page",
 			type: "link",
-			fn: () => `${location.origin}/${slugPage}/${UrlUtil.getSluggedHash(fnGetHash())}`,
+			fn: () => {
+				const {page, source, hash} = fnGetPageSourceHash();
+				if (fnIsNonSiteLink()) {
+					const params = new URLSearchParams({
+						page: page.replace(/\.html$/, ""),
+						source,
+						hash,
+						fluff: 1,
+					});
+					return `${location.origin}/${slugPage}/index.html?${params}`;
+				}
+				return `${location.origin}/${slugPage}/${UrlUtil.getSluggedHash(hash)}.html`;
+			},
 		};
 	}
 
@@ -1206,17 +1397,20 @@ class ListPage {
 		this._list.addItem(listItem);
 	}
 
-	_doBindPreviewAllButton ($btn) {
-		$btn
-			.click(() => {
-				const isExpand = $btn.html() === `[+]`;
-				$btn.html(isExpand ? `[\u2012]` : "[+]");
+	_doBindPreviewAllButton (btn) {
+		btn
+			.onn("click", () => {
+				const isExpand = btn.html() === `[+]`;
+				btn.html(isExpand ? `[\u2212]` : "[+]");
 
 				this.primaryLists.forEach(list => {
 					list.visibleItems.forEach(listItem => {
 						const {btnToggleExpand, dispExpandedOuter, dispExpandedInner} = this._getPreviewEles(listItem);
-						if (isExpand) this._doPreviewExpand({listItem, dispExpandedOuter, btnToggleExpand, dispExpandedInner});
-						else this._doPreviewCollapse({dispExpandedOuter, btnToggleExpand, dispExpandedInner});
+
+						if (!isExpand) return this._doPreviewCollapse({dispExpandedOuter, btnToggleExpand, dispExpandedInner});
+
+						if (btnToggleExpand.innerHTML !== `[+]`) return;
+						this._doPreviewExpand({listItem, dispExpandedOuter, btnToggleExpand, dispExpandedInner});
 					});
 				});
 			});
@@ -1258,8 +1452,8 @@ class ListPage {
 
 	_doPreviewExpand ({listItem, dispExpandedOuter, btnToggleExpand, dispExpandedInner}) {
 		dispExpandedOuter.classList.remove("ve-hidden");
-		btnToggleExpand.innerHTML = `[\u2012]`;
-		Renderer.hover.$getHoverContent_stats(UrlUtil.getCurrentPage(), this._dataList[listItem.ix]).appendTo(dispExpandedInner);
+		btnToggleExpand.innerHTML = `[\u2212]`;
+		Renderer.hover.getHoverContent_stats(UrlUtil.getCurrentPage(), this._dataList[listItem.ix]).appendTo(dispExpandedInner);
 	}
 
 	_doPreviewCollapse ({dispExpandedOuter, btnToggleExpand, dispExpandedInner}) {
@@ -1270,97 +1464,86 @@ class ListPage {
 
 	// ==================
 
-	static _checkShowAllExcluded (list, $pagecontent) {
+	static _checkShowAllExcluded (list, elePagecontent) {
 		if (!ExcludeUtil.isAllContentExcluded(list)) return;
 
-		$pagecontent.html(`<tr><th class="border" colspan="6"></th></tr>
+		elePagecontent.html(`<tr><th class="ve-tbl-border" colspan="6"></th></tr>
 			<tr><td colspan="6">${ExcludeUtil.getAllContentBlocklistedHtml()}</td></tr>
-			<tr><th class="border" colspan="6"></th></tr>`);
+			<tr><th class="ve-tbl-border" colspan="6"></th></tr>`);
 	}
 
-	_renderListShowHide ({$wrpContent, $wrpList, $btnReset}) {
-		const $btnHideSearch = $(`<button class="btn btn-default" title="Hide Search Bar and Entry List">Hide</button>`);
-		$btnReset.before($btnHideSearch);
+	_renderListShowHide ({wrpContent, eleWrpList, btnReset}) {
+		const btnHideSearch = ee`<button class="ve-btn ve-btn-default" title="Hide Search Bar and Entry List">Hide</button>`;
+		btnReset.beforee(btnHideSearch);
 
-		const $btnShowSearch = $(`<button class="btn btn-block btn-default btn-xs" type="button">Show List</button>`);
-		const $wrpBtnShowSearch = $$`<div class="col-12 mb-1 ve-hidden">${$btnShowSearch}</div>`.prependTo($wrpContent);
+		const btnShowSearch = ee`<button class="ve-btn ve-btn-block ve-btn-default ve-btn-xs" type="button">Show List</button>`;
+		const wrpBtnShowSearch = ee`<div class="ve-col-12 mb-1 ve-hidden">${btnShowSearch}</div>`.prependTo(wrpContent);
 
-		$btnHideSearch.click(() => {
-			$wrpList.hideVe();
-			$wrpBtnShowSearch.showVe();
-			$btnHideSearch.hideVe();
+		btnHideSearch.onn("click", () => {
+			eleWrpList.hideVe();
+			wrpBtnShowSearch.showVe();
+			btnHideSearch.hideVe();
 		});
-		$btnShowSearch.click(() => {
-			$wrpList.showVe();
-			$wrpBtnShowSearch.hideVe();
-			$btnHideSearch.showVe();
+		btnShowSearch.onn("click", () => {
+			eleWrpList.showVe();
+			wrpBtnShowSearch.hideVe();
+			btnHideSearch.showVe();
 		});
 	}
 
-	_renderListFeelingLucky ({isCompact, $btnReset}) {
-		const $btnRoll = $(`<button class="btn btn-default ${isCompact ? "px-2" : ""}" title="Feeling Lucky?"><span class="glyphicon glyphicon-random"></span></button>`);
+	_renderListFeelingLucky ({isCompact, btnReset, isScrollablePage = false}) {
+		const btnRoll = ee`<button class="ve-btn ve-btn-default ${isCompact ? "px-2" : ""}" title="Feeling Lucky?"><span class="glyphicon glyphicon-random"></span></button>`;
 
-		$btnRoll.on("click", () => {
-			const allLists = this.primaryLists.filter(l => l.visibleItems.length);
-			if (allLists.length) {
-				const rollX = RollerUtil.roll(allLists.length);
-				const list = allLists[rollX];
-				const rollY = RollerUtil.roll(list.visibleItems.length);
-				window.location.hash = $(list.visibleItems[rollY].ele).find(`a`).prop("hash");
-				list.visibleItems[rollY].ele.scrollIntoView();
-			}
-		});
-
-		$btnReset.before($btnRoll);
-	}
-
-	_bindLinkExportButton ({$btn} = {}) {
-		$btn = $btn || this._getOrTabRightButton(`link-export`, `magnet`);
-		$btn.addClass("btn-copy-effect")
-			.off("click")
-			.on("click", async evt => {
-				let url = window.location.href;
-
-				if (evt.ctrlKey || evt.metaKey) {
-					await MiscUtil.pCopyTextToClipboard(this._filterBox.getFilterTag());
-					JqueryUtil.showCopiedEffect($btn);
-					return;
+		btnRoll
+			.onn("click", () => {
+				const allLists = this.primaryLists.filter(l => l.visibleItems.length);
+				if (allLists.length) {
+					const rollX = RollerUtil.roll(allLists.length);
+					const list = allLists[rollX];
+					const rollY = RollerUtil.roll(list.visibleItems.length);
+					window.location.hash = e_(list.visibleItems[rollY].ele).find(`a`).attr("href");
+					if (!isScrollablePage) list.visibleItems[rollY].ele.scrollIntoView();
 				}
+			});
 
-				const parts = this._filterBox.getSubHashes({isAddSearchTerm: true});
-				parts.unshift(url);
+		btnReset.before(btnRoll);
+	}
 
-				if (evt.shiftKey && this._sublistManager) {
-					parts.push(await this._sublistManager.pGetHashPartExport());
-				}
-
-				await MiscUtil.pCopyTextToClipboard(parts.join(HASH_PART_SEP));
-				JqueryUtil.showCopiedEffect($btn);
-			})
-			.title("Get link to filters (SHIFT adds list; CTRL copies @filter tag)");
+	_bindLinkExportButton ({btn} = {}) {
+		btn ||= this._getOrTabRightButton(`link-export`, `magnet`);
+		btn.addClass("ve-btn-copy-effect")
+			.onn("click", evt => this._pHandleClick_doCopyFilterLink(evt, {btn, isAllowNonExtension: true}))
+			.tooltip("Copy Link to Filters (SHIFT to add list; CTRL to copy @filter tag)");
 	}
 
 	_bindPopoutButton () {
 		this._getOrTabRightButton(`popout`, `new-window`)
-			.off("click")
-			.title(`Popout Window (SHIFT for Source Data${this._isMarkdownPopout ? `; CTRL for Markdown Render` : ""})`)
-			.on(
+			.tooltip(`Popout Window (SHIFT for Source Data; CTRL for Markdown Render)`)
+			.onn(
 				"click",
 				(evt) => {
 					if (Hist.lastLoadedId === null) return;
 
-					if (this._isMarkdownPopout && (evt.ctrlKey || evt.metaKey)) return this._bindPopoutButton_doShowMarkdown(evt);
+					if (EventUtil.isCtrlMetaKey(evt)) return this._bindPopoutButton_doShowMarkdown(evt);
 					return this._bindPopoutButton_doShowStatblock(evt);
 				},
-			);
+			)
+			.onn("auxclick", evt => {
+				if (Hist.lastLoadedId === null) return;
+
+				if (!EventUtil.isMiddleMouse(evt)) return;
+				evt.stopPropagation();
+
+				return Renderer.hover.pDoBrowserPopoutCurPage(evt, this._lastRender.entity);
+			});
 	}
 
 	_bindPopoutButton_doShowStatblock (evt) {
 		if (!evt.shiftKey) return Renderer.hover.doPopoutCurPage(evt, this._lastRender.entity);
 
-		const $content = Renderer.hover.$getHoverContent_statsCode(this._lastRender.entity);
+		const content = Renderer.hover.getHoverContent_statsCode(this._lastRender.entity);
 		Renderer.hover.getShowWindow(
-			$content,
+			content,
 			Renderer.hover.getWindowPositionFromEvent(evt),
 			{
 				title: `${this._lastRender.entity.name} \u2014 Source Data`,
@@ -1383,10 +1566,10 @@ class ListPage {
 				},
 			],
 		});
-		const $content = Renderer.hover.$getHoverContent_miscCode(name, mdText);
+		const content = Renderer.hover.getHoverContent_miscCode(name, mdText);
 
 		Renderer.hover.getShowWindow(
-			$content,
+			content,
 			Renderer.hover.getWindowPositionFromEvent(evt),
 			{
 				title: name,
@@ -1398,10 +1581,11 @@ class ListPage {
 
 	_initList (
 		{
-			$iptSearch,
-			$wrpList,
-			$btnReset,
-			$btnClear,
+			iptSearch,
+			wrpList,
+			btnReset,
+			btnClear,
+
 			dispPageTagline,
 			isPreviewable,
 			isBindFindHotkey,
@@ -1412,39 +1596,42 @@ class ListPage {
 		const helpText = [];
 		if (isBindFindHotkey) helpText.push(`Hotkey: f.`);
 
-		const list = new List({$iptSearch, $wrpList, syntax, helpText, ...optsList});
+		const list = new List({iptSearch, wrpList, syntax, helpText, ...optsList});
 
 		if (isBindFindHotkey) {
-			$(document.body).on("keypress", (evt) => {
-				if (!EventUtil.noModifierKeys(evt) || EventUtil.isInInput(evt)) return;
-				if (EventUtil.getKeyIgnoreCapsLock(evt) === "f") {
-					evt.preventDefault();
-					$iptSearch.select().focus();
-				}
-			});
+			e_({ele: document.body})
+				.onn("keypress", (evt) => {
+					if (!EventUtil.noModifierKeys(evt) || EventUtil.isInInput(evt)) return;
+					if (EventUtil.getKeyIgnoreCapsLock(evt) === "f") {
+						evt.preventDefault();
+						iptSearch.selecte().focuse();
+					}
+				});
 		}
 
-		$btnReset.click(() => {
-			$iptSearch.val("");
-			list.reset();
-		});
+		btnReset
+			.onn("click", () => {
+				iptSearch.val("");
+				list.reset();
+				_handleSearchChange();
+			});
 
 		// region Magnifying glass/clear button
-		$btnClear
-			.click(() => $iptSearch.val("").change().keydown().keyup().focus());
+		btnClear
+			.onn("click", () => iptSearch.val("").trigger("change").trigger("keydown").trigger("keyup").focuse());
 		const _handleSearchChange = () => {
 			setTimeout(() => {
-				const hasText = !!$iptSearch.val().length;
+				const hasText = !!iptSearch.val().length;
 
-				$btnClear
+				btnClear
 					.toggleClass("no-events", !hasText)
 					.toggleClass("clickable", hasText)
-					.title(hasText ? "Clear" : null)
+					.tooltip(hasText ? "Clear" : null)
 					.html(`<span class="glyphicon ${hasText ? `glyphicon-remove` : `glyphicon-search`}"></span>`);
 			});
 		};
 		const handleSearchChange = MiscUtil.throttle(_handleSearchChange, 50);
-		$iptSearch.on("keydown", handleSearchChange);
+		iptSearch.onn("keydown", handleSearchChange);
 		// endregion
 
 		if (dispPageTagline) {
@@ -1457,21 +1644,20 @@ class ListPage {
 
 	_initList_scrollToItem () {
 		const toShow = Hist.getSelectedListElementWithLocation();
+		if (!toShow) return;
 
-		if (toShow) {
-			const $li = $(toShow.item.ele);
-			const $wrpList = $li.parent();
-			const parentScroll = $wrpList.scrollTop();
-			const parentHeight = $wrpList.height();
-			const posInParent = $li.position().top;
-			const height = $li.height();
+		const {scrollTop: parentScroll, height: parentHeight} = toShow.list.getScrollWrpInfo();
+		const posInParent = toShow.item.ele.offsetTop;
+		const height = toShow.item.ele.getBoundingClientRect().height;
 
-			if (posInParent < 0) {
-				$li[0].scrollIntoView();
-			} else if (posInParent + height > parentHeight) {
-				$wrpList.scrollTop(parentScroll + (posInParent - parentHeight + height));
-			}
-		}
+		const parentRangeMin = parentScroll;
+		const parentRangeMax = parentScroll + parentHeight;
+
+		const isAboveMin = posInParent >= parentRangeMin;
+		const isBelowMax = (posInParent + height) <= parentRangeMax;
+		if (isAboveMin && isBelowMax) return;
+		if (isAboveMin) return toShow.list.setScrollWrpTop(posInParent - parentHeight + height);
+		if (isBelowMax) return toShow.item.ele.scrollIntoView();
 	}
 
 	_initList_bindWindowHandlers () {
@@ -1480,7 +1666,7 @@ class ListPage {
 
 			const key = EventUtil.getKeyIgnoreCapsLock(evt);
 			switch (key) {
-				// K up; J down
+				// k up; j down
 				case "k":
 				case "j": {
 					// don't switch if the user is typing somewhere else
@@ -1489,22 +1675,40 @@ class ListPage {
 					return;
 				}
 
+				// p: toggle pinned/add 1 to sublist
+				case "p": {
+					if (EventUtil.isInInput(evt)) return;
+					if (!this._sublistManager) return;
+					if (this._sublistManager.isSublistItemsCountable) this._sublistManager.pHandleClick_btnAdd({entity: this._lastRender.entity}).then(null);
+					else this._sublistManager.pHandleClick_btnPin({entity: this._lastRender.entity}).then(null);
+					return;
+				}
+				// P: toggle pinned/remove 1 from sublist
+				case "P": {
+					if (EventUtil.isInInput(evt)) return;
+					if (!this._sublistManager) return;
+					if (this._sublistManager.isSublistItemsCountable) this._sublistManager.pHandleClick_btnSubtract({entity: this._lastRender.entity}).then(null);
+					else this._sublistManager.pHandleClick_btnPin({entity: this._lastRender.entity}).then(null);
+					return;
+				}
+
+				// m: expand/collapse current selection
 				case "m": {
 					if (EventUtil.isInInput(evt)) return;
 					const it = Hist.getSelectedListElementWithLocation();
-					$(it.item.ele.firstElementChild.firstElementChild).click();
+					e_(it.item.ele.firstElementChild.firstElementChild).trigger("click");
 				}
 			}
 		});
 	}
 
 	_initList_handleListUpDownPress (dir) {
-		const it = Hist.getSelectedListElementWithLocation();
-		if (!it) return;
+		const listItemMeta = Hist.getSelectedListElementWithLocation();
+		if (!listItemMeta) return;
 
-		const lists = this.primaryLists;
+		const lists = [...this.primaryLists];
 
-		const ixVisible = it.list.visibleItems.indexOf(it.item);
+		const ixVisible = listItemMeta.list.visibleItems.indexOf(listItemMeta.item);
 		if (!~ixVisible) {
 			// If the currently-selected item is not visible, jump to the top/bottom of the list
 			const listsWithVisibleItems = lists.filter(list => list.visibleItems.length);
@@ -1518,23 +1722,32 @@ class ListPage {
 			return;
 		}
 
-		const tgtItemSameList = it.list.visibleItems[ixVisible + dir];
+		const tgtItemSameList = listItemMeta.list.visibleItems[ixVisible + dir];
 		if (tgtItemSameList) {
 			window.location.hash = tgtItemSameList.values.hash;
 			this._initList_scrollToItem();
 			return;
 		}
 
-		let tgtItemOtherList = null;
-		for (let i = it.x + dir; i >= 0 && i < lists.length; i += dir) {
-			if (!lists[i]?.visibleItems?.length) continue;
+		const listCur = lists[listItemMeta.x];
+		const listsCandidate = lists.filter(lst => lst?.visibleItems?.length);
+		const ixCandidateCur = listsCandidate.indexOf(listCur);
+		if (!~ixCandidateCur) throw new Error(`Could not find original list!`); // Should never occur
 
-			tgtItemOtherList = dir === 1 ? lists[i].visibleItems[0] : lists[i].visibleItems.last();
-		}
+		let ixListOther = ixCandidateCur + dir;
 
-		if (tgtItemOtherList) {
+		if (ixListOther === -1) ixListOther = listsCandidate.length - 1;
+		else if (ixListOther === listsCandidate.length) ixListOther = 0;
+
+		for (; ixListOther >= 0 && ixListOther < listsCandidate.length; ixListOther += dir) {
+			if (!listsCandidate[ixListOther]?.visibleItems?.length) continue;
+
+			const tgtItemOtherList = dir === 1 ? listsCandidate[ixListOther].visibleItems[0] : listsCandidate[ixListOther].visibleItems.last();
+			if (!tgtItemOtherList) continue;
+
 			window.location.hash = tgtItemOtherList.values.hash;
 			this._initList_scrollToItem();
+			return;
 		}
 	}
 
@@ -1562,7 +1775,7 @@ class ListPage {
 			selection = [listItem];
 		}
 
-		ContextUtil.pOpenMenu(evt, this._contextMenuList, {ele: listItem.ele, selection});
+		ContextUtil.pOpenMenu(evt, this._contextMenuList, {userData: {ele: listItem.ele, selection}});
 	}
 
 	_initContextMenu () {
@@ -1571,12 +1784,14 @@ class ListPage {
 		this._contextMenuList = ContextUtil.getMenu([
 			new ContextUtil.Action(
 				"Popout",
-				(evt, userData) => {
+				async (evt, {userData}) => {
 					const {ele, selection} = userData;
-					this._handleGenericContextMenuClick_pDoMassPopout(evt, ele, selection);
+					await this._handleGenericContextMenuClick_pDoMassPopout(evt, ele, selection);
 				},
 			),
 			this._getContextActionAdd(),
+			null,
+			this._getContextActionBlocklist(),
 		]);
 	}
 
@@ -1607,12 +1822,22 @@ class ListPage {
 			);
 	}
 
+	_getContextActionBlocklist () {
+		return new ContextUtil.Action(
+			"Blocklist",
+			async (evt, {userData}) => {
+				const {ele, selection} = userData;
+				await this._handleGenericContextMenuClick_pDoMassBlocklist(evt, ele, selection);
+			},
+		);
+	}
+
 	_getOrTabRightButton (ident, icon, {title} = {}) {
-		if (this._btnsTabs[ident]) return $(this._btnsTabs[ident]);
+		if (this._btnsTabs[ident]) return this._btnsTabs[ident];
 
 		this._btnsTabs[ident] = e_({
 			tag: "button",
-			clazz: "ui-tab__btn-tab-head btn btn-default",
+			clazz: "ui-tab__btn-tab-head ve-btn ve-btn-default pt-2p px-4p pb-0",
 			children: [
 				e_({
 					tag: "span",
@@ -1625,28 +1850,25 @@ class ListPage {
 		const wrpBtns = document.getElementById("tabs-right");
 		wrpBtns.appendChild(this._btnsTabs[ident]);
 
-		return $(this._btnsTabs[ident]);
+		return this._btnsTabs[ident];
 	}
 
 	_bindPinButton () {
 		this._getOrTabRightButton(`pin`, `pushpin`)
-			.off("click")
-			.on("click", () => this._sublistManager.pHandleClick_btnPin({entity: this._lastRender.entity}))
-			.title("Pin (Toggle)");
+			.onn("click", () => this._sublistManager.pHandleClick_btnPin({entity: this._lastRender.entity}))
+			.tooltip("Pin (Toggle) (Hotkey: p/P)");
 	}
 
 	_bindAddButton () {
 		this._getOrTabRightButton(`sublist-add`, `plus`)
-			.off("click")
-			.title(this._sublistManager.getTitleBtnAdd())
-			.on("click", evt => this._sublistManager.pHandleClick_btnAdd({evt, entity: this._lastRender.entity}));
+			.tooltip(this._sublistManager.getTitleBtnAdd())
+			.onn("click", evt => this._sublistManager.pHandleClick_btnAdd({entity: this._lastRender.entity, isMultiple: !!evt.shiftKey}));
 	}
 
 	_bindSubtractButton () {
 		this._getOrTabRightButton(`sublist-subtract`, `minus`)
-			.off("click")
-			.title(this._sublistManager.getTitleBtnSubtract())
-			.on("click", evt => this._sublistManager.pHandleClick_btnSubtract({evt, entity: this._lastRender.entity}));
+			.tooltip(this._sublistManager.getTitleBtnSubtract())
+			.onn("click", evt => this._sublistManager.pHandleClick_btnSubtract({entity: this._lastRender.entity, isMultiple: !!evt.shiftKey}));
 	}
 
 	/**
@@ -1660,7 +1882,7 @@ class ListPage {
 	_bindOtherButtons (opts) {
 		opts = opts || {};
 
-		const $btnOptions = this._getOrTabRightButton(`sublist-other`, `option-vertical`, {title: "Other Options"});
+		const btnOptions = this._getOrTabRightButton(`sublist-other`, `option-vertical`, {title: "Other Options"});
 
 		const contextOptions = [
 			new ContextUtil.Action(
@@ -1677,12 +1899,22 @@ class ListPage {
 			),
 			null,
 			new ContextUtil.Action(
+				"Export as Image (SHIFT to Copy Image)",
+				evt => this._pHandleClick_exportAsImage({evt, isFast: evt.shiftKey, eleCopyEffect: btnOptions}),
+			),
+			null,
+			new ContextUtil.Action(
 				"Download Pinned List (SHIFT to Copy Link)",
-				evt => this._sublistManager.pHandleClick_download({isUrl: evt.shiftKey, $eleCopyEffect: $btnOptions}),
+				evt => this._sublistManager.pHandleClick_download({isUrl: evt.shiftKey, eleCopyEffect: btnOptions}),
 			),
 			new ContextUtil.Action(
 				"Upload Pinned List (SHIFT for Add Only)",
 				evt => this._sublistManager.pHandleClick_upload({isAdditive: evt.shiftKey}),
+			),
+			null,
+			new ContextUtil.Action(
+				"Copy Link to Filters (Extensible)",
+				evt => this._pHandleClick_doCopyFilterLink(evt),
 			),
 		];
 
@@ -1717,10 +1949,48 @@ class ListPage {
 			});
 		}
 
+		contextOptions.push(
+			null,
+			new ContextUtil.Action(
+				"Blocklist",
+				async () => {
+					await this._pDoMassBlocklist([this._dataList[Hist.lastLoadedId]]);
+				},
+			),
+		);
+
 		const menu = ContextUtil.getMenu(contextOptions);
-		$btnOptions
-			.off("click")
-			.on("click", evt => ContextUtil.pOpenMenu(evt, menu));
+		btnOptions
+			.onn("mousedown", evt => {
+				evt.preventDefault();
+			})
+			.onn("click", async evt => {
+				evt.preventDefault();
+				await ContextUtil.pOpenMenu(evt, menu);
+			});
+	}
+
+	async _pHandleClick_doCopyFilterLink (evt, {btn = null, isAllowNonExtension = false} = {}) {
+		const url = new URL(window.location.href);
+		url.hash ||= globalThis.HASH_BLANK;
+
+		if (EventUtil.isCtrlMetaKey(evt)) {
+			await MiscUtil.pCopyTextToClipboard(this._filterBox.getFilterTag({isAddSearchTerm: true}));
+			if (btn) JqueryUtil.showCopiedEffect(btn);
+			else JqueryUtil.doToast("Copied!");
+			return;
+		}
+
+		const parts = this._filterBox.getSubHashes({isAddSearchTerm: true, isAllowNonExtension});
+		parts.unshift(url.toString());
+
+		if (evt.shiftKey && this._sublistManager) {
+			parts.push(await this._sublistManager.pGetHashPartExport());
+		}
+
+		await MiscUtil.pCopyTextToClipboard(parts.join(HASH_PART_SEP));
+		if (btn) JqueryUtil.showCopiedEffect(btn);
+		else JqueryUtil.doToast("Copied!");
 	}
 
 	async _handleGenericContextMenuClick_pDoMassPopout (evt, ele, selection) {
@@ -1728,20 +1998,102 @@ class ListPage {
 		return _UtilListPage.pDoMassPopout(evt, ele, entities);
 	}
 
+	async _handleGenericContextMenuClick_pDoMassBlocklist (evt, ele, selection) {
+		await this._pDoMassBlocklist(selection.map(listItem => this._dataList[listItem.ix]));
+	}
+
+	async _pDoMassBlocklist (ents) {
+		await ExcludeUtil.pExtendList(
+			ents.map(ent => {
+				return {
+					category: ent.__prop,
+					displayName: ent._displayName || ent.name,
+					hash: UrlUtil.autoEncodeHash(ent),
+					source: ent.source,
+				};
+			}),
+		);
+
+		JqueryUtil.doToast(`Added ${ents.length} entr${ents.length === 1 ? "y" : "ies"} to the blocklist! Reload the page to view any changes.`);
+	}
+
 	doDeselectAll () { this.primaryLists.forEach(list => list.deselectAll()); }
 
-	async pDoLoadHash (id) {
-		this._lastRender.entity = this._dataList[id];
-		await this._pDoLoadHash(id);
+	async pDoLoadHash (id, {lockToken} = {}) {
+		try {
+			lockToken = await this._lockHashchange.pLock({token: lockToken});
+			this._lastRender.entity = this._dataList[id];
+			return (await this._pDoLoadHash({id, lockToken}));
+		} finally {
+			this._lockHashchange.unlock();
+		}
 	}
 
 	getListItem () { throw new Error(`Unimplemented!`); }
-	pHandleUnknownHash () { throw new Error(`Unimplemented!`); }
 
-	async pDoLoadSubHash (sub) {
-		if (this._filterBox) sub = this._filterBox.setFromSubHashes(sub);
-		if (this._sublistManager) sub = await this._sublistManager.pSetFromSubHashes(sub);
-		return sub;
+	async pHandleUnknownHash (link, sub) {
+		const locStart = window.location.hash;
+
+		const {source} = UrlUtil.autoDecodeHash(link);
+
+		// If the source is from prerelease/homebrew which has been loaded in the background but is
+		//   not yet displayed, reload to refresh the list.
+		if (this._pHandleUnknownHash_doSourceReload({source})) return true;
+
+		// Otherwise, try to find the source in prerelease/homebrew, load it, and reload
+		const loaded = await DataLoader.pCacheAndGetHash(UrlUtil.getCurrentPage(), link, {isSilent: true});
+		if (!loaded) return this._pHandleUnknownHash_pDoRedirect({link, sub, locStart});
+
+		// If navigation has occurred while we were loading the hash, bail out
+		if (locStart !== window.location.hash) return false;
+
+		return this._pHandleUnknownHash_doSourceReload({source});
+	}
+
+	/**
+	 * Lost Carcosa: a link to an entry that doesn't exist (e.g. a spell that moved to Modified Content) follows
+	 *   `data/generated/gendata-tag-redirects.json` to the entry it now points at.
+	 */
+	async _pHandleUnknownHash_pDoRedirect ({link, sub, locStart}) {
+		const redirect = await Renderer.redirect.pGetRedirectByHash(UrlUtil.getCurrentPage(), link);
+		if (!redirect || locStart !== window.location.hash) return false;
+
+		const hashNxt = [redirect.hash, ...sub].join(HASH_PART_SEP);
+		if (redirect.page === UrlUtil.getCurrentPage()) window.location.replace(`#${hashNxt}`);
+		else window.location.replace(`${redirect.page}#${hashNxt}`);
+		return true;
+	}
+
+	_pHandleUnknownHash_isRequireReload ({source}) {
+		return [
+			PrereleaseUtil,
+			BrewUtil2,
+		]
+			.some(brewUtil => brewUtil.hasSourceJson(source) && brewUtil.isReloadRequired());
+	}
+
+	_pHandleUnknownHash_doSourceReload ({source}) {
+		return [
+			PrereleaseUtil,
+			BrewUtil2,
+		]
+			.some(brewUtil => {
+				if (
+					this._pHandleUnknownHash_isRequireReload({source})
+				) {
+					brewUtil.doLocationReload();
+					return true;
+				}
+			});
+	}
+
+	async pDoLoadSubHash (sub, {lockToken} = {}) {
+		try {
+			lockToken = await this._lockHashchange.pLock({token: lockToken});
+			return (await this._pDoLoadSubHash({sub, lockToken}));
+		} finally {
+			this._lockHashchange.unlock();
+		}
 	}
 
 	/* -------------------------------------------- */
@@ -1756,8 +2108,8 @@ class ListPage {
 
 	_tabTitleStats = "Traits";
 
-	async _pDoLoadHash (id) {
-		this._$pgContent.empty();
+	async _pDoLoadHash ({id, lockToken}) {
+		this._pgContent.empty();
 
 		this._renderer.setFirstSection(true);
 		const ent = this._dataList[id];
@@ -1774,8 +2126,8 @@ class ListPage {
 		Renderer.utils.bindTabButtons({
 			tabButtons: [tabMetaStats, ...tabMetasAdditional].filter(it => it.isVisible),
 			tabLabelReference: [tabMetaStats, ...tabMetasAdditional].map(it => it.label),
-			$wrpTabs: this._$wrpTabs,
-			$pgContent: this._$pgContent,
+			wrpTabs: this._wrpTabs,
+			pgContent: this._pgContent,
 		});
 
 		this._updateSelected();
@@ -1785,6 +2137,15 @@ class ListPage {
 			tabMetaStats,
 			tabMetasAdditional,
 		});
+	}
+
+	async _pPreloadSublistSources (json) { /* Implement as required */ }
+
+	async _pDoLoadSubHash ({sub, lockToken}) {
+		if (this._filterBox) sub = this._filterBox.setFromSubHashes(sub);
+		if (this._sublistManager) sub = await this._sublistManager.pSetFromSubHashes(sub, this._pPreloadSublistSources.bind(this));
+		if (this._bookView) sub = await this._bookView.pHandleSub(sub);
+		return sub;
 	}
 
 	_renderStats_getTabMetasAdditional ({ent}) { return []; }
@@ -1828,24 +2189,24 @@ class ListPage {
 		Renderer.utils.bindTabButtons({
 			tabButtons: tabMetas.filter(it => it.isVisible),
 			tabLabelReference: tabMetas.map(it => it.label),
-			$wrpTabs: this._$wrpTabs,
-			$pgContent: this._$pgContent,
+			wrpTabs: this._wrpTabs,
+			pgContent: this._pgContent,
 		});
 	}
 
 	_renderStats_doBuildFluffTab ({ent, isImageTab = false}) {
-		this._$pgContent.empty();
+		this._pgContent.empty();
 
 		return Renderer.utils.pBuildFluffTab({
 			isImageTab,
-			$content: this._$pgContent,
+			wrpContent: this._pgContent,
 			pFnGetFluff: this._pFnGetFluff,
 			entity: ent,
-			$headerControls: this._renderStats_doBuildFluffTab_$getHeaderControls({ent, isImageTab}),
+			wrpHeaderControls: this._renderStats_doBuildFluffTab_getHeaderControls({ent, isImageTab}),
 		});
 	}
 
-	_renderStats_doBuildFluffTab_$getHeaderControls ({ent, isImageTab = false}) {
+	_renderStats_doBuildFluffTab_getHeaderControls ({ent, isImageTab = false}) {
 		if (isImageTab) return null;
 
 		const actions = [
@@ -1854,7 +2215,7 @@ class ListPage {
 				async () => {
 					const fluffEntries = (await this._pFnGetFluff(ent))?.entries || [];
 					MiscUtil.pCopyTextToClipboard(JSON.stringify(fluffEntries, null, "\t"));
-					JqueryUtil.showCopiedEffect($btnOptions);
+					JqueryUtil.showCopiedEffect(btnOptions);
 				},
 			),
 			new ContextUtil.Action(
@@ -1863,18 +2224,469 @@ class ListPage {
 					const fluffEntries = (await this._pFnGetFluff(ent))?.entries || [];
 					const rendererMd = RendererMarkdown.get().setFirstSection(true);
 					MiscUtil.pCopyTextToClipboard(fluffEntries.map(f => rendererMd.render(f)).join("\n"));
-					JqueryUtil.showCopiedEffect($btnOptions);
+					JqueryUtil.showCopiedEffect(btnOptions);
 				},
 			),
 		];
 		const menu = ContextUtil.getMenu(actions);
 
-		const $btnOptions = $(`<button class="btn btn-default btn-xs btn-stats-name" title="Other Options"><span class="glyphicon glyphicon-option-vertical"/></button>`)
-			.click(evt => ContextUtil.pOpenMenu(evt, menu));
+		const btnOptions = ee`<button class="ve-btn ve-btn-default ve-btn-xs stats__btn-stats-name" title="Other Options"><span class="glyphicon glyphicon-option-vertical"></span></button>`
+			.onn("click", evt => ContextUtil.pOpenMenu(evt, menu));
 
-		return $$`<div class="ve-flex-v-center btn-group ml-2">${$btnOptions}</div>`;
+		return ee`<div class="ve-flex-v-center ve-btn-group ml-2">${btnOptions}</div>`;
 	}
 
 	/** @abstract */
 	_renderStats_doBuildStatsTab ({ent}) { throw new Error("Unimplemented!"); }
+
+	/* -------------------------------------------- */
+
+	static _OFFSET_WINDOW_EXPORT_AS_IMAGE = 17;
+
+	_pHandleClick_exportAsImage_mutOptions ({ele, optsDomToImage}) {
+		// See:
+		//  - https://github.com/1904labs/dom-to-image-more/issues/146
+		//  - https://github.com/1904labs/dom-to-image-more/issues/160
+		if (BrowserUtil.isFirefox()) {
+			const bcr = ele.getBoundingClientRect();
+			optsDomToImage.width = bcr.width;
+			optsDomToImage.height = bcr.height;
+		}
+	}
+
+	// FIXME(Future)
+	//  - `table > caption` causes issues: https://github.com/1904labs/dom-to-image-more/issues/209
+	async _pHandleClick_exportAsImage ({evt, isFast, eleCopyEffect}) {
+		if (typeof domtoimage === "undefined") await import("../lib/dom-to-image-more.min.js");
+
+		const ent = this._dataList[Hist.lastLoadedId];
+
+		const optsDomToImage = {
+			// FIXME(Future) doesn't seem to have the desired effect; `lst__is-exporting-image` bodge used instead
+			adjustClonedNode: (node, clone, isAfter) => {
+				if (node.classList && node.classList.contains("stats__wrp-h-source--token") && !isAfter) {
+					clone.style.paddingRight = "0px";
+				}
+				return clone;
+			},
+		};
+
+		if (isFast) {
+			this._pHandleClick_exportAsImage_mutOptions({ele: this._pgContent, optsDomToImage});
+
+			let blob;
+			try {
+				this._pgContent.addClass("lst__is-exporting-image");
+				blob = await domtoimage.toBlob(this._pgContent, optsDomToImage);
+			} finally {
+				this._pgContent.removeClass("lst__is-exporting-image");
+			}
+
+			const isCopy = await MiscUtil.pCopyBlobToClipboard(blob);
+			if (isCopy) JqueryUtil.showCopiedEffect(eleCopyEffect);
+
+			return;
+		}
+
+		const html = this._pgContent.outerHTML;
+		const page = UrlUtil.getCurrentPage();
+
+		const cpy = e_({outer: html})
+			.addClass("lst__is-exporting-image");
+
+		const btnCpy = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="SHIFT to Copy and Close">Copy</button>`
+			.onn("click", async evt => {
+				this._pHandleClick_exportAsImage_mutOptions({ele: cpy, optsDomToImage});
+
+				const blob = await domtoimage.toBlob(cpy, optsDomToImage);
+				const isCopy = await MiscUtil.pCopyBlobToClipboard(blob);
+				if (isCopy) JqueryUtil.showCopiedEffect(btnCpy);
+
+				if (isCopy && evt.shiftKey) hoverWindow.doClose();
+			});
+
+		const btnSave = ee`<button class="ve-btn ve-btn-default ve-btn-xs" title="SHIFT to Save and Close">Save</button>`
+			.onn("click", async evt => {
+				this._pHandleClick_exportAsImage_mutOptions({ele: cpy, optsDomToImage});
+
+				const dataUrl = await domtoimage.toPng(cpy, optsDomToImage);
+				DataUtil.userDownloadDataUrl(`${ent.name}.png`, dataUrl);
+
+				if (evt.shiftKey) hoverWindow.doClose();
+			});
+
+		const width = this._pgContent.getBoundingClientRect().width;
+		const posBtn = eleCopyEffect.getBoundingClientRect().toJSON();
+		const hoverWindow = Renderer.hover.getShowWindow(
+			ee`<div class="ve-flex-col">
+				<div class="split-v-center mb-2 px-2 mt-2">
+					<i class="mr-2">Optionally resize the width of the window, then Copy or Save.</i>
+					<div class="ve-btn-group">
+						${btnCpy}
+						${btnSave}
+					</div>
+				</div>
+				${cpy}
+			</div>`,
+			Renderer.hover.getWindowPositionExact(
+				posBtn.left - width + posBtn.width - this.constructor._OFFSET_WINDOW_EXPORT_AS_IMAGE,
+				posBtn.top + posBtn.height + this.constructor._OFFSET_WINDOW_EXPORT_AS_IMAGE,
+				evt,
+			),
+			{
+				title: `Image Export - ${ent.name}`,
+				isPermanent: true,
+				isBookContent: page === UrlUtil.PG_RECIPES,
+				isResizeOnlyWidth: true,
+				isHideBottomBorder: true,
+				width,
+			},
+		);
+	}
+}
+
+class ListPageTokenDisplay {
+	static _SRC_ERROR = `data:image/svg+xml,${encodeURIComponent(`
+		<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+			<circle cx="200" cy="200" r="175" fill="#b00"/>
+			<rect x="190" y="40" height="320" width="20" fill="#ddd" transform="rotate(45 200 200)"/>
+			<rect x="190" y="40" height="320" width="20" fill="#ddd" transform="rotate(135 200 200)"/>
+		</svg>`,
+	)}`;
+
+	static _CONTAINER_SIZE = 110;
+
+	constructor (
+		{
+			fnHasToken,
+			fnGetTokenUrl,
+		},
+	) {
+		this._fnHasToken = fnHasToken;
+		this._fnGetTokenUrl = fnGetTokenUrl;
+
+		this._wrpContainer = null;
+		this._dispToken = null;
+	}
+
+	doShow () {
+		if (!this._dispToken) return;
+		this._dispToken.showVe();
+	}
+
+	doHide () {
+		if (!this._dispToken) return;
+		this._dispToken.hideVe();
+	}
+
+	render (ent) {
+		this._wrpContainer ||= e_(document.getElementById("wrp-pagecontent"));
+		this._dispToken ||= e_(document.getElementById("float-token"));
+
+		this._dispToken.empty();
+
+		if (!this._fnHasToken(ent)) return;
+
+		const bcr = this._wrpContainer.getBoundingClientRect();
+		const wMax = Math.max(Math.floor(bcr.height) - 6, this.constructor._CONTAINER_SIZE);
+
+		const imgLink = this._fnGetTokenUrl(ent);
+		const img = ee`<img src="${imgLink}" class="stats__token stats__token--primary relative" ${Renderer.utils.getTokenMetadataAttributes(ent)} loading="lazy">`
+			.css({"max-width": `${wMax}px`});
+
+		let styleFoundryScale = null;
+		if (ent.foundryTokenScale && ent.foundryTokenScale >= 1.2) {
+			styleFoundryScale = ee`<style>
+				.stats__token--primary {
+					width: ${ent.foundryTokenScale * 100}%;
+					height: ${ent.foundryTokenScale * 100}%;
+					left: -${(ent.foundryTokenScale - 1) / 2 * 100}%;
+					top: -${(ent.foundryTokenScale - 1) / 2 * this.constructor._CONTAINER_SIZE}px;
+					transition: width 34ms, height 34ms, left 34ms, top 34ms;
+				}
+
+				.stats__wrp-token:hover {
+					.stats__token--primary {
+						width: 100%;
+						height: 100%;
+						left: unset;
+						top: unset;
+					}
+				}
+			</style>`;
+		}
+
+		const lnkToken = ee`<a href="${imgLink}" class="stats__wrp-token ve-overflow-hidden" target="_blank" rel="noopener noreferrer">${styleFoundryScale}${img}</a>`
+			.appendTo(this._dispToken);
+
+		const altArtMeta = [];
+
+		if (ent.altArt) altArtMeta.push(...MiscUtil.copy(ent.altArt));
+		if (ent.variant) {
+			const variantTokens = ent.variant.filter(it => it.token).map(it => it.token);
+			if (variantTokens.length) altArtMeta.push(...MiscUtil.copy(variantTokens).map(it => ({...it, displayName: `Variant; ${it.name}`})));
+		}
+
+		if (!altArtMeta.length) return;
+
+		// make a fake entry for the original token
+		altArtMeta.unshift({ele: lnkToken});
+
+		const altArtLoaded = {};
+		const buildEle = (meta) => {
+			if (!meta.ele) {
+				const imgLink = this._fnGetTokenUrl(meta);
+				const srcInitial = altArtLoaded[imgLink] ? imgLink : Renderer.utils.lazy.getPlaceholderImgHtml({width: 1000, height: 1000, shapeType: "circle"});
+				const displayName = Renderer.utils.getAltArtDisplayName(meta);
+				const img = ee`<img src="${srcInitial}" class="stats__token" ${Renderer.utils.getTokenMetadataAttributes(ent, {displayName})} loading="lazy">`
+					.css({"max-width": `${wMax}px`})
+					.onn("load", async () => {
+						img.src = imgLink;
+						altArtLoaded[imgLink] = true;
+					})
+					.onn("error", () => {
+						img.attr("src", this.constructor._SRC_ERROR);
+					});
+				meta.ele = ee`<a href="${imgLink}" class="stats__wrp-token" target="_blank" rel="noopener noreferrer">${img}</a>`
+					.hideVe()
+					.appendTo(this._dispToken);
+			}
+		};
+		altArtMeta.forEach(buildEle);
+
+		let ix = 0;
+		const handleClick = (evt, direction) => {
+			evt.stopPropagation();
+			evt.preventDefault();
+
+			// avoid going off the edge of the list
+			if (ix === 0 && !~direction) return;
+			if (ix === altArtMeta.length - 1 && ~direction) return;
+
+			ix += direction;
+
+			if (!~direction) { // left
+				if (ix === 0) {
+					btnLeft.attr("disabled", true);
+					wrpFooter.hideVe();
+				}
+				btnRight.attr("disabled", false);
+			} else {
+				btnLeft.attr("disabled", false);
+				wrpFooter.showVe();
+				if (ix === altArtMeta.length - 1) {
+					btnRight.attr("disabled", true);
+				}
+			}
+			altArtMeta.filter(it => it.ele).forEach(it => it.ele.hideVe());
+
+			const meta = altArtMeta[ix];
+			meta.ele
+				.showVe()
+				.css({"max-width": "100%"}); // Force full-width to catch hover event as token loads
+			setTimeout(() => meta.ele.css({"max-width": ""}), 150); // Clear full-width after grace period
+
+			footer.html(Renderer.utils.getRenderedAltArtEntry(meta));
+
+			wrpFooter.detach().appendTo(meta.ele);
+			wrpBtns.detach().appendTo(meta.ele);
+		};
+
+		// append footer first to be behind buttons
+		const footer = ee`<div class="stats__token-footer"></div>`;
+		const wrpFooter = ee`<div class="stats__wrp-token-footer">${footer}</div>`.hideVe().appendTo(lnkToken);
+
+		const btnLeft = ee`<button class="stats__btn-token-cycle ve-btn ve-btn-default ve-btn-xs" disabled><span class="glyphicon glyphicon-chevron-left"></span></button>`
+			.onn("click", evt => handleClick(evt, -1));
+
+		const btnRight = ee`<button class="stats__btn-token-cycle ve-btn ve-btn-default ve-btn-xs"><span class="glyphicon glyphicon-chevron-right"></span></button>`
+			.onn("click", evt => handleClick(evt, 1));
+
+		const wrpBtns = ee`<div class="ve-flex-v-center ve-btn-group absolute stats__wrp-btn-token-cycle">${btnLeft}${btnRight}</div>`
+			.appendTo(lnkToken);
+	}
+}
+
+globalThis.ListPageTokenDisplay = ListPageTokenDisplay;
+
+class _ListPageBookViewComponent extends BaseComponent {
+	_getDefaultState () {
+		return {
+			isRenderCopies: false,
+		};
+	}
+}
+
+class ListPageBookView extends BookModeViewBase {
+	_hashKey = "bookview";
+	_hasPrintColumns = true;
+
+	constructor (
+		{
+			sublistManager,
+			fnGetEntLastLoaded,
+			pageTitle,
+			nameSingular,
+			namePlural,
+			isSublistItemsCountable = false,
+			propMarkdown,
+			fnPartition = null,
+			...rest
+		},
+	) {
+		super({...rest});
+		this._sublistManager = sublistManager;
+		this._fnGetEntLastLoaded = fnGetEntLastLoaded;
+		this._pageTitle = pageTitle;
+		this._nameSingular = nameSingular;
+		this._namePlural = namePlural;
+		this._isSublistItemsCountable = isSublistItemsCountable;
+		this._propMarkdown = propMarkdown;
+		this._fnPartition = fnPartition;
+
+		this._bookViewToShow = null;
+		this._comp = new _ListPageBookViewComponent();
+		this._fnsCleanupCompRender = [];
+	}
+
+	_getEleNoneVisible () {
+		return ee`<div class="w-100 ve-flex-col ve-flex-h-center no-shrink no-print mb-3 mt-auto">
+			<div class="mb-2 ve-flex-vh-center min-h-0">
+				<span class="initial-message initial-message--med">If you wish to view multiple ${this._namePlural}, please first make a list</span>
+			</div>
+			<div class="ve-flex-vh-center">${this._getBtnNoneVisibleClose()}</div>
+		</div>`;
+	}
+
+	async _pInit () {
+		const storageKey = `${this.constructor.name}.bookViewState`;
+
+		const savedState = await StorageUtil.pGetForPage(storageKey);
+		await this._comp.setStateFrom(savedState);
+
+		this._comp._addHookAllBase(() => StorageUtil.pSetForPage(storageKey, this._comp.getSaveableState()));
+	}
+
+	_preRender () {
+		this._fnsCleanupCompRender
+			.splice(0, this._fnsCleanupCompRender.length)
+			.forEach(fn => fn());
+	}
+
+	async _pGetWrpControls ({wrpContent}) {
+		const out = await super._pGetWrpControls({wrpContent});
+		const {wrpPrint} = out;
+		if (this._propMarkdown) this._getControlsMarkdown().appendTo(wrpPrint);
+		if (this._isSublistItemsCountable) this._getControlsCount().appendTo(wrpPrint);
+		return out;
+	}
+
+	async _pGetRenderContentMeta ({wrpContent, wrpContentOuter}) {
+		wrpContent.addClass("p-2");
+
+		this._bookViewToShow = this._sublistManager.getSublistedEntityMetas()
+			.sort(this._getSorted.bind(this));
+
+		const partitions = [];
+		if (this._fnPartition) {
+			this._bookViewToShow.forEach(entityMeta => {
+				const partition = this._fnPartition(entityMeta);
+				(partitions[partition] = partitions[partition] || []).push(entityMeta);
+			});
+		} else partitions[0] = this._bookViewToShow;
+
+		const stack = partitions
+			.filter(Boolean)
+			.flatMap(arr => {
+				return arr
+					.flatMap(({entity, count}) => Array.from({length: this._comp._state.isRenderCopies ? count : 1}, () => this._getRenderedEnt(entity)));
+			});
+
+		if (!this._bookViewToShow.length && Hist.lastLoadedId != null) {
+			stack.push(this._getRenderedEnt(this._fnGetEntLastLoaded()));
+		}
+
+		wrpContent.appends(stack.join(""));
+
+		return {
+			cntSelectedEnts: this._bookViewToShow.length,
+			isAnyEntityRendered: !!stack.length,
+		};
+	}
+
+	_getRenderedEnt (ent) {
+		return `<div class="bkmv__wrp-item ve-inline-block print__ve-block print__my-2">
+			<table class="w-100 stats stats--book stats--bkmv"><tbody>
+			${Renderer.hover.getFnRenderCompact(UrlUtil.getCurrentPage(), {isStatic: true})(ent)}
+			</tbody></table>
+		</div>`;
+	}
+
+	_getVisibleAsMarkdown () {
+		const toRender = this._bookViewToShow?.length ? this._bookViewToShow : [this._fnGetEntLastLoaded()];
+		const parts = [...toRender]
+			.sort(this._getSorted.bind(this))
+			// Ignore count, as we presume markdown is not being printed
+			.map(({entity}) => this._getEntityMarkdown(entity));
+
+		const out = [];
+		let charLimit = RendererMarkdown.CHARS_PER_PAGE;
+		for (let i = 0; i < parts.length; ++i) {
+			const part = parts[i];
+			out.push(part);
+
+			if (i < parts.length - 1) {
+				if ((charLimit -= part.length) < 0) {
+					if (VetoolsConfig.get("markdown", "isAddPageBreaks")) out.push("", "\\pagebreak", "");
+					charLimit = RendererMarkdown.CHARS_PER_PAGE;
+				}
+			}
+		}
+
+		return out.join("\n\n");
+	}
+
+	_getControlsMarkdown () {
+		const btnDownloadMarkdown = ee`<button class="ve-btn ve-btn-default ve-btn-sm">Download as Markdown</button>`
+			.onn("click", () => DataUtil.userDownloadText(`${UrlUtil.getCurrentPage().replace(".html", "")}.md`, this._getVisibleAsMarkdown()));
+
+		const btnCopyMarkdown = ee`<button class="ve-btn ve-btn-default ve-btn-sm px-2" title="Copy Markdown to Clipboard"><span class="glyphicon glyphicon-copy"></span></button>`
+			.onn("click", async () => {
+				await MiscUtil.pCopyTextToClipboard(this._getVisibleAsMarkdown());
+				JqueryUtil.showCopiedEffect(btnCopyMarkdown);
+			});
+
+		const btnDownloadMarkdownSettings = ee`<button class="ve-btn ve-btn-default ve-btn-sm px-2" title="Markdown Settings"><span class="glyphicon glyphicon-cog"></span></button>`
+			.onn("click", async () => RendererMarkdown.pShowSettingsModal());
+
+		return ee`<div class="ve-flex-v-center ve-btn-group ml-3">
+			${btnDownloadMarkdown}
+			${btnCopyMarkdown}
+			${btnDownloadMarkdownSettings}
+		</div>`;
+	}
+
+	_getControlsCount () {
+		const {cb: cbIsRenderCopies, unhook} = ComponentUiUtil.getCbBool(this._comp, "isRenderCopies", {asMeta: true});
+		this._fnsCleanupCompRender.push(unhook);
+
+		const hkIsRenderCopies = () => this._pRender().then(null);
+		this._comp._addHookBase("isRenderCopies", hkIsRenderCopies);
+		this._fnsCleanupCompRender.push(() => this._comp._removeHookBase("isRenderCopies", hkIsRenderCopies));
+
+		return ee`<label class="ve-flex-vh-center ml-3">
+			<span class="mr-2 help" title="If enabled, each copy of a listed ${this._nameSingular} will be displayed separately. This may be preferable when printing handouts.">Show Duplicates</span>
+			${cbIsRenderCopies}
+		</label>`;
+	}
+
+	_getSorted (a, b) {
+		a = a.entity;
+		b = b.entity;
+		return SortUtil.ascSortLower(a.name, b.name);
+	}
+
+	_getEntityMarkdown (ent) {
+		return RendererMarkdown.get().render({type: "statblockInline", dataType: this._propMarkdown, data: ent}).trim();
+	}
 }

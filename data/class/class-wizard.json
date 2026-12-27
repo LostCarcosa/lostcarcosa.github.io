@@ -482,7 +482,7 @@
 									"type": "entries",
 									"name": "Quick Build",
 									"entries": [
-										"You can make a wizard quickly by following these suggestions. First, Intelligence should be your highest ability score, followed by Constitution or Dexterity. If you plan to join the School of Enchantment, make Charisma your next-best score. Second, choose the {@background sage} background. Third, choose the {@spell mage hand}, {@spell light}, and {@spell ray of frost} cantrips, along with the following 1st-level spells for your spellbook: {@spell burning hands}, {@spell charm person}, {@spell feather fall}, {@spell mage armor}, {@spell magic missile}, and {@spell sleep}."
+										"You can make a wizard quickly by following these suggestions. First, Intelligence should be your highest ability score, followed by Constitution or Dexterity. If you plan to join the School of Enchantment, make Charisma your next-best score. Second, choose the {@background sage} background. Third, choose the {@spell mage hand}, {@spell light}, and {@spell ray of frost} cantrips, along with the following 1st-level spells for your spellbook: {@spell burning hands}, {@spell charm person|MOD}, {@spell feather fall}, {@spell mage armor}, {@spell magic missile|MOD}, and {@spell sleep}."
 									]
 								}
 							]
@@ -874,7 +874,7 @@
 			"classSource": "PHB",
 			"level": 1,
 			"entries": [
-				"You have learned to regain some of your magical energy by studying your spellbook. Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher. Each recovered spell slot has the same spell it was originally prepared with (so if you recover a 3rd level spell slot that originally contained {@spell fireball}, it still can only be used to cast {@spell fireball}.",
+				"You have learned to regain some of your magical energy by studying your spellbook. Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher. Each recovered spell slot has the same spell it was originally prepared with (so if you recover a 3rd level spell slot that originally contained {@spell fireball|MOD}, it still can only be used to cast {@spell fireball|MOD}.",
 				"For example, if you're a 4th-level wizard, you can recover up to two levels worth of spell slots. You can recover either a second level spell slot or two first level spell slots."
 			]
 		},
@@ -909,7 +909,7 @@
 					"entries": [
 						"Unlike their fellow casters, wizards must employ a rigorous and inflexible method of spellcasting, heavily relying on good planning and advance intel. Though far less adaptable than most of their magical counterparts (especially the sorcerer), the wizard makes up for this deficiency by having an extremely robust range of spells to pick from, as well as a larger mana pool than most other mages.",
 						"At the end of a long rest, you prepare your spells for the day. To do this, you must assign one spell to each individual spell slot. That spell slot can {@i only} be used to cast that spell. The spell slot must be of sufficient level to cast the chosen spell. There is no limit to how many times you prepare an individual spell, or how many different spells you prepare, except the inherent limit imposed by how many spell slots you have.",
-						"For example, a third level wizard has 4 1st level slots and 2 second level slots. They could prepare six {@spell magic missile|magic missiles} (of which two would be upcast to 2nd level) to be able to cast magic missile 6 times, or they could prepare {@spell ice knife}, {@spell grease}, {@spell magic missile}, {@spell burning hands}, {@spell absorb elements}, {@spell scorching ray}, and {@spell darkness} in order to be able to cast each of the six spells once.",
+						"For example, a third level wizard has 4 1st level slots and 2 second level slots. They could prepare six {@spell magic missile|MOD} (of which two would be upcast to 2nd level) to be able to cast magic missile 6 times, or they could prepare {@spell ice knife|MOD}, {@spell grease}, {@spell magic missile|MOD}, {@spell burning hands}, {@spell absorb elements|XGE}, {@spell scorching ray}, and {@spell darkness} in order to be able to cast each of the six spells once.",
 						{
 							"type": "inset",
 							"name": "Design Notes",
@@ -1927,7 +1927,6 @@
 			"level": 2,
 			"entries": [
 				"You focus your studies on magic that dazzles the senses, befuddles the mind, and tricks even the wisest folk. Your magic is subtle, but the illusions crafted by your keen mind make the impossible seem real. Some illusionists\u2014including many gnome wizards\u2014are benign tricksters who use their spells to entertain. Others are more sinister masters of deception, using their illusions to frighten and fool others for their personal gain.",
-				
 				{
 					"type": "refSubclassFeature",
 					"subclassFeature": "Specialization: Illusion|Wizard||Illusion||2"
@@ -2209,8 +2208,8 @@
 			"level": 10,
 			"header": 2,
 			"entries": [
-				"At 10th level, you add the {@spell polymorph} spell to your spellbook, if it is not there already. You can cast {@spell polymorph} without expending a spell slot. When you do so, you can target only yourself and transform into a {@filter beast whose challenge rating is 1 or lower|bestiary|challenge rating=[&0;&1]|type=beast|miscellaneous=!swarm}.",
-				"Once you cast {@spell polymorph} in this way, you can't do so again until you finish a short or long rest, though you can still cast it normally using an available spell slot."
+				"At 10th level, you add the {@spell polymorph|MOD} spell to your spellbook, if it is not there already. You can cast {@spell polymorph|MOD} without expending a spell slot. When you do so, you can target only yourself and transform into a {@filter beast whose challenge rating is 1 or lower|bestiary|challenge rating=[&0;&1]|type=beast|miscellaneous=!swarm}.",
+				"Once you cast {@spell polymorph|MOD} in this way, you can't do so again until you finish a short or long rest, though you can still cast it normally using an available spell slot."
 			]
 		},
 		{
@@ -2246,7 +2245,7 @@
 							"type": "entries",
 							"name": "Restore Life",
 							"entries": [
-								"You cast the {@spell raise dead} spell on a creature you touch with the transmuter's stone, without expending a spell slot or needing to have the spell in your spellbook."
+								"You cast the {@spell raise dead|MOD} spell on a creature you touch with the transmuter's stone, without expending a spell slot or needing to have the spell in your spellbook."
 							]
 						},
 						{
@@ -2535,7 +2534,7 @@
 				"While manifested, the spectral mind can hear and see, and it has {@sense darkvision} with a range of 60 feet. The mind can telepathically share with you what it sees and hears (no action required).",
 				"Whenever you cast a wizard spell on your turn, you can cast it as if you were in the spectral mind's space, instead of your own, using its senses. You can do so a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
 				"As a bonus action, you can cause the spectral mind to hover up to 30 feet to an unoccupied space that you or it can see. It can pass through creatures but not objects.",
-				"The spectral mind stops manifesting if it is ever more than 300 feet away from you, if someone casts {@spell dispel magic} on it, if the Awakened Spellbook is destroyed, if you die, or if you dismiss the spectral mind as a bonus action.",
+				"The spectral mind stops manifesting if it is ever more than 300 feet away from you, if someone casts {@spell dispel magic|MOD} on it, if the Awakened Spellbook is destroyed, if you die, or if you dismiss the spectral mind as a bonus action.",
 				"Once you conjure the mind, you can't do so again until you finish a long rest, unless you expend a spell slot of any level to conjure it again."
 			]
 		},
@@ -2586,7 +2585,7 @@
 			"entries": [
 				"A variety of arcane colleges specialize in training wizards for war. The tradition of War Magic blends principles of evocation and abjuration, rather than specializing in either of those schools. It teaches techniques that empower a caster's spells, while also providing methods for wizards to bolster their own defenses.",
 				"Followers of this tradition are known as war mages. They see their magic as both a weapon and armor, a resource superior to any piece of steel. War mages act fast in battle, using their spells to seize tactical control of a situation. Their spells strike hard, while their defensive skills foil their opponents' attempts to counterattack. War mages are also adept at turning other spellcasters' magical energy against them.",
-				"In great battles, a war mage often works with evokers, abjurers, and other types of wizards. Evokers, in particular, sometimes tease war mages for splitting their attention between offense and defense. A war mage's typical response: \"What good is being able to throw a mighty {@spell fireball} if I die before I can cast it?\"",
+				"In great battles, a war mage often works with evokers, abjurers, and other types of wizards. Evokers, in particular, sometimes tease war mages for splitting their attention between offense and defense. A war mage's typical response: \"What good is being able to throw a mighty {@spell fireball|MOD} if I die before I can cast it?\"",
 				{
 					"type": "refSubclassFeature",
 					"subclassFeature": "Arcane Deflection|Wizard||War|XGE|2"
@@ -2638,7 +2637,7 @@
 			"header": 2,
 			"entries": [
 				"Starting at 6th level, you can store magical energy within yourself to later empower your damaging spells. In its stored form, this energy is called a power surge.",
-				"You can store a maximum number of power surges equal to your Intelligence modifier (minimum of one). Whenever you finish a long rest, your number of power surges resets to one. Whenever you successfully end a spell with {@spell dispel magic} or {@spell counterspell}, you gain one power surge, as you steal magic from the spell you foiled. If you end a short rest with no power surges, you gain one power surge.",
+				"You can store a maximum number of power surges equal to your Intelligence modifier (minimum of one). Whenever you finish a long rest, your number of power surges resets to one. Whenever you successfully end a spell with {@spell dispel magic|MOD} or {@spell counterspell|MOD}, you gain one power surge, as you steal magic from the spell you foiled. If you end a short rest with no power surges, you gain one power surge.",
 				"Once per turn when you deal damage to a creature or object with a wizard spell, you can spend one power surge to deal extra force damage to that target. The extra damage equals half your wizard level."
 			]
 		},

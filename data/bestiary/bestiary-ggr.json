@@ -11,6 +11,11 @@
 			"name": "Anarch",
 			"source": "GGR",
 			"page": 239,
+			"otherSources": [
+				{
+					"source": "AZfyT"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -88,6 +93,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -163,13 +169,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The archon's innate spellcasting ability is Wisdom (spell save {@dc 18}, {@hit 10} to hit with spell attacks). The archon can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell calm emotions}",
 						"{@spell command}",
-						"{@spell compelled duel}"
+						"{@spell compelled duel|MOD}"
 					],
 					"ability": "wis"
 				}
@@ -184,7 +191,7 @@
 				{
 					"name": "Mount",
 					"entries": [
-						"If the archon isn't mounted, it can use a bonus action to magically teleport onto the creature serving as its mount, provided the archon and its mount are on the same plane of existence. When it teleports, the archon appears astride the mount along with any equipment it is wearing or carrying. While mounted and not {@condition incapacitated}, the archon can't be {@quickref Surprise|PHB|3|0|surprised}, and both it and its mount gain advantage on Dexterity saving throws. If the archon is reduced to 0 hit points while riding its mount, the mount is reduced to 0 hit points as well."
+						"If the archon isn't mounted, it can use a bonus action to magically teleport onto the creature serving as its mount, provided the archon and its mount are on the same plane of existence. When it teleports, the archon appears astride the mount along with any equipment it is wearing or carrying. While mounted and not {@condition incapacitated}, the archon can't be {@status surprised}, and both it and its mount gain advantage on Dexterity saving throws. If the archon is reduced to 0 hit points while riding its mount, the mount is reduced to 0 hit points as well."
 					]
 				}
 			],
@@ -204,7 +211,7 @@
 				{
 					"name": "Pacifying Presence",
 					"entries": [
-						"Each creature of the archon's choice that the archon can see within 120 feet of it must succeed on a {@dc 18} Wisdom saving throw, or else the target drops any weapons it is holding, ends its concentration on any spells or other effects, and becomes {@condition charmed} by the archon for 1 minute. The {@condition charmed} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the archon's Pacifying Presence for the next 24 hours."
+						"Each creature of the archon's choice that the archon can see within 120 feet of it must succeed on a {@dc 18} Wisdom saving throw, or else the target drops any weapons it is holding, ends its {@status concentration} on any spells or other effects, and becomes {@condition charmed} by the archon for 1 minute. The {@condition charmed} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the archon's Pacifying Presence for the next 24 hours."
 					]
 				}
 			],
@@ -253,6 +260,15 @@
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"charisma",
+				"strength",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -374,6 +390,9 @@
 			"miscTags": [
 				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -533,6 +552,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances",
 				"Magic Resistance"
@@ -552,10 +574,14 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -655,6 +681,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Flyby",
 				"Magic Resistance"
@@ -674,6 +703,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -734,13 +764,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The biomancer is a 16th-level Simic spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). The biomancer has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell light}",
 								"{@spell mending}",
 								"{@spell poison spray}",
@@ -750,7 +781,7 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell grease}",
 								"{@spell shield}"
 							]
@@ -759,7 +790,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell alter self}",
-								"{@spell darkvision}",
+								"{@spell darkvision|MOD}",
 								"{@spell enlarge/reduce}",
 								"{@spell hold person}"
 							]
@@ -767,8 +798,8 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
 								"{@spell haste}",
 								"{@spell protection from energy}"
 							]
@@ -778,7 +809,7 @@
 							"spells": [
 								"{@spell confusion}",
 								"{@spell conjure minor elementals}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
@@ -793,7 +824,7 @@
 							"slots": 1,
 							"spells": [
 								"{@spell move earth}",
-								"{@spell wall of ice}"
+								"{@spell wall of ice|MOD}"
 							]
 						},
 						"7": {
@@ -834,6 +865,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -858,7 +892,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -978,6 +1018,9 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1084,6 +1127,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1101,10 +1147,14 @@
 			],
 			"miscTags": [
 				"HPR",
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"charisma"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1172,22 +1222,23 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The witch's innate spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). The witch can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell alter self}",
-						"{@spell detect magic}",
-						"{@spell eldritch blast} (at 11th level)",
+						"{@spell detect magic|MOD}",
+						"{@spell eldritch blast|MOD} (at 11th level)",
 						"{@spell false life}",
-						"{@spell levitate} (self only)",
+						"{@spell levitate|MOD} (self only)",
 						"{@spell mage armor} (self only)"
 					],
 					"daily": {
 						"1e": [
-							"{@spell circle of death}",
-							"{@spell enthrall}",
-							"{@spell suggestion}"
+							"{@spell circle of death|MOD}",
+							"{@spell enthrall|MOD}",
+							"{@spell suggestion|MOD}"
 						],
 						"3e": [
 							"{@spell hellish rebuke}",
@@ -1232,6 +1283,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Devil's Sight"
 			],
@@ -1262,7 +1317,17 @@
 				"I"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1489,6 +1554,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"maul|phb"
+			],
 			"traitTags": [
 				"Legendary Resistances",
 				"Siege Monster"
@@ -1508,6 +1576,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
@@ -1516,6 +1585,11 @@
 				"frightened",
 				"prone",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1596,11 +1670,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The cackler's innate spellcasting ability is Charisma (spell save {@dc 11}, {@hit 3} to hit with spell attacks). The cackler can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell fire bolt}"
+						"{@spell fire bolt|MOD}"
 					],
 					"daily": {
 						"1": [
@@ -1620,7 +1695,7 @@
 				{
 					"name": "Mimicry",
 					"entries": [
-						"The cackler can mimic any sounds it has heard, including voices. A creature that hears the sounds can tell they are imitations with a successful {@dc 11} Wisdom (Insight) check."
+						"The cackler can mimic any sounds it has heard, including voices. A creature that hears the sounds can tell they are imitations with a successful {@dc 11} Wisdom ({@skill Insight}) check."
 					]
 				}
 			],
@@ -1637,6 +1712,9 @@
 						"{@atk mw} {@hit 5} to hit, reach 10 ft., one target. {@h}6 ({@damage 1d6 + 3}) slashing damage."
 					]
 				}
+			],
+			"traitTags": [
+				"Mimicry"
 			],
 			"senseTags": [
 				"SD"
@@ -1657,8 +1735,15 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1908,6 +1993,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1968,6 +2056,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The dryad's innate spellcasting ability is Charisma (spell save {@dc 17}). The dryad can innately cast the following spells, requiring no material components:"
 					],
@@ -1976,14 +2065,14 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell entangle}",
 							"{@spell plant growth}",
 							"{@spell spike growth}"
 						],
 						"1e": [
-							"{@spell moonbeam}",
-							"{@spell grasping vine}",
+							"{@spell moonbeam|MOD}",
+							"{@spell grasping vine|MOD}",
 							"{@spell wall of thorns}"
 						]
 					},
@@ -2015,7 +2104,7 @@
 				{
 					"name": "Vine Staff",
 					"entries": [
-						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d6 + 5}) bludgeoning damage. If the target is a creature, it must succeed on a {@dc 17} Dexterity saving throw or become {@condition restrained} by twisting vines for 1 minute. A target {@condition restrained} in this way can use an action to make a {@dc 17} Strength (Athletics) or Dexterity (Acrobatics) check, ending the effect on itself on a success."
+						"{@atk mw} {@hit 9} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d6 + 5}) bludgeoning damage. If the target is a creature, it must succeed on a {@dc 17} Dexterity saving throw or become {@condition restrained} by twisting vines for 1 minute. A target {@condition restrained} in this way can use an action to make a {@dc 17} Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check, ending the effect on itself on a success."
 					]
 				},
 				{
@@ -2036,6 +2125,9 @@
 						"The dryad targets one magic item it can see within 120 feet of it. If the magic item isn't an artifact, its magical properties are suppressed for 10 minutes, until the dryad is {@condition incapacitated} or dies, or until the dryad uses a bonus action to end the effect."
 					]
 				}
+			],
+			"attachedItems": [
+				"longbow|phb"
 			],
 			"traitTags": [
 				"Magic Resistance"
@@ -2073,6 +2165,14 @@
 			],
 			"conditionInflictSpell": [
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2133,17 +2233,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The blastseeker's innate spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). The blastseeker can innately cast the following spells, requiring no components other than its Izzet gear, which doesn't function for others:"
 					],
 					"daily": {
 						"2": [
-							"{@spell fireball}"
+							"{@spell fireball|MOD}"
 						],
 						"3e": [
 							"{@spell scorching ray}",
 							"{@spell shield}",
-							"{@spell thunderwave}"
+							"{@spell thunderwave|MOD}"
 						]
 					},
 					"ability": "int"
@@ -2171,6 +2272,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"warhammer|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -2186,7 +2290,12 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2245,6 +2354,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The blastseeker's innate spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). The blastseeker can innately cast the following spells, requiring no components other than its Izzet gear, which doesn't function for others:"
 					],
@@ -2255,8 +2365,8 @@
 							"{@spell scorching ray}"
 						],
 						"1e": [
-							"{@spell counterspell}",
-							"{@spell dispel magic}",
+							"{@spell counterspell|MOD}",
+							"{@spell dispel magic|MOD}",
 							"{@spell protection from energy}"
 						]
 					},
@@ -2295,6 +2405,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -2310,7 +2423,11 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2390,21 +2507,22 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The angel's innate spellcasting ability is Charisma (spell save {@dc 19}, {@hit 11} to hit with spell attacks). The angel can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell command} (as a 2nd-level spell)",
-						"{@spell detect evil and good}"
+						"{@spell detect extraplanar beings|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell raise dead}"
+							"{@spell raise dead|MOD}"
 						],
 						"3e": [
-							"{@spell charm person} (as a 5th-level spell)",
+							"{@spell charm person|MOD} (as a 5th-level spell)",
 							"{@spell darkness}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -2480,6 +2598,12 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"charisma"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2563,14 +2687,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The lich is a 14th-level Golgari spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). The lich has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
-								"{@spell chill touch}",
+								"{@spell acid splash|MOD}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}",
 								"{@spell poison spray}",
 								"{@spell prestidigitation}"
@@ -2579,8 +2704,8 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell chromatic orb}",
-								"{@spell magic missile}",
+								"{@spell chromatic orb|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell ray of sickness}"
 							]
 						},
@@ -2589,8 +2714,8 @@
 							"spells": [
 								"{@spell Melf's acid arrow}",
 								"{@spell ray of enfeeblement}",
-								"{@spell spider climb}",
-								"{@spell web}"
+								"{@spell spider climb|MOD}",
+								"{@spell web|MOD}"
 							]
 						},
 						"3": {
@@ -2606,7 +2731,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blight}",
-								"{@spell Evard's black tentacles}"
+								"{@spell Black Tentacles|MOD}"
 							]
 						},
 						"5": {
@@ -2619,8 +2744,8 @@
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell circle of death}",
-								"{@spell create undead}"
+								"{@spell circle of death|MOD}",
+								"{@spell create undead|MOD}"
 							]
 						},
 						"7": {
@@ -2719,6 +2844,9 @@
 			"spellcastingTags": [
 				"CW"
 			],
+			"miscTags": [
+				"AOE"
+			],
 			"conditionInflict": [
 				"poisoned"
 			],
@@ -2726,6 +2854,14 @@
 				"frightened",
 				"poisoned",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2788,6 +2924,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The druid is a 12th-level Gruul spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It has the following druid spells prepared:"
 					],
@@ -2796,7 +2933,7 @@
 							"spells": [
 								"{@spell druidcraft}",
 								"{@spell produce flame}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell thorn whip}"
 							]
 						},
@@ -2805,7 +2942,7 @@
 							"spells": [
 								"{@spell cure wounds}",
 								"{@spell faerie fire}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -2813,14 +2950,14 @@
 							"spells": [
 								"{@spell beast sense}",
 								"{@spell flame blade}",
-								"{@spell pass without trace}"
+								"{@spell pass without trace|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell conjure animals}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell plant growth}"
 							]
 						},
@@ -2837,7 +2974,7 @@
 							"spells": [
 								"{@spell commune with nature}",
 								"{@spell conjure elemental}",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
@@ -2873,6 +3010,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Siege Monster"
 			],
@@ -2893,7 +3033,13 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2959,7 +3105,7 @@
 				{
 					"name": "Keen Hearing and Sight",
 					"entries": [
-						"The felidar has advantage on Wisdom (Perception) checks that rely on hearing or sight."
+						"The felidar has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or sight."
 					]
 				},
 				{
@@ -3022,6 +3168,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3092,16 +3241,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The firefist is a 9th-level Boros spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}"
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}"
 							]
 						},
 						"1": {
@@ -3125,7 +3275,7 @@
 							"spells": [
 								"{@spell blinding smite}",
 								"{@spell crusader's mantle}",
-								"{@spell revivify}"
+								"{@spell revivify|MOD}"
 							]
 						},
 						"4": {
@@ -3167,6 +3317,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3185,7 +3338,13 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3263,17 +3422,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The angel's innate spellcasting ability is Charisma (spell save {@dc 18}, {@hit 10} to hit with spell attacks). The angel can innately cast the following spells, requiring no material components:"
 					],
 					"daily": {
 						"3e": [
-							"{@spell compelled duel}",
+							"{@spell compelled duel|MOD}",
 							"{@spell guiding bolt} (as a 5th-level spell)"
 						],
 						"1e": [
-							"{@spell daylight}",
-							"{@spell fireball} (as a 6th-level spell)"
+							"{@spell illuminate|MOD}",
+							"{@spell fireball|MOD} (as a 6th-level spell)"
 						]
 					},
 					"ability": "cha"
@@ -3313,6 +3473,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Flyby",
 				"Magic Resistance"
@@ -3339,7 +3502,12 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3399,6 +3567,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The blastseeker's innate spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). The blastseeker can innately cast the following spells, requiring no components other than its Izzet gear, which doesn't function for others:"
 					],
@@ -3411,7 +3580,7 @@
 							"{@spell banishment}",
 							"{@spell cone of cold}",
 							"{@spell dimension door}",
-							"{@spell fireball}",
+							"{@spell fireball|MOD}",
 							"{@spell ice storm}"
 						]
 					},
@@ -3434,6 +3603,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -3452,7 +3624,17 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3549,7 +3731,7 @@
 				{
 					"name": "Arc Lightning",
 					"entries": [
-						"{@atk rs} {@hit 7} to hit, range 30 ft., one target. {@h}16 ({@damage 3d10}) lightning damage, and lightning jumps from the target to one creature of the fluxcharger's choice that it can see within 30 feet of the target. That second creature must succeed on a {@dc 15} Dexterity saving throw or take 13 ({@damage 3d8}) lightning damage. Hit or Miss: The fluxcharger takes 5 ({@damage 1d10}) force damage after resolving the attack."
+						"{@atk rs} {@hit 7} to hit, range 30 ft., one target. {@h}16 ({@damage 3d10}) lightning damage, and lightning jumps from the target to one creature of the fluxcharger's choice that it can see within 30 feet of the target. That second creature must succeed on a {@dc 15} Dexterity saving throw or take 13 ({@damage 3d8}) lightning damage. {@hom}The fluxcharger takes 5 ({@damage 1d10}) force damage after resolving the attack."
 					]
 				}
 			],
@@ -3572,6 +3754,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3580,6 +3765,11 @@
 			"name": "Flying Horror",
 			"source": "GGR",
 			"page": 203,
+			"otherSources": [
+				{
+					"source": "AZfyT"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -3635,7 +3825,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -3664,10 +3854,14 @@
 				"Y"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3724,6 +3918,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The medic is a 3rd-level Boros spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 11}). The medic has the following cleric spells prepared:"
 					],
@@ -3731,8 +3926,8 @@
 						"0": {
 							"spells": [
 								"{@spell mending}",
-								"{@spell resistance}",
-								"{@spell spare the dying}"
+								"{@spell resistance|MOD}",
+								"{@spell spare the dying|MOD}"
 							]
 						},
 						"1": {
@@ -3761,6 +3956,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -3772,9 +3970,13 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3833,17 +4035,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The blastseeker's innate spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 7} to hit with spell attacks). The blastseeker can innately cast the following spells, requiring no components other than its Izzet gear, which doesn't function for others:"
 					],
 					"daily": {
 						"1": [
-							"{@spell stoneskin}"
+							"{@spell stoneskin|MOD}"
 						],
 						"3e": [
-							"{@spell levitate}",
+							"{@spell levitate|MOD}",
 							"{@spell lightning bolt}",
-							"{@spell thunderwave}"
+							"{@spell thunderwave|MOD}"
 						]
 					},
 					"ability": "int"
@@ -3877,6 +4080,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"languageTags": [
 				"C",
 				"P",
@@ -3895,12 +4101,18 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Galvanice Weird",
@@ -3993,7 +4205,12 @@
 				"L"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4086,7 +4303,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the gloamwing has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the gloamwing has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -4194,6 +4411,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The shaman is an 8th-level Golgari spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 14}, {@hit 6} to hit with spell attacks). The shaman has the following druid spells prepared:"
 					],
@@ -4216,7 +4434,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell pass without trace}",
+								"{@spell pass without trace|MOD}",
 								"{@spell ray of enfeeblement}",
 								"{@spell spike growth}"
 							]
@@ -4225,7 +4443,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell plant growth}"
 							]
 						},
@@ -4233,7 +4451,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell blight}",
-								"{@spell giant insect}"
+								"{@spell giant insect|MOD}"
 							]
 						}
 					},
@@ -4270,6 +4488,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -4294,11 +4515,19 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"poisoned",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -4355,7 +4584,7 @@
 				{
 					"name": "Vigilant",
 					"entries": [
-						"The giant can't be {@quickref Surprise|PHB|3|0|surprised}."
+						"The giant can't be {@status surprised}."
 					]
 				}
 			],
@@ -4381,6 +4610,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4392,18 +4624,25 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW",
 				"THW"
 			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Horncaller",
 			"source": "GGR",
 			"page": 253,
+			"otherSources": [
+				{
+					"source": "AZfyT"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -4451,6 +4690,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The horncaller's innate spellcasting ability is Wisdom (spell save {@dc 14}). The horncaller can innately cast the following spells, requiring no material components:"
 					],
@@ -4522,7 +4762,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"Simic hybrid"
+					"simic hybrid"
 				]
 			},
 			"alignment": [
@@ -4606,7 +4846,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"Simic hybrid"
+					"simic hybrid"
 				]
 			},
 			"alignment": [
@@ -4658,6 +4898,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4670,6 +4913,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -4688,7 +4932,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"Simic hybrid"
+					"simic hybrid"
 				]
 			},
 			"alignment": [
@@ -4738,7 +4982,7 @@
 				{
 					"name": "Assassinate",
 					"entries": [
-						"During its first turn, the hybrid poisoner has advantage on attack rolls against any creature that hasn't taken a turn. Any hit the hybrid scores against a {@quickref Surprise|PHB|3|0|surprised} creature is a critical hit."
+						"During its first turn, the hybrid poisoner has advantage on attack rolls against any creature that hasn't taken a turn. Any hit the hybrid scores against a {@status surprised} creature is a critical hit."
 					]
 				},
 				{
@@ -4773,6 +5017,9 @@
 			"conditionInflict": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -4786,7 +5033,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"Simic hybrid"
+					"simic hybrid"
 				]
 			},
 			"alignment": [
@@ -4887,7 +5134,7 @@
 			"type": {
 				"type": "humanoid",
 				"tags": [
-					"Simic hybrid"
+					"simic hybrid"
 				]
 			},
 			"alignment": [
@@ -4927,7 +5174,7 @@
 				{
 					"name": "Chameleon Skin",
 					"entries": [
-						"The hybrid has advantage on Dexterity (Stealth) checks made to hide."
+						"The hybrid has advantage on Dexterity ({@skill Stealth}) checks made to hide."
 					]
 				},
 				{
@@ -4951,6 +5198,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Spider Climb"
 			],
@@ -4968,6 +5218,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -5149,12 +5400,13 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"Isperia's innate spellcasting ability is Wisdom (spell save {@dc 23}). Isperia can innately cast {@spell imprisonment} twice per day, requiring no material components."
+						"Isperia's innate spellcasting ability is Wisdom (spell save {@dc 23}). Isperia can innately cast {@spell imprisonment|MOD} twice per day, requiring no material components."
 					],
 					"daily": {
 						"2": [
-							"{@spell imprisonment}"
+							"{@spell imprisonment|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -5164,16 +5416,17 @@
 				},
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Isperia is a 15th-level Azorius spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 23}, {@hit 14} to hit with spell attacks). Isperia has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell guidance}",
+								"{@spell guidance|MOD}",
 								"{@spell light}",
-								"{@spell resistance}",
-								"{@spell sacred flame}",
+								"{@spell resistance|MOD}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -5181,7 +5434,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell command}",
-								"{@spell detect evil and good}",
+								"{@spell detect extraplanar beings|MOD}",
 								"{@spell ensnaring strike}",
 								"{@spell sanctuary}",
 								"{@spell shield of faith}"
@@ -5190,36 +5443,36 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell arcane lock}",
-								"{@spell augury}",
+								"{@spell arcane lock|MOD}",
+								"{@spell augury|MOD}",
 								"{@spell calm emotions}",
 								"{@spell hold person}",
 								"{@spell silence}",
-								"{@spell zone of truth}"
+								"{@spell zone of truth|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell bestow curse}",
-								"{@spell clairvoyance}",
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
+								"{@spell clairvoyance|MOD}",
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
 								"{@spell tongues}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell divination}",
-								"{@spell locate creature}"
+								"{@spell divination|MOD}",
+								"{@spell locate creature|MOD}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
 								"{@spell dispel evil and good}",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
@@ -5248,7 +5501,7 @@
 				{
 					"name": "Inscrutable",
 					"entries": [
-						"Isperia is immune to any effect that would sense her emotions or read her thoughts, as well as any divination spell that she refuses. Wisdom (Insight) checks made to ascertain her intentions or sincerity have disadvantage."
+						"Isperia is immune to any effect that would sense her emotions or read her thoughts, as well as any divination spell that she refuses. Wisdom ({@skill Insight}) checks made to ascertain her intentions or sincerity have disadvantage."
 					]
 				},
 				{
@@ -5280,7 +5533,7 @@
 				{
 					"name": "Supreme Legal Authority",
 					"entries": [
-						"Isperia chooses up to three creatures she can see within 90 feet of her. Each target must succeed on a {@dc 23} Intelligence saving throw or Isperia chooses an action for that target: Attack, Cast a Spell, Dash, Disengage, Dodge, Help, Hide, Ready, Search, or Use an Object. The affected target can't take that action for 1 minute. At the end of each of the target's turns, it can end the effect on itself with a successful {@dc 23} Intelligence saving throw. A target that succeeds on the saving throw becomes immune to Isperia's Supreme Legal Authority for 24 hours."
+						"Isperia chooses up to three creatures she can see within 90 feet of her. Each target must succeed on a {@dc 23} Intelligence saving throw or Isperia chooses an action for that target: {@action Attack}, {@action Cast a Spell}, {@action Dash}, {@action Disengage}, {@action Dodge}, {@action Help}, {@action Hide}, {@action Ready}, {@action Search}, or {@action Use an Object}. The affected target can't take that action for 1 minute. At the end of each of the target's turns, it can end the effect on itself with a successful {@dc 23} Intelligence saving throw. A target that succeeds on the saving throw becomes immune to Isperia's Supreme Legal Authority for 24 hours."
 					]
 				}
 			],
@@ -5333,6 +5586,16 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5417,14 +5680,15 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Jarad is a 14th-level Golgari spellcaster. His spellcasting ability is Intelligence (spell save {@dc 20}, {@hit 12} to hit with spell attacks). Jarad has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
-								"{@spell chill touch}",
+								"{@spell acid splash|MOD}",
+								"{@spell grave assault|MOD}",
 								"{@spell mage hand}",
 								"{@spell poison spray}",
 								"{@spell prestidigitation}"
@@ -5443,8 +5707,8 @@
 							"spells": [
 								"{@spell Melf's acid arrow}",
 								"{@spell ray of enfeeblement}",
-								"{@spell spider climb}",
-								"{@spell web}"
+								"{@spell spider climb|MOD}",
+								"{@spell web|MOD}"
 							]
 						},
 						"3": {
@@ -5459,8 +5723,8 @@
 							"slots": 3,
 							"spells": [
 								"{@spell blight}",
-								"{@spell giant insect}",
-								"{@spell grasping vine}"
+								"{@spell giant insect|MOD}",
+								"{@spell grasping vine|MOD}"
 							]
 						},
 						"5": {
@@ -5473,8 +5737,8 @@
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell circle of death}",
-								"{@spell create undead}"
+								"{@spell circle of death|MOD}",
+								"{@spell create undead|MOD}"
 							]
 						},
 						"7": {
@@ -5599,6 +5863,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
@@ -5608,6 +5873,15 @@
 				"poisoned",
 				"restrained",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5674,11 +5948,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The kraul's innate spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The kraul can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell chill touch}",
+						"{@spell grave assault|MOD}",
 						"{@spell poison spray}"
 					],
 					"daily": {
@@ -5735,6 +6010,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Spider Climb"
@@ -5759,10 +6037,14 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"poisoned"
+			],
+			"savingThrowForcedSpell": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -5772,6 +6054,11 @@
 			"name": "Kraul Warrior",
 			"source": "GGR",
 			"page": 213,
+			"otherSources": [
+				{
+					"source": "AZfyT"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -5853,6 +6140,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Spider Climb"
@@ -5868,6 +6158,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5943,16 +6234,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The lawmage is an 8th-level Azorius spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 14}, {@hit 6} to hit with spell attacks). The lawmage has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell friends}",
 								"{@spell light}",
-								"{@spell message}"
+								"{@spell message|MOD}"
 							]
 						},
 						"1": {
@@ -5966,7 +6258,7 @@
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell arcane lock}",
+								"{@spell arcane lock|MOD}",
 								"{@spell detect thoughts}",
 								"{@spell hold person}"
 							]
@@ -5974,16 +6266,16 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell clairvoyance}",
-								"{@spell dispel magic}",
-								"{@spell slow}"
+								"{@spell clairvoyance|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell slow|MOD}"
 							]
 						},
 						"4": {
 							"slots": 2,
 							"spells": [
-								"{@spell locate creature}",
-								"{@spell stoneskin}"
+								"{@spell locate creature|MOD}",
+								"{@spell stoneskin|MOD}"
 							]
 						}
 					},
@@ -5997,6 +6289,9 @@
 						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d6 + 1}) bludgeoning damage, or 5 ({@damage 1d8 + 1}) bludgeoning damage if used with two hands."
 					]
 				}
+			],
+			"attachedItems": [
+				"quarterstaff|phb"
 			],
 			"languageTags": [
 				"C",
@@ -6012,7 +6307,12 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6092,14 +6392,15 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Lazav's innate spellcasting ability is Intelligence (spell save {@dc 20}). He can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
 						"{@spell detect thoughts}",
-						"{@spell encode thoughts|GGR} (see chapter 2)",
+						"{@spell encode thoughts|MOD} (see chapter 2)",
 						"{@spell freedom of movement}",
-						"{@spell vicious mockery} ({@dice 4d4} psychic damage)"
+						"{@spell vicious mockery|MOD} ({@damage 4d4} psychic damage)"
 					],
 					"daily": {
 						"3e": [
@@ -6109,7 +6410,7 @@
 						],
 						"1e": [
 							"{@spell modify memory}",
-							"{@spell Rary's telepathic bond}"
+							"{@spell Telepathic Bond|MOD}"
 						]
 					},
 					"ability": "int"
@@ -6171,9 +6472,12 @@
 				{
 					"name": "Shifting Nightmare (Costs 3 Actions)",
 					"entries": [
-						"Lazav rapidly takes the form of several nightmarish creatures, lashing out at all nearby. Each creature within 10 feet of Lazav must succeed on a {@dc 21} Dexterity saving throw or take 18 ({@dice 4d8}) damage of a type chosen by Lazav: acid, cold, fire, lightning, or necrotic."
+						"Lazav rapidly takes the form of several nightmarish creatures, lashing out at all nearby. Each creature within 10 feet of Lazav must succeed on a {@dc 21} Dexterity saving throw or take 18 ({@damage 4d8}) damage of a type chosen by Lazav: acid, cold, fire, lightning, or necrotic."
 					]
 				}
+			],
+			"attachedItems": [
+				"shortsword|phb"
 			],
 			"traitTags": [
 				"Legendary Resistances"
@@ -6199,11 +6503,19 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"charmed",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6292,16 +6604,17 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The master's innate spellcasting ability is Charisma (spell save {@dc 17}). The master can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell charm person} (as a 3rd-level spell)",
+						"{@spell charm person|MOD} (as a 3rd-level spell)",
 						"{@spell crown of madness}"
 					],
 					"daily": {
 						"1": [
-							"{@spell dominate person}"
+							"{@spell dominate person|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -6347,6 +6660,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -6369,6 +6685,8 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -6378,6 +6696,12 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6441,15 +6765,16 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The vampire's innate spellcasting ability is Intelligence (spell save {@dc 14}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell message}"
+						"{@spell message|MOD}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell hold person}",
 							"{@spell mirror image}",
 							"{@spell sleep}"
@@ -6466,13 +6791,13 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the vampire can take the Hide action as a bonus action."
+						"While in dim light or darkness, the vampire can take the {@action Hide} action as a bonus action."
 					]
 				},
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the vampire has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the vampire has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -6532,6 +6857,12 @@
 				"charmed",
 				"paralyzed",
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6593,24 +6924,25 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mage's spellcasting ability is Intelligence (spell save {@dc 16}). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell encode thoughts|GGR} (see chapter 2)",
+						"{@spell encode thoughts|MOD} (see chapter 2)",
 						"{@spell friends}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell detect thoughts}",
 							"{@spell mage armor}",
 							"{@spell sleep}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						],
 						"1e": [
-							"{@spell dominate person}",
-							"{@spell mass suggestion}",
+							"{@spell dominate person|MOD}",
+							"{@spell mass suggestion|MOD}",
 							"{@spell modify memory}"
 						]
 					},
@@ -6633,6 +6965,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -6645,9 +6980,13 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -6727,7 +7066,7 @@
 				{
 					"name": "Mount",
 					"entries": [
-						"If the specter isn't mounted, it can use a bonus action to magically teleport onto its gloamwing mount, provided the specter and the gloamwing are on the same plane of existence. When it teleports, the specter appears astride the gloamwing along with any equipment it is wearing or carrying. While mounted and not {@condition incapacitated}, the specter can't be {@quickref Surprise|PHB|3|0|surprised}, and both it and its mount gain advantage on Dexterity saving throws."
+						"If the specter isn't mounted, it can use a bonus action to magically teleport onto its gloamwing mount, provided the specter and the gloamwing are on the same plane of existence. When it teleports, the specter appears astride the gloamwing along with any equipment it is wearing or carrying. While mounted and not {@condition incapacitated}, the specter can't be {@status surprised}, and both it and its mount gain advantage on Dexterity saving throws."
 					]
 				}
 			],
@@ -6778,6 +7117,10 @@
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -6854,13 +7197,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Niv-Mizzet is a 20th-level Izzet spellcaster. His spellcasting ability is Intelligence (spell save {@dc 26}, {@hit 18} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell prestidigitation}",
 								"{@spell ray of frost}",
@@ -6870,10 +7214,10 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}",
+								"{@spell thunderwave|MOD}",
 								"{@spell unseen servant}"
 							]
 						},
@@ -6890,10 +7234,10 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell fireball}",
+								"{@spell counterspell|MOD}",
+								"{@spell fireball|MOD}",
 								"{@spell lightning bolt}",
-								"{@spell slow}"
+								"{@spell slow|MOD}"
 							]
 						},
 						"4": {
@@ -6908,7 +7252,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell conjure elemental}",
-								"{@spell polymorph}",
+								"{@spell polymorph|MOD}",
 								"{@spell wall of fire}",
 								"{@spell wall of force}"
 							]
@@ -6918,13 +7262,13 @@
 							"spells": [
 								"{@spell chain lightning}",
 								"{@spell disintegrate}",
-								"{@spell true seeing}"
+								"{@spell true seeing|MOD}"
 							]
 						},
 						"7": {
 							"slots": 1,
 							"spells": [
-								"{@spell project image}",
+								"{@spell project image|MOD}",
 								"{@spell reverse gravity}",
 								"{@spell teleport}"
 							]
@@ -6933,7 +7277,7 @@
 							"slots": 1,
 							"spells": [
 								"{@spell control weather}",
-								"{@spell maze}",
+								"{@spell maze|MOD}",
 								"{@spell power word stun}"
 							]
 						},
@@ -6957,7 +7301,7 @@
 				{
 					"name": "Locus of the Firemind",
 					"entries": [
-						"Niv-Mizzet can maintain concentration on two different spells at the same time. In addition, he has advantage on saving throws to maintain concentration on spells."
+						"Niv-Mizzet can maintain {@status concentration} on two different spells at the same time. In addition, he has advantage on saving throws to maintain {@status concentration} on spells."
 					]
 				},
 				{
@@ -7080,6 +7424,14 @@
 				"petrified",
 				"restrained",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7284,11 +7636,12 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ghost's innate spellcasting ability is Wisdom (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell chill touch} (at 5th level, and the ghost regains hit points equal to half the amount of damage the target takes)"
+						"{@spell grave assault|MOD} (at 5th level, and the ghost regains hit points equal to half the amount of damage the target takes)"
 					],
 					"daily": {
 						"1e": [
@@ -7409,8 +7762,16 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
 				"HPR",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7491,6 +7852,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -7506,6 +7870,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
@@ -7570,6 +7935,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The mage's innate spellcasting ability is Intelligence (spell save {@dc 14}). It can cast the following spells, requiring no material components:"
 					],
@@ -7579,7 +7945,7 @@
 							"{@spell mage armor}"
 						],
 						"1e": [
-							"{@spell clairvoyance}",
+							"{@spell clairvoyance|MOD}",
 							"{@spell locate object}"
 						]
 					},
@@ -7608,6 +7974,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"senseTags": [
 				"U"
 			],
@@ -7623,10 +7992,17 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7717,6 +8093,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Rakdos's spellcasting ability is Charisma (spell save {@dc 25}). He can innately cast {@spell hellish rebuke} (at 5th level) at will, requiring no material components."
 					],
@@ -7797,7 +8174,7 @@
 				{
 					"name": "Touch of Pain (Costs 3 Actions)",
 					"entries": [
-						"Rakdos makes a claw attack against one creature within 10 feet of him. The target must succeed on a {@dc 25} Constitution saving throw or be {@condition poisoned} for 1 minute. While {@condition poisoned} in this way, the creature can't maintain concentration on a spell or any other effect that requires concentration. The {@condition poisoned} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+						"Rakdos makes a claw attack against one creature within 10 feet of him. The target must succeed on a {@dc 25} Constitution saving throw or be {@condition poisoned} for 1 minute. While {@condition poisoned} in this way, the creature can't maintain {@status concentration} on a spell or any other effect that requires {@status concentration}. The {@condition poisoned} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 					]
 				}
 			],
@@ -7827,12 +8204,20 @@
 				"I"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"charmed",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -7888,6 +8273,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The lampooner is a 4th-level Rakdos spellcaster. Its spellcasting ability is Charisma (spell save {@dc 14}, {@hit 6} to hit with spell attacks). It knows the following bard spells:"
 					],
@@ -7896,7 +8282,7 @@
 							"spells": [
 								"{@spell dancing lights}",
 								"{@spell minor illusion}",
-								"{@spell vicious mockery}"
+								"{@spell vicious mockery|MOD}"
 							]
 						},
 						"1": {
@@ -7906,15 +8292,15 @@
 								"{@spell dissonant whispers}",
 								"{@spell silent image}",
 								"{@spell Tasha's hideous laughter}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell crown of madness}",
-								"{@spell enthrall}",
-								"{@spell suggestion}"
+								"{@spell enthrall|MOD}",
+								"{@spell suggestion|MOD}"
 							]
 						}
 					},
@@ -7928,6 +8314,9 @@
 						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}2 ({@damage 1d4}) bludgeoning damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"club|phb"
 			],
 			"languageTags": [
 				"C",
@@ -7944,7 +8333,13 @@
 				"CB"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8001,7 +8396,7 @@
 				{
 					"name": "Nimble",
 					"entries": [
-						"The performer can take the Disengage action as a bonus action on each of its turns."
+						"The performer can take the {@action Disengage} action as a bonus action on each of its turns."
 					]
 				}
 			],
@@ -8019,6 +8414,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -8030,6 +8428,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -8089,7 +8488,7 @@
 				{
 					"name": "Nimble",
 					"entries": [
-						"The performer can take the Disengage action as a bonus action on each of its turns."
+						"The performer can take the {@action Disengage} action as a bonus action on each of its turns."
 					]
 				}
 			],
@@ -8128,6 +8527,9 @@
 				"AOE",
 				"MW",
 				"RCH"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8184,7 +8586,7 @@
 				{
 					"name": "Nimble",
 					"entries": [
-						"The performer can take the Disengage action as a bonus action on each of its turns."
+						"The performer can take the {@action Disengage} action as a bonus action on each of its turns."
 					]
 				}
 			],
@@ -8251,6 +8653,9 @@
 			"speed": {
 				"walk": 30
 			},
+			"initiative": {
+				"advantageMode": "adv"
+			},
 			"str": 16,
 			"dex": 12,
 			"con": 15,
@@ -8270,6 +8675,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The reckoner is a 5th-level Boros spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The reckoner has the following wizard spells prepared:"
 					],
@@ -8278,7 +8684,7 @@
 							"spells": [
 								"{@spell blade ward}",
 								"{@spell light}",
-								"{@spell message}",
+								"{@spell message|MOD}",
 								"{@spell shocking grasp}"
 							]
 						},
@@ -8287,15 +8693,15 @@
 							"spells": [
 								"{@spell guiding bolt}",
 								"{@spell shield}",
-								"{@spell thunderwave}",
-								"{@spell witch bolt}"
+								"{@spell thunderwave|MOD}",
+								"{@spell witch bolt|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell blur}",
-								"{@spell levitate}"
+								"{@spell levitate|MOD}"
 							]
 						},
 						"3": {
@@ -8332,6 +8738,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -8348,7 +8757,12 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8358,6 +8772,11 @@
 			"name": "Rubblebelt Stalker",
 			"source": "GGR",
 			"page": 239,
+			"otherSources": [
+				{
+					"source": "AZfyT"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -8413,13 +8832,13 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"The stalker can take the Disengage or Hide action as a bonus action on each of its turns."
+						"The stalker can take the {@action Disengage} or {@action Hide} action as a bonus action on each of its turns."
 					]
 				},
 				{
 					"name": "Ruin Dweller",
 					"entries": [
-						"The stalker has advantage on Dexterity (Stealth) checks made to hide in ruins, and its speed is not reduced in {@quickref difficult terrain||3} composed of rubble."
+						"The stalker has advantage on Dexterity ({@skill Stealth}) checks made to hide in ruins, and its speed is not reduced in {@quickref difficult terrain||3} composed of rubble."
 					]
 				},
 				{
@@ -8443,6 +8862,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Ambusher",
 				"Siege Monster"
@@ -8456,6 +8878,9 @@
 			],
 			"damageTags": [
 				"P"
+			],
+			"miscTags": [
+				"MLW"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -8525,6 +8950,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"light hammer|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -8535,9 +8963,13 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8670,7 +9102,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the horror can take the Hide action as a bonus action."
+						"While in dim light or darkness, the horror can take the {@action Hide} action as a bonus action."
 					]
 				},
 				{
@@ -8682,7 +9114,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -8729,10 +9161,15 @@
 				"S"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -8840,19 +9277,20 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The sire's innate spellcasting ability is Charisma (spell save {@dc 18}, {@hit 10} to hit with spell attacks). The sire can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell clairvoyance}",
+						"{@spell clairvoyance|MOD}",
 						"{@spell crown of madness}",
 						"{@spell major image}",
-						"{@spell suggestion}"
+						"{@spell suggestion|MOD}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell confusion}",
-							"{@spell mass suggestion}"
+							"{@spell mass suggestion|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -8918,6 +9356,12 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8981,7 +9425,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the horror has disadvantage on attack rolls and on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -9031,6 +9475,9 @@
 			],
 			"conditionInflict": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9082,7 +9529,7 @@
 				{
 					"name": "Keen Sight",
 					"entries": [
-						"The roc has advantage on Wisdom (Perception) checks that rely on sight."
+						"The roc has advantage on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -9182,7 +9629,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 11} to hit, reach 10 ft., one target. {@h}22 ({@damage 3d10 + 6}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 19} Dexterity saving throw or be swallowed by the skyswimmer. A swallowed creature is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the skyswimmer, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the skyswimmer's turns. If the skyswimmer takes 30 damage or more on a single turn from the swallowed creature, the skyswimmer must succeed on a {@dc 18} Constitution saving throw at the end of that turn or regurgitate the creature, which falls {@condition prone} in a space within 10 feet of the skyswimmer. If the skyswimmer dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 15 feet of movement, exiting {@condition prone}."
+						"{@atk mw} {@hit 11} to hit, reach 10 ft., one target. {@h}22 ({@damage 3d10 + 6}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 19} Dexterity saving throw or be swallowed by the skyswimmer. A swallowed creature is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the skyswimmer, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the skyswimmer's turns. If the skyswimmer takes 30 damage or more on a single turn from the swallowed creature, the skyswimmer must succeed on a {@dc 18} Constitution saving throw at the end of that turn or regurgitate the creature, which falls {@condition prone} in a space within 10 feet of the skyswimmer. If the skyswimmer dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 15 feet of movement, exiting {@condition prone}."
 					]
 				},
 				{
@@ -9211,6 +9658,9 @@
 			"conditionInflict": [
 				"blinded",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9290,6 +9740,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -9301,6 +9754,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -9317,6 +9771,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The sphinx is a 9th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It requires no material components to cast its spells. The sphinx has the following wizard spells prepared:"
 					],
@@ -9325,7 +9780,7 @@
 							"spells": [
 								"{@spell friends}",
 								"{@spell mage hand}",
-								"{@spell message}"
+								"{@spell message|MOD}"
 							]
 						},
 						"1": {
@@ -9341,28 +9796,28 @@
 							"spells": [
 								"{@spell calm emotions}",
 								"{@spell hold person}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell clairvoyance}",
-								"{@spell counterspell}",
-								"{@spell dispel magic}"
+								"{@spell clairvoyance|MOD}",
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell banishment}",
-								"{@spell divination}"
+								"{@spell divination|MOD}"
 							]
 						},
 						"5": {
 							"slots": 1,
 							"spells": [
-								"{@spell dominate person}"
+								"{@spell dominate person|MOD}"
 							]
 						}
 					},
@@ -9372,6 +9827,11 @@
 			"damageTagsLegendary": [],
 			"damageTagsSpell": [
 				"P"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -9441,7 +9901,7 @@
 				{
 					"name": "Stone Camouflage",
 					"entries": [
-						"The giant has advantage on Dexterity (Stealth) checks made to hide in rocky terrain."
+						"The giant has advantage on Dexterity ({@skill Stealth}) checks made to hide in rocky terrain."
 					]
 				}
 			],
@@ -9449,7 +9909,7 @@
 				{
 					"name": "Multiattack",
 					"entries": [
-						"The giant makes two slam attacks. The first of those attacks that hits deals an extra 18 ({@dice 4d8}) damage if the giant has taken damage since its last turn."
+						"The giant makes two slam attacks. The first of those attacks that hits deals an extra 18 ({@damage 4d8}) damage if the giant has taken damage since its last turn."
 					]
 				},
 				{
@@ -9466,6 +9926,7 @@
 				}
 			],
 			"traitTags": [
+				"Camouflage",
 				"Reckless",
 				"Siege Monster"
 			],
@@ -9489,6 +9950,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -9497,6 +9961,11 @@
 			"name": "Thought Spy",
 			"source": "GGR",
 			"page": 233,
+			"otherSources": [
+				{
+					"source": "AZfyT"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -9550,13 +10019,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (Psionics)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The thought spy's innate spellcasting ability is Intelligence (spell save {@dc 13}). The thought spy can innately cast the following spells, requiring no components:"
 					],
 					"will": [
-						"{@spell charm person}",
+						"{@spell charm person|MOD}",
 						"{@spell disguise self}",
-						"{@spell encode thoughts|GGR} (see chapter 2)"
+						"{@spell encode thoughts|MOD} (see chapter 2)"
 					],
 					"daily": {
 						"1e": [
@@ -9572,7 +10042,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of its turns, the thought spy can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of its turns, the thought spy can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				}
 			],
@@ -9596,6 +10066,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"rapier|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -9614,9 +10088,13 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -9685,22 +10163,23 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Trostani's innate spellcasting ability is Wisdom (spell save {@dc 24}). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell dispel magic}",
+						"{@spell dispel magic|MOD}",
 						"{@spell druidcraft}"
 					],
 					"daily": {
 						"3e": [
 							"{@spell bless}",
 							"{@spell conjure animals}",
-							"{@spell giant insect}",
-							"{@spell moonbeam}",
+							"{@spell giant insect|MOD}",
+							"{@spell moonbeam|MOD}",
 							"{@spell plant growth}",
 							"{@spell spike growth}",
-							"{@spell suggestion}"
+							"{@spell suggestion|MOD}"
 						],
 						"1e": [
 							"{@spell conjure fey}",
@@ -9784,19 +10263,19 @@
 				{
 					"name": "Voice of Order",
 					"entries": [
-						"Trostani casts {@spell dispel magic}."
+						"Trostani casts {@spell dispel magic|MOD}."
 					]
 				},
 				{
 					"name": "Chorus of the Conclave (Costs 2 Actions)",
 					"entries": [
-						"Trostani casts {@spell suggestion}. This counts as one of her daily uses of the spell."
+						"Trostani casts {@spell suggestion|MOD}. This counts as one of her daily uses of the spell."
 					]
 				},
 				{
 					"name": "Awaken Grove Guardians (Costs 3 Actions)",
 					"entries": [
-						"Trostani animates one or two trees she can see within 120 feet of her, causing them to uproot themselves and become awakened trees (see the Monster Manual for their stat blocks) for 1 minute or until Trostani uses a bonus action to end the effect. These trees understand Druidic and obey Trostani's spoken commands, but can't speak. If she issues no commands to them, the trees do nothing but follow her and take the Dodge action."
+						"Trostani animates one or two trees she can see within 120 feet of her, causing them to uproot themselves and become awakened trees (see the Monster Manual for their stat blocks) for 1 minute or until Trostani uses a bonus action to end the effect. These trees understand Druidic and obey Trostani's spoken commands, but can't speak. If she issues no commands to them, the trees do nothing but follow her and take the {@action Dodge} action."
 					]
 				}
 			],
@@ -9837,6 +10316,13 @@
 			"conditionInflict": [
 				"grappled",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -9893,6 +10379,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The medusa's innate spellcasting ability is Intelligence (spell save {@dc 14}). The medusa can innately cast the following spells, requiring no material components:"
 					],
@@ -9916,7 +10403,7 @@
 				{
 					"name": "Surprise Attack",
 					"entries": [
-						"During the first round of combat, the medusa has advantage on attack rolls against any creature that is {@quickref Surprise|PHB|3|0|surprised}, and it deals an extra 10 ({@dice 3d6}) damage each time it hits such a creature with an attack."
+						"During the first round of combat, the medusa has advantage on attack rolls against any creature that is {@status surprised}, and it deals an extra 10 ({@damage 3d6}) damage each time it hits such a creature with an attack."
 					]
 				}
 			],
@@ -9936,7 +10423,7 @@
 				{
 					"name": "Petrifying Gaze",
 					"entries": [
-						"The medusa fixes its gaze on one creature within 60 feet of it that it can see and that can see its eyes. The target must make a {@dc 14} Constitution saving throw. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to stone and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by a {@spell greater restoration} spell or similar magic."
+						"The medusa fixes its gaze on one creature within 60 feet of it that it can see and that can see its eyes. The target must make a {@dc 14} Constitution saving throw. If the saving throw fails by 5 or more, the creature is instantly {@condition petrified}. Otherwise, a creature that fails the save begins to turn to stone and is {@condition restrained}. The {@condition restrained} creature must repeat the saving throw at the end of its next turn, becoming {@condition petrified} on a failure or ending the effect on a success. The petrification lasts until the creature is freed by a {@spell greater restoration|MOD} spell or similar magic."
 					]
 				}
 			],
@@ -9965,6 +10452,9 @@
 			"conditionInflict": [
 				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10124,12 +10614,13 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 12} to hit, reach 10 ft., one target. {@h}24 ({@damage 5d6 + 7}) piercing damage. If the target is a Medium or smaller creature, it must succeed on a {@dc 20} Dexterity saving throw or be swallowed by the wurm. A swallowed creature is {@condition blinded} and {@condition restrained}, has total cover against attacks and other effects outside the wurm, and takes 17 ({@damage 5d6}) acid damage at the start of each of the wurm's turns. If the wurm takes 30 damage or more on a single turn from a creature inside it, the wurm must succeed on a {@dc 21} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the wurm. If the wurm dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 20 feet of movement, exiting {@condition prone}."
+						"{@atk mw} {@hit 12} to hit, reach 10 ft., one target. {@h}24 ({@damage 5d6 + 7}) piercing damage. If the target is a Medium or smaller creature, it must succeed on a {@dc 20} Dexterity saving throw or be swallowed by the wurm. A swallowed creature is {@condition blinded} and {@condition restrained}, has {@quickref Cover||3||total cover} against attacks and other effects outside the wurm, and takes 17 ({@damage 5d6}) acid damage at the start of each of the wurm's turns. If the wurm takes 30 damage or more on a single turn from a creature inside it, the wurm must succeed on a {@dc 21} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the wurm. If the wurm dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 20 feet of movement, exiting {@condition prone}."
 					]
 				}
 			],
 			"traitTags": [
-				"Siege Monster"
+				"Siege Monster",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -10151,6 +10642,9 @@
 			"conditionInflict": [
 				"blinded",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -10222,13 +10716,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Zegana is a 15th-level Simic spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 18}, {@hit 10} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell druidcraft}",
 								"{@spell ray of frost}",
 								"{@spell shape water|XGE}"
@@ -10253,9 +10748,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
+								"{@spell counterspell|MOD}",
 								"{@spell fly}",
-								"{@spell slow}"
+								"{@spell slow|MOD}"
 							]
 						},
 						"4": {
@@ -10263,7 +10758,7 @@
 							"spells": [
 								"{@spell control water}",
 								"{@spell ice storm}",
-								"{@spell polymorph}"
+								"{@spell polymorph|MOD}"
 							]
 						},
 						"5": {
@@ -10277,7 +10772,7 @@
 							"slots": 1,
 							"spells": [
 								"{@spell move earth}",
-								"{@spell wall of ice}"
+								"{@spell wall of ice|MOD}"
 							]
 						},
 						"7": {
@@ -10291,7 +10786,7 @@
 							"slots": 1,
 							"spells": [
 								"{@spell control weather}",
-								"{@spell dominate monster}"
+								"{@spell dominate monster|MOD}"
 							]
 						}
 					},
@@ -10388,6 +10883,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -10400,6 +10896,16 @@
 				"charmed",
 				"petrified",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

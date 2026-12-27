@@ -1,9 +1,9 @@
-import * as fs from "fs";
+import fs from "fs";
 import * as ut from "./util.js";
 
 import "../js/parser.js";
 import "../js/utils.js";
-import "../js/maps-util.js";
+import {MapsUtil} from "../js/maps-util.js";
 
 const out = {};
 

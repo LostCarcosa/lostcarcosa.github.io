@@ -316,7 +316,7 @@
 									"type": "entries",
 									"name": "Quick Build",
 									"entries": [
-										"You can make a sorcerer quickly by following these suggestions. First, Charisma should be your highest ability score, followed by Constitution. Second, choose the hermit background. Third, choose the {@spell light}, {@spell prestidigitation}, {@spell ray of frost}, and {@spell shocking grasp} cantrips, along with the 1st-level spells {@spell shield} and {@spell magic missile}."
+										"You can make a sorcerer quickly by following these suggestions. First, Charisma should be your highest ability score, followed by Constitution. Second, choose the hermit background. Third, choose the {@spell light}, {@spell prestidigitation}, {@spell ray of frost}, and {@spell shocking grasp} cantrips, along with the 1st-level spells {@spell shield} and {@spell magic missile|MOD}."
 									]
 								}
 							]
@@ -663,10 +663,10 @@
 				{
 					"known": {
 						"1": [
-							"absorb elements"
+							"absorb elements|xge"
 						],
 						"3": [
-							"rime's binding ice|FTD"
+							"binding ice|mod"
 						],
 						"5": [
 							"fear"
@@ -675,10 +675,10 @@
 							"ice storm"
 						],
 						"9": [
-							"immolation"
+							"immolation|xge"
 						],
 						"11": [
-							"fizban's platinum shield|ftd"
+							"platinum shield|mod"
 						]
 					}
 				}
@@ -701,22 +701,22 @@
 				{
 					"known": {
 						"1": [
-							"chaos bolt"
+							"chaos bolt|xge"
 						],
 						"3": [
-							"spell flux|COFS:A"
+							"spell flux|cofsa"
 						],
 						"5": [
-							"fox's fangs:COFS:A"
+							"fox's fangs|cofsa"
 						],
 						"7": [
 							"confusion"
 						],
 						"9": [
-							"temporal shunt|mod"
+							"synaptic static|xge"
 						],
 						"11": [
-							"divide self|COFS:A"
+							"scatter|xge"
 						]
 					}
 				}
@@ -772,7 +772,7 @@
 					"name": "Neutrality",
 					"known": {
 						"1": [
-							"protection from evil and good"
+							"protection from extraplanar beings|mod"
 						]
 					}
 				}
@@ -795,22 +795,22 @@
 				{
 					"known": {
 						"1": [
-							"blackflame|COFS:A"
+							"blackflame|dapc"
 						],
 						"3": [
 							"darkness"
 						],
 						"5": [
-							"animate shadow|COFS:A"
+							"animate shadow|occ"
 						],
 						"7": [
-							"shadow refuge|COFS:A"
+							"shadow refuge|cofsa"
 						],
 						"9": [
-							"shadow world|COFS:A"
+							"dream world|cofsa"
 						],
 						"11": [
-							"banshee's wail|COFS:A"
+							"banshee's wail|dapc"
 						]
 					}
 				}
@@ -839,19 +839,19 @@
 				{
 					"known": {
 						"1": [
-							"thunderwave"
+							"thunderwave|mod"
 						],
 						"3": [
-							"dark lightning|COFS:A"
+							"dark lightning|cofsa"
 						],
 						"5": [
 							"call lightning"
 						],
 						"7": [
-							"storm sphere"
+							"storm sphere|xge"
 						],
 						"9": [
-							"storm's eye|COFS:A"
+							"storm's eye|cofsa"
 						],
 						"11": [
 							"chain lightning"
@@ -893,7 +893,7 @@
 							"dominate person|MOD"
 						],
 						"11": [
-							"mental prison"
+							"mental prison|xge"
 						]
 					}
 				}
@@ -1363,11 +1363,11 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell absorb elements}"
+							"{@spell absorb elements|XGE}"
 						],
 						[
 							"3rd",
-							"{@spell rime's binding ice|ftd}"
+							"{@spell binding ice|MOD}"
 						],
 						[
 							"5th",
@@ -1379,11 +1379,11 @@
 						],
 						[
 							"9th",
-							"{@spell immolation}"
+							"{@spell immolation|XGE}"
 						],
 						[
 							"11th",
-							"{@spell fizban's platinum shield|ftd}"
+							"{@spell platinum shield|MOD}"
 						]
 					]
 				}
@@ -1572,15 +1572,15 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell chaos bolt}"
+							"{@spell chaos bolt|XGE}"
 						],
 						[
 							"3rd",
-							"{@spell spell flux|COFS:A}"
+							"{@spell spell flux|COFSA}"
 						],
 						[
 							"5th",
-							"{@spell fox's fangs|COFS:A}"
+							"{@spell fox's fangs|COFSA}"
 						],
 						[
 							"7th",
@@ -1588,11 +1588,11 @@
 						],
 						[
 							"9th",
-							"{@spell temporal shunt}"
+							"{@spell synaptic static|XGE}"
 						],
 						[
 							"11th",
-							"{@spell divide self|COFS:A}"
+							"{@spell scatter|XGE}"
 						]
 					]
 				}
@@ -1652,11 +1652,11 @@
 						],
 						[
 							"07-08",
-							"You cast {@spell fireball} as a 3rd-level spell centered on yourself."
+							"You cast {@spell fireball|MOD} as a 3rd-level spell centered on yourself."
 						],
 						[
 							"09-10",
-							"You cast {@spell magic missile} as a 5th-level spell."
+							"You cast {@spell magic missile|MOD} as a 5th-level spell."
 						],
 						[
 							"11-12",
@@ -1728,7 +1728,7 @@
 						],
 						[
 							"45-46",
-							"You cast {@spell levitate} on yourself."
+							"You cast {@spell levitate|MOD} on yourself."
 						],
 						[
 							"47-48",
@@ -1740,7 +1740,7 @@
 						],
 						[
 							"51-52",
-							"A spectral shield hovers near you for the next minute, granting you a +2 bonus to AC and immunity to {@spell magic missile}."
+							"A spectral shield hovers near you for the next minute, granting you a +2 bonus to AC and immunity to {@spell magic missile|MOD}."
 						],
 						[
 							"53-54",
@@ -1792,7 +1792,7 @@
 						],
 						[
 							"77-78",
-							"You cast {@spell polymorph} on yourself. If you fail the saving throw, you turn into a sheep for the spell's duration."
+							"You cast {@spell polymorph|MOD} on yourself. If you fail the saving throw, you turn into a sheep for the spell's duration."
 						],
 						[
 							"79-80",
@@ -1820,7 +1820,7 @@
 						],
 						[
 							"91-92",
-							"If you die within the next minute, you immediately come back to life as if by the {@spell reincarnate} spell."
+							"If you die within the next minute, you immediately come back to life as if by the {@spell reincarnate|MOD} spell."
 						],
 						[
 							"93-94",
@@ -1994,7 +1994,7 @@
 						],
 						[
 							"11th",
-							"{@spell mental prison}"
+							"{@spell mental prison|XGE}"
 						]
 					]
 				}
@@ -2135,7 +2135,7 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell alarm}, {@spell protection from evil and good}"
+							"{@spell alarm}, {@spell protection from extraplanar beings|MOD}"
 						],
 						[
 							"3rd",
@@ -2143,7 +2143,7 @@
 						],
 						[
 							"5th",
-							"{@spell dispel magic}, {@spell protection from energy}"
+							"{@spell dispel magic|MOD}, {@spell protection from energy}"
 						],
 						[
 							"7th",
@@ -2151,7 +2151,7 @@
 						],
 						[
 							"9th",
-							"{@spell greater restoration}, {@spell wall of force}"
+							"{@spell greater restoration|MOD}, {@spell wall of force}"
 						]
 					]
 				},
@@ -2337,7 +2337,7 @@
 						],
 						[
 							"Neutrality",
-							"{@spell protection from evil and good}"
+							"{@spell protection from extraplanar beings|MOD}"
 						]
 					]
 				}
@@ -2491,7 +2491,7 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell blackflame|COFS:A}"
+							"{@spell blackflame|DAPC}"
 						],
 						[
 							"3rd",
@@ -2499,19 +2499,19 @@
 						],
 						[
 							"5th",
-							"{@spell animate shadow|COFS:A}"
+							"{@spell animate shadow|OCC}"
 						],
 						[
 							"7th",
-							"{@spell shadow refuge|COFS:A}"
+							"{@spell shadow refuge|COFSA}"
 						],
 						[
 							"9th",
-							"{@spell shadow world|COFS:A}"
+							"{@spell dream world|COFSA}"
 						],
 						[
 							"11th",
-							"{@spell banshee's wail|COFS:A}"
+							"{@spell banshee's wail|DAPC}"
 						]
 					]
 				}
@@ -2651,11 +2651,11 @@
 					"rows": [
 						[
 							"1st",
-							"{@spell thunderwave}"
+							"{@spell thunderwave|MOD}"
 						],
 						[
 							"3rd",
-							"{@spell dark lightning|COFS:A}"
+							"{@spell dark lightning|COFSA}"
 						],
 						[
 							"5th",
@@ -2663,11 +2663,11 @@
 						],
 						[
 							"7th",
-							"{@spell storm sphere}"
+							"{@spell storm sphere|XGE}"
 						],
 						[
 							"9th",
-							"{@spell storm's eye|COFS:A}"
+							"{@spell storm's eye|COFSA}"
 						],
 						[
 							"11th",

@@ -1,22 +1,27 @@
 import * as ut from "../node/util.js";
 import * as rl from "readline-sync";
-import * as fs from "fs";
+import fs from "fs";
 import "../js/parser.js";
 import "../js/utils.js";
+import {BLOCKLIST_SOURCES_PAGES} from "./util-test.js";
 
 const BLOCKLIST_FILE_PREFIXES = [
 	...ut.FILE_PREFIX_BLOCKLIST,
 	"fluff-",
 
+	"foundry-",
+	"foundry.json",
+
 	// specific files
 	"makebrew-creature.json",
 	"makecards.json",
-	"foundry.json",
 	"characters.json",
+	"converter.json",
 ];
 
 const BLOCKLIST_KEYS = new Set([
 	"_meta",
+	"_test",
 	"data",
 	"itemProperty",
 	"itemEntry",
@@ -33,97 +38,105 @@ const BLOCKLIST_KEYS = new Set([
 	"dragonMundaneItems",
 ]);
 
-// Sources which only exist in digital form
-const BLOCKLIST_SOURCES = new Set([
-	"DC",
-	"SLW",
-	"SDW",
-	"VD",
-]);
+const BLOCKLIST_ENTITIES = {
+	"monster": {
+		[Parser.SRC_DoSI]: new Set([
+			"Merrow Extortionist",
+		]),
+	},
+};
 
-const SUB_KEYS = {};
+const isBlocklistedEntity = ({prop, ent}) => {
+	const source = SourceUtil.getEntitySource(ent);
 
-function run ({isModificationMode = false} = {}) {
+	if (BLOCKLIST_SOURCES_PAGES.has(source)) return true;
+
+	const set = MiscUtil.get(BLOCKLIST_ENTITIES, prop, source);
+	if (!set) return false;
+
+	if (set.has("*")) return true;
+	if (set.has(ent.name)) return true;
+
+	return false;
+};
+
+const isMissingPage = ({ent}) => {
+	if (ent.inherits ? ent.inherits.page : ent.page) return false;
+	if (ent._copy?._preserve?.page) return false;
+	return true;
+};
+
+const doSaveMods = ({mods, json, file}) => {
+	if (!mods) return;
+
+	let answer = "";
+	while (!["y", "n", "quit"].includes(answer)) {
+		answer = rl.question(`Save file with ${mods} modification${mods === 1 ? "" : "s"}? [y/n/quit]`);
+		if (answer === "y") {
+			console.log(`Saving ${file}...`);
+			fs.writeFileSync(file, CleanUtil.getCleanJson(json), "utf-8");
+		} else if (answer === "quit") {
+			process.exit(1);
+		}
+	}
+};
+
+const main = ({isModificationMode = false} = {}) => {
 	console.log(`##### Checking for Missing Page Numbers #####`);
+
 	const FILE_MAP = {};
-	const files = ut.listFiles({dir: `./data`, blocklistFilePrefixes: BLOCKLIST_FILE_PREFIXES});
-	files
+	ut.listFiles({dir: `./data`, blocklistFilePrefixes: BLOCKLIST_FILE_PREFIXES})
 		.forEach(file => {
 			let mods = 0;
 
 			const json = ut.readJson(file);
 			Object.keys(json)
 				.filter(k => !BLOCKLIST_KEYS.has(k))
-				.forEach(k => {
-					const data = json[k];
-					if (data instanceof Array) {
-						const noPage = data
-							.filter(it => !BLOCKLIST_SOURCES.has(SourceUtil.getEntitySource(it)))
-							.filter(it => !(it.inherits ? it.inherits.page : it.page))
-							.filter(it => !it._copy?._preserve?.page);
+				.forEach(prop => {
+					const data = json[prop];
+					if (!(data instanceof Array)) return;
 
-						const subKeys = SUB_KEYS[k];
-						if (subKeys) {
-							subKeys.forEach(sk => {
-								data
-									.filter(it => it[sk] && it[sk] instanceof Array)
-									.forEach(it => {
-										const subArr = it[sk];
-										subArr
-											.forEach(subIt => subIt.source = subIt.source || it.source);
-										noPage.push(...subArr
-											// Skip un-named entries, as these are usually found on the page of their parent
-											.filter(subIt => subIt.name)
-											.filter(subIt => !BLOCKLIST_SOURCES.has(subIt.source))
-											.filter(subIt => !subIt.page));
-									});
-							});
-						}
+					const entsNoPage = data
+						.filter(ent => !isBlocklistedEntity({prop, ent}) && isMissingPage({ent}));
 
-						if (noPage.length) {
-							console.log(`${file}:`);
-							if (isModificationMode) console.log(`\t${noPage.length} missing page number${noPage.length === 1 ? "" : "s"}`);
-						}
-						noPage
-							.forEach(it => {
-								const ident = `${k.padEnd(20, " ")} ${SourceUtil.getEntitySource(it).padEnd(32, " ")} ${it.name}`;
-								if (isModificationMode) {
-									console.log(`  ${ident}`);
-									const page = rl.questionInt("  - Page = ");
-									if (page) {
-										it.page = page;
-										mods++;
-									}
-								} else {
-									const list = (FILE_MAP[file] = FILE_MAP[file] || []);
-									list.push(ident);
-								}
-							});
+					if (entsNoPage.length && isModificationMode) {
+						console.log(`${file}:`);
+						console.log(`\t${entsNoPage.length} missing page number${entsNoPage.length === 1 ? "" : "s"}`);
 					}
+
+					entsNoPage
+						.forEach(it => {
+							const ident = `${prop.padEnd(20, " ")} ${SourceUtil.getEntitySource(it).padEnd(32, " ")} ${it.name}`;
+
+							if (!isModificationMode) {
+								const list = (FILE_MAP[file] = FILE_MAP[file] || []);
+								list.push(ident);
+								return;
+							}
+
+							console.log(`  ${ident}`);
+							const page = rl.questionInt("  - Page = ");
+							if (page) {
+								it.page = page;
+								mods++;
+							}
+						});
 				});
 
-			if (mods > 0) {
-				let answer = "";
-				while (!["y", "n", "quit"].includes(answer)) {
-					answer = rl.question(`Save file with ${mods} modification${mods === 1 ? "" : "s"}? [y/n/quit]`);
-					if (answer === "y") {
-						console.log(`Saving ${file}...`);
-						fs.writeFileSync(file, CleanUtil.getCleanJson(json), "utf-8");
-					} else if (answer === "quit") {
-						process.exit(1);
-					}
-				}
-			}
+			doSaveMods({mods, json, file});
 		});
 
 	const filesWithMissingPages = Object.keys(FILE_MAP);
-	if (filesWithMissingPages.length) {
-		console.warn(`##### Files with Missing Page Numbers #####`);
-		filesWithMissingPages.forEach(f => {
-			console.warn(`${f}:`);
-			FILE_MAP[f].forEach(it => console.warn(`\t${it}`));
-		});
-	} else console.log(`Page numbers are as expected.`);
-}
+	if (!filesWithMissingPages.length) {
+		console.log(`Page numbers are as expected.`);
+		return;
+	}
 
-run();
+	console.warn(`##### Files with Missing Page Numbers #####`);
+	filesWithMissingPages.forEach(f => {
+		console.warn(`${f}:`);
+		FILE_MAP[f].forEach(it => console.warn(`\t${it}`));
+	});
+};
+
+main();

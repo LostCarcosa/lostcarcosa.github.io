@@ -99,7 +99,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The table is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the table must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
+						"The table is {@condition incapacitated} while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the table must succeed on a Constitution saving throw against the caster's spell save DC or fall {@condition unconscious} for 1 minute."
 					]
 				},
 				{
@@ -140,6 +140,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -147,15 +150,18 @@
 		{
 			"name": "Ashdra",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 158,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow",
+						"source": "PHB"
+					}
+				]
 			},
 			"alignment": [
 				"C",
@@ -181,6 +187,7 @@
 		{
 			"name": "Bandagh",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 159,
 			"_copy": {
@@ -192,6 +199,7 @@
 		{
 			"name": "Belak the Outcast",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 9,
 			"size": [
@@ -210,7 +218,7 @@
 				11,
 				{
 					"ac": 16,
-					"condition": "with {@spell barkskin}",
+					"condition": "with {@spell barkskin|MOD}",
 					"braces": true
 				}
 			],
@@ -240,6 +248,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The druid is a 4th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It has the following druid spells prepared:"
 					],
@@ -257,13 +266,13 @@
 								"{@spell cure wounds}",
 								"{@spell entangle}",
 								"{@spell faerie fire}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
-								"{@spell barkskin}",
+								"{@spell barkskin|MOD}",
 								"{@spell flaming sphere}"
 							]
 						}
@@ -278,6 +287,9 @@
 						"{@atk mw} {@hit 2} to hit ({@hit 4} to hit with shillelagh), reach 5 ft., one target. {@h}3 ({@damage 1d6}) bludgeoning damage, or 6 ({@damage 1d8 + 2}) bludgeoning damage with shillelagh or if wielded with two hands."
 					]
 				}
+			],
+			"attachedItems": [
+				"quarterstaff|phb"
 			],
 			"languageTags": [
 				"DU",
@@ -295,7 +307,13 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"strength"
 			],
 			"hasToken": true
 		},
@@ -366,6 +384,7 @@
 		{
 			"name": "Calcryx",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 23,
 			"size": [
@@ -454,8 +473,12 @@
 				"AOE",
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
-			"hasFluff": true
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Centaur Mummy",
@@ -561,6 +584,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"pike|phb"
+			],
 			"traitTags": [
 				"Charge"
 			],
@@ -579,12 +605,19 @@
 				"P"
 			],
 			"miscTags": [
+				"CUR",
+				"HPR",
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"frightened",
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -593,6 +626,7 @@
 		{
 			"name": "Chief Nosnra",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 170,
 			"_copy": {
@@ -640,15 +674,18 @@
 		{
 			"name": "Curran Corvalin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 158,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Stout Halfling",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Stout Halfling",
+						"source": "PHB"
+					}
+				]
 			},
 			"languageTags": [
 				"C",
@@ -660,6 +697,7 @@
 		{
 			"name": "Dragonpriest",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 16,
 			"_copy": {
@@ -787,6 +825,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"battleaxe|phb",
+				"javelin|phb"
+			],
 			"traitTags": [
 				"Undead Fortitude"
 			],
@@ -804,6 +846,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -814,15 +857,18 @@
 		{
 			"name": "Drevin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 126,
 			"_copy": {
 				"name": "Spy",
 				"source": "MM",
-				"_trait": {
-					"name": "Stout Halfling",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Stout Halfling",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -881,7 +927,7 @@
 							"items": {
 								"name": "Hand Crossbow +1",
 								"entries": [
-									"{@atk rw} {@hit 8} to hit, range 30/120 ft., one target. {@h}8 ({@damage 1d6 + 5}) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be {@condition poisoned} for 1 hour. If the saving throw fails by 5 or more, the target is also {@condition unconscious} while {@condition poisoned} in this way. The target wakes up if it takes damage or if another creature takes an action to shake it awake."
+									"{@atk rw} {@hit 8} to hit, range 30/120 ft., one target. {@h}8 ({@damage 1d6 + 5}) piercing damage, and the target must succeed on a {@dc 13} Constitution saving throw or be {@condition poisoned} for 1 hour. If the saving throw fails by 5 or more, the target is also {@condition unconscious} while {@condition poisoned} in this way. The target wakes up if it takes damage or if another creature takes an action to shake it awake."
 								]
 							}
 						}
@@ -957,7 +1003,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of its turns, the spy can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of its turns, the spy can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -969,7 +1015,7 @@
 				{
 					"name": "Sneak Attack",
 					"entries": [
-						"Once per turn, the spy can deal an extra 7 ({@dice 2d6}) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the spy that isn't {@condition incapacitated} and the spy doesn't have disadvantage on the attack roll."
+						"Once per turn, the spy can deal an extra 7 ({@damage 2d6}) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the spy that isn't {@condition incapacitated} and the spy doesn't have disadvantage on the attack roll."
 					]
 				},
 				{
@@ -1007,9 +1053,13 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The spy magically turns {@condition invisible} until it attacks, deals damage, casts a spell, or uses its Enlarge, or until its concentration is broken, up to 1 hour (as if concentrating on a spell). Any equipment the spy wears or carries is {@condition invisible} with it."
+						"The spy magically turns {@condition invisible} until it attacks, deals damage, casts a spell, or uses its Enlarge, or until its {@status concentration} is broken, up to 1 hour (as if {@status concentration||concentrating} on a spell). Any equipment the spy wears or carries is {@condition invisible} with it."
 					]
 				}
+			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"shortsword|phb"
 			],
 			"traitTags": [
 				"Sneak Attack",
@@ -1029,6 +1079,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1042,6 +1093,7 @@
 		{
 			"name": "Durnn",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 25,
 			"size": [
@@ -1092,7 +1144,7 @@
 				{
 					"name": "Martial Advantage",
 					"entries": [
-						"Once per turn, the hobgoblin can deal an extra 7 ({@dice 2d6}) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the hobgoblin that isn't {@condition incapacitated}."
+						"Once per turn, the hobgoblin can deal an extra 7 ({@damage 2d6}) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the hobgoblin that isn't {@condition incapacitated}."
 					]
 				}
 			],
@@ -1110,6 +1162,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longbow|phb",
+				"longsword|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1122,6 +1178,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -1132,15 +1189,18 @@
 		{
 			"name": "Eira",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 159,
 			"_copy": {
 				"name": "Druid",
 				"source": "MM",
-				"_trait": {
-					"name": "Wood Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Wood Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -1203,6 +1263,7 @@
 		{
 			"name": "Erky Timbers",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 22,
 			"size": [
@@ -1251,6 +1312,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The acolyte is a 1st-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). The acolyte has following cleric spells prepared:"
 					],
@@ -1258,7 +1320,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -1285,9 +1347,12 @@
 					"name": "Channel Divinity: Turn Undead (1/Short Rest)",
 					"entries": [
 						"Erky presents his holy Symbol and speaks a prayer censuring the Undead. Each Undead that can see or hear Erky within 30 feet of him must make a {@dc 12} Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes any damage.",
-						"A turned creature must spend its turns trying to move as far away from Erky as it can, and it can't willingly move to a space within 30 feet of him. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action."
+						"A turned creature must spend its turns trying to move as far away from Erky as it can, and it can't willingly move to a space within 30 feet of him. It also can't take reactions. For its action, it can use only the {@action Dash} action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the {@action Dodge} action."
 					]
 				}
+			],
+			"attachedItems": [
+				"club|phb"
 			],
 			"senseTags": [
 				"D"
@@ -1308,7 +1373,15 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1317,6 +1390,7 @@
 		{
 			"name": "Estia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 189,
 			"_copy": {
@@ -1384,6 +1458,9 @@
 					]
 				}
 			},
+			"attachedItems": [
+				"+2 greataxe"
+			],
 			"hasToken": true
 		},
 		{
@@ -1743,7 +1820,7 @@
 				{
 					"name": "Swallow",
 					"entries": [
-						"{@atk mw} {@hit 5} to hit, reach 5 ft., one Medium or smaller creature the toad is grappling. {@h}10 ({@damage 2d6 + 3}) piercing damage, the target is swallowed, and the grapple ends. The swallowed target is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the toad, and it takes 10 ({@damage 3d6}) acid damage and 11 ({@damage 2d10}) cold damage at the start of each of the toad's turns. The toad can have only one target swallowed at a time.",
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one Medium or smaller creature the toad is grappling. {@h}10 ({@damage 2d6 + 3}) piercing damage, the target is swallowed, and the grapple ends. The swallowed target is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the toad, and it takes 10 ({@damage 3d6}) acid damage and 11 ({@damage 2d10}) cold damage at the start of each of the toad's turns. The toad can have only one target swallowed at a time.",
 						"If the toad dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse using 5 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -1854,10 +1931,14 @@
 				"P"
 			],
 			"miscTags": [
+				"AOE",
 				"MW"
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true
 		},
@@ -1957,6 +2038,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"scimitar|phb"
+			],
 			"traitTags": [
 				"Magic Resistance",
 				"Turn Immunity"
@@ -1975,6 +2059,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
@@ -2035,13 +2120,13 @@
 				{
 					"name": "Tail",
 					"entries": [
-						"{@atk mw} {@hit 7} to hit, reach 10 ft., one target. {@h}12 ({@damage 2d6 + 5}) piercing damage. If the target is a creature, it must succeed on a {@dc 15} Strength saving throw or be knocked {@condition prone}."
+						"{@atk mw} {@hit 7} to hit, reach 10 ft., one target not grappled by the lizard. {@h}12 ({@damage 2d6 + 5}) bludgeoning damage. If the target is a creature, it must succeed on a {@dc 15} Strength saving throw or be knocked {@condition prone}."
 					]
 				},
 				{
 					"name": "Swallow",
 					"entries": [
-						"{@atk mw} {@hit 7} to hit, reach 5 ft., one Medium or smaller creature the lizard is grappling. {@h}16 ({@damage 2d10 + 5}) piercing damage. The target is swallowed, and the grapple ends. The swallowed target is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the lizard, and it takes 10 ({@damage 3d6}) acid damage at the start of each of the lizard's turns. The lizard can have only one target swallowed at a time.",
+						"{@atk mw} {@hit 7} to hit, reach 5 ft., one Medium or smaller creature the lizard is grappling. {@h}16 ({@damage 2d10 + 5}) piercing damage. The target is swallowed, and the grapple ends. The swallowed target is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the lizard, and it takes 10 ({@damage 3d6}) acid damage at the start of each of the lizard's turns. The lizard can have only one target swallowed at a time.",
 						"If the lizard dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse using 10 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -2052,6 +2137,7 @@
 			],
 			"damageTags": [
 				"A",
+				"B",
 				"P"
 			],
 			"miscTags": [
@@ -2064,6 +2150,9 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"strength"
+			],
 			"hasToken": true
 		},
 		{
@@ -2073,10 +2162,12 @@
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Goblin",
-					"source": "DMG"
-				}
+				"_templates": [
+					{
+						"name": "Goblin",
+						"source": "DMG"
+					}
+				]
 			},
 			"hp": {
 				"average": 3,
@@ -2091,6 +2182,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2099,20 +2193,26 @@
 				"GO",
 				"X"
 			],
+			"miscTags": [
+				"MLW"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Gorvan Ironheart",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 151,
 			"_copy": {
 				"name": "Priest",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2127,6 +2227,7 @@
 		{
 			"name": "Great Ulfe",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 42,
 			"_copy": {
@@ -2155,7 +2256,8 @@
 				"P",
 				"S"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Greater Zombie",
@@ -2281,6 +2383,7 @@
 		{
 			"name": "Grenl",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 25,
 			"size": [
@@ -2333,6 +2436,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Grenl is a 1st-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 11}, {@hit 3} to hit with spell attacks). She has the following cleric spells prepared:"
 					],
@@ -2358,7 +2462,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"The goblin can take the Disengage or Hide action as a bonus action on each of its turns."
+						"The goblin can take the {@action Disengage} or {@action Hide} action as a bonus action on each of its turns."
 					]
 				}
 			],
@@ -2375,6 +2479,10 @@
 						"{@atk rw} {@hit 4}, range 80/320 ft., one target. {@h}5 ({@damage 1d6 + 2}) piercing damage."
 					]
 				}
+			],
+			"attachedItems": [
+				"scimitar|phb",
+				"shortbow|phb"
 			],
 			"senseTags": [
 				"D"
@@ -2394,9 +2502,14 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2404,6 +2517,7 @@
 		{
 			"name": "Grutha",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 170,
 			"_copy": {
@@ -2423,6 +2537,7 @@
 		{
 			"name": "Guthash",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 21,
 			"size": [
@@ -2468,7 +2583,12 @@
 				"P"
 			],
 			"miscTags": [
+				"DIS",
+				"HPR",
 				"MW"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2476,6 +2596,7 @@
 		{
 			"name": "Hedrun Arnsfirth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 160,
 			"_copy": {
@@ -2670,15 +2791,18 @@
 		{
 			"name": "Irisoth",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 157,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Half-Elf",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Half-Elf",
+						"source": "PHB"
+					}
+				]
 			},
 			"traitTags": [
 				"Fey Ancestry"
@@ -2696,6 +2820,7 @@
 		{
 			"name": "Jarl Grugnur",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 189,
 			"_copy": {
@@ -2732,6 +2857,9 @@
 					]
 				}
 			},
+			"alignment": [
+				"N"
+			],
 			"ac": [
 				{
 					"ac": 18,
@@ -2757,11 +2885,13 @@
 				"S"
 			],
 			"spellcastingTags": [],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Jot",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 15,
 			"_copy": {
@@ -2781,6 +2911,7 @@
 		{
 			"name": "Kaarghaz",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 45,
 			"size": [
@@ -2832,13 +2963,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kaarghaz is a 4th-level spellcaster. His spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). He knows the following sorcerer spells:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell poison spray}",
 								"{@spell prestidigitation}",
@@ -2868,7 +3000,7 @@
 				{
 					"name": "Chameleon Skin",
 					"entries": [
-						"The troglodyte has advantage on Dexterity (Stealth) checks made to hide."
+						"The troglodyte has advantage on Dexterity ({@skill Stealth}) checks made to hide."
 					]
 				},
 				{
@@ -2939,12 +3071,20 @@
 				"invisible",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Kalka-Kylla",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 238,
 			"size": [
@@ -3141,7 +3281,7 @@
 				{
 					"name": "Drowning Hypnosis",
 					"entries": [
-						"The kelpie chooses one humanoid it can see within 150 feet of it. If the target can see the kelpie, the target must succeed on a {@dc 11} Wisdom saving throw or be magically {@condition charmed} while the kelpie maintains concentration, up to 10 minutes (as if concentrating on a spell). The {@condition charmed} target is {@condition incapacitated}, and instead of holding its breath underwater, it tries to breathe normally and immediately runs out of breath, unless it can breathe water. If the {@condition charmed} target is more than 5 feet away from the kelpie, the target must move on its turn toward the kelpie by the most direct route, trying to get within 5 feet. It doesn't avoid opportunity attacks.",
+						"The kelpie chooses one humanoid it can see within 150 feet of it. If the target can see the kelpie, the target must succeed on a {@dc 11} Wisdom saving throw or be magically {@condition charmed} while the kelpie maintains {@status concentration}, up to 10 minutes (as if {@status concentration||concentrating} on a spell). The {@condition charmed} target is {@condition incapacitated}, and instead of holding its breath underwater, it tries to breathe normally and immediately runs out of breath, unless it can breathe water. If the {@condition charmed} target is more than 5 feet away from the kelpie, the target must move on its turn toward the kelpie by the most direct route, trying to get within 5 feet. It doesn't avoid opportunity attacks.",
 						"Before moving into damaging terrain, such as lava or a pit, and whenever it takes damage from a source other than the kelpie or drowning, the target can repeat the saving throw. A {@condition charmed} target can also repeat the saving throw at the end of each of its turns. If the saving throw is successful, the effect ends on it.",
 						"A target that successfully saves is immune to this kelpie's hypnosis for the next 24 hours."
 					]
@@ -3173,20 +3313,26 @@
 				"grappled",
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
 			"name": "Kelson Darktreader",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 132,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Half-Elf",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Half-Elf",
+						"source": "PHB"
+					}
+				]
 			},
 			"traitTags": [
 				"Fey Ancestry"
@@ -3199,11 +3345,13 @@
 				"E",
 				"X"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Kieren",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 157,
 			"_copy": {
@@ -3221,6 +3369,7 @@
 		{
 			"name": "King Snurre",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 193,
 			"_copy": {
@@ -3276,10 +3425,12 @@
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Kobold",
-					"source": "DMG"
-				}
+				"_templates": [
+					{
+						"name": "Kobold",
+						"source": "DMG"
+					}
+				]
 			},
 			"hp": {
 				"average": 3,
@@ -3293,6 +3444,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Sunlight Sensitivity"
@@ -3304,6 +3458,9 @@
 				"C",
 				"DR",
 				"X"
+			],
+			"miscTags": [
+				"MLW"
 			],
 			"hasToken": true
 		},
@@ -3351,6 +3508,7 @@
 		{
 			"name": "Lahnis",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 131,
 			"_copy": {
@@ -3365,7 +3523,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lesser Mummy Lord",
@@ -3403,6 +3562,7 @@
 		{
 			"name": "Lumalia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 153,
 			"_copy": {
@@ -3417,7 +3577,8 @@
 					}
 				}
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Malformed Kraken",
@@ -3563,12 +3724,16 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Mennek Ariz",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 157,
 			"_copy": {
@@ -3589,11 +3754,13 @@
 					"human"
 				]
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Nahual",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 91,
 			"size": [
@@ -3650,13 +3817,13 @@
 				{
 					"name": "Ambusher",
 					"entries": [
-						"In the first round of a combat, the doppelganger has advantage on attack rolls against any creature it has {@quickref Surprise|PHB|3|0|surprised}."
+						"In the first round of a combat, the doppelganger has advantage on attack rolls against any creature it has {@status surprised}."
 					]
 				},
 				{
 					"name": "Surprise Attack",
 					"entries": [
-						"If the doppelganger surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 10 ({@dice 3d6}) damage from the attack."
+						"If the doppelganger surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 10 ({@damage 3d6}) damage from the attack."
 					]
 				}
 			],
@@ -3676,7 +3843,7 @@
 				{
 					"name": "Read Thoughts",
 					"entries": [
-						"The doppelganger magically reads the surface thoughts of one creature within 60 feet of it. The effect can penetrate barriers, but 3 feet of wood or dirt, 2 feet of stone, 2 inches of metal, or a thin sheet of lead blocks it. While the target is in range, the doppelganger can continue reading its thoughts, as long as the doppelganger's concentration isn't broken (as if concentrating on a spell). While reading the target's mind, the doppelganger has advantage on Wisdom ({@skill Insight}) and Charisma ({@skill Deception}, {@skill Intimidation}, and {@skill Persuasion}) checks against the target."
+						"The doppelganger magically reads the surface thoughts of one creature within 60 feet of it. The effect can penetrate barriers, but 3 feet of wood or dirt, 2 feet of stone, 2 inches of metal, or a thin sheet of lead blocks it. While the target is in range, the doppelganger can continue reading its thoughts, as long as the doppelganger's {@status concentration} isn't broken (as if {@status concentration||concentrating} on a spell). While reading the target's mind, the doppelganger has advantage on Wisdom ({@skill Insight}) and Charisma ({@skill Deception}, {@skill Intimidation}, and {@skill Persuasion}) checks against the target."
 					]
 				}
 			],
@@ -3704,6 +3871,7 @@
 		{
 			"name": "Nedylene",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 209,
 			"_copy": {
@@ -3862,12 +4030,17 @@
 				"blinded",
 				"prone"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Nimira",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 54,
 			"_copy": {
@@ -3925,15 +4098,18 @@
 		{
 			"name": "Obmi",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 196,
 			"_copy": {
 				"name": "Assassin",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3965,10 +4141,12 @@
 			"_copy": {
 				"name": "Ogre",
 				"source": "MM",
-				"_trait": {
-					"name": "Skeleton",
-					"source": "DMG"
-				}
+				"_templates": [
+					{
+						"name": "Skeleton",
+						"source": "DMG"
+					}
+				]
 			},
 			"languageTags": [
 				"C",
@@ -4061,13 +4239,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The Ooze Master is a 9th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 15}, {@hit 7} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell acid splash}",
+								"{@spell acid splash|MOD}",
 								"{@spell friends}",
 								"{@spell mage hand}",
 								"{@spell poison spray}"
@@ -4076,9 +4255,9 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell charm person}",
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell charm person|MOD}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell ray of sickness}"
 							]
 						},
@@ -4087,14 +4266,14 @@
 							"spells": [
 								"{@spell detect thoughts}",
 								"{@spell Melf's acid arrow}",
-								"{@spell suggestion}"
+								"{@spell suggestion|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
 								"{@spell fear}",
-								"{@spell slow}",
+								"{@spell slow|MOD}",
 								"{@spell stinking cloud}"
 							]
 						},
@@ -4102,7 +4281,7 @@
 							"slots": 3,
 							"spells": [
 								"{@spell confusion}",
-								"{@spell Evard's black tentacles}"
+								"{@spell Black Tentacles|MOD}"
 							]
 						},
 						"5": {
@@ -4186,6 +4365,14 @@
 				"poisoned",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true
 		},
 		{
@@ -4195,10 +4382,12 @@
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Orc",
-					"source": "DMG"
-				}
+				"_templates": [
+					{
+						"name": "Orc",
+						"source": "DMG"
+					}
+				]
 			},
 			"traitTags": [
 				"Aggressive"
@@ -4216,6 +4405,7 @@
 		{
 			"name": "Oussa",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 157,
 			"_copy": {
@@ -4235,6 +4425,7 @@
 		{
 			"name": "Phaia",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 132,
 			"_copy": {
@@ -4255,7 +4446,8 @@
 					"human"
 				]
 			},
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Reduced-Threat Aboleth",
@@ -4264,10 +4456,12 @@
 			"_copy": {
 				"name": "Aboleth",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"damageTagsLegendary": [],
 			"hasToken": true
@@ -4279,10 +4473,12 @@
 			"_copy": {
 				"name": "Basilisk",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4293,10 +4489,12 @@
 			"_copy": {
 				"name": "Behir",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				},
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				],
 				"_mod": {
 					"action": {
 						"mode": "removeArr",
@@ -4324,10 +4522,12 @@
 			"_copy": {
 				"name": "Beholder",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4338,10 +4538,12 @@
 			"_copy": {
 				"name": "Black Pudding",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4352,10 +4554,12 @@
 			"_copy": {
 				"name": "Carrion Crawler",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4366,10 +4570,12 @@
 			"_copy": {
 				"name": "Clay Golem",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4380,10 +4586,12 @@
 			"_copy": {
 				"name": "Darkmantle",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4394,10 +4602,12 @@
 			"_copy": {
 				"name": "Displacer Beast",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4408,10 +4618,12 @@
 			"_copy": {
 				"name": "Dragon Turtle",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				},
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				],
 				"_mod": {
 					"action": [
 						{
@@ -4447,10 +4659,12 @@
 			"_copy": {
 				"name": "Ettercap",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"damageTags": [
 				"I",
@@ -4466,10 +4680,12 @@
 			"_copy": {
 				"name": "Flesh Golem",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4480,10 +4696,12 @@
 			"_copy": {
 				"name": "Glabrezu",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4494,10 +4712,12 @@
 			"_copy": {
 				"name": "Gray Ooze",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"damageTags": [
 				"A",
@@ -4512,10 +4732,12 @@
 			"_copy": {
 				"name": "Helmed Horror",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4526,10 +4748,12 @@
 			"_copy": {
 				"name": "Hezrou",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4540,10 +4764,12 @@
 			"_copy": {
 				"name": "Hook Horror",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4554,10 +4780,12 @@
 			"_copy": {
 				"name": "Ochre Jelly",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4568,10 +4796,12 @@
 			"_copy": {
 				"name": "Otyugh",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				},
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				],
 				"_mod": {
 					"action": [
 						{
@@ -4605,10 +4835,12 @@
 			"_copy": {
 				"name": "Owlbear",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4619,10 +4851,12 @@
 			"_copy": {
 				"name": "Peryton",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4633,10 +4867,12 @@
 			"_copy": {
 				"name": "Remorhaz",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4647,10 +4883,12 @@
 			"_copy": {
 				"name": "Stone Golem",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4661,10 +4899,12 @@
 			"_copy": {
 				"name": "Vrock",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4675,10 +4915,12 @@
 			"_copy": {
 				"name": "Wight",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4689,10 +4931,12 @@
 			"_copy": {
 				"name": "Wyvern",
 				"source": "MM",
-				"_trait": {
-					"name": "Reduced Threat",
-					"source": "TftYP"
-				}
+				"_templates": [
+					{
+						"name": "Reduced Threat",
+						"source": "TftYP"
+					}
+				]
 			},
 			"hasToken": true
 		},
@@ -4700,6 +4944,11 @@
 			"name": "Scrag",
 			"source": "TftYP",
 			"page": 147,
+			"otherSources": [
+				{
+					"source": "RoT"
+				}
+			],
 			"_copy": {
 				"name": "Troll",
 				"source": "MM"
@@ -4881,15 +5130,18 @@
 		{
 			"name": "Shalendra Floshin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 119,
 			"_copy": {
 				"name": "Knight",
 				"source": "MM",
-				"_trait": {
-					"name": "High Elf",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "High Elf",
+						"source": "PHB"
+					}
+				]
 			},
 			"traitTags": [
 				"Fey Ancestry"
@@ -4899,6 +5151,7 @@
 		{
 			"name": "Sharwyn Hucrele",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 242,
 			"size": [
@@ -4950,6 +5203,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Sharwyn is a 1st-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). She has the following wizard spells prepared:"
 					],
@@ -4965,7 +5219,7 @@
 							"slots": 2,
 							"spells": [
 								"{@spell color spray}",
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
 								"{@spell sleep}"
 							]
@@ -4984,7 +5238,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Sharwyn has a {@item spellbook|phb} that contains the spells listed in her Spellcasting trait, plus {@spell detect magic} and {@spell silent image}."
+						"Sharwyn has a {@item spellbook|phb} that contains the spells listed in her Spellcasting trait, plus {@spell detect magic|MOD} and {@spell silent image}."
 					]
 				},
 				{
@@ -5002,6 +5256,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"DR",
@@ -5018,13 +5275,18 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true
 		},
 		{
 			"name": "Sir Braford",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 243,
 			"size": [
@@ -5081,7 +5343,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Sir Braford wields {@item Shatterspike|tftyp}, a magic longsword that grants a +1 bonus to attack and damage rolls made with it (included in his attack). See the Shatterspike handout for the item's other properties."
+						"Sir Braford wields {@item Shatterspike|TftYP}, a magic longsword that grants a +1 bonus to attack and damage rolls made with it (included in his attack). See the Shatterspike handout for the item's other properties."
 					]
 				},
 				{
@@ -5107,6 +5369,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"languageTags": [
 				"C"
 			],
@@ -5114,6 +5379,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -5122,6 +5388,7 @@
 		{
 			"name": "Siren",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 243,
 			"otherSources": [
@@ -5173,15 +5440,16 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Siren's innate spellcasting ability is Charisma (spell save {@dc 13}). She can innately cast the following spells, requiring no material components:"
 					],
 					"daily": {
 						"1e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell fog cloud}",
 							"{@spell greater invisibility}",
-							"{@spell polymorph} (self only)"
+							"{@spell polymorph|MOD} (self only)"
 						]
 					},
 					"ability": "cha"
@@ -5215,6 +5483,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Amphibious",
 				"Magic Resistance"
@@ -5235,6 +5506,7 @@
 				"I"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflict": [
@@ -5243,6 +5515,12 @@
 			"conditionInflictSpell": [
 				"charmed",
 				"invisible"
+			],
+			"savingThrowForced": [
+				"intelligence"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5253,6 +5531,7 @@
 				"Lycanthropes"
 			],
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 102,
 			"size": [
@@ -5320,13 +5599,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Snarla is a 6th-level spellcaster. Her spellcasting ability is Intelligence (spell save {@dc 14}, +6 to hit with spell attacks). She has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell light}",
 								"{@spell mage hand}",
 								"{@spell shocking grasp}"
@@ -5335,22 +5615,22 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell magic missile}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell mirror image}",
-								"{@spell web}"
+								"{@spell web|MOD}"
 							]
 						},
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell fear}",
 								"{@spell haste}",
 								"{@spell stinking cloud}"
@@ -5400,6 +5680,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"spear|phb"
+			],
 			"traitTags": [
 				"Keen Senses",
 				"Shapechanger"
@@ -5425,9 +5708,19 @@
 				"CW"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5453,6 +5746,7 @@
 		{
 			"name": "Snurrevin",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 53,
 			"size": [
@@ -5505,13 +5799,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Snurrevin is a 3rd-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 12}, {@hit 4} to hit with spell attacks). He has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
 								"{@spell shocking grasp}"
@@ -5572,9 +5867,13 @@
 				{
 					"name": "Invisibility (Recharges after a Short or Long Rest)",
 					"entries": [
-						"The duergar magically turns {@condition invisible} until it attacks, casts a spell, or uses its Enlarge, or until its concentration is broken, up to 1 hour (as if concentrating on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
+						"The duergar magically turns {@condition invisible} until it attacks, casts a spell, or uses its Enlarge, or until its {@status concentration} is broken, up to 1 hour (as if {@status concentration||concentrating} on a spell). Any equipment the duergar wears or carries is {@condition invisible} with it."
 					]
 				}
+			],
+			"attachedItems": [
+				"javelin|phb",
+				"war pick|phb"
 			],
 			"traitTags": [
 				"Sunlight Sensitivity"
@@ -5598,6 +5897,7 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5608,6 +5908,10 @@
 			"conditionInflictSpell": [
 				"blinded",
 				"paralyzed"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -5643,7 +5947,11 @@
 				"F"
 			],
 			"miscTags": [],
-			"hasToken": true
+			"savingThrowForced": [
+				"constitution"
+			],
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Tarul Var",
@@ -5730,6 +6038,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Var is a 12th-level spellcaster. His spellcasting ability is Intelligence (spell save {@dc 17}, {@hit 9} to hit with spell attacks). He has the following wizard spells prepared:",
 						"*Conjuration spell of 1st level or higher"
@@ -5737,7 +6046,7 @@
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell minor illusion}",
 								"{@spell prestidigitation}",
@@ -5747,8 +6056,8 @@
 						"1": {
 							"slots": 4,
 							"spells": [
-								"{@spell detect magic}",
-								"{@spell magic missile}",
+								"{@spell detect magic|MOD}",
+								"{@spell magic missile|MOD}",
 								"{@spell shield}",
 								"{@spell unseen servant}*"
 							]
@@ -5765,29 +6074,29 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell counterspell}",
-								"{@spell dispel magic}",
-								"{@spell fireball}"
+								"{@spell counterspell|MOD}",
+								"{@spell dispel magic|MOD}",
+								"{@spell fireball|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
 								"{@spell dimension door}*",
-								"{@spell Evard's black tentacles}*"
+								"{@spell Black Tentacles|MOD}*"
 							]
 						},
 						"5": {
 							"slots": 3,
 							"spells": [
 								"{@spell cloudkill}*",
-								"{@spell scrying}"
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
 							"slots": 1,
 							"spells": [
-								"{@spell circle of death}"
+								"{@spell circle of death|MOD}"
 							]
 						}
 					},
@@ -5798,7 +6107,7 @@
 				{
 					"name": "Focused Conjuration",
 					"entries": [
-						"While Var is concentrating on a conjuration spell, his concentration can't be broken as a result of taking damage."
+						"While Var is {@status concentration||concentrating} on a conjuration spell, his {@status concentration} can't be broken as a result of taking damage."
 					]
 				},
 				{
@@ -5890,6 +6199,15 @@
 			"conditionInflictSpell": [
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5897,6 +6215,7 @@
 		{
 			"name": "Tecuziztecatl",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 245,
 			"size": [
@@ -6022,6 +6341,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -6078,13 +6400,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The apprentice is a 4th-level spellcaster. Its spellcasting ability is Intelligence (spell save {@dc 12}, {@hit 4} to hit with spell attacks). It has the following wizard spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell fire bolt}",
+								"{@spell fire bolt|MOD}",
 								"{@spell mage hand}",
 								"{@spell prestidigitation}",
 								"{@spell shocking grasp}"
@@ -6094,7 +6417,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell burning hands}",
-								"{@spell detect magic}",
+								"{@spell detect magic|MOD}",
 								"{@spell mage armor}",
 								"{@spell shield}"
 							]
@@ -6126,6 +6449,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"OTH"
@@ -6141,9 +6467,13 @@
 				"CW"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -6233,6 +6563,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"javelin|phb",
+				"longsword|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -6248,6 +6582,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -6257,6 +6592,7 @@
 		{
 			"name": "The Keeper",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 173,
 			"_copy": {
@@ -6284,7 +6620,7 @@
 							"mode": "replaceArr",
 							"replace": "Greatclub",
 							"items": {
-								"name": "Battleaxe +2",
+								"name": "Battleaxe +1",
 								"entries": [
 									"{@atk mw} {@hit 10} to hit, reach 15 ft., one target. {@h}20 ({@damage 3d8 + 7}) slashing damage, or 23 ({@damage 3d10 + 7}) slashing damage if used with both hands."
 								]
@@ -6312,15 +6648,18 @@
 		{
 			"name": "Therzt",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 158,
 			"_copy": {
 				"name": "Commoner",
 				"source": "MM",
-				"_trait": {
-					"name": "Drow",
-					"source": "PHB"
-				}
+				"_templates": [
+					{
+						"name": "Drow",
+						"source": "PHB"
+					}
+				]
 			},
 			"traitTags": [
 				"Fey Ancestry",
@@ -6421,6 +6760,7 @@
 		{
 			"name": "Tloques-Popolocas",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 68,
 			"size": [
@@ -6483,6 +6823,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Tloques can cast {@spell hold person} ({@dc 14}) at will, requiring no components, but his target must be able to see him."
 					],
@@ -6513,11 +6854,28 @@
 						"The vampire has the following flaws:",
 						{
 							"type": "list",
+							"style": "list-hang-subtrait",
 							"items": [
-								"Forbiddance. The vampire can't enter a residence without an invitation from one of the occupants.",
-								"Harmed by Running Water. The vampire takes 20 acid damage when it ends its turn in running water.",
-								"Stake to the Heart. The vampire is destroyed if a piercing weapon made of wood is driven into its heart while it is {@condition incapacitated} in its resting place.",
-								"Sunlight Hypersensitivity. The vampire takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+								{
+									"type": "itemSub",
+									"name": "Forbiddance",
+									"entry": "The vampire can't enter a residence without an invitation from one of the occupants."
+								},
+								{
+									"type": "itemSub",
+									"name": "Harmed by Running Water",
+									"entry": "The vampire takes 20 acid damage when it ends its turn in running water."
+								},
+								{
+									"type": "itemSub",
+									"name": "Stake to the Heart",
+									"entry": "The vampire is destroyed if a piercing weapon made of wood is driven into its heart while it is {@condition incapacitated} in its resting place."
+								},
+								{
+									"type": "itemSub",
+									"name": "Sunlight Hypersensitivity",
+									"entry": "The vampire takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks."
+								}
 							]
 						}
 					]
@@ -6583,12 +6941,16 @@
 			"conditionInflictSpell": [
 				"paralyzed"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Torlin Silvershield",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 159,
 			"_copy": {
@@ -6645,6 +7007,7 @@
 		{
 			"name": "White Maw",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 248,
 			"size": [
@@ -6754,6 +7117,7 @@
 		{
 			"name": "Xilonen",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 83,
 			"_copy": {
@@ -6769,7 +7133,8 @@
 				}
 			},
 			"int": 2,
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Yeti Leader",
@@ -6922,6 +7287,7 @@
 		{
 			"name": "Yusdrayl",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "TftYP",
 			"page": 248,
 			"size": [
@@ -6975,6 +7341,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Yusdrayl is a 2nd-level spellcaster. Her spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). She knows the following sorcerer spells:"
 					],
@@ -6991,7 +7358,7 @@
 							"slots": 4,
 							"spells": [
 								"{@spell burning hands}",
-								"{@spell chromatic orb}",
+								"{@spell chromatic orb|MOD}",
 								"{@spell mage armor}"
 							]
 						}
@@ -7021,6 +7388,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Sunlight Sensitivity"
@@ -7047,7 +7417,11 @@
 				"CS"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,

@@ -1234,44 +1234,13 @@
 			"abbreviation": "A",
 			"source": "PHB",
 			"page": 146,
+			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
 			"entries": [
 				{
 					"type": "entries",
 					"name": "Ammunition",
 					"entries": [
-						"You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack.",
-						"If you use a weapon that has the ammunition property to make a melee attack, you treat the weapon as an improvised weapon. A sling must be loaded to deal any damage when used in this way."
-					]
-				}
-			],
-			"template": "{{prop_name}} ({{item.range}} ft.)"
-		},
-		{
-			"abbreviation": "AF",
-			"source": "DMG",
-			"page": 267,
-			"entries": [
-				{
-					"type": "entries",
-					"name": "Ammunition",
-					"entries": [
-						"You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack. Loading a one-handed weapon requires a free hand. The ammunition of a firearm is destroyed upon use.",
-						"If you use a weapon that has the ammunition property to make a melee attack, you treat the weapon as an improvised weapon. A sling must be loaded to deal any damage when used in this way."
-					]
-				}
-			],
-			"template": "{{prop_name}} ({{item.range}} ft.)"
-		},
-		{
-			"abbreviation": "BF",
-			"source": "DMG",
-			"page": 267,
-			"entries": [
-				{
-					"type": "entries",
-					"name": "Burst Fire",
-					"entries": [
-						"A weapon that has the burst fire property can make a single-target attack, or it can spray a 10-foot-cube area within normal range with shots. Each creature in the area must succeed on a DC 15 Dexterity saving throw or take the weapon's normal damage. This action uses ten pieces of ammunition."
+						"You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack."
 					]
 				}
 			]
@@ -1436,6 +1405,12 @@
 	],
 	"itemType": [
 		{
+			"name": "Ammunition",
+			"abbreviation": "A",
+			"source": "PHB",
+			"page": 148
+		},
+		{
 			"abbreviation": "AT",
 			"source": "PHB",
 			"page": 154,
@@ -1443,6 +1418,12 @@
 			"entries": [
 				"These special tools include the items needed to pursue a craft or trade. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
 			]
+		},
+		{
+			"name": "Adventuring Gear",
+			"abbreviation": "G",
+			"source": "PHB",
+			"page": 148
 		},
 		{
 			"abbreviation": "GS",
@@ -1454,6 +1435,12 @@
 			]
 		},
 		{
+			"name": "Generic Variant",
+			"abbreviation": "GV",
+			"source": "DMG",
+			"page": 135
+		},
+		{
 			"abbreviation": "INS",
 			"source": "PHB",
 			"page": 154,
@@ -1463,6 +1450,24 @@
 				"A bard can use a musical instrument as a spellcasting focus, substituting it for any material component that does not list a cost.",
 				"Each type of musical instrument requires a separate proficiency."
 			]
+		},
+		{
+			"name": "Heavy Armor",
+			"abbreviation": "HA",
+			"source": "PHB",
+			"page": 145
+		},
+		{
+			"name": "Light Armor",
+			"abbreviation": "LA",
+			"source": "PHB",
+			"page": 144
+		},
+		{
+			"name": "Other",
+			"abbreviation": "OTH",
+			"source": "PHB",
+			"page": 143
 		},
 		{
 			"abbreviation": "R",
@@ -1479,6 +1484,36 @@
 			]
 		},
 		{
+			"name": "Melee Weapon",
+			"abbreviation": "M",
+			"source": "PHB",
+			"page": 146
+		},
+		{
+			"name": "Potion",
+			"abbreviation": "P",
+			"source": "PHB",
+			"page": 148
+		},
+		{
+			"name": "Rod",
+			"abbreviation": "RD",
+			"source": "DMG",
+			"page": 139
+		},
+		{
+			"name": "Ring",
+			"abbreviation": "RG",
+			"source": "DMG",
+			"page": 139
+		},
+		{
+			"name": "Medium Armor",
+			"abbreviation": "MA",
+			"source": "PHB",
+			"page": 144
+		},
+		{
 			"abbreviation": "TG",
 			"source": "PHB",
 			"page": 146,
@@ -1487,6 +1522,24 @@
 				"Most wealth is not in coins. It is measured in livestock, grain, land, rights to collect taxes, or rights to resources (such as a mine or a forest).",
 				"Guilds, nobles, and royalty regulate trade. Chartered companies are granted rights to conduct trade along certain routes, to send merchant ships to various ports, or to buy or sell specific goods. Guilds set prices for the goods or services that they control, and determine who may or may not offer those goods and services. Merchants commonly exchange trade goods without using currency."
 			]
+		},
+		{
+			"name": "Shield",
+			"abbreviation": "S",
+			"source": "PHB",
+			"page": 144
+		},
+		{
+			"name": "Scroll",
+			"abbreviation": "SC",
+			"source": "DMG",
+			"page": 139
+		},
+		{
+			"name": "Spellcasting Focus",
+			"abbreviation": "SCF",
+			"source": "PHB",
+			"page": 148
 		},
 		{
 			"abbreviation": "SHP",
@@ -1533,6 +1586,24 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "Tool",
+			"abbreviation": "T",
+			"source": "PHB",
+			"page": 154
+		},
+		{
+			"name": "Tack and Harness",
+			"abbreviation": "TAH",
+			"source": "PHB",
+			"page": 155
+		},
+		{
+			"name": "Wand",
+			"abbreviation": "WD",
+			"source": "DMG",
+			"page": 139
 		}
 	],
 	"itemEntry": [

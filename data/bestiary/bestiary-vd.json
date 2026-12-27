@@ -11,7 +11,7 @@
 			"type": {
 				"type": "undead",
 				"tags": [
-					"Wizard"
+					"wizard"
 				]
 			},
 			"alignment": [
@@ -93,13 +93,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Vecna casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 22}):"
 					],
 					"will": [
 						"{@spell animate dead} (as an action)",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell fly}",
 						"{@spell lightning bolt}",
 						"{@spell mage hand}",
@@ -109,12 +110,12 @@
 						"2e": [
 							"{@spell dimension door}",
 							"{@spell invisibility}",
-							"{@spell scrying} (as an action)"
+							"{@spell scrying|MOD} (as an action)"
 						],
 						"1e": [
-							"{@spell dominate monster}",
+							"{@spell dominate monster|MOD}",
 							"{@spell globe of invulnerability}",
-							"{@spell plane shift} (self only)"
+							"{@spell plane shift|MOD} (self only)"
 						]
 					},
 					"ability": "int",
@@ -163,7 +164,7 @@
 				{
 					"name": "Flight of the Damned {@recharge 5}",
 					"entries": [
-						"Vecna conjures a torrent of flying, spectral entities that fill a 120-foot cone and pass through all creatures in that area before dissipating. Each creature in that area must make a {@dc 22} Constitution saving throw. On a failed save, the creature takes 36 ({@damage 8d8}) necrotic damage and is {@condition frightened} of Vecna for 1 minute. On a failed save, the creature takes half as much damage and isn't {@condition frightened}. A {@condition frightened} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+						"Vecna conjures a torrent of flying, spectral entities that fill a 120-foot cone and pass through all creatures in that area before dissipating. Each creature in that area must make a {@dc 22} Constitution saving throw. On a failed save, the creature takes 36 ({@damage 8d8}) necrotic damage and is {@condition frightened} of Vecna for 1 minute. On a successful save, the creature takes half as much damage and isn't {@condition frightened}. A {@condition frightened} creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 					]
 				},
 				{
@@ -198,10 +199,6 @@
 					]
 				}
 			],
-			"legendaryGroup": {
-				"name": "Vecna",
-				"source": "VD"
-			},
 			"altArt": [
 				{
 					"name": "Vecna the Archlich (Alt)",
@@ -242,6 +239,14 @@
 			],
 			"conditionInflict": [
 				"frightened"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

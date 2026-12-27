@@ -1,15 +1,15 @@
 "use strict";
 
-class PageFilterDeities extends PageFilter {
-	static unpackAlignment (g) {
-		g.alignment.sort(SortUtil.alignmentSort);
-		if (g.alignment.length === 2 && g.alignment.includes("N")) {
-			const out = [...g.alignment];
+class PageFilterDeities extends PageFilterBase {
+	static unpackAlignment (ent) {
+		ent.alignment.sort(SortUtil.alignmentSort);
+		if (ent.alignment.length === 2 && ent.alignment.includes("N")) {
+			const out = [...ent.alignment];
 			if (out[0] === "N") out[0] = "NX";
 			else out[1] = "NY";
 			return out;
 		}
-		return MiscUtil.copy(g.alignment);
+		return MiscUtil.copy(ent.alignment);
 	}
 
 	constructor () {
@@ -28,34 +28,35 @@ class PageFilterDeities extends PageFilter {
 		});
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
-			items: ["Grants Piety Features", "Has Info", "Reprinted", "SRD", "Basic Rules"],
+			items: ["Grants Piety Features", "Has Info", "Has Images", "Reprinted", "Legacy"],
 			displayFn: StrUtil.uppercaseFirst,
-			deselFn: (it) => it === "Reprinted",
 			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});
 	}
 
-	static mutateForFilters (g) {
-		g._fAlign = g.alignment ? PageFilterDeities.unpackAlignment(g) : [];
-		if (!g.category) g.category = VeCt.STR_NONE;
-		if (!g.domains) g.domains = [VeCt.STR_NONE];
-		g.domains.sort(SortUtil.ascSort);
+	static mutateForFilters (ent) {
+		this._mutateForFilters_commonSources(ent);
 
-		g._fMisc = [];
-		if (g.reprinted) g._fMisc.push("Reprinted");
-		if (g.srd) g._fMisc.push("SRD");
-		if (g.basicRules) g._fMisc.push("Basic Rules");
-		if (g.entries || g.symbolImg) g._fMisc.push("Has Info");
-		if (g.piety) g._fMisc.push("Grants Piety Features");
+		ent._fAlign = ent.alignment ? PageFilterDeities.unpackAlignment(ent) : [];
+		if (!ent.category) ent.category = VeCt.STR_NONE;
+		if (!ent.domains) ent.domains = [VeCt.STR_NONE];
+		ent.domains.sort(SortUtil.ascSort);
+
+		this._mutateForFilters_commonMisc(ent);
+		if (ent.entries) ent._fMisc.push("Has Info");
+		if (ent.symbolImg) ent._fMisc.push("Has Images");
+		if (ent.piety) ent._fMisc.push("Grants Piety Features");
 	}
 
-	addToFilters (g, isExcluded) {
+	addToFilters (ent, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(g.source);
-		this._domainFilter.addItem(g.domains);
-		this._pantheonFilter.addItem(g.pantheon);
-		this._categoryFilter.addItem(g.category);
+		this._sourceFilter.addItem(ent._fSources);
+		this._domainFilter.addItem(ent.domains);
+		this._pantheonFilter.addItem(ent.pantheon);
+		this._categoryFilter.addItem(ent.category);
+		this._miscFilter.addItem(ent._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
@@ -72,7 +73,7 @@ class PageFilterDeities extends PageFilter {
 	toDisplay (values, g) {
 		return this._filterBox.toDisplay(
 			values,
-			g.source,
+			g._fSources,
 			g._fAlign,
 			g.pantheon,
 			g.category,
@@ -83,3 +84,22 @@ class PageFilterDeities extends PageFilter {
 }
 
 globalThis.PageFilterDeities = PageFilterDeities;
+
+class ListSyntaxDeities extends ListUiUtil.ListSyntax {
+	_getSearchCacheStats (entity) {
+		const ptrOut = {_: ""};
+
+		const entriesMeta = Renderer.deity.getDeityRenderableEntriesMeta(entity);
+		Object.entries(entriesMeta.entriesAttributes)
+			.forEach(entry => this._getSearchCache_handleEntry(entry, ptrOut));
+
+		return ptrOut._;
+	}
+
+	/** Treat entries on the deity as "fluff" */
+	async _pGetSearchCacheFluff (entity) {
+		return this._getSearchCache_entries(entity, {indexableProps: ["entries"]});
+	}
+}
+
+globalThis.ListSyntaxDeities = ListSyntaxDeities;

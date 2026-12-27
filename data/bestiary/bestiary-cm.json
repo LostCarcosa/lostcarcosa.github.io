@@ -7,6 +7,9 @@
 				"MOT"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "CM",
@@ -21,6 +24,9 @@
 			"name": "Animated Broom",
 			"source": "CM",
 			"page": 20,
+			"reprintedAs": [
+				"Animated Broom|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -75,7 +81,7 @@
 				{
 					"name": "False Object",
 					"entries": [
-						"If the broom is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the broom move or act, that creature must succeed on a {@dc 15} Wisdom (Perception) check to discern that the broom is animate."
+						"If the broom is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the broom move or act, that creature must succeed on a {@dc 15} Wisdom ({@skill Perception}) check to discern that the broom is animate."
 					]
 				},
 				{
@@ -169,7 +175,7 @@
 				{
 					"name": "False Object",
 					"entries": [
-						"If the library is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the library move or act, that creature must succeed on a {@dc 15} Wisdom (Perception) check to discern that the library is animate."
+						"If the library is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the library move or act, that creature must succeed on a {@dc 15} Wisdom ({@skill Perception}) check to discern that the library is animate."
 					]
 				}
 			],
@@ -263,6 +269,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Quill casts one of the following spells using Charisma as the spellcasting ability (save {@dc 17}):"
 					],
@@ -273,8 +280,8 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell detect magic}",
-							"{@spell dispel magic}",
+							"{@spell detect magic|MOD}",
+							"{@spell dispel magic|MOD}",
 							"{@spell faerie fire}",
 							"{@spell hold monster}"
 						],
@@ -313,6 +320,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -330,9 +340,17 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -458,7 +476,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"Bak Mei takes the Disengage or Hide action."
+						"Bak Mei takes the {@action Disengage} or {@action Hide} action."
 					]
 				}
 			],
@@ -504,6 +522,9 @@
 			"conditionInflict": [
 				"deafened",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -707,6 +728,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The ghost casts one of the following spells, using Charisma as the spellcasting ability and requiring no material components:"
 					],
@@ -796,6 +818,9 @@
 				"MW",
 				"RCH"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
@@ -856,6 +881,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb"
+			],
 			"traitTags": [
 				"Unusual Nature"
 			],
@@ -866,6 +894,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -968,6 +997,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -976,109 +1008,43 @@
 			"name": "Dragon Tortoise",
 			"source": "CM",
 			"page": 205,
-			"size": [
-				"G"
-			],
-			"type": "dragon",
-			"alignment": [
-				"N"
-			],
-			"ac": [
-				{
-					"ac": 20,
-					"from": [
-						"natural armor"
-					]
+			"_copy": {
+				"name": "Dragon Turtle",
+				"source": "MM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "turtle",
+						"with": "tortoise"
+					},
+					"trait": {
+						"mode": "removeArr",
+						"names": "Amphibious"
+					},
+					"action": {
+						"mode": "replaceArr",
+						"replace": "Steam Breath {@recharge 5}",
+						"items": {
+							"name": "Sand Breath {@recharge 5}",
+							"entries": [
+								"The dragon tortoise exhales abrasive sand in a 60-foot cone. Each creature in that area must make a {@dc 18} Constitution saving throw, taking 52 ({@damage 15d6}) slashing damage on a failed save, or half as much damage on a successful one."
+							]
+						}
+					}
 				}
-			],
-			"hp": {
-				"average": 341,
-				"formula": "22d20 + 110"
 			},
 			"speed": {
 				"walk": 20
 			},
-			"str": 25,
-			"dex": 10,
-			"con": 20,
-			"int": 10,
-			"wis": 12,
-			"cha": 12,
-			"save": {
-				"dex": "+6",
-				"con": "+11",
-				"wis": "+7"
-			},
-			"senses": [
-				"darkvision 120 ft."
-			],
-			"passive": 11,
-			"resist": [
-				"fire"
-			],
 			"languages": [
 				"Draconic",
 				"Terran"
-			],
-			"cr": "17",
-			"action": [
-				{
-					"name": "Multiattack",
-					"entries": [
-						"The dragon tortoise makes three attacks: one with its bite and two with its claws. It can make one tail attack in place of its two claw attacks."
-					]
-				},
-				{
-					"name": "Bite",
-					"entries": [
-						"{@atk mw} {@hit 13} to hit, reach 15 ft., one target. {@h}26 ({@damage 3d12 + 7}) piercing damage."
-					]
-				},
-				{
-					"name": "Claw",
-					"entries": [
-						"{@atk mw} {@hit 13} to hit, reach 10 ft., one target. {@h}16 ({@damage 2d8 + 7}) slashing damage."
-					]
-				},
-				{
-					"name": "Tail",
-					"entries": [
-						"{@atk mw} {@hit 13} to hit, reach 15 ft., one target. {@h}26 ({@damage 3d12 + 7}) bludgeoning damage. If the target is a creature, it must succeed on a {@dc 20} Strength saving throw or be pushed up to 10 feet away from the dragon tortoise and knocked {@condition prone}."
-					]
-				},
-				{
-					"name": "Steam Breath {@recharge 5}",
-					"entries": [
-						"The dragon tortoise exhales abrasive sand in a 60-foot cone. Each creature in that area must make a {@dc 18} Constitution saving throw, taking 52 ({@damage 15d6}) slashing damage on a failed save, or half as much damage on a successful one."
-					]
-				}
-			],
-			"senseTags": [
-				"SD"
-			],
-			"actionTags": [
-				"Breath Weapon",
-				"Multiattack"
 			],
 			"languageTags": [
 				"DR",
 				"T"
 			],
-			"damageTags": [
-				"B",
-				"P",
-				"S"
-			],
-			"miscTags": [
-				"AOE",
-				"MW",
-				"RCH"
-			],
-			"conditionInflict": [
-				"prone"
-			],
-			"hasToken": true,
-			"hasFluff": true
+			"hasToken": true
 		},
 		{
 			"name": "Faerl",
@@ -1155,6 +1121,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -1169,6 +1138,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -1252,13 +1222,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The fungal servant is a 10th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 17}, {@hit 9} to hit with spell attacks). The fungal servant has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -1282,20 +1253,20 @@
 							"slots": 3,
 							"spells": [
 								"{@spell animate dead}",
-								"{@spell dispel magic}"
+								"{@spell dispel magic|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell divination}",
+								"{@spell divination|MOD}",
 								"{@spell guardian of faith}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell contagion}",
+								"{@spell contagion|MOD}",
 								"{@spell insect plague}"
 							]
 						},
@@ -1403,6 +1374,8 @@
 			],
 			"miscTags": [
 				"AOE",
+				"CUR",
+				"HPR",
 				"MW"
 			],
 			"conditionInflict": [
@@ -1418,6 +1391,15 @@
 				"poisoned",
 				"prone",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -1509,6 +1491,9 @@
 			"conditionInflict": [
 				"exhaustion"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -1593,6 +1578,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"shortbow|phb",
+				"trident|phb"
+			],
 			"traitTags": [
 				"Hold Breath"
 			],
@@ -1609,6 +1598,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW",
@@ -1641,43 +1631,43 @@
 								"1": {
 									"slots": 4,
 									"spells": [
-										"{@spell charm person}",
-										"{@spell witch bolt}"
+										"{@spell charm person|MOD}",
+										"{@spell witch bolt|MOD}"
 									]
 								},
 								"2": {
 									"slots": 3,
 									"spells": [
 										"{@spell alter self}",
-										"{@spell suggestion}"
+										"{@spell suggestion|MOD}"
 									]
 								},
 								"3": {
 									"slots": 3,
 									"spells": [
-										"{@spell dispel magic}",
-										"{@spell glyph of warding}",
-										"{@spell slow}"
+										"{@spell dispel magic|MOD}",
+										"{@spell glyph of warding|MOD}",
+										"{@spell slow|MOD}"
 									]
 								},
 								"4": {
 									"slots": 3,
 									"spells": [
 										"{@spell blight}",
-										"{@spell polymorph}"
+										"{@spell polymorph|MOD}"
 									]
 								},
 								"5": {
 									"slots": 2,
 									"spells": [
-										"{@spell dominate person}",
+										"{@spell dominate person|MOD}",
 										"{@spell seeming}"
 									]
 								},
 								"6": {
 									"slots": 1,
 									"spells": [
-										"{@spell Otto's irresistible dance}"
+										"{@spell Irresistible Dance|MOD}"
 									]
 								}
 							},
@@ -1776,6 +1766,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dart|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -1793,6 +1786,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true
 		},
@@ -1896,7 +1892,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"Jade Tigress takes the Disengage or Hide action."
+						"Jade Tigress takes the {@action Disengage} or {@action Hide} action."
 					]
 				}
 			],
@@ -1927,6 +1923,9 @@
 			"conditionInflict": [
 				"exhaustion",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1984,6 +1983,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"K'Tulah is a 4th-level spellcaster. K'Tulah's spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). K'Tulah has the following druid spells prepared:"
 					],
@@ -1999,16 +1999,16 @@
 							"slots": 4,
 							"spells": [
 								"{@spell entangle}",
-								"{@spell longstrider}",
+								"{@spell longstrider|MOD}",
 								"{@spell speak with animals}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
 							"slots": 3,
 							"spells": [
 								"{@spell animal messenger}",
-								"{@spell barkskin}"
+								"{@spell barkskin|MOD}"
 							]
 						}
 					},
@@ -2037,6 +2037,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"quarterstaff|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -2056,11 +2059,62 @@
 				"CD"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"restrained"
 			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength"
+			],
+			"hasToken": true,
+			"hasFluff": true
+		},
+		{
+			"name": "Kharbek",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "CM",
+			"page": 167,
+			"_copy": {
+				"name": "Scout",
+				"source": "MM",
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the scout",
+						"with": "Kharbek",
+						"flags": "i"
+					},
+					"trait": {
+						"mode": "appendArr",
+						"items": {
+							"name": "Exhaustion",
+							"entries": [
+								"Kharbek has 5 levels of {@condition exhaustion}."
+							]
+						}
+					}
+				}
+			},
+			"hp": {
+				"average": 1,
+				"formula": "3d8 + 3"
+			},
+			"languages": [
+				"Common",
+				"Dwarvish"
+			],
+			"tokenCredit": "Obsidian Entertainment",
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -2234,6 +2288,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The lich casts one of the following spells using Wisdom as the spellcasting ability (save {@dc 19}):"
 					],
@@ -2242,17 +2297,17 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell detect magic}",
+							"{@spell detect magic|MOD}",
 							"{@spell fog cloud}",
-							"{@spell pass without trace}"
+							"{@spell pass without trace|MOD}"
 						],
 						"1e": [
 							"{@spell antilife shell}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell speak with plants}",
 							"{@spell transport via plants}",
 							{
-								"entry": "{@spell fire storm}",
+								"entry": "{@spell fire storm|MOD}",
 								"hidden": true
 							}
 						]
@@ -2360,6 +2415,17 @@
 				"poisoned",
 				"unconscious"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2425,7 +2491,7 @@
 					"name": "Berserk",
 					"entries": [
 						"Whenever the golem starts its turn with 40 hit points or fewer, roll a {@dice d6}. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points.",
-						"The golem's creator, if within 60 feet of the berserk golem, can try to calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a {@dc 15} Charisma (Persuasion) check. If the check succeeds, the golem ceases being berserk. If it takes damage while still at 40 hit points or fewer, the golem might go berserk again."
+						"The golem's creator, if within 60 feet of the berserk golem, can try to calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a {@dc 15} Charisma ({@skill Persuasion}) check. If the check succeeds, the golem ceases being berserk. If it takes damage while still at 40 hit points or fewer, the golem might go berserk again."
 					]
 				},
 				{
@@ -2467,6 +2533,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Damage Absorption",
 				"Immutable Form",
@@ -2537,8 +2604,9 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
-						"The sage casts one of the following spells, using Intelligence as the spellcasting ability (save {@dc 14}, {@hit 6} to hit with spell attacks):"
+						"The sage casts one of the following spells, using Intelligence as the spellcasting ability (save {@dc 16}, {@hit 8} to hit with spell attacks):"
 					],
 					"will": [
 						"{@spell light}",
@@ -2546,41 +2614,37 @@
 						"{@spell mending}",
 						"{@spell prestidigitation}",
 						{
-							"entry": "{@spell shocking grasp}",
+							"entry": "{@spell Shocking Grasp}",
 							"hidden": true
 						}
 					],
 					"daily": {
 						"3e": [
-							"{@spell comprehend languages}",
-							"{@spell detect magic}",
-							"{@spell dispel magic}",
-							{
-								"entry": "{@spell fireball}",
-								"hidden": true
-							},
-							"{@spell identify}",
-							"{@spell levitate}",
+							"{@spell comprehend languages|MOD}",
+							"{@spell detect magic|MOD}",
+							"{@spell dispel magic|MOD}",
+							"{@spell identify|MOD}",
+							"{@spell levitate|MOD}",
 							"{@spell locate object}",
 							{
-								"entry": "{@spell shield}",
+								"entry": "{@spell Shield}",
 								"hidden": true
 							},
-							"{@spell Tenser's Floating Disk}",
+							"{@spell Floating Disk|MOD}",
 							"{@spell unseen servant}"
 						],
 						"1e": [
 							"{@spell banishment}",
 							"{@spell contact other plane}",
-							"{@spell Drawmij's instant summons}",
-							"{@spell legend lore}",
-							"{@spell locate creature}",
-							"{@spell planar binding}",
-							"{@spell polymorph}",
-							"{@spell protection from evil and good}",
-							"{@spell scrying}",
-							"{@spell sending}",
-							"{@spell true seeing}"
+							"{@spell Instant Summons|MOD}",
+							"{@spell legend lore|MOD}",
+							"{@spell locate creature|MOD}",
+							"{@spell planar binding|MOD}",
+							"{@spell polymorph|MOD}",
+							"{@spell protection from extraplanar beings|MOD}",
+							"{@spell scrying|MOD}",
+							"{@spell sending|MOD}",
+							"{@spell true seeing|MOD}"
 						]
 					},
 					"ability": "int",
@@ -2595,9 +2659,9 @@
 					]
 				},
 				{
-					"name": "Fireball (3rd-Level Spell; 3/Day)",
+					"name": "Lightning Eruption (3/Day)",
 					"entries": [
-						"The sage creates a fiery explosion centered on a point it can see within 150 feet of it. Each creature in a 20-foot-radius sphere centered on that point must make a {@dc 14} Dexterity saving throw, taking 28 ({@damage 8d6}) fire damage on a failed save, or half as much damage on a successful one. The fire spreads around corners and ignites flammable objects in the area that aren't being worn or carried."
+						"The sage creates an eruption of magical lightning centered on a point it can see within 150 feet of it. Each creature in a 20-foot-radius sphere centered on that point must make a {@dc 16} Dexterity saving throw, taking 28 ({@damage 8d6}) lightning damage on a failed save, or half as much damage on a successful one."
 					]
 				}
 			],
@@ -2605,7 +2669,7 @@
 				{
 					"name": "Shield (1st-Level Spell; 3/Day)",
 					"entries": [
-						"When the sage is hit by an attack or targeted by a {@spell magic missile} spell, it calls forth an {@condition invisible} barrier of magical force that protects it. Until the start of its next turn, the sage has a +5 bonus to AC, including against the triggering attack, and it takes no damage from magic missile."
+						"When the sage is hit by an attack or targeted by a {@spell magic missile|MOD} spell, it calls forth an {@condition invisible} barrier of magical force that protects it. Until the start of its next turn, the sage has a +5 bonus to AC, including against the triggering attack, and it takes no damage from magic missile."
 					]
 				}
 			],
@@ -2614,11 +2678,9 @@
 				"X"
 			],
 			"damageTags": [
-				"F",
 				"L"
 			],
 			"damageTagsSpell": [
-				"F",
 				"L",
 				"Y"
 			],
@@ -2626,10 +2688,20 @@
 				"O"
 			],
 			"miscTags": [
-				"AOE"
+				"AOE",
+				"MA"
 			],
 			"conditionInflictSpell": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"constitution",
+				"intelligence",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2713,6 +2785,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Miirym casts one of the following spells, using Charisma as the spellcasting ability (save {@dc 21}) and requiring no material components:"
 					],
@@ -2722,10 +2795,10 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell detect magic}",
+							"{@spell detect magic|MOD}",
 							"{@spell detect thoughts}",
-							"{@spell dispel magic}",
-							"{@spell locate creature}"
+							"{@spell dispel magic|MOD}",
+							"{@spell locate creature|MOD}"
 						],
 						"1e": [
 							"{@spell dispel evil and good}",
@@ -2852,6 +2925,15 @@
 			"conditionInflict": [
 				"frightened",
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3042,12 +3124,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Nintra casts one of the following spells, using Charisma as the spellcasting ability (save {@dc 20}) and requiring no material components:"
 					],
 					"daily": {
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell faerie fire}",
 							"{@spell mirror image}"
 						]
@@ -3147,9 +3230,41 @@
 			"conditionInflict": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedLegendary": [
+				"dexterity",
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Ogruhl",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "CM",
+			"page": 205,
+			"_copy": {
+				"name": "Dragon Tortoise",
+				"source": "CM",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "the dragon tortoise",
+						"with": "Ogruhl",
+						"flags": "i"
+					}
+				}
+			},
+			"hasToken": true,
+			"hasFluff": true
 		},
 		{
 			"name": "Parasite-infested Behir",
@@ -3228,12 +3343,13 @@
 				{
 					"name": "Swallow",
 					"entries": [
-						"The behir makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the behir, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the behir's turns. A behir can have only one creature swallowed at a time.",
+						"The behir makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the behir, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the behir's turns. A behir can have only one creature swallowed at a time.",
 						"Any creature swallowed by a parasite-infested behir must succeed on a {@dc 19} Constitution saving throw at the start of each of the behir's turns or be feasted upon by blood parasites, taking 36 ({@damage 8d8}) necrotic damage on a failed save, or half as much damage on a successful save. This damage is in addition to the damage caused by the behir's digestive acids.",
 						"If the behir takes 30 damage or more on a single turn from the swallowed creature, the behir must succeed on a {@dc 14} Constitution saving throw at the end of that turn or regurgitate the creature, which falls {@condition prone} in a space within 10 feet of the behir. If the behir dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 15 feet of movement, exiting {@condition prone}."
 					]
 				}
 			],
+			"tokenCustom": true,
 			"senseTags": [
 				"D"
 			],
@@ -3261,6 +3377,10 @@
 				"blinded",
 				"grappled",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3322,6 +3442,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ram Sugar is a 4th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 11}, {@hit 3} to hit with spell attacks). Ram Sugar has the following cleric spells prepared:"
 					],
@@ -3329,7 +3450,7 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -3380,6 +3501,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Breath Weapon",
 				"Multiattack"
@@ -3401,6 +3525,7 @@
 				"CC"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3408,6 +3533,13 @@
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3458,6 +3590,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The sage casts one of the following spells, using Intelligence as the spellcasting ability (save {@dc 14}, {@hit 6} to hit with spell attacks):"
 					],
@@ -3472,20 +3605,20 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell comprehend languages}",
-							"{@spell detect magic}",
-							"{@spell identify}",
+							"{@spell comprehend languages|MOD}",
+							"{@spell detect magic|MOD}",
+							"{@spell identify|MOD}",
 							{
 								"entry": "{@spell shield}",
 								"hidden": true
 							}
 						],
 						"1e": [
-							"{@spell dispel magic}",
-							"{@spell levitate}",
+							"{@spell dispel magic|MOD}",
+							"{@spell levitate|MOD}",
 							"{@spell locate object}",
 							"{@spell see invisibility}",
-							"{@spell sending}",
+							"{@spell sending|MOD}",
 							"{@spell tongues}",
 							"{@spell unseen servant}"
 						]
@@ -3506,7 +3639,7 @@
 				{
 					"name": "Shield (1st-Level Spell; 3/Day)",
 					"entries": [
-						"When the sage is hit by an attack or targeted by a {@spell magic missile} spell, it calls forth an {@condition invisible} barrier of magical force that protects it. Until the start of its next turn, the sage has a +5 bonus to AC, including against the triggering attack, and it takes no damage from magic missile."
+						"When the sage is hit by an attack or targeted by a {@spell magic missile|MOD} spell, it calls forth an {@condition invisible} barrier of magical force that protects it. Until the start of its next turn, the sage has a +5 bonus to AC, including against the triggering attack, and it takes no damage from magic missile."
 					]
 				}
 			],
@@ -3522,6 +3655,10 @@
 			],
 			"spellcastingTags": [
 				"O"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3630,7 +3767,7 @@
 				{
 					"name": "Sapphire",
 					"entries": [
-						"The sapphire has 3 charges. As an action, the golem can expend 1 charge to cast {@spell dispel magic} (as a 9th-level spell) from the sapphire using Constitution as its spellcasting ability. The sapphire ceases to glow if all its charges are expended, but it regains {@dice 1d3} expended charges daily at dawn and glows again once it has 1 or more charges."
+						"The sapphire has 3 charges. As an action, the golem can expend 1 charge to cast {@spell dispel magic|MOD} (as a 9th-level spell) from the sapphire using Constitution as its spellcasting ability. The sapphire ceases to glow if all its charges are expended, but it regains {@dice 1d3} expended charges daily at dawn and glows again once it has 1 or more charges."
 					]
 				}
 			],
@@ -3654,6 +3791,9 @@
 			],
 			"miscTags": [
 				"MW"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3778,6 +3918,9 @@
 				"O",
 				"Y"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
@@ -3894,6 +4037,9 @@
 				"grappled",
 				"stunned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4005,6 +4151,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"whip|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4016,11 +4165,15 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4108,6 +4261,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"greatsword|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -4122,9 +4279,13 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true
 		},
@@ -4193,7 +4354,7 @@
 				{
 					"name": "False Objects",
 					"entries": [
-						"If the swarm is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the swarm move or act, that creature must succeed on a {@dc 15} Wisdom (Perception) check to discern that the swarm is animate."
+						"If the swarm is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the swarm move or act, that creature must succeed on a {@dc 15} Wisdom ({@skill Perception}) check to discern that the swarm is animate."
 					]
 				},
 				{
@@ -4218,6 +4379,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -4302,13 +4464,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Valin Sarnaster is a 10th-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 17}, {@hit 9} to hit with spell attacks). Valin has the following cleric spells prepared:"
 					],
 					"spells": {
 						"0": {
 							"spells": [
-								"{@spell sacred flame}",
+								"{@spell sacred flame|MOD}",
 								"{@spell thaumaturgy}"
 							]
 						},
@@ -4331,22 +4494,22 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell clairvoyance}",
-								"{@spell dispel magic}"
+								"{@spell clairvoyance|MOD}",
+								"{@spell dispel magic|MOD}"
 							]
 						},
 						"4": {
 							"slots": 3,
 							"spells": [
-								"{@spell divination}",
+								"{@spell divination|MOD}",
 								"{@spell dimension door}"
 							]
 						},
 						"5": {
 							"slots": 2,
 							"spells": [
-								"{@spell contagion}",
-								"{@spell scrying}"
+								"{@spell contagion|MOD}",
+								"{@spell scrying|MOD}"
 							]
 						},
 						"6": {
@@ -4456,6 +4619,8 @@
 			],
 			"miscTags": [
 				"AOE",
+				"CUR",
+				"HPR",
 				"MW"
 			],
 			"conditionInflict": [
@@ -4471,6 +4636,18 @@
 				"poisoned",
 				"prone",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4560,6 +4737,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -4602,6 +4780,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -4616,10 +4795,12 @@
 			"_copy": {
 				"name": "Archmage",
 				"source": "MM",
-				"_trait": {
-					"name": "Water Genasi",
-					"source": "EEPC"
-				},
+				"_templates": [
+					{
+						"name": "Water Genasi",
+						"source": "EEPC"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -4792,7 +4973,7 @@
 				{
 					"name": "Detect",
 					"entries": [
-						"Zikzokrishka makes a Wisdom (Perception) check."
+						"Zikzokrishka makes a Wisdom ({@skill Perception}) check."
 					]
 				},
 				{
@@ -4847,6 +5028,14 @@
 			"conditionInflict": [
 				"frightened",
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity",
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,

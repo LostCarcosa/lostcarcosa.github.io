@@ -1,119 +1,155 @@
-import * as fs from "fs";
+import fs from "fs";
 import "../js/parser.js";
 import "../js/utils.js";
 import "../js/render.js";
 import * as ut from "./util.js";
-import "../js/utils-generate-tables-data.js";
 import "../js/utils-dataloader.js";
 import "../js/hist.js";
+import {UtilGenTables} from "../js/generate-tables-data/generate-tables-data-utils.js";
 
 class GenTables {
-	_doLoadAdventureData () {
+	static _GenState = class {
+		constructor () {
+			this._tables = [];
+			this._tableGroups = [];
+			this._seenHashes = new Set();
+		}
+
+		addTables (ents) {
+			ents = ents
+				.filter(ent => {
+					const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_TABLES](ent);
+					if (this._seenHashes.has(hash)) return false;
+					this._seenHashes.add(hash);
+					return true;
+				});
+			this._tables.push(...ents);
+		}
+
+		addTableGroups (ents) {
+			ents = ents
+				.filter(ent => {
+					const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_TABLES](ent);
+					if (this._seenHashes.has(hash)) return false;
+					this._seenHashes.add(hash);
+					return true;
+				});
+			this._tableGroups.push(...ents);
+		}
+
+		getOutput () {
+			return {table: this._tables, tableGroup: this._tableGroups};
+		}
+	};
+
+	static BOOK_BLOCKLIST = {};
+	static ADVENTURE_BLOCKLIST = {};
+
+	_getAdventureData () {
 		return ut.readJson(`./data/adventures.json`).adventure
 			.map(idx => {
-				if (!GenTables.ADVENTURE_BLOCKLIST[idx.id]) {
-					return {
-						adventure: idx,
-						adventureData: JSON.parse(fs.readFileSync(`./data/adventure/adventure-${idx.id.toLowerCase()}.json`, "utf-8")),
-					};
-				}
+				if (GenTables.ADVENTURE_BLOCKLIST[idx.id]) return null;
+				return {
+					adventure: idx,
+					adventureData: JSON.parse(fs.readFileSync(`./data/adventure/adventure-${idx.id.toLowerCase()}.json`, "utf-8")),
+				};
 			})
-			.filter(it => it);
+			.filter(Boolean);
 	}
 
-	_doLoadBookData () {
+	_getBookData () {
 		return ut.readJson(`./data/books.json`).book
 			.map(idx => {
-				if (!GenTables.BOOK_BLOCKLIST[idx.id]) {
-					return {
-						book: idx,
-						bookData: JSON.parse(fs.readFileSync(`./data/book/book-${idx.id.toLowerCase()}.json`, "utf-8")),
-					};
-				}
+				if (GenTables.BOOK_BLOCKLIST[idx.id]) return null;
+				return {
+					book: idx,
+					bookData: JSON.parse(fs.readFileSync(`./data/book/book-${idx.id.toLowerCase()}.json`, "utf-8")),
+				};
 			})
-			.filter(it => it);
+			.filter(Boolean);
 	}
 
 	async pRun () {
-		const output = {tables: [], tableGroups: []};
+		const genState = new this.constructor._GenState();
 
-		this._addBookAndAdventureData(output);
-		await this._pAddClassData(output);
-		await this._pAddVariantRuleData(output);
-		await this._pAddBackgroundData(output);
-		await this._pAddEncountersData(output);
-		await this._pAddNamesData(output);
+		this._addBookAndAdventureData(genState);
+		await this._pAddClassData(genState);
+		await this._pAddVariantRuleData(genState);
+		await this._pAddBackgroundData(genState);
+		await this._pAddEncountersData(genState);
+		await this._pAddNamesData(genState);
 
-		const toSave = JSON.stringify({table: output.tables, tableGroup: output.tableGroups});
+		const toSave = JSON.stringify(genState.getOutput());
 		fs.writeFileSync(`./data/generated/gendata-tables.json`, toSave, "utf-8");
 		console.log("Regenerated table data.");
 	}
 
-	_addBookAndAdventureData (output) {
-		const advDocs = this._doLoadAdventureData();
-		const bookDocs = this._doLoadBookData();
-
-		advDocs.forEach(doc => {
-			const {
-				table: foundTables,
-				tableGroup: foundTableGroups,
-			} = UtilGenTables.getAdventureBookTables(
-				doc,
-				{
+	_addBookAndAdventureData (genState) {
+		[
+			{
+				data: this._getAdventureData(),
+				options: {
 					headProp: "adventure",
 					bodyProp: "adventureData",
 					isRequireIncludes: true,
 				},
-			);
-
-			output.tables.push(...foundTables);
-			output.tableGroups.push(...foundTableGroups);
-		});
-
-		bookDocs.forEach(doc => {
-			const {
-				table: foundTables,
-				tableGroup: foundTableGroups,
-			} = UtilGenTables.getAdventureBookTables(
-				doc,
-				{
+			},
+			{
+				data: this._getBookData(),
+				options: {
 					headProp: "book",
 					bodyProp: "bookData",
 				},
-			);
+			},
+		]
+			.forEach(meta => {
+				meta.data
+					.forEach(doc => {
+						const {
+							table: foundTables,
+							tableGroup: foundTableGroups,
+						} = UtilGenTables.getAdventureBookTables(
+							doc,
+							{
+								...meta.options,
+							},
+						);
 
-			output.tables.push(...foundTables);
-			output.tableGroups.push(...foundTableGroups);
-		});
+						genState.addTables(foundTables);
+						genState.addTableGroups(foundTableGroups);
+					});
+			});
 	}
 
-	async _pAddClassData (output) {
+	async _pAddClassData (genState) {
 		ut.patchLoadJson();
 		const classData = await DataUtil.class.loadJSON();
 		ut.unpatchLoadJson();
 
 		classData.class.forEach(cls => {
-			const {table: foundTables} = UtilGenTables.getClassTables(cls);
-			output.tables.push(...foundTables);
+			const {table: foundTables, tableGroup: foundTableGroups} = UtilGenTables.getClassTables(cls);
+			genState.addTables(foundTables);
+			genState.addTableGroups(foundTableGroups);
 		});
 
 		classData.subclass.forEach(sc => {
-			const {table: foundTables} = UtilGenTables.getSubclassTables(sc);
-			output.tables.push(...foundTables);
+			const {table: foundTables, tableGroup: foundTableGroups} = UtilGenTables.getSubclassTables(sc);
+			genState.addTables(foundTables);
+			genState.addTableGroups(foundTableGroups);
 		});
 	}
 
-	async _pAddVariantRuleData (output) {
+	async _pAddVariantRuleData (genState) {
 		return this._pAddGenericEntityData({
-			output,
+			genState,
 			path: `./data/variantrules.json`,
 			props: ["variantrule"],
 		});
 	}
 
-	async _pAddBackgroundData (output) {
+	async _pAddBackgroundData (genState) {
 		return this._pAddGenericEntityData({
-			output,
+			genState,
 			path: `./data/backgrounds.json`,
 			props: ["background"],
 		});
@@ -121,7 +157,7 @@ class GenTables {
 
 	async _pAddGenericEntityData (
 		{
-			output,
+			genState,
 			path,
 			props,
 		},
@@ -134,16 +170,16 @@ class GenTables {
 			jsonData[prop].forEach(it => {
 				// Note that this implicitly requires each table to have a `"tableInclude"`
 				const {table: foundTables} = UtilGenTables.getGenericTables(it, prop, "entries");
-				output.tables.push(...foundTables);
+				genState.addTables(foundTables);
 			});
 		});
 	}
 
 	// -----------------------
 
-	async _pAddEncountersData (output) {
+	async _pAddEncountersData (genState) {
 		return this._pAddEncounterOrNamesData({
-			output,
+			genState,
 			path: `./data/encounters.json`,
 			prop: "encounter",
 			fnGetNameCaption: Renderer.table.getConvertedEncounterTableName.bind(Renderer.table),
@@ -151,9 +187,9 @@ class GenTables {
 		});
 	}
 
-	async _pAddNamesData (output) {
+	async _pAddNamesData (genState) {
 		return this._pAddEncounterOrNamesData({
-			output,
+			genState,
 			path: `./data/names.json`,
 			prop: "name",
 			fnGetNameCaption: Renderer.table.getConvertedNameTableName.bind(Renderer.table),
@@ -163,7 +199,7 @@ class GenTables {
 
 	async _pAddEncounterOrNamesData (
 		{
-			output,
+			genState,
 			path,
 			prop,
 			fnGetNameCaption,
@@ -175,21 +211,19 @@ class GenTables {
 		ut.unpatchLoadJson();
 
 		jsonData[prop].forEach(group => {
-			group.tables.forEach(tableRaw => {
-				output.tables.push(Renderer.table.getConvertedEncounterOrNamesTable({
+			genState.addTables(
+				group.tables.map(tableRaw => Renderer.table.getConvertedEncounterOrNamesTable({
 					group,
 					tableRaw,
 					fnGetNameCaption,
 					colLabel1,
-				}));
-			});
+				})),
+			);
 		});
 	}
 
 	// -----------------------
 }
-GenTables.BOOK_BLOCKLIST = {};
-GenTables.ADVENTURE_BLOCKLIST = {};
 
 const generator = new GenTables();
 export default generator.pRun();

@@ -1,9 +1,9 @@
-"use strict";
+import {BookUtil} from "./bookutils.js";
 
 const CONTENTS_URL = "data/adventures.json";
 
 window.addEventListener("load", async () => {
-	BookUtil.$dispBook = $(`#pagecontent`);
+	BookUtil.dispBook = es(`#pagecontent`);
 	await Promise.all([
 		PrereleaseUtil.pInit(),
 		BrewUtil2.pInit(),
@@ -17,24 +17,19 @@ async function onJsonLoad (data) {
 	BookUtil.allPageUrl = "adventures.html";
 	BookUtil.propHomebrewData = "adventureData";
 	BookUtil.typeTitle = "Adventure";
-	BookUtil.initLinkGrabbers();
-	BookUtil.initScrollTopFloat();
+	await BookUtil.pInit();
 
 	BookUtil.contentType = "adventure";
 
 	BookUtil.bookIndex = data?.adventure || [];
 
-	$(`.book-head-message`).text(`Select an adventure from the list on the left`);
-	$(`.book-loading-message`).text(`Select an adventure to begin`);
+	es(`#page__subtitle`).txt(`Select an adventure from the list on the left`);
+	es(`.book-loading-message`).txt(`Select an adventure to begin`);
 
 	BookUtil.bookIndexPrerelease = (await PrereleaseUtil.pGetBrewProcessed())?.adventure || [];
 	BookUtil.bookIndexBrew = (await BrewUtil2.pGetBrewProcessed())?.adventure || [];
 
 	window.onhashchange = BookUtil.booksHashChange.bind(BookUtil);
-	if (window.location.hash.length) {
-		BookUtil.booksHashChange();
-	} else {
-		$(`.contents-item`).show();
-	}
+	await BookUtil.booksHashChange();
 	window.dispatchEvent(new Event("toolsLoaded"));
 }

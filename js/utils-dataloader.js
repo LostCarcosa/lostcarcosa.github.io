@@ -1,4 +1,7 @@
 "use strict";
+/*
+import "./utils-brew.js"
+*/
 
 /**
  * General notes:
@@ -17,6 +20,19 @@ class _DataLoaderConst {
 	static SOURCE_BREW_ALL_CURRENT = Symbol("SOURCE_BREW_ALL_CURRENT");
 
 	static ENTITY_NULL = Symbol("ENTITY_NULL");
+
+	static LOADSPACE_SITE = Symbol("LOADSPACE_SITE");
+	static LOADSPACE_PRERELEASE = Symbol("LOADSPACE_PRERELEASE");
+	static LOADSPACE_BREW = Symbol("LOADSPACE_BREW");
+
+	static _SOURCES_ALL_NON_SITE = new Set([
+		this.SOURCE_PRERELEASE_ALL_CURRENT,
+		this.SOURCE_BREW_ALL_CURRENT,
+	]);
+
+	static isSourceAllNonSite (source) {
+		return this._SOURCES_ALL_NON_SITE.has(source);
+	}
 }
 
 class _DataLoaderInternalUtil {
@@ -40,7 +56,7 @@ class _DataLoaderInternalUtil {
 
 	static _NOTIFIED_FAILED_DEREFERENCES = new Set();
 
-	static doNotifyFailedDereferences ({missingRefSets}) {
+	static doNotifyFailedDereferences ({missingRefSets, diagnostics}) {
 		// region Avoid repeatedly throwing errors for the same missing references
 		const missingRefSetsUnseen = Object.entries(missingRefSets)
 			.mergeMap(([prop, set]) => ({
@@ -63,16 +79,21 @@ class _DataLoaderInternalUtil {
 			.map(([k, v]) => `${k}: ${[...v].sort(SortUtil.ascSortLower).join(", ")}`)
 			.join("; ");
 
+		const ptDiagnostics = DataLoader.getDiagnosticsSummary(diagnostics);
 		const msgStart = `Failed to load references for ${cntMissingRefs} entr${cntMissingRefs === 1 ? "y" : "ies"}!`;
 
 		JqueryUtil.doToast({
 			type: "danger",
-			content: `${msgStart} Reference types and values were: ${notificationRefs}`,
+			content: `${msgStart} Reference types and values were: ${[notificationRefs, ptDiagnostics].join(" ")}`,
 			isAutoHide: false,
 		});
 
-		const cnslRefs = Object.entries(missingRefSetsUnseen)
-			.map(([k, v]) => `${k}:\n\t${[...v].sort(SortUtil.ascSortLower).join("\n\t")}`)
+		const cnslRefs = [
+			...Object.entries(missingRefSetsUnseen)
+				.map(([k, v]) => `${k}:\n\t${[...v].sort(SortUtil.ascSortLower).join("\n\t")}`),
+			ptDiagnostics,
+		]
+			.filter(Boolean)
 			.join("\n");
 
 		setTimeout(() => { throw new Error(`${msgStart}\nReference types and values were:\n${cnslRefs}`); });
@@ -106,17 +127,25 @@ class _DataLoaderDereferencerBase {
 	_preloadingPrereleaseLastIdent = null;
 	_preloadingBrewLastIdent = null;
 
-	async pPreloadRefContent () {
-		await (this._pPreloadingRefContentSite = this._pPreloadingRefContentSite || this._pPreloadRefContentSite());
+	async pPreloadRefContent ({loadspace = null} = {}) {
+		if (
+			(loadspace || _DataLoaderConst.LOADSPACE_SITE) === _DataLoaderConst.LOADSPACE_SITE
+		) await (this._pPreloadingRefContentSite = this._pPreloadingRefContentSite || this._pPreloadRefContentSite());
 
-		if (typeof PrereleaseUtil !== "undefined") {
+		if (
+			(loadspace || _DataLoaderConst.LOADSPACE_PRERELEASE) === _DataLoaderConst.LOADSPACE_PRERELEASE
+			&& typeof PrereleaseUtil !== "undefined"
+		) {
 			const identPrerelease = PrereleaseUtil.getCacheIteration();
 			if (identPrerelease !== this._preloadingPrereleaseLastIdent) this._pPreloadingRefContentPrerelease = null;
 			this._preloadingPrereleaseLastIdent = identPrerelease;
 			await (this._pPreloadingRefContentPrerelease = this._pPreloadingRefContentPrerelease || this._pPreloadRefContentPrerelease());
 		}
 
-		if (typeof BrewUtil2 !== "undefined") {
+		if (
+			(loadspace || _DataLoaderConst.LOADSPACE_BREW) === _DataLoaderConst.LOADSPACE_BREW
+			&& typeof BrewUtil2 !== "undefined"
+		) {
 			const identBrew = BrewUtil2.getCacheIteration();
 			if (identBrew !== this._preloadingBrewLastIdent) this._pPreloadingRefContentBrew = null;
 			this._preloadingBrewLastIdent = identBrew;
@@ -136,9 +165,12 @@ class _DataLoaderDereferencerBase {
 		if (page.toLowerCase().endsWith(".html")) throw new Error(`Could not dereference "${page}" content. Dereferencing is only supported for props!`);
 
 		// Prefer content from our active load, where available
-		return entriesWithoutRefs[page]?.[refHash]
+		const out = entriesWithoutRefs[page]?.[refHash]
 			? MiscUtil.copyFast(entriesWithoutRefs[page]?.[refHash])
 			: DataLoader.getFromCache(page, refUnpacked.source, refHash, {isCopy: true});
+		if (!out) return out;
+		out.type ||= "entries";
+		return out;
 	}
 }
 
@@ -159,7 +191,6 @@ class _DataLoaderDereferencerClassSubclassFeatures extends _DataLoaderDereferenc
 		const cpy = this._getCopyFromCache({page: prop, entriesWithoutRefs, refUnpacked, refHash});
 		if (!cpy) return new this.constructor._DereferenceMeta({cntReplaces: 0});
 
-		delete cpy.level;
 		delete cpy.header;
 		if (toReplaceMeta.name) cpy.name = toReplaceMeta.name;
 		toReplaceMeta.array[toReplaceMeta.ix] = cpy;
@@ -167,31 +198,62 @@ class _DataLoaderDereferencerClassSubclassFeatures extends _DataLoaderDereferenc
 	}
 }
 
-class _DataLoaderDereferencerOptionalfeatures extends _DataLoaderDereferencerBase {
-	async _pPreloadRefContentSite () { await DataLoader.pCacheAndGetAllSite(UrlUtil.PG_OPT_FEATURES); }
-	async _pPreloadRefContentPrerelease () { await DataLoader.pCacheAndGetAllPrerelease(UrlUtil.PG_OPT_FEATURES); }
-	async _pPreloadRefContentBrew () { await DataLoader.pCacheAndGetAllBrew(UrlUtil.PG_OPT_FEATURES); }
+/**
+ * @abstract
+ */
+class _DataLoaderDereferencerGenericFeatures extends _DataLoaderDereferencerBase {
+	_page;
+	_tag;
+	_prop;
+
+	async _pPreloadRefContentSite () { await DataLoader.pCacheAndGetAllSite(this._page); }
+	async _pPreloadRefContentPrerelease () { await DataLoader.pCacheAndGetAllPrerelease(this._page); }
+	async _pPreloadRefContentBrew () { await DataLoader.pCacheAndGetAllBrew(this._page); }
+
+	_dereference_mutEntity (toReplaceMeta, cpy) { /* Implement as required */ }
 
 	dereference ({ent, entriesWithoutRefs, toReplaceMeta, ixReplace}) {
-		const refUnpacked = DataUtil.generic.unpackUid(toReplaceMeta.optionalfeature, "optfeature");
-		const refHash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_OPT_FEATURES](refUnpacked);
+		const refUnpacked = DataUtil.generic.unpackUid(toReplaceMeta[this._prop], this._tag);
+		const refHash = UrlUtil.URL_TO_HASH_BUILDER[this._page](refUnpacked);
 
 		// Skip blocklisted
-		if (ExcludeUtil.isInitialised && ExcludeUtil.isExcluded(refHash, "optionalfeature", refUnpacked.source, {isNoCount: true})) {
+		if (ExcludeUtil.isInitialised && ExcludeUtil.isExcluded(refHash, this._prop, refUnpacked.source, {isNoCount: true})) {
 			toReplaceMeta.array[toReplaceMeta.ix] = {};
 			return new this.constructor._DereferenceMeta({cntReplaces: 1});
 		}
 
-		const cpy = this._getCopyFromCache({page: "optionalfeature", entriesWithoutRefs, refUnpacked, refHash});
+		const cpy = this._getCopyFromCache({page: this._prop, entriesWithoutRefs, refUnpacked, refHash});
 		if (!cpy) return new this.constructor._DereferenceMeta({cntReplaces: 0});
 
-		delete cpy.featureType;
-		delete cpy.prerequisite;
+		if (!toReplaceMeta?.preserve?.prerequisite) delete cpy.prerequisite;
+		this._dereference_mutEntity(toReplaceMeta, cpy);
+
 		if (toReplaceMeta.name) cpy.name = toReplaceMeta.name;
 		toReplaceMeta.array[toReplaceMeta.ix] = cpy;
 
 		return new this.constructor._DereferenceMeta({cntReplaces: 1});
 	}
+}
+
+class _DataLoaderDereferencerOptionalfeatures extends _DataLoaderDereferencerGenericFeatures {
+	_page = UrlUtil.PG_OPT_FEATURES;
+	_tag = "optfeature";
+	_prop = "optionalfeature";
+
+	_dereference_mutEntity (toReplaceMeta, cpy) {
+		delete cpy.featureType;
+
+		if (toReplaceMeta?.preserve?.consumes && cpy.entries) {
+			const entCost = Renderer.optionalfeature.getCostEntry(cpy);
+			cpy.entries.unshift(entCost);
+		}
+	}
+}
+
+class _DataLoaderDereferencerFeats extends _DataLoaderDereferencerGenericFeatures {
+	_page = UrlUtil.PG_FEATS;
+	_tag = "feat";
+	_prop = "feat";
 }
 
 class _DataLoaderDereferencerItemEntries extends _DataLoaderDereferencerBase {
@@ -240,6 +302,9 @@ class _DataLoaderDereferencer {
 		this._REF_TYPE_TO_DEREFERENCER["refOptionalfeature"] =
 			new _DataLoaderDereferencerOptionalfeatures();
 
+		this._REF_TYPE_TO_DEREFERENCER["refFeat"] =
+			new _DataLoaderDereferencerFeats();
+
 		this._REF_TYPE_TO_DEREFERENCER["refItemEntry"] =
 			new _DataLoaderDereferencerItemEntries();
 
@@ -260,6 +325,7 @@ class _DataLoaderDereferencer {
 	 * @param {string} page
 	 * @param {string} propEntries
 	 * @param {string} propIsRef
+	 * @param {_DataLoaderConst.LOADSPACE_SITE | _DataLoaderConst.LOADSPACE_BREW | _DataLoaderConst.LOADSPACE_PRERELEASE | null} loadspace
 	 */
 	static async pGetDereferenced (
 		entities,
@@ -267,6 +333,7 @@ class _DataLoaderDereferencer {
 		{
 			propEntries = "entries",
 			propIsRef = null,
+			loadspace = null,
 		} = {},
 	) {
 		if (page.toLowerCase().endsWith(".html")) throw new Error(`Could not dereference "${page}" content. Dereferencing is only supported for props!`);
@@ -286,8 +353,8 @@ class _DataLoaderDereferencer {
 			entriesWithoutRefs,
 		});
 
-		await this._pGetDereferenced_pDoDereference({propEntries, entriesWithRefs, entriesWithoutRefs});
-		this._pGetDereferenced_doNotifyFailed({entriesWithRefs});
+		await this._pGetDereferenced_pDoDereference({propEntries, entriesWithRefs, entriesWithoutRefs, loadspace});
+		this._pGetDereferenced_doNotifyFailed({entriesWithRefs, entities});
 		this._pGetDereferenced_doPopulateOutput({page, out, entriesWithoutRefs, entriesWithRefs});
 
 		return out;
@@ -331,7 +398,7 @@ class _DataLoaderDereferencer {
 
 	static _MAX_DEREFERENCE_LOOPS = 25; // conservatively avoid infinite looping
 
-	static async _pGetDereferenced_pDoDereference ({propEntries, entriesWithRefs, entriesWithoutRefs}) {
+	static async _pGetDereferenced_pDoDereference ({propEntries, entriesWithRefs, entriesWithoutRefs, loadspace}) {
 		for (let i = 0; i < this._MAX_DEREFERENCE_LOOPS; ++i) {
 			if (!Object.keys(entriesWithRefs).length) break;
 
@@ -345,7 +412,7 @@ class _DataLoaderDereferencer {
 
 					for (const {type} of toReplaceMetas) {
 						if (!this._REF_TYPE_TO_DEREFERENCER[type]) continue;
-						await this._REF_TYPE_TO_DEREFERENCER[type].pPreloadRefContent();
+						await this._REF_TYPE_TO_DEREFERENCER[type].pPreloadRefContent({loadspace});
 					}
 
 					let cntReplaces = 0;
@@ -411,7 +478,7 @@ class _DataLoaderDereferencer {
 
 	/* -------------------------------------------- */
 
-	static _pGetDereferenced_doNotifyFailed ({entriesWithRefs}) {
+	static _pGetDereferenced_doNotifyFailed ({entriesWithRefs, entities}) {
 		const entriesWithRefsVals = Object.values(entriesWithRefs)
 			.map(hashToEntry => Object.values(hashToEntry))
 			.flat();
@@ -427,13 +494,19 @@ class _DataLoaderDereferencer {
 						case "refClassFeature": (missingRefSets["classFeature"] = missingRefSets["classFeature"] || new Set()).add(obj.classFeature); break;
 						case "refSubclassFeature": (missingRefSets["subclassFeature"] = missingRefSets["subclassFeature"] || new Set()).add(obj.subclassFeature); break;
 						case "refOptionalfeature": (missingRefSets["optionalfeature"] = missingRefSets["optionalfeature"] || new Set()).add(obj.optionalfeature); break;
+						case "refFeat": (missingRefSets["feat"] = missingRefSets["feat"] || new Set()).add(obj.feat); break;
 						case "refItemEntry": (missingRefSets["itemEntry"] = missingRefSets["itemEntry"] || new Set()).add(obj.itemEntry); break;
 					}
 				},
 			},
 		);
 
-		_DataLoaderInternalUtil.doNotifyFailedDereferences({missingRefSets});
+		_DataLoaderInternalUtil.doNotifyFailedDereferences({
+			missingRefSets,
+			diagnostics: entities
+				.map(ent => ent.__diagnostic)
+				.filter(Boolean),
+		});
 	}
 
 	/* -------------------------------------------- */
@@ -461,6 +534,11 @@ class _DataLoaderDereferencer {
 // region Cache
 
 class _DataLoaderCache {
+	static _PARTITION_UNKNOWN = 0;
+	static _PARTITION_SITE = 1;
+	static _PARTITION_PRERELEASE = 2;
+	static _PARTITION_BREW = 3;
+
 	_cache = {};
 	_cacheSiteLists = {};
 	_cachePrereleaseLists = {};
@@ -502,36 +580,63 @@ class _DataLoaderCache {
 		if (ent === _DataLoaderConst.ENTITY_NULL) return;
 
 		// region Set site/prerelease/brew list cache
-		const sourceJson = Parser.sourceJsonToJson(sourceClean);
-		if (SourceUtil.isSiteSource(sourceJson)) {
-			this._set_addToPartition({
-				cache: this._cacheSiteLists,
-				pageClean,
-				hashClean,
-				ent,
-			});
-			return;
-		}
+		switch (this._set_getPartition(ent)) {
+			case this.constructor._PARTITION_SITE: {
+				return this._set_addToPartition({
+					cache: this._cacheSiteLists,
+					pageClean,
+					hashClean,
+					ent,
+				});
+			}
 
-		if (PrereleaseUtil.hasSourceJson(sourceJson)) {
-			this._set_addToPartition({
-				cache: this._cachePrereleaseLists,
-				pageClean,
-				hashClean,
-				ent,
-			});
-			return;
-		}
+			case this.constructor._PARTITION_PRERELEASE: {
+				return this._set_addToPartition({
+					cache: this._cachePrereleaseLists,
+					pageClean,
+					hashClean,
+					ent,
+				});
+			}
 
-		if (BrewUtil2.hasSourceJson(sourceJson)) {
-			this._set_addToPartition({
-				cache: this._cacheBrewLists,
-				pageClean,
-				hashClean,
-				ent,
-			});
+			case this.constructor._PARTITION_BREW: {
+				return this._set_addToPartition({
+					cache: this._cacheBrewLists,
+					pageClean,
+					hashClean,
+					ent,
+				});
+			}
+
+			// Skip by default
 		}
 		// endregion
+	}
+
+	_set_getPartition (ent) {
+		if (ent.adventure) return this._set_getPartition_fromSource(SourceUtil.getEntitySource(ent.adventure));
+		if (ent.book) return this._set_getPartition_fromSource(SourceUtil.getEntitySource(ent.book));
+
+		if (ent.__prop !== "item" || ent._category !== "Specific Variant") return this._set_getPartition_fromSource(SourceUtil.getEntitySource(ent));
+
+		// "Specific Variant" items have a dual source. For the purposes of partitioning:
+		//   - only items with both `baseitem` source and `magicvariant` source both "site" sources
+		//   - items which include any brew are treated as brew
+		//   - items which include any prerelease (and no brew) are treated as prerelease
+		const entitySource = SourceUtil.getEntitySource(ent);
+		const partitionBaseitem = this._set_getPartition_fromSource(entitySource);
+		const partitionMagicvariant = this._set_getPartition_fromSource(ent._baseSource ?? entitySource);
+
+		if (partitionBaseitem === partitionMagicvariant && partitionBaseitem === this.constructor._PARTITION_SITE) return this.constructor._PARTITION_SITE;
+		if (partitionBaseitem === this.constructor._PARTITION_BREW || partitionMagicvariant === this.constructor._PARTITION_BREW) return this.constructor._PARTITION_BREW;
+		return this.constructor._PARTITION_PRERELEASE;
+	}
+
+	_set_getPartition_fromSource (partitionSource) {
+		if (SourceUtil.isSiteSource(partitionSource) || partitionSource === VeCt.STR_GENERIC) return this.constructor._PARTITION_SITE;
+		if (PrereleaseUtil.hasSourceJson(partitionSource)) return this.constructor._PARTITION_PRERELEASE;
+		if (BrewUtil2.hasSourceJson(partitionSource)) return this.constructor._PARTITION_BREW;
+		return this.constructor._PARTITION_UNKNOWN;
 	}
 
 	_set_addToPartition ({cache, pageClean, hashClean, ent}) {
@@ -597,6 +702,7 @@ class _DataTypeLoader {
 	async _pPrePopulate ({data, isPrerelease, isBrew}) { /* Implement as required */ }
 
 	async pGetSiteData ({pageClean, sourceClean}) {
+		if (_DataLoaderConst.isSourceAllNonSite(sourceClean)) return {};
 		const propCache = this._getSiteIdent({pageClean, sourceClean});
 		this._cache_pSiteData[propCache] = this._cache_pSiteData[propCache] || this._pGetSiteData({pageClean, sourceClean});
 		return this._cache_pSiteData[propCache];
@@ -630,16 +736,26 @@ class _DataTypeLoader {
 
 	async pGetPostCacheData ({siteData = null, prereleaseData = null, brewData = null, lockToken2}) { /* Implement as required */ }
 
-	async _pGetPostCacheData_obj_withCache ({obj, propCache, lockToken2}) {
-		this._cache_pPostCaches[propCache] = this._cache_pPostCaches[propCache] || this._pGetPostCacheData_obj({obj, lockToken2});
+	async _pGetPostCacheData_obj_withCache ({obj, propCache, lockToken2, loadspace}) {
+		if (obj == null) return null;
+
+		this._cache_pPostCaches[propCache] = this._cache_pPostCaches[propCache] || this._pGetPostCacheData_obj({obj, lockToken2, loadspace});
 		return this._cache_pPostCaches[propCache];
 	}
 
-	async _pGetPostCacheData_obj ({obj, lockToken2}) { throw new Error("Unimplemented!"); }
+	/**
+	 * @param obj
+	 * @param lockToken2
+	 * @param {_DataLoaderConst.LOADSPACE_SITE | _DataLoaderConst.LOADSPACE_BREW | _DataLoaderConst.LOADSPACE_PRERELEASE | null} loadspace
+	 *   Limit loading to a specific loadspace. Note that this is only used for site data,
+	 *   as we expect site data to never depend on prerelease content/homebrew, but prerelease content/homebrew
+	 *   may inter-depend and/or depend on site data.
+	 */
+	async _pGetPostCacheData_obj ({obj, lockToken2, loadspace}) { throw new Error("Unimplemented!"); }
 
 	hasCustomCacheStrategy ({obj}) { return false; }
 
-	addToCacheCustom ({cache, obj}) { /* Implement as required */ }
+	addToCacheCustom ({cache, obj, propAllowlist}) { /* Implement as required */ }
 }
 
 class _DataTypeLoaderSingleSource extends _DataTypeLoader {
@@ -708,6 +824,13 @@ class _DataTypeLoaderCharoption extends _DataTypeLoaderSingleSource {
 	_filename = "charcreationoptions.json";
 }
 
+class _DataTypeLoaderBastion extends _DataTypeLoaderSingleSource {
+	static PROPS = ["facility"];
+	static PAGE = UrlUtil.PG_BASTIONS;
+
+	_filename = "bastions.json";
+}
+
 class _DataTypeLoaderTrapHazard extends _DataTypeLoaderSingleSource {
 	static PROPS = ["trap", "hazard"];
 	static PAGE = UrlUtil.PG_TRAPS_HAZARDS;
@@ -754,10 +877,34 @@ class _DataTypeLoaderLegendaryGroup extends _DataTypeLoaderSingleSource {
 	_filename = "bestiary/legendarygroups.json";
 }
 
+class _DataTypeLoaderItemProperty extends _DataTypeLoaderSingleSource {
+	static PROPS = ["itemProperty"];
+
+	_filename = "items-base.json";
+}
+
 class _DataTypeLoaderItemEntry extends _DataTypeLoaderSingleSource {
 	static PROPS = ["itemEntry"];
 
 	_filename = "items-base.json";
+}
+
+class _DataTypeLoaderItemMastery extends _DataTypeLoaderSingleSource {
+	static PROPS = ["itemMastery"];
+
+	_filename = "items-base.json";
+
+	async _pPrePopulate ({data, isPrerelease, isBrew}) {
+		// Ensure properties are loaded
+		await Renderer.item.pGetSiteUnresolvedRefItems();
+		Renderer.item.addPrereleaseBrewPropertiesAndTypesFrom({data});
+	}
+}
+
+class _DataTypeLoaderEncounterShape extends _DataTypeLoaderSingleSource {
+	static PROPS = ["encounterShape"];
+
+	_filename = "encounterbuilder.json";
 }
 
 class _DataTypeLoaderBackgroundFluff extends _DataTypeLoaderSingleSource {
@@ -776,20 +923,28 @@ class _DataTypeLoaderFeatFluff extends _DataTypeLoaderSingleSource {
 	_filename = "fluff-feats.json";
 }
 
+class _DataTypeLoaderOptionalfeatureFluff extends _DataTypeLoaderSingleSource {
+	static PROPS = ["optionalfeatureFluff"];
+	static PAGE = UrlUtil.PG_OPT_FEATURES;
+	static IS_FLUFF = true;
+
+	_filename = "fluff-optionalfeatures.json";
+}
+
+class _DataTypeLoaderRewardFluff extends _DataTypeLoaderSingleSource {
+	static PROPS = ["rewardFluff"];
+	static PAGE = UrlUtil.PG_REWARDS;
+	static IS_FLUFF = true;
+
+	_filename = "fluff-rewards.json";
+}
+
 class _DataTypeLoaderItemFluff extends _DataTypeLoaderSingleSource {
 	static PROPS = ["itemFluff"];
 	static PAGE = UrlUtil.PG_ITEMS;
 	static IS_FLUFF = true;
 
 	_filename = "fluff-items.json";
-}
-
-class _DataTypeLoaderRaceFluff extends _DataTypeLoaderSingleSource {
-	static PROPS = ["raceFluff"];
-	static PAGE = UrlUtil.PG_RACES;
-	static IS_FLUFF = true;
-
-	_filename = "fluff-races.json";
 }
 
 class _DataTypeLoaderLanguageFluff extends _DataTypeLoaderSingleSource {
@@ -824,6 +979,14 @@ class _DataTypeLoaderCharoptionFluff extends _DataTypeLoaderSingleSource {
 	_filename = "fluff-charcreationoptions.json";
 }
 
+class _DataTypeLoaderBastionFluff extends _DataTypeLoaderSingleSource {
+	static PROPS = ["facilityFluff"];
+	static PAGE = UrlUtil.PG_BASTIONS;
+	static IS_FLUFF = true;
+
+	_filename = "fluff-bastions.json";
+}
+
 class _DataTypeLoaderRecipeFluff extends _DataTypeLoaderSingleSource {
 	static PROPS = ["recipeFluff"];
 	static PAGE = UrlUtil.PG_RECIPES;
@@ -838,6 +1001,14 @@ class _DataTypeLoaderConditionDiseaseFluff extends _DataTypeLoaderSingleSource {
 	static IS_FLUFF = true;
 
 	_filename = "fluff-conditionsdiseases.json";
+}
+
+class _DataTypeLoaderTrapHazardFluff extends _DataTypeLoaderSingleSource {
+	static PROPS = ["trapFluff", "hazardFluff"];
+	static PAGE = UrlUtil.PG_TRAPS_HAZARDS;
+	static IS_FLUFF = true;
+
+	_filename = "fluff-trapshazards.json";
 }
 
 class _DataTypeLoaderPredefined extends _DataTypeLoader {
@@ -864,10 +1035,27 @@ class _DataTypeLoaderPredefined extends _DataTypeLoader {
 }
 
 class _DataTypeLoaderRace extends _DataTypeLoaderPredefined {
-	static PROPS = ["race", "subrace"];
+	static PROPS = [...UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_RACES]];
 	static PAGE = UrlUtil.PG_RACES;
 
 	_loader = "race";
+	_loadJsonArgs = {isAddBaseRaces: true};
+	_loadPrereleaseArgs = {isAddBaseRaces: true};
+	_loadBrewArgs = {isAddBaseRaces: true};
+}
+
+class _DataTypeLoaderRaceFluff extends _DataTypeLoaderPredefined {
+	static PROPS = ["raceFluff"];
+	static PAGE = UrlUtil.PG_RACES;
+	static IS_FLUFF = true;
+
+	_loader = "raceFluff";
+}
+
+class _DataTypeLoaderRaceFeature extends _DataTypeLoaderPredefined {
+	static PROPS = ["raceFeature"];
+
+	_loader = "raceFeature";
 	_loadJsonArgs = {isAddBaseRaces: true};
 	_loadPrereleaseArgs = {isAddBaseRaces: true};
 	_loadBrewArgs = {isAddBaseRaces: true};
@@ -901,27 +1089,33 @@ class _DataTypeLoaderLanguage extends _DataTypeLoaderPredefined {
 	_loader = "language";
 }
 
-class _DataTypeLoaderRecipe extends _DataTypeLoaderPredefined {
-	static PROPS = ["recipe"];
-	static PAGE = UrlUtil.PG_RECIPES;
-
-	_loader = "recipe";
-}
-
 class _DataTypeLoaderMultiSource extends _DataTypeLoader {
 	_prop;
 
-	_getSiteIdent ({pageClean, sourceClean}) { return `${this._prop}__${sourceClean}`; }
+	_getSiteIdent ({pageClean, sourceClean}) {
+		// use `.toString()` in case `sourceClean` is a `Symbol`
+		return `${this._prop}__${sourceClean.toString()}`;
+	}
 
 	async _pGetSiteData ({pageClean, sourceClean}) {
-		const source = Parser.sourceJsonToJson(sourceClean);
-		const data = await DataUtil[this._prop].pLoadSingleSource(source);
+		const data = await this._pGetSiteData_data({sourceClean});
 
 		if (data == null) return {};
 
 		await this._pPrePopulate({data});
 
 		return data;
+	}
+
+	async _pGetSiteData_data ({sourceClean}) {
+		if (sourceClean === _DataLoaderConst.SOURCE_SITE_ALL) return this._pGetSiteDataAll();
+
+		const source = Parser.sourceJsonToJson(sourceClean);
+		return DataUtil[this._prop].pLoadSingleSource(source);
+	}
+
+	async _pGetSiteDataAll () {
+		return DataUtil[this._prop].loadJSON();
 	}
 }
 
@@ -932,7 +1126,7 @@ class _DataTypeLoaderCustomMonster extends _DataTypeLoaderMultiSource {
 	_prop = "monster";
 
 	async _pGetSiteData ({pageClean, sourceClean}) {
-		await DataUtil.monster.pPreloadMeta();
+		await DataUtil.monster.pPreloadLegendaryGroups();
 		return super._pGetSiteData({pageClean, sourceClean});
 	}
 
@@ -950,7 +1144,7 @@ class _DataTypeLoaderCustomMonsterFluff extends _DataTypeLoaderMultiSource {
 }
 
 class _DataTypeLoaderCustomSpell extends _DataTypeLoaderMultiSource {
-	static PROPS = ["spell"];
+	static PROPS = [...UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_SPELLS]];
 	static PAGE = UrlUtil.PG_SPELLS;
 
 	_prop = "spell";
@@ -963,35 +1157,78 @@ class _DataTypeLoaderCustomSpell extends _DataTypeLoaderMultiSource {
 }
 
 class _DataTypeLoaderCustomSpellFluff extends _DataTypeLoaderMultiSource {
-	static PROPS = ["spell"];
+	static PROPS = ["spellFluff"];
 	static PAGE = UrlUtil.PG_SPELLS;
 	static IS_FLUFF = true;
 
 	_prop = "spellFluff";
 }
 
-class _DataTypeLoaderCustomClassesSubclass extends _DataTypeLoader {
-	static PROPS = ["raw_class", "raw_subclass", "class", "subclass"];
+class _DataTypeLoaderClassSubclassFluff extends _DataTypeLoaderMultiSource {
+	static PROPS = ["classFluff", "subclassFluff"];
 	static PAGE = UrlUtil.PG_CLASSES;
+	static IS_FLUFF = true;
 
-	// Note that this only loads these specific props, to avoid deadlock incurred by dereferencing class/subclass features
-	static _PROPS_RAWABLE = ["class", "subclass"];
+	_getSiteIdent ({pageClean, sourceClean}) {
+		// use `.toString()` in case `sourceClean` is a `Symbol`
+		return `${this.constructor.PROPS.join("__")}__${sourceClean.toString()}`;
+	}
+
+	async _pGetSiteData ({pageClean, sourceClean}) {
+		return this._pGetSiteDataAll();
+	}
+
+	async _pGetSiteDataAll () {
+		const jsons = await this.constructor.PROPS.pMap(prop => DataUtil[prop].loadJSON());
+		const out = {};
+		jsons.forEach(json => Object.assign(out, {...json}));
+		return out;
+	}
+}
+
+/** @abstract */
+class _DataTypeLoaderCustomRawable extends _DataTypeLoader {
+	static _PROPS_RAWABLE;
 
 	hasPhase2Cache = true;
 
 	_getSiteIdent ({pageClean, sourceClean}) { return `${pageClean}__${this.constructor.name}`; }
 
 	async _pGetSiteData ({pageClean, sourceClean}) {
-		const json = await DataUtil.class.loadRawJSON();
+		const json = await this._pGetRawSiteData();
 		return this.constructor._getAsRawPrefixed(json, {propsRaw: this.constructor._PROPS_RAWABLE});
 	}
+
+	/** @abstract */
+	async _pGetRawSiteData () { throw new Error("Unimplemented!"); }
 
 	async _pGetStoredPrereleaseBrewData ({brewUtil, isPrerelease, isBrew}) {
 		const prereleaseBrew = await brewUtil.pGetBrewProcessed();
 		return this.constructor._getAsRawPrefixed(prereleaseBrew, {propsRaw: this.constructor._PROPS_RAWABLE});
 	}
 
-	async _pGetPostCacheData_obj ({obj, lockToken2}) {
+	static _pGetDereferencedData_doNotifyFailed ({ent, uids, prop}) {
+		const missingRefSets = {
+			[prop]: new Set(uids),
+		};
+
+		_DataLoaderInternalUtil.doNotifyFailedDereferences({
+			missingRefSets,
+			diagnostics: [ent.__diagnostic].filter(Boolean),
+		});
+	}
+}
+
+class _DataTypeLoaderCustomClassesSubclass extends _DataTypeLoaderCustomRawable {
+	static PROPS = ["raw_class", "raw_subclass", "class", "subclass"];
+	static PAGE = UrlUtil.PG_CLASSES;
+
+	// Note that this only loads these specific props, to avoid deadlock incurred by dereferencing class/subclass features
+	static _PROPS_RAWABLE = ["class", "subclass"];
+
+	async _pGetRawSiteData () { return DataUtil.class.loadRawJSON(); }
+
+	async _pGetPostCacheData_obj ({obj, lockToken2, loadspace}) {
 		if (!obj) return null;
 
 		const out = {};
@@ -1100,6 +1337,8 @@ class _DataTypeLoaderCustomClassesSubclass extends _DataTypeLoader {
 				// Skip over missing links
 				if (!feature) return notFoundUids.push(uid);
 
+				feature.type ||= "entries";
+
 				if (displayText) feature._displayName = displayText;
 				if (featureRef.tableDisplayName) feature._displayNameTable = featureRef.tableDisplayName;
 
@@ -1113,17 +1352,9 @@ class _DataTypeLoaderCustomClassesSubclass extends _DataTypeLoader {
 				(byLevel[feature.level || 1] = byLevel[feature.level || 1] || []).push(feature);
 			});
 
-		this._pGetDereferencedData_doNotifyFailed({uids: notFoundUids, prop: propFeature});
+		this._pGetDereferencedData_doNotifyFailed({ent: clsOrSc, uids: notFoundUids, prop: propFeature});
 
 		return byLevel;
-	}
-
-	static _pGetDereferencedData_doNotifyFailed ({uids, prop}) {
-		const missingRefSets = {
-			[prop]: new Set(uids),
-		};
-
-		_DataLoaderInternalUtil.doNotifyFailedDereferences({missingRefSets});
 	}
 
 	async pGetPostCacheData ({siteData = null, prereleaseData = null, brewData = null, lockToken2}) {
@@ -1155,20 +1386,25 @@ class _DataTypeLoaderCustomClassSubclassFeature extends _DataTypeLoader {
 		return this.constructor._getAsRawPrefixed(prereleaseBrew, {propsRaw: this.constructor._PROPS_RAWABLE});
 	}
 
-	async _pGetPostCacheData_obj ({obj, lockToken2}) {
+	async _pGetPostCacheData_obj ({obj, lockToken2, loadspace}) {
 		if (!obj) return null;
 
 		const out = {};
 
-		if (obj.raw_classFeature?.length) out.classFeature = (await _DataLoaderDereferencer.pGetDereferenced(obj.raw_classFeature, "classFeature"))?.classFeature || [];
-		if (obj.raw_subclassFeature?.length) out.subclassFeature = (await _DataLoaderDereferencer.pGetDereferenced(obj.raw_subclassFeature, "subclassFeature"))?.subclassFeature || [];
+		if (obj.raw_classFeature?.length) out.classFeature = (await _DataLoaderDereferencer.pGetDereferenced(obj.raw_classFeature, "classFeature", {loadspace}))?.classFeature || [];
+		if (obj.raw_subclassFeature?.length) out.subclassFeature = (await _DataLoaderDereferencer.pGetDereferenced(obj.raw_subclassFeature, "subclassFeature", {loadspace}))?.subclassFeature || [];
 
 		return out;
 	}
 
 	async pGetPostCacheData ({siteData = null, prereleaseData = null, brewData = null, lockToken2}) {
 		return {
-			siteDataPostCache: await this._pGetPostCacheData_obj_withCache({obj: siteData, lockToken2, propCache: "site"}),
+			siteDataPostCache: await this._pGetPostCacheData_obj_withCache({
+				obj: siteData,
+				lockToken2,
+				propCache: "site",
+				loadspace: _DataLoaderConst.LOADSPACE_SITE,
+			}),
 			prereleaseDataPostCache: await this._pGetPostCacheData_obj({obj: prereleaseData, lockToken2}),
 			brewDataPostCache: await this._pGetPostCacheData_obj({obj: brewData, lockToken2}),
 		};
@@ -1176,7 +1412,7 @@ class _DataTypeLoaderCustomClassSubclassFeature extends _DataTypeLoader {
 }
 
 class _DataTypeLoaderCustomItem extends _DataTypeLoader {
-	static PROPS = ["item", "itemGroup", "itemType", "itemEntry", "itemProperty", "itemTypeAdditionalEntries", "baseitem", "magicvariant"];
+	static PROPS = [...UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_ITEMS]];
 	static PAGE = UrlUtil.PG_ITEMS;
 
 	/**
@@ -1199,22 +1435,26 @@ class _DataTypeLoaderCustomItem extends _DataTypeLoader {
 	}
 
 	async _pGetStoredPrereleaseBrewData ({brewUtil, isPrerelease, isBrew}) {
-		const prereleaseBrew = await brewUtil.pGetBrewProcessed();
-
+		const prereleaseBrewData = await brewUtil.pGetBrewProcessed();
+		await this._pPrePopulate({data: prereleaseBrewData, isPrerelease, isBrew});
 		return {
-			item: await Renderer.item.pGetSiteUnresolvedRefItemsFromPrereleaseBrew({brewUtil, brew: prereleaseBrew}),
-			itemEntry: prereleaseBrew.itemEntry || [],
+			item: await Renderer.item.pGetSiteUnresolvedRefItemsFromPrereleaseBrew({brewUtil, brew: prereleaseBrewData}),
+			itemEntry: prereleaseBrewData.itemEntry || [],
 		};
 	}
 
-	async _pGetPostCacheData_obj ({siteData, obj, lockToken2}) {
+	async _pPrePopulate ({data, isPrerelease, isBrew}) {
+		Renderer.item.addPrereleaseBrewPropertiesAndTypesFrom({data});
+	}
+
+	async _pGetPostCacheData_obj ({obj, lockToken2, loadspace}) {
 		if (!obj) return null;
 
 		const out = {};
 
 		if (obj.item?.length) {
-			out.item = (await _DataLoaderDereferencer.pGetDereferenced(obj.item, "item", {propEntries: "entries", propIsRef: "hasRefs"}))?.item || [];
-			out.item = (await _DataLoaderDereferencer.pGetDereferenced(out.item, "item", {propEntries: "_fullEntries", propIsRef: "hasRefs"}))?.item || [];
+			out.item = (await _DataLoaderDereferencer.pGetDereferenced(obj.item, "item", {propEntries: "entries", propIsRef: "hasRefs", loadspace}))?.item || [];
+			out.item = (await _DataLoaderDereferencer.pGetDereferenced(out.item, "item", {propEntries: "_fullEntries", propIsRef: "hasRefs", loadspace}))?.item || [];
 		}
 
 		return out;
@@ -1222,7 +1462,12 @@ class _DataTypeLoaderCustomItem extends _DataTypeLoader {
 
 	async pGetPostCacheData ({siteData = null, prereleaseData = null, brewData = null, lockToken2}) {
 		return {
-			siteDataPostCache: await this._pGetPostCacheData_obj_withCache({obj: siteData, lockToken2, propCache: "site"}),
+			siteDataPostCache: await this._pGetPostCacheData_obj_withCache({
+				obj: siteData,
+				lockToken2,
+				propCache: "site",
+				loadspace: _DataLoaderConst.LOADSPACE_SITE,
+			}),
 			prereleaseDataPostCache: await this._pGetPostCacheData_obj({obj: prereleaseData, lockToken2}),
 			brewDataPostCache: await this._pGetPostCacheData_obj({obj: brewData, lockToken2}),
 		};
@@ -1241,25 +1486,13 @@ class _DataTypeLoaderCustomCard extends _DataTypeLoader {
 	}
 }
 
-class _DataTypeLoaderCustomDeck extends _DataTypeLoader {
+class _DataTypeLoaderCustomDeck extends _DataTypeLoaderCustomRawable {
 	static PROPS = ["raw_deck", "deck"];
 	static PAGE = UrlUtil.PG_DECKS;
 
 	static _PROPS_RAWABLE = ["deck"];
 
-	hasPhase2Cache = true;
-
-	_getSiteIdent ({pageClean, sourceClean}) { return `${pageClean}__${this.constructor.name}`; }
-
-	async _pGetSiteData ({pageClean, sourceClean}) {
-		const json = await DataUtil.deck.loadRawJSON();
-		return this.constructor._getAsRawPrefixed(json, {propsRaw: this.constructor._PROPS_RAWABLE});
-	}
-
-	async _pGetStoredPrereleaseBrewData ({brewUtil, isPrerelease, isBrew}) {
-		const prereleaseBrew = await brewUtil.pGetBrewProcessed();
-		return this.constructor._getAsRawPrefixed(prereleaseBrew, {propsRaw: this.constructor._PROPS_RAWABLE});
-	}
+	async _pGetRawSiteData () { return DataUtil.deck.loadRawJSON(); }
 
 	async _pGetPostCacheData_obj ({obj, lockToken2}) {
 		if (!obj) return null;
@@ -1308,19 +1541,65 @@ class _DataTypeLoaderCustomDeck extends _DataTypeLoader {
 
 				return [...new Array(count)].map(() => MiscUtil.copyFast(card));
 			}))
-			.flat();
+			.flat()
+			.filter(Boolean);
 
-		this._pGetDereferencedData_doNotifyFailed({uids: notFoundUids, prop: "card"});
+		this._pGetDereferencedData_doNotifyFailed({ent: deck, uids: notFoundUids, prop: "card"});
 
 		return out;
 	}
 
-	static _pGetDereferencedData_doNotifyFailed ({uids, prop}) {
-		const missingRefSets = {
-			[prop]: new Set(uids),
+	async pGetPostCacheData ({siteData = null, prereleaseData = null, brewData = null, lockToken2}) {
+		return {
+			siteDataPostCache: await this._pGetPostCacheData_obj_withCache({obj: siteData, lockToken2, propCache: "site"}),
+			prereleaseDataPostCache: await this._pGetPostCacheData_obj({obj: prereleaseData, lockToken2}),
+			brewDataPostCache: await this._pGetPostCacheData_obj({obj: brewData, lockToken2}),
 		};
+	}
+}
 
-		_DataLoaderInternalUtil.doNotifyFailedDereferences({missingRefSets});
+class _DataTypeLoaderRecipe extends _DataTypeLoaderCustomRawable {
+	static PROPS = ["raw_recipe", "recipe"];
+	static PAGE = UrlUtil.PG_RECIPES;
+
+	static _PROPS_RAWABLE = ["recipe"];
+
+	async _pGetRawSiteData () { return DataUtil.recipe.loadRawJSON(); }
+
+	async _pGetPostCacheData_obj ({obj, lockToken2}) {
+		if (!obj) return null;
+
+		const out = {};
+
+		if (obj.raw_recipe?.length) out.recipe = await obj.raw_recipe.pSerialAwaitMap(ent => this.constructor._pGetDereferencedRecipeData(ent, {lockToken2}));
+
+		return out;
+	}
+
+	static async _pGetDereferencedRecipeData (recipe, {lockToken2}) {
+		recipe = MiscUtil.copyFast(recipe);
+
+		Renderer.recipe.populateFullIngredients(recipe);
+
+		const fluff = await this._pGetDereferencedFluffData(recipe, {lockToken2});
+		if (fluff) recipe.fluff = fluff;
+
+		return recipe;
+	}
+
+	static async _pGetDereferencedFluffData (recipe, {lockToken2}) {
+		const fluff = await Renderer.utils.pGetFluff({
+			entity: recipe,
+			fluffProp: "recipeFluff",
+			lockToken2,
+		});
+		if (!fluff) return null;
+
+		const cpyFluff = MiscUtil.copyFast(fluff);
+		delete cpyFluff.name;
+		delete cpyFluff.source;
+
+		return cpyFluff;
 	}
 
 	async pGetPostCacheData ({siteData = null, prereleaseData = null, brewData = null, lockToken2}) {
@@ -1352,7 +1631,9 @@ class _DataTypeLoaderCustomQuickref extends _DataTypeLoader {
 
 	hasCustomCacheStrategy ({obj}) { return this.constructor.PROPS.some(prop => obj[prop]?.length); }
 
-	addToCacheCustom ({cache, obj}) {
+	addToCacheCustom ({cache, obj, propAllowlist}) {
+		if (!this.constructor.PROPS.every(prop => propAllowlist.has(prop))) return [];
+
 		obj.referenceData.forEach((chapter, ixChapter) => this._addToCacheCustom_chapter({cache, chapter, ixChapter}));
 		return [...this.constructor.PROPS];
 	}
@@ -1396,7 +1677,9 @@ class _DataTypeLoaderCustomAdventureBook extends _DataTypeLoader {
 
 	hasCustomCacheStrategy ({obj}) { return this.constructor.PROPS.some(prop => obj[prop]?.length); }
 
-	addToCacheCustom ({cache, obj}) {
+	addToCacheCustom ({cache, obj, propAllowlist}) {
+		if (!this.constructor.PROPS.every(prop => propAllowlist.has(prop))) return [];
+
 		const [prop, propData] = this.constructor.PROPS;
 
 		// Get only the ids that exist in both data + contents
@@ -1483,6 +1766,16 @@ class _DataTypeLoaderCustomBook extends _DataTypeLoaderCustomAdventureBook {
 	_filename = "books.json";
 }
 
+class _DataTypeLoaderCitation extends _DataTypeLoader {
+	static PROPS = ["citation"];
+
+	_getSiteIdent ({pageClean, sourceClean}) { return this.constructor.name; }
+
+	async _pGetSiteData ({pageClean, sourceClean}) {
+		return {citation: []};
+	}
+}
+
 // endregion
 
 /* -------------------------------------------- */
@@ -1522,6 +1815,7 @@ class DataLoader {
 		"tableGroup": UrlUtil.PG_TABLES,
 		"language": UrlUtil.PG_LANGUAGES,
 		"recipe": UrlUtil.PG_RECIPES,
+		"facility": UrlUtil.PG_BASTIONS,
 		"classFeature": UrlUtil.PG_CLASS_SUBCLASS_FEATURES,
 		"subclassFeature": UrlUtil.PG_CLASS_SUBCLASS_FEATURES,
 		"reference": UrlUtil.PG_QUICKREF,
@@ -1570,10 +1864,12 @@ class DataLoader {
 		_DataTypeLoaderCustomMonsterFluff.register({fnRegister});
 		_DataTypeLoaderCustomSpell.register({fnRegister});
 		_DataTypeLoaderCustomSpellFluff.register({fnRegister});
+		_DataTypeLoaderClassSubclassFluff.register({fnRegister});
 		// endregion
 
 		// region Predefined
 		_DataTypeLoaderRace.register({fnRegister});
+		_DataTypeLoaderRaceFeature.register({fnRegister});
 		_DataTypeLoaderDeity.register({fnRegister});
 		_DataTypeLoaderVariantrule.register({fnRegister});
 		_DataTypeLoaderTable.register({fnRegister});
@@ -1590,6 +1886,7 @@ class DataLoader {
 		_DataTypeLoaderCustomQuickref.register({fnRegister});
 		_DataTypeLoaderCustomAdventure.register({fnRegister});
 		_DataTypeLoaderCustomBook.register({fnRegister});
+		_DataTypeLoaderCitation.register({fnRegister});
 		// endregion
 
 		// region Single file
@@ -1601,6 +1898,7 @@ class DataLoader {
 		_DataTypeLoaderOptionalfeature.register({fnRegister});
 		_DataTypeLoaderReward.register({fnRegister});
 		_DataTypeLoaderCharoption.register({fnRegister});
+		_DataTypeLoaderBastion.register({fnRegister});
 
 		_DataTypeLoaderTrapHazard.register({fnRegister});
 		_DataTypeLoaderCultBoon.register({fnRegister});
@@ -1611,21 +1909,28 @@ class DataLoader {
 		_DataTypeLoaderSkill.register({fnRegister});
 		_DataTypeLoaderSense.register({fnRegister});
 		_DataTypeLoaderLegendaryGroup.register({fnRegister});
+		_DataTypeLoaderItemProperty.register({fnRegister});
 		_DataTypeLoaderItemEntry.register({fnRegister});
+		_DataTypeLoaderItemMastery.register({fnRegister});
+		_DataTypeLoaderEncounterShape.register({fnRegister});
 		// endregion
 
 		// region Fluff
 		_DataTypeLoaderBackgroundFluff.register({fnRegister});
 		_DataTypeLoaderFeatFluff.register({fnRegister});
+		_DataTypeLoaderOptionalfeatureFluff.register({fnRegister});
+		_DataTypeLoaderRewardFluff.register({fnRegister});
 		_DataTypeLoaderItemFluff.register({fnRegister});
 		_DataTypeLoaderRaceFluff.register({fnRegister});
 		_DataTypeLoaderLanguageFluff.register({fnRegister});
 		_DataTypeLoaderVehicleFluff.register({fnRegister});
 		_DataTypeLoaderObjectFluff.register({fnRegister});
 		_DataTypeLoaderCharoptionFluff.register({fnRegister});
+		_DataTypeLoaderBastionFluff.register({fnRegister});
 		_DataTypeLoaderRecipeFluff.register({fnRegister});
 
 		_DataTypeLoaderConditionDiseaseFluff.register({fnRegister});
+		_DataTypeLoaderTrapHazardFluff.register({fnRegister});
 		// endregion
 	}
 
@@ -1782,7 +2087,7 @@ class DataLoader {
 	 */
 	static async pCacheAndGet (page, source, hash, {isCopy = false, isRequired = false, isSilent = false, lockToken2} = {}) {
 		const fromCache = this.getFromCache(page, source, hash, {isCopy, _isReturnSentinel: true});
-		if (fromCache === _DataLoaderConst.ENTITY_NULL) return null;
+		if (fromCache === _DataLoaderConst.ENTITY_NULL) return this._getVerifiedRequiredEntity({pageClean: page, sourceClean: source, hashClean: hash, ent: null, isRequired});
 		if (fromCache) return fromCache;
 
 		const {page: pageClean, source: sourceClean, hash: hashClean} = _DataLoaderInternalUtil.getCleanPageSourceHash({page, source, hash});
@@ -1801,11 +2106,15 @@ class DataLoader {
 		const {siteData = null, prereleaseData = null, brewData = null} = await this._pCacheAndGet_getCacheMeta({pageClean, sourceClean, dataLoader});
 		await this._pCacheAndGet_processCacheMeta({dataLoader, siteData, prereleaseData, brewData, lockToken2});
 
-		return this.getFromCache(page, source, hash, {isCopy, _isInsertSentinelOnMiss: true});
+		return this.getFromCache(page, source, hash, {isCopy, isRequired, _isInsertSentinelOnMiss: true});
 	}
 
 	static async pCacheAndGetHash (page, hash, opts) {
-		const source = UrlUtil.decodeHash(hash).last();
+		const {source} = await UrlUtil.pAutoDecodeHash(hash, {page});
+		if (!source) {
+			if (opts.isRequired) throw new Error(`Could not find entity for page "${page}" with hash "${hash}"`);
+			return null;
+		}
 		return DataLoader.pCacheAndGet(page, source, hash, opts);
 	}
 
@@ -1913,7 +2222,7 @@ class DataLoader {
 
 		static _isPossibleSource ({parent, sourceClean}) { return parent._isPrereleaseSource({sourceClean}) && !Parser.SOURCE_JSON_TO_FULL[Parser.sourceJsonToJson(sourceClean)]; }
 		static _getBrewUtil () { return typeof PrereleaseUtil !== "undefined" ? PrereleaseUtil : null; }
-		static _pGetSourceIndex () { return DataUtil.prerelease.pLoadSourceIndex(); }
+		static async _pGetSourceIndex () { return DataUtil.prerelease.pLoadSourceIndex(await PrereleaseUtil.pGetCustomUrl()); }
 	};
 
 	static _BrewPreloader = class extends this._PrereleaseBrewPreloader {
@@ -1924,7 +2233,7 @@ class DataLoader {
 
 		static _isPossibleSource ({parent, sourceClean}) { return !parent._isSiteSource({sourceClean}) && !parent._isPrereleaseSource({sourceClean}); }
 		static _getBrewUtil () { return typeof BrewUtil2 !== "undefined" ? BrewUtil2 : null; }
-		static _pGetSourceIndex () { return DataUtil.brew.pLoadSourceIndex(); }
+		static async _pGetSourceIndex () { return DataUtil.brew.pLoadSourceIndex(await BrewUtil2.pGetCustomUrl()); }
 	};
 
 	static async _pCacheAndGet_getCacheMeta ({pageClean, sourceClean, dataLoader}) {
@@ -1998,7 +2307,7 @@ class DataLoader {
 		this._DATA_TYPE_LOADER_LIST
 			.filter(loader => loader.hasCustomCacheStrategy({obj: allDataMerged}))
 			.forEach(loader => {
-				const propsToRemove = loader.addToCacheCustom({cache: this._CACHE, obj: allDataMerged});
+				const propsToRemove = loader.addToCacheCustom({cache: this._CACHE, obj: allDataMerged, propAllowlist});
 				propsToRemove.forEach(prop => delete allDataMerged[prop]);
 			});
 
@@ -2024,7 +2333,7 @@ class DataLoader {
 		ent.__prop = ent.__prop || prop;
 
 		const page = this._PROP_TO_HASH_PAGE[prop];
-		const source = SourceUtil.getEntitySource(ent);
+		const source = SourceUtil.getEntitySource(ent); //
 		const hash = hashBuilder(ent);
 
 		const {page: propClean, source: sourceClean, hash: hashClean} = _DataLoaderInternalUtil.getCleanPageSourceHash({page: prop, source, hash});
@@ -2062,6 +2371,23 @@ class DataLoader {
 
 		return sourceClean.startsWith(_DataLoaderInternalUtil.getCleanSource({source: Parser.SRC_UA_PREFIX}))
 			|| sourceClean.startsWith(_DataLoaderInternalUtil.getCleanSource({source: Parser.SRC_UA_ONE_PREFIX}));
+	}
+
+	/* -------------------------------------------- */
+
+	static getDiagnosticsSummary (diagnostics) {
+		diagnostics = diagnostics.filter(Boolean);
+		if (!diagnostics.length) return "";
+
+		const filenames = diagnostics
+			.map(it => it.filename)
+			.filter(Boolean)
+			.unique()
+			.sort(SortUtil.ascSortLower);
+
+		if (!filenames.length) return "";
+
+		return `Filename${filenames.length === 1 ? " was" : "s were"}: ${filenames.map(it => `"${it}"`).join("; ")}.`;
 	}
 }
 

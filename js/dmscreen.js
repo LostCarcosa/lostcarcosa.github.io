@@ -1,4 +1,36 @@
-"use strict";
+import {
+	PANEL_TYP_EMPTY,
+	PANEL_TYP_STATS,
+	PANEL_TYP_ROLLBOX,
+	PANEL_TYP_RULES,
+	PANEL_TYP_CREATURE_SCALED_CR,
+	PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON,
+	PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON,
+	PANEL_TYP_TUBE,
+	PANEL_TYP_TWITCH,
+	PANEL_TYP_TWITCH_CHAT,
+	PANEL_TYP_ADVENTURES,
+	PANEL_TYP_BOOKS,
+	PANEL_TYP_IMAGE,
+	PANEL_TYP_GENERIC_EMBED,
+	PANEL_TYP_ERROR,
+	PANEL_TYP_BLANK,
+} from "./dmscreen/dmscreen-consts.js";
+import {DmMapper} from "./dmscreen/dmscreen-mapper.js";
+import {TimerTrackerMoonSpriteLoader} from "./dmscreen/dmscreen-timetracker.js";
+import {
+	PanelContentManager_Counter,
+	PanelContentManager_InitiativeTracker,
+	PanelContentManager_InitiativeTrackerCreatureViewer,
+	PanelContentManager_InitiativeTrackerPlayerViewV0,
+	PanelContentManager_InitiativeTrackerPlayerViewV1,
+	PanelContentManager_MoneyConverter,
+	PanelContentManager_NoteBox, PanelContentManager_TimeTracker,
+	PanelContentManager_UnitConverter,
+	PanelContentManagerFactory,
+} from "./dmscreen/dmscreen-panels.js";
+
+import {OmnisearchBacking} from "./omnisearch/omnisearch-backing.js";
 
 const UP = "UP";
 const RIGHT = "RIGHT";
@@ -10,42 +42,6 @@ const AX_Y = "AXIS_Y";
 const EVT_NAMESPACE = ".dm_screen";
 
 const TITLE_LOADING = "Loading...";
-
-const PANEL_TYP_EMPTY = 0;
-const PANEL_TYP_STATS = 1;
-const PANEL_TYP_ROLLBOX = 2;
-const PANEL_TYP_TEXTBOX = 3;
-const PANEL_TYP_RULES = 4;
-const PANEL_TYP_INITIATIVE_TRACKER = 5;
-const PANEL_TYP_UNIT_CONVERTER = 6;
-const PANEL_TYP_CREATURE_SCALED_CR = 7;
-const PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON = 71;
-const PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON = 72;
-const PANEL_TYP_TIME_TRACKER = 8;
-const PANEL_TYP_MONEY_CONVERTER = 9;
-const PANEL_TYP_TUBE = 10;
-const PANEL_TYP_TWITCH = 11;
-const PANEL_TYP_TWITCH_CHAT = 12;
-const PANEL_TYP_ADVENTURES = 13;
-const PANEL_TYP_BOOKS = 14;
-const PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V1 = 15;
-const PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V0 = 151;
-const PANEL_TYP_COUNTER = 16;
-const PANEL_TYP_IMAGE = 20;
-const PANEL_TYP_ADVENTURE_DYNAMIC_MAP = 21;
-const PANEL_TYP_GENERIC_EMBED = 90;
-const PANEL_TYP_ERROR = 98;
-const PANEL_TYP_BLANK = 99;
-
-const TIME_TRACKER_MOON_SPRITE = new Image();
-const TIME_TRACKER_MOON_SPRITE_LOADER = new Promise(resolve => {
-	TIME_TRACKER_MOON_SPRITE.onload = resolve;
-	TIME_TRACKER_MOON_SPRITE.onerror = () => {
-		TIME_TRACKER_MOON_SPRITE.hasError = true;
-		resolve();
-	};
-});
-TIME_TRACKER_MOON_SPRITE.src = "img/dmscreen/moon.png";
 
 class Board {
 	constructor () {
@@ -164,6 +160,14 @@ class Board {
 		}).appendTo(this.$creen);
 	}
 
+	doToggleFullscreen () {
+		this.isFullscreen = !this.isFullscreen;
+		$(document.body).toggleClass("is-fullscreen", this.isFullscreen);
+		this.doAdjust$creenCss();
+		this.doSaveStateDebounced();
+		this.$creen.trigger("panelResize");
+	}
+
 	doHideLoading () {
 		this.$creen.find(`.dm-screen-loading`).remove();
 	}
@@ -179,7 +183,7 @@ class Board {
 		await ExcludeUtil.pInitialise();
 
 		await Promise.all([
-			TIME_TRACKER_MOON_SPRITE_LOADER,
+			TimerTrackerMoonSpriteLoader.pInit(),
 			this.pLoadIndex(),
 			adventureLoader.pInit(),
 			bookLoader.pInit(),
@@ -188,11 +192,18 @@ class Board {
 			await this.pDoLoadUrlState();
 		} else if (await this.pHasSavedState()) {
 			await this.pDoLoadState();
-		} else {
-			this.doCheckFillSpaces();
 		}
+		this.doCheckFillSpaces({isSkipSave: true});
 		this.initGlobalHandlers();
 		await this._pLoadTempData();
+
+		$(document.body)
+			.on("keydown", evt => {
+				if (evt.key !== "Escape" || !this.isFullscreen) return;
+				evt.stopPropagation();
+				evt.preventDefault();
+				this.doToggleFullscreen();
+			});
 
 		window.dispatchEvent(new Event("toolsLoaded"));
 	}
@@ -283,13 +294,13 @@ class Board {
 		this.availContent = await SearchUiUtil.pGetContentIndices();
 
 		// add tabs
-		const omniTab = new AddMenuSearchTab(this.availContent);
-		const ruleTab = new AddMenuSearchTab(this.availRules, "rule");
-		const adventureTab = new AddMenuSearchTab(this.availAdventures, "adventure", adventureOrBookIdToSource);
-		const bookTab = new AddMenuSearchTab(this.availBooks, "book", adventureOrBookIdToSource);
-		const embedTab = new AddMenuVideoTab();
-		const imageTab = new AddMenuImageTab();
-		const specialTab = new AddMenuSpecialTab();
+		const omniTab = new AddMenuSearchTab({board: this, indexes: this.availContent});
+		const ruleTab = new AddMenuSearchTab({board: this, indexes: this.availRules, subType: "rule"});
+		const adventureTab = new AddMenuSearchTab({board: this, indexes: this.availAdventures, subType: "adventure", adventureOrBookIdToSource});
+		const bookTab = new AddMenuSearchTab({board: this, indexes: this.availBooks, subType: "book", adventureOrBookIdToSource});
+		const embedTab = new AddMenuVideoTab({board: this});
+		const imageTab = new AddMenuImageTab({board: this});
+		const specialTab = new AddMenuSpecialTab({board: this});
 
 		this.menu
 			.addTab(omniTab)
@@ -300,7 +311,7 @@ class Board {
 			.addTab(embedTab)
 			.addTab(specialTab);
 
-		this.menu.render();
+		await this.menu.pRender();
 
 		this.sideMenu.render();
 
@@ -354,7 +365,7 @@ class Board {
 					p: i,
 					id: bookOrAdventureId++,
 				};
-				if (chap.ordinal) chapDoc.o = Parser.bookOrdinalToAbv(chap.ordinal, true);
+				if (chap.ordinal) chapDoc.o = Parser.bookOrdinalToAbv(chap.ordinal, {isPreNoSuff: true, isPlainText: true});
 				if (isBrew) chapDoc.w = true;
 
 				indexStorage.ALL.addDoc(chapDoc);
@@ -400,23 +411,26 @@ class Board {
 
 	exilePanel (id) {
 		const panelK = Object.keys(this.panels).find(k => this.panels[k].id === id);
-		if (panelK) {
-			const toExile = this.panels[panelK];
-			if (!toExile.getEmpty()) {
-				delete this.panels[panelK];
-				this.exiledPanels.unshift(toExile);
-				const toDestroy = this.exiledPanels.splice(10);
-				toDestroy.forEach(p => p.destroy());
-				this.sideMenu.doUpdateHistory();
-			} else this.destroyPanel(id);
-			this.doSaveStateDebounced();
+		if (!panelK) return;
+
+		const toExile = this.panels[panelK];
+		if (toExile.getEmpty()) {
+			this.destroyPanel(id);
+		} else {
+			delete this.panels[panelK];
+			this.exiledPanels.unshift(toExile);
+			const toDestroy = this.exiledPanels.splice(10);
+			toDestroy.forEach(p => p.destroy());
+			this.sideMenu.doUpdateHistory();
 		}
+		this.doSaveStateDebounced();
 	}
 
 	recallPanel (panel) {
 		const ix = this.exiledPanels.findIndex(p => p.id === panel.id);
 		if (~ix) this.exiledPanels.splice(ix, 1);
 		this.panels[panel.id] = panel;
+		this.fireBoardEvent({type: "panelIdSetActive", payload: {type: panel.type}});
 		this.doSaveStateDebounced();
 	}
 
@@ -426,18 +440,25 @@ class Board {
 		this.doSaveStateDebounced();
 	}
 
-	doCheckFillSpaces () {
+	doCheckFillSpaces ({isSkipSave = false} = {}) {
+		const panelsToRender = [];
+		let isAnyFilled = false;
+
 		for (let x = 0; x < this.width; x++) {
 			for (let y = 0; y < this.height; ++y) {
 				const pnl = this.getPanel(x, y);
-				if (!pnl) {
-					const nuPnl = new Panel(this, x, y);
-					this.panels[nuPnl.id] = nuPnl;
-				}
+				if (pnl) continue;
+
+				isAnyFilled = true;
+				const nuPnl = new Panel(this, x, y);
+				this.panels[nuPnl.id] = nuPnl;
+				this.fireBoardEvent({type: "panelIdSetActive", payload: {type: nuPnl.type}});
+				panelsToRender.push(nuPnl);
 			}
 		}
-		Object.values(this.panels).forEach(p => p.render());
-		this.doSaveStateDebounced();
+
+		panelsToRender.forEach(p => p.render());
+		if (!isSkipSave && isAnyFilled) this.doSaveStateDebounced();
 	}
 
 	hasSavedStateUrl () {
@@ -484,6 +505,7 @@ class Board {
 			const p = await Panel.fromSavedState(this, saved);
 			if (p) {
 				this.panels[p.id] = p;
+				this.fireBoardEvent({type: "panelIdSetActive", payload: {type: p.type}});
 				p.exile();
 			}
 		}
@@ -494,24 +516,88 @@ class Board {
 		const toReload = toLoad.ps.filter(Boolean).filter(saved => saved.t !== PANEL_TYP_EMPTY);
 		for (const saved of toReload) {
 			const p = await Panel.fromSavedState(this, saved);
-			if (p) this.panels[p.id] = p;
+			if (p) {
+				this.panels[p.id] = p;
+				this.fireBoardEvent({type: "panelIdSetActive", payload: {type: p.type}});
+			}
 		}
 		this.setDimensions(toLoad.w, toLoad.h);
 	}
 
 	async pDoLoadState () {
+		let toLoad;
 		try {
-			const toLoad = await StorageUtil.pGet(VeCt.STORAGE_DMSCREEN);
-			await this.pDoLoadStateFrom(toLoad);
+			toLoad = await StorageUtil.pGet(VeCt.STORAGE_DMSCREEN);
 		} catch (e) {
-			// on error, purge saved data and reset
 			JqueryUtil.doToast({
-				content: "Error when loading DM screen! Purged saved data. (See the log for more information.)",
+				content: `Error when loading DM screen! Purged saved data. ${VeCt.STR_SEE_CONSOLE}`,
 				type: "danger",
 			});
 			await StorageUtil.pRemove(VeCt.STORAGE_DMSCREEN);
 			setTimeout(() => { throw e; });
+			return;
 		}
+
+		try {
+			await this.pDoLoadStateFrom(toLoad);
+		} catch (e) {
+			await this._pDoLoadState_pHandleError({toLoad, e});
+		}
+	}
+
+	async _pDoLoadState_pHandleError ({toLoad, e}) {
+		setTimeout(() => { throw e; });
+
+		const {$modalInner, doClose, pGetResolved} = UiUtil.getShowModal({
+			isMinHeight0: true,
+			isHeaderBorder: true,
+			title: "Failed to Load",
+			isPermanent: true,
+		});
+
+		const handleClickDownload = () => {
+			DataUtil.userDownload(`dm-screen`, toLoad, {fileType: "dm-screen"});
+		};
+
+		const $btnDownload = $(`<button class="ve-btn ve-btn-sm ve-btn-primary mr-2">Download Save</button>`)
+			.on("click", () => handleClickDownload());
+
+		const handleClickPurge = async () => {
+			if (!await InputUiUtil.pGetUserBoolean({title: "Purge", htmlDescription: "Are you sure?", textYes: "Yes", textNo: "Cancel"})) return;
+			await StorageUtil.pRemove(VeCt.STORAGE_DMSCREEN);
+			doClose(true);
+		};
+
+		const $btnPurge = $(`<button class="ve-btn ve-btn-sm ve-btn-danger">Purge and Continue</button>`)
+			.on("click", () => handleClickPurge());
+
+		const $txtDownload = $(`<b class="clickable">download a backup of your save</b>`)
+			.on("click", () => handleClickDownload());
+		const $txtPurge = $(`<span class="clickable text-danger">purge the save</span>`)
+			.on("click", () => handleClickPurge());
+
+		$$($modalInner)`
+			<div class="py-2 w-100 h-100">
+				<div class="mb-2">
+					<b>Failed to load saved DM Screen.</b> ${VeCt.STR_SEE_CONSOLE}
+				</div>
+
+				<div class="mb-2">
+					Please ${$txtDownload}, then ${$txtPurge} if you wish to continue.
+				</div>
+
+				<div class="mb-4">
+					If you suspect this is the <span class="help" title="Spoiler: it always is">result of a bug</span>, or need help recovering lost data, drop past our <a href="https://discord.gg/5etools" target="_blank" rel="noopener noreferrer">Discord</a>.
+				</div>
+
+				<div class="ve-flex-h-right ve-flex-v-center">
+					${$btnDownload}
+					${$btnPurge}
+				</div>
+			</div>
+		`;
+
+		return pGetResolved();
 	}
 
 	doReset () {
@@ -538,6 +624,7 @@ class Board {
 	addPanel (panel) {
 		this.panels[panel.id] = panel;
 		panel.render();
+		this.fireBoardEvent({type: "panelIdSetActive", payload: {type: panel.type}});
 		this.doSaveStateDebounced();
 	}
 
@@ -633,6 +720,26 @@ class Board {
 			this._doMassPopulate_Entities_doPopulatePanel({page, ent, panel, hash});
 		});
 	}
+
+	/**
+	 * @param {string} opts.type
+	 * @param {?object} opts.payload
+	 */
+	fireBoardEvent (opts) {
+		const {type} = opts;
+
+		if (!type) throw new Error(`Event type must be specified!`);
+
+		Object.values(this.panels)
+			.forEach(panel => this._fireBoardEvent_panel({panel, ...opts}));
+
+		this.exiledPanels
+			.forEach(panel => this._fireBoardEvent_panel({panel, ...opts}));
+	}
+
+	_fireBoardEvent_panel ({panel, ...opts}) {
+		panel.fireBoardEvent({...opts});
+	}
 }
 
 class SideMenu {
@@ -652,60 +759,57 @@ class SideMenu {
 	}
 
 	render () {
-		const renderDivider = () => this.$mnu.append(`<hr class="sidemenu__row__divider">`);
+		const renderDivider = () => this.$mnu.append(`<hr class="w-100 hr-2 sidemenu__row__divider">`);
 
-		const $wrpResizeW = $(`<div class="sidemenu__row split-v-center"><div class="sidemenu__row__label">Width</div></div>`).appendTo(this.$mnu);
+		const $wrpResizeW = $(`<div class="w-100 mb-2 split-v-center"><div class="sidemenu__row__label">Width</div></div>`).appendTo(this.$mnu);
 		const $iptWidth = $(`<input class="form-control" type="number" value="${this.board.width}">`).appendTo($wrpResizeW);
 		this.$iptWidth = $iptWidth;
-		const $wrpResizeH = $(`<div class="sidemenu__row split-v-center"><div class="sidemenu__row__label">Height</div></div>`).appendTo(this.$mnu);
+		const $wrpResizeH = $(`<div class="w-100 mb-2 split-v-center"><div class="sidemenu__row__label">Height</div></div>`).appendTo(this.$mnu);
 		const $iptHeight = $(`<input class="form-control" type="number" value="${this.board.height}">`).appendTo($wrpResizeH);
 		this.$iptHeight = $iptHeight;
-		const $wrpSetDim = $(`<div class="sidemenu__row split-v-center"/>`).appendTo(this.$mnu);
-		const $btnSetDim = $(`<button class="btn btn-primary" style="width: 100%;">Set Dimensions</div>`).appendTo($wrpSetDim);
-		$btnSetDim.on("click", () => {
+		const $wrpSetDim = $(`<div class="w-100 split-v-center"></div>`).appendTo(this.$mnu);
+		const $btnSetDim = $(`<button class="ve-btn ve-btn-primary" style="width: 100%;">Set Dimensions</div>`).appendTo($wrpSetDim);
+		$btnSetDim.on("click", async () => {
 			const w = Number($iptWidth.val());
 			const h = Number($iptHeight.val());
-			if ((w > 10 || h > 10) && !window.confirm("That's a lot of panels. You sure?")) return;
+
+			if (w > 10 || h > 10) {
+				if (!await InputUiUtil.pGetUserBoolean({title: "Too Many Panels", htmlDescription: "That's a lot of panels. Are you sure?", textYes: "Yes", textNo: "Cancel"})) return;
+			}
+
 			this.board.setDimensions(w, h);
 		});
 		renderDivider();
 
-		const $wrpFullscreen = $(`<div class="sidemenu__row ve-flex-vh-center-around"></div>`).appendTo(this.$mnu);
-		const $btnFullscreen = $(`<button class="btn btn-primary">Toggle Fullscreen</button>`).appendTo($wrpFullscreen);
+		const $wrpFullscreen = $(`<div class="w-100 ve-flex-vh-center-around"></div>`).appendTo(this.$mnu);
+		const $btnFullscreen = $(`<button class="ve-btn ve-btn-primary">Toggle Fullscreen</button>`).appendTo($wrpFullscreen);
 		this.board.$btnFullscreen = $btnFullscreen;
-		$btnFullscreen.on("click", () => {
-			this.board.isFullscreen = !this.board.isFullscreen;
-			if (this.board.isFullscreen) $(`body`).addClass(`is-fullscreen`);
-			else $(`body`).removeClass(`is-fullscreen`);
-			this.board.doAdjust$creenCss();
-			this.board.doSaveStateDebounced();
-			this.board.$creen.trigger("panelResize");
-		});
-		const $btnLockPanels = $(`<button class="btn btn-danger" title="Lock Panels"><span class="glyphicon glyphicon-lock"/></button>`).appendTo($wrpFullscreen);
+		$btnFullscreen.on("click", () => this.board.doToggleFullscreen());
+		const $btnLockPanels = $(`<button class="ve-btn ve-btn-danger" title="Lock Panels"><span class="glyphicon glyphicon-lock"></span></button>`).appendTo($wrpFullscreen);
 		this.board.$btnLockPanels = $btnLockPanels;
 		$btnLockPanels.on("click", () => {
 			this.board.isLocked = !this.board.isLocked;
 			if (this.board.isLocked) {
 				this.board.disablePanelMoves();
 				$(`body`).addClass(`dm-screen-locked`);
-				$btnLockPanels.removeClass(`btn-danger`).addClass(`btn-success`);
+				$btnLockPanels.removeClass(`ve-btn-danger`).addClass(`ve-btn-success`);
 			} else {
 				$(`body`).removeClass(`dm-screen-locked`);
-				$btnLockPanels.addClass(`btn-danger`).removeClass(`btn-success`);
+				$btnLockPanels.addClass(`ve-btn-danger`).removeClass(`ve-btn-success`);
 			}
 			this.board.doSaveStateDebounced();
 		});
 		renderDivider();
 
-		const $wrpSaveLoad = $(`<div class="sidemenu__row--vert"/>`).appendTo(this.$mnu);
-		const $wrpSaveLoadFile = $(`<div class="sidemenu__row ve-flex-vh-center-around"/>`).appendTo($wrpSaveLoad);
-		const $btnSaveFile = $(`<button class="btn btn-primary">Save to File</button>`).appendTo($wrpSaveLoadFile);
+		const $wrpSaveLoad = $(`<div class="w-100"></div>`).appendTo(this.$mnu);
+		const $wrpSaveLoadFile = $(`<div class="w-100 mb-2 ve-flex-vh-center-around"></div>`).appendTo($wrpSaveLoad);
+		const $btnSaveFile = $(`<button class="ve-btn ve-btn-primary">Save to File</button>`).appendTo($wrpSaveLoadFile);
 		$btnSaveFile.on("click", () => {
 			DataUtil.userDownload(`dm-screen`, this.board.getSaveableState(), {fileType: "dm-screen"});
 		});
-		const $btnLoadFile = $(`<button class="btn btn-primary">Load from File</button>`).appendTo($wrpSaveLoadFile);
+		const $btnLoadFile = $(`<button class="ve-btn ve-btn-primary">Load from File</button>`).appendTo($wrpSaveLoadFile);
 		$btnLoadFile.on("click", async () => {
-			const {jsons, errors} = await DataUtil.pUserUpload({expectedFileTypes: ["dm-screen"]});
+			const {jsons, errors} = await InputUiUtil.pGetUserUploadJson({expectedFileTypes: ["dm-screen"]});
 
 			DataUtil.doHandleFileLoadErrorsGeneric(errors);
 
@@ -713,8 +817,8 @@ class SideMenu {
 			this.board.doReset();
 			await this.board.pDoLoadStateFrom(jsons[0]);
 		});
-		const $wrpSaveLoadUrl = $(`<div class="sidemenu__row ve-flex-vh-center-around"/>`).appendTo($wrpSaveLoad);
-		const $btnSaveLink = $(`<button class="btn btn-primary">Save to URL</button>`).appendTo($wrpSaveLoadUrl);
+		const $wrpSaveLoadUrl = $(`<div class="w-100 ve-flex-vh-center-around"></div>`).appendTo($wrpSaveLoad);
+		const $btnSaveLink = $(`<button class="ve-btn ve-btn-primary">Save to URL</button>`).appendTo($wrpSaveLoadUrl);
 		$btnSaveLink.on("click", async () => {
 			const encoded = `${window.location.href.split("#")[0]}#${encodeURIComponent(JSON.stringify(this.board.getSaveableState()))}`;
 			await MiscUtil.pCopyTextToClipboard(encoded);
@@ -722,20 +826,19 @@ class SideMenu {
 		});
 		renderDivider();
 
-		const $wrpCbConfirm = $(`<div class="sidemenu__row split-v-center"><label class="sidemenu__row__label sidemenu__row__label--cb-label"><span>Confirm on Panel Tab Close</span></label></div>`).appendTo(this.$mnu);
+		const $wrpCbConfirm = $(`<div class="w-100 split-v-center"><label class="sidemenu__row__label sidemenu__row__label--cb-label"><span>Confirm on Panel Tab Close</span></label></div>`).appendTo(this.$mnu);
 		this.board.$cbConfirmTabClose = $(`<input type="checkbox" class="sidemenu__row__label__cb">`).appendTo($wrpCbConfirm.find(`label`));
 		renderDivider();
 
-		const $wrpReset = $(`<div class="sidemenu__row split-v-center"/>`).appendTo(this.$mnu);
-		const $btnReset = $(`<button class="btn btn-danger" style="width: 100%;">Reset Screen</button>`).appendTo($wrpReset);
-		$btnReset.on("click", () => {
-			if (window.confirm("Are you sure?")) {
-				this.board.doReset();
-			}
+		const $wrpReset = $(`<div class="w-100 split-v-center"></div>`).appendTo(this.$mnu);
+		const $btnReset = $(`<button class="ve-btn ve-btn-danger" style="width: 100%;">Reset Screen</button>`).appendTo($wrpReset);
+		$btnReset.on("click", async () => {
+			if (!await InputUiUtil.pGetUserBoolean({title: "Reset", htmlDescription: "Are you sure?", textYes: "Yes", textNo: "Cancel"})) return;
+			this.board.doReset();
 		});
 		renderDivider();
 
-		this.$wrpHistory = $(`<div class="sidemenu__history"/>`).appendTo(this.$mnu);
+		this.$wrpHistory = $(`<div class="sidemenu__history ve-overflow-y-auto ve-overflow-x-hidden"></div>`).appendTo(this.$mnu);
 	}
 
 	doUpdateDimensions () {
@@ -747,8 +850,8 @@ class SideMenu {
 		this.board.exiledPanels.forEach(p => p.get$ContentWrapper().detach());
 		this.$wrpHistory.children().remove();
 		if (this.board.exiledPanels.length) {
-			const $wrpHistHeader = $(`<div class="sidemenu__row split-v-center"><span style="font-variant: small-caps;">Recently Removed</span></div>`).appendTo(this.$wrpHistory);
-			const $btnHistClear = $(`<button class="btn btn-danger">Clear</button>`).appendTo($wrpHistHeader);
+			const $wrpHistHeader = $(`<div class="w-100 mb-2 split-v-center"><span style="font-variant: small-caps;">Recently Removed</span></div>`).appendTo(this.$wrpHistory);
+			const $btnHistClear = $(`<button class="ve-btn ve-btn-danger">Clear</button>`).appendTo($wrpHistHeader);
 			$btnHistClear.on("click", () => {
 				this.board.exiledPanels.forEach(p => p.destroy());
 				this.board.exiledPanels = [];
@@ -756,10 +859,10 @@ class SideMenu {
 			});
 		}
 		this.board.exiledPanels.forEach((p, i) => {
-			const $wrpHistItem = $(`<div class="sidemenu__history-item"/>`).appendTo(this.$wrpHistory);
-			const $cvrHistItem = $(`<div class="sidemenu__history-item-cover"/>`).appendTo($wrpHistItem);
-			const $btnRemove = $(`<div class="panel-history-control-remove-wrapper"><span class="panel-history-control-remove glyphicon glyphicon-remove" title="Remove"/></div>`).appendTo($cvrHistItem);
-			const $ctrlMove = $(`<div class="panel-history-control-middle" title="Move"/>`).appendTo($cvrHistItem);
+			const $wrpHistItem = $(`<div class="sidemenu__history-item"></div>`).appendTo(this.$wrpHistory);
+			const $cvrHistItem = $(`<div class="sidemenu__history-item-cover"></div>`).appendTo($wrpHistItem);
+			const $btnRemove = $(`<div class="panel-history-control-remove-wrapper"><span class="panel-history-control-remove glyphicon glyphicon-remove" title="Remove"></span></div>`).appendTo($cvrHistItem);
+			const $ctrlMove = $(`<div class="panel-history-control-middle" title="Move"></div>`).appendTo($cvrHistItem);
 
 			$btnRemove.on("click", () => {
 				this.board.exiledPanels[i].destroy();
@@ -847,7 +950,7 @@ class Panel {
 		this.isDirty = true;
 		this.isContentDirty = false;
 		this.isLocked = false; // unused
-		this.type = 0;
+		this.type = PANEL_TYP_EMPTY;
 		this.contentMeta = null; // info used during saved state re-load
 		this.isMousedown = false;
 		this.isTabs = false;
@@ -872,149 +975,117 @@ class Panel {
 		const existing = board.getPanels(saved.x, saved.y, saved.w, saved.h);
 		if (saved.t === PANEL_TYP_EMPTY && existing.length) return null; // cull empties
 		else if (existing.length) existing.forEach(p => p.destroy()); // prefer more recent panels
-		const p = new Panel(board, saved.x, saved.y, saved.w, saved.h);
-		p.render();
+		const panel = new Panel(board, saved.x, saved.y, saved.w, saved.h);
+		panel.render();
 
-		async function pLoadState (saved, skipSetTab, ixTab) {
-			function handleTabRenamed (p) {
-				if (saved.r != null) p.tabDatas[ixTab].tabRenamed = true;
-			}
+		const pLoadState = async (saved, skipSetTab, ixTab) => {
+			// TODO(Future) refactor other panels to use this
+			const isViaPcm = await PanelContentManagerFactory.pFromSavedState({board, saved, ixTab, panel});
+			if (isViaPcm) return;
+
+			const handleTabRenamed = (panel) => {
+				if (saved.r != null) panel.tabDatas[ixTab].tabRenamed = true;
+			};
 
 			switch (saved.t) {
 				case PANEL_TYP_EMPTY:
-					return p;
+					return panel;
 				case PANEL_TYP_STATS: {
 					const page = saved.c.p;
 					const source = saved.c.s;
 					const hash = saved.c.u;
-					await p.doPopulate_Stats(page, source, hash, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_Stats(page, source, hash, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_CREATURE_SCALED_CR: {
 					const page = saved.c.p;
 					const source = saved.c.s;
 					const hash = saved.c.u;
 					const cr = saved.c.cr;
-					await p.doPopulate_StatsScaledCr(page, source, hash, cr, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_StatsScaledCr(page, source, hash, cr, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON: {
 					const page = saved.c.p;
 					const source = saved.c.s;
 					const hash = saved.c.u;
 					const summonSpellLevel = saved.c.ssl;
-					await p.doPopulate_StatsScaledSpellSummonLevel(page, source, hash, summonSpellLevel, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_StatsScaledSpellSummonLevel(page, source, hash, summonSpellLevel, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON: {
 					const page = saved.c.p;
 					const source = saved.c.s;
 					const hash = saved.c.u;
 					const summonClassLevel = saved.c.csl;
-					await p.doPopulate_StatsScaledClassSummonLevel(page, source, hash, summonClassLevel, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_StatsScaledClassSummonLevel(page, source, hash, summonClassLevel, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_RULES: {
 					const book = saved.c.b;
 					const chapter = saved.c.c;
 					const header = saved.c.h;
-					await p.doPopulate_Rules(book, chapter, header, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_Rules(book, chapter, header, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_ADVENTURES: {
 					const adventure = saved.c.a;
 					const chapter = saved.c.c;
-					await p.doPopulate_Adventures(adventure, chapter, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_Adventures(adventure, chapter, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_BOOKS: {
 					const book = saved.c.b;
 					const chapter = saved.c.c;
-					await p.doPopulate_Books(book, chapter, skipSetTab, saved.r);
-					handleTabRenamed(p);
-					return p;
+					await panel.doPopulate_Books(book, chapter, skipSetTab, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				}
 				case PANEL_TYP_ROLLBOX:
-					Renderer.dice.bindDmScreenPanel(p, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_TEXTBOX:
-					p.doPopulate_TextBox(saved.s.x, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_INITIATIVE_TRACKER:
-					p.doPopulate_InitiativeTracker(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V1:
-					p.doPopulate_InitiativeTrackerPlayerV1(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V0:
-					p.doPopulate_InitiativeTrackerPlayerV0(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_COUNTER:
-					p.doPopulate_Counter(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_UNIT_CONVERTER:
-					p.doPopulate_UnitConverter(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_MONEY_CONVERTER:
-					p.doPopulate_MoneyConverter(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_TIME_TRACKER:
-					p.doPopulate_TimeTracker(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
+					Renderer.dice.bindDmScreenPanel(panel, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_TUBE:
-					p.doPopulate_YouTube(saved.c.u, saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_YouTube(saved.c.u, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_TWITCH:
-					p.doPopulate_Twitch(saved.c.u, saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_Twitch(saved.c.u, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_TWITCH_CHAT:
-					p.doPopulate_TwitchChat(saved.c.u, saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_TwitchChat(saved.c.u, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_GENERIC_EMBED:
-					p.doPopulate_GenericEmbed(saved.c.u, saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_GenericEmbed(saved.c.u, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_IMAGE:
-					p.doPopulate_Image(saved.c.u, saved.r);
-					handleTabRenamed(p);
-					return p;
-				case PANEL_TYP_ADVENTURE_DYNAMIC_MAP:
-					p.doPopulate_AdventureBookDynamicMap(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_Image(saved.c.u, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_ERROR:
-					p.doPopulate_Error(saved.s, saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_Error(saved.s, saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				case PANEL_TYP_BLANK:
-					p.doPopulate_Blank(saved.r);
-					handleTabRenamed(p);
-					return p;
+					panel.doPopulate_Blank(saved.r);
+					handleTabRenamed(panel);
+					return panel;
 				default:
 					throw new Error(`Unhandled panel type ${saved.t}`);
 			}
-		}
+		};
 
 		if (saved.a) {
-			p.setIsTabs(true);
+			panel.setIsTabs(true);
 
 			// If tab data is untyped, replace it with a blank panel, to avoid breaking "active tab" index.
 			// This can happen if a "blank space" panel is mixed in with other tabs.
@@ -1024,12 +1095,12 @@ class Panel {
 				const tab = saved.a[ix];
 				await pLoadState(tab, true, ix);
 			}
-			p.setActiveTab(saved.b);
+			panel.setActiveTab(saved.b);
 		} else {
 			await pLoadState(saved);
 		}
 
-		return p;
+		return panel;
 	}
 
 	static _get$eleLoading (message = "Loading") {
@@ -1086,12 +1157,11 @@ class Panel {
 	}
 
 	doPopulate_Loading (message) {
-		return this.set$ContentTab(
-			PANEL_TYP_EMPTY,
-			null,
-			Panel._get$eleLoading(message),
-			TITLE_LOADING,
-		);
+		return this.set$ContentTab({
+			panelType: PANEL_TYP_EMPTY,
+			$content: Panel._get$eleLoading(message),
+			title: TITLE_LOADING,
+		});
 	}
 
 	doPopulate_Stats (page, source, hash, skipSetTab, title) { // FIXME skipSetTab is never used
@@ -1112,25 +1182,25 @@ class Panel {
 
 			const fn = Renderer.hover.getFnRenderCompact(page);
 
-			const $contentInner = $(`<div class="panel-content-wrapper-inner"/>`);
-			const $contentStats = $(`<table class="w-100 stats"/>`).appendTo($contentInner);
+			const $contentInner = $(`<div class="panel-content-wrapper-inner"></div>`);
+			const $contentStats = $(`<table class="w-100 stats"></table>`).appendTo($contentInner);
 			$contentStats.append(fn(it));
 
 			const fnBind = Renderer.hover.getFnBindListenersCompact(page);
-			if (fnBind) fnBind(it, $contentInner[0]);
+			if (fnBind) fnBind(it, $contentStats[0]);
 
 			this._stats_bindCrScaleClickHandler(it, meta, $contentInner, $contentStats);
 			this._stats_bindSummonScaleClickHandler(it, meta, $contentInner, $contentStats);
 
-			this.set$Tab(
+			this.set$Tab({
 				ix,
-				PANEL_TYP_STATS,
-				meta,
-				$contentInner,
-				title || it.name,
-				true,
-				!!title,
-			);
+				type: PANEL_TYP_STATS,
+				contentMeta: meta,
+				$content: $contentInner,
+				title: title || it.name,
+				tabCanRename: true,
+				tabRenamed: !!title,
+			});
 		});
 	}
 
@@ -1160,14 +1230,14 @@ class Panel {
 						};
 						if (originalCr) delete nxtMeta.cr;
 
-						self.set$Tab(
-							self.tabIndex,
-							originalCr ? PANEL_TYP_STATS : PANEL_TYP_CREATURE_SCALED_CR,
-							nxtMeta,
-							$contentInner,
-							toRender._displayName || toRender.name,
-							true,
-						);
+						self.set$Tab({
+							ix: self.tabIndex,
+							type: originalCr ? PANEL_TYP_STATS : PANEL_TYP_CREATURE_SCALED_CR,
+							contentMeta: nxtMeta,
+							$content: $contentInner,
+							title: toRender._displayName || toRender.name,
+							tabCanRename: true,
+						});
 					};
 
 					if (originalCr) {
@@ -1181,14 +1251,14 @@ class Panel {
 
 		$contentStats.off("click", ".mon__btn-reset-cr").on("click", ".mon__btn-reset-cr", function () {
 			$contentStats.empty().append(Renderer.monster.getCompactRenderedString(mon, {isShowScalers: true, isScaledCr: false}));
-			self.set$Tab(
-				self.tabIndex,
-				PANEL_TYP_STATS,
-				meta,
-				$contentInner,
-				mon.name,
-				true,
-			);
+			self.set$Tab({
+				ix: self.tabIndex,
+				type: PANEL_TYP_STATS,
+				contentMeta: meta,
+				$content: $contentInner,
+				title: mon.name,
+				tabCanRename: true,
+			});
 		});
 	}
 
@@ -1213,28 +1283,28 @@ class Panel {
 
 							self._stats_doUpdateSummonScaleDropdowns(toRender, $contentStats);
 
-							self.set$Tab(
-								self.tabIndex,
-								PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON,
-								nxtMeta,
-								$contentInner,
-								mon._displayName || mon.name,
-								true,
-							);
+							self.set$Tab({
+								ix: self.tabIndex,
+								type: PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON,
+								contentMeta: nxtMeta,
+								$content: $contentInner,
+								title: mon._displayName || mon.name,
+								tabCanRename: true,
+							});
 						});
 				} else {
 					$contentStats.empty().append(Renderer.monster.getCompactRenderedString(mon, {isShowScalers: true, isScaledCr: false, isScaledSpellSummon: false}));
 
 					self._stats_doUpdateSummonScaleDropdowns(mon, $contentStats);
 
-					self.set$Tab(
-						self.tabIndex,
-						PANEL_TYP_STATS,
-						meta,
-						$contentInner,
-						mon.name,
-						true,
-					);
+					self.set$Tab({
+						ix: self.tabIndex,
+						type: PANEL_TYP_STATS,
+						contentMeta: meta,
+						$content: $contentInner,
+						title: mon.name,
+						tabCanRename: true,
+					});
 				}
 			});
 
@@ -1256,28 +1326,28 @@ class Panel {
 
 							self._stats_doUpdateSummonScaleDropdowns(toRender, $contentStats);
 
-							self.set$Tab(
-								self.tabIndex,
-								PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON,
-								nxtMeta,
-								$contentInner,
-								mon._displayName || mon.name,
-								true,
-							);
+							self.set$Tab({
+								ix: self.tabIndex,
+								type: PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON,
+								contentMeta: nxtMeta,
+								$content: $contentInner,
+								title: mon._displayName || mon.name,
+								tabCanRename: true,
+							});
 						});
 				} else {
 					$contentStats.empty().append(Renderer.monster.getCompactRenderedString(mon, {isShowScalers: true, isScaledCr: false, isScaledClassSummon: false}));
 
 					self._stats_doUpdateSummonScaleDropdowns(mon, $contentStats);
 
-					self.set$Tab(
-						self.tabIndex,
-						PANEL_TYP_STATS,
-						meta,
-						$contentInner,
-						mon.name,
-						true,
-					);
+					self.set$Tab({
+						ix: self.tabIndex,
+						type: PANEL_TYP_STATS,
+						contentMeta: meta,
+						$content: $contentInner,
+						title: mon.name,
+						tabCanRename: true,
+					});
 				}
 			});
 	}
@@ -1304,21 +1374,21 @@ class Panel {
 			hash,
 		).then(it => {
 			ScaleCreature.scale(it, targetCr).then(initialRender => {
-				const $contentInner = $(`<div class="panel-content-wrapper-inner"/>`);
-				const $contentStats = $(`<table class="w-100 stats"/>`).appendTo($contentInner);
+				const $contentInner = $(`<div class="panel-content-wrapper-inner"></div>`);
+				const $contentStats = $(`<table class="w-100 stats"></table>`).appendTo($contentInner);
 				$contentStats.append(Renderer.monster.getCompactRenderedString(initialRender, {isShowScalers: true, isScaledCr: true}));
 
 				this._stats_bindCrScaleClickHandler(it, meta, $contentInner, $contentStats);
 
-				this.set$Tab(
-					ix,
-					PANEL_TYP_CREATURE_SCALED_CR,
-					meta,
-					$contentInner,
-					title || initialRender._displayName || initialRender.name,
-					true,
-					!!title,
-				);
+				this.set$Tab({
+					ix: ix,
+					type: PANEL_TYP_CREATURE_SCALED_CR,
+					contentMeta: meta,
+					$content: $contentInner,
+					title: title || initialRender._displayName || initialRender.name,
+					tabCanRename: true,
+					tabRenamed: !!title,
+				});
 			});
 		});
 	}
@@ -1335,23 +1405,23 @@ class Panel {
 			hash,
 		).then(it => {
 			ScaleSpellSummonedCreature.scale(it, summonSpellLevel).then(scaledMon => {
-				const $contentInner = $(`<div class="panel-content-wrapper-inner"/>`);
-				const $contentStats = $(`<table class="w-100 stats"/>`).appendTo($contentInner);
+				const $contentInner = $(`<div class="panel-content-wrapper-inner"></div>`);
+				const $contentStats = $(`<table class="w-100 stats"></table>`).appendTo($contentInner);
 				$contentStats.append(Renderer.monster.getCompactRenderedString(scaledMon, {isShowScalers: true, isScaledSpellSummon: true}));
 
 				this._stats_doUpdateSummonScaleDropdowns(scaledMon, $contentStats);
 
 				this._stats_bindSummonScaleClickHandler(it, meta, $contentInner, $contentStats);
 
-				this.set$Tab(
-					ix,
-					PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON,
-					meta,
-					$contentInner,
-					title || scaledMon._displayName || scaledMon.name,
-					true,
-					!!title,
-				);
+				this.set$Tab({
+					ix: ix,
+					type: PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON,
+					contentMeta: meta,
+					$content: $contentInner,
+					title: title || scaledMon._displayName || scaledMon.name,
+					tabCanRename: true,
+					tabRenamed: !!title,
+				});
 			});
 		});
 	}
@@ -1368,23 +1438,23 @@ class Panel {
 			hash,
 		).then(it => {
 			ScaleClassSummonedCreature.scale(it, summonClassLevel).then(scaledMon => {
-				const $contentInner = $(`<div class="panel-content-wrapper-inner"/>`);
-				const $contentStats = $(`<table class="w-100 stats"/>`).appendTo($contentInner);
+				const $contentInner = $(`<div class="panel-content-wrapper-inner"></div>`);
+				const $contentStats = $(`<table class="w-100 stats"></table>`).appendTo($contentInner);
 				$contentStats.append(Renderer.monster.getCompactRenderedString(scaledMon, {isShowScalers: true, isScaledClassSummon: true}));
 
 				this._stats_doUpdateSummonScaleDropdowns(scaledMon, $contentStats);
 
 				this._stats_bindSummonScaleClickHandler(it, meta, $contentInner, $contentStats);
 
-				this.set$Tab(
-					ix,
-					PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON,
-					meta,
-					$contentInner,
-					title || scaledMon._displayName || scaledMon.name,
-					true,
-					!!title,
-				);
+				this.set$Tab({
+					ix: ix,
+					type: PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON,
+					contentMeta: meta,
+					$content: $contentInner,
+					title: title || scaledMon._displayName || scaledMon.name,
+					tabCanRename: true,
+					tabRenamed: !!title,
+				});
 			});
 		});
 	}
@@ -1398,15 +1468,15 @@ class Panel {
 		return RuleLoader.pFill(book).then(() => {
 			const rule = RuleLoader.getFromCache(book, chapter, header);
 			const it = Renderer.rule.getCompactRenderedString(rule);
-			this.set$Tab(
-				ix,
-				PANEL_TYP_RULES,
-				meta,
-				$(`<div class="panel-content-wrapper-inner"><table class="w-100 stats">${it}</table></div>`),
-				title || rule.name || "",
-				true,
-				!!title,
-			);
+			this.set$Tab({
+				ix: ix,
+				type: PANEL_TYP_RULES,
+				contentMeta: meta,
+				$content: $(`<div class="panel-content-wrapper-inner"><table class="w-100 stats">${it}</table></div>`),
+				title: title || rule.name || "",
+				tabCanRename: true,
+				tabRenamed: !!title,
+			});
 		});
 	}
 
@@ -1419,15 +1489,15 @@ class Panel {
 		return adventureLoader.pFill(adventure).then(() => {
 			const data = adventureLoader.getFromCache(adventure, chapter);
 			const view = new AdventureOrBookView("a", this, adventureLoader, ix, meta);
-			this.set$Tab(
-				ix,
-				PANEL_TYP_ADVENTURES,
-				meta,
-				$(`<div class="panel-content-wrapper-inner"></div>`).append(view.$getEle()),
-				title || data?.chapter?.name || "",
-				true,
-				!!title,
-			);
+			this.set$Tab({
+				ix: ix,
+				type: PANEL_TYP_ADVENTURES,
+				contentMeta: meta,
+				$content: $(`<div class="panel-content-wrapper-inner"></div>`).append(view.$getEle()),
+				title: title || data?.chapter?.name || "",
+				tabCanRename: true,
+				tabRenamed: !!title,
+			});
 		});
 	}
 
@@ -1440,173 +1510,112 @@ class Panel {
 		return bookLoader.pFill(book).then(() => {
 			const data = bookLoader.getFromCache(book, chapter);
 			const view = new AdventureOrBookView("b", this, bookLoader, ix, meta);
-			this.set$Tab(
-				ix,
-				PANEL_TYP_BOOKS,
-				meta,
-				$(`<div class="panel-content-wrapper-inner"></div>`).append(view.$getEle()),
-				title || data?.chapter?.name || "",
-				true,
-				!!title,
-			);
+			this.set$Tab({
+				ix: ix,
+				type: PANEL_TYP_BOOKS,
+				contentMeta: meta,
+				$content: $(`<div class="panel-content-wrapper-inner"></div>`).append(view.$getEle()),
+				title: title || data?.chapter?.name || "",
+				tabCanRename: true,
+				tabRenamed: !!title,
+			});
 		});
 	}
 
-	set$ContentTab (type, contentMeta, $content, title, tabCanRename, tabRenamed) {
+	set$ContentTab (
+		{
+			panelType,
+			contentMeta = null,
+			panelApp = null,
+			$content,
+			title,
+			tabCanRename,
+			tabRenamed,
+		},
+	) {
 		const ix = this.isTabs ? this.getNextTabIndex() : 0;
-		return this.set$Tab(ix, type, contentMeta, $content, title, tabCanRename, tabRenamed);
+		return this.set$Tab({
+			ix: ix,
+			type: panelType,
+			contentMeta: contentMeta,
+			panelApp,
+			$content: $content,
+			title: title,
+			tabCanRename: tabCanRename,
+			tabRenamed: tabRenamed,
+		});
 	}
 
 	doPopulate_Rollbox (title) {
-		this.set$ContentTab(
-			PANEL_TYP_ROLLBOX,
-			null,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(Renderer.dice.get$Roller().addClass("rollbox-panel")),
-			title || "Dice Roller",
-			true,
-			!!title,
-		);
-	}
-
-	doPopulate_InitiativeTracker (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_INITIATIVE_TRACKER,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(InitiativeTracker.make$Tracker(this.board, state)),
-			title || "Initiative Tracker",
-			true,
-		);
-	}
-
-	doPopulate_InitiativeTrackerPlayerV1 (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V1,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(InitiativeTrackerPlayerV1.make$tracker(this.board, state)),
-			title || "Initiative Tracker",
-			true,
-		);
-	}
-
-	doPopulate_InitiativeTrackerPlayerV0 (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V0,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(InitiativeTrackerPlayerV0.make$tracker(this.board, state)),
-			title || "Initiative Tracker",
-			true,
-		);
-	}
-
-	doPopulate_Counter (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_COUNTER,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(Counter.$getCounter(this.board, state)),
-			title || "Counter",
-			true,
-		);
-	}
-
-	doPopulate_UnitConverter (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_UNIT_CONVERTER,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(UnitConverter.make$Converter(this.board, state)),
-			title || "Unit Converter",
-			true,
-		);
-	}
-
-	doPopulate_MoneyConverter (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_MONEY_CONVERTER,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(MoneyConverter.make$Converter(this.board, state)),
-			title || "Money Converter",
-			true,
-		);
-	}
-
-	doPopulate_TimeTracker (state = {}, title) {
-		this.set$ContentTab(
-			PANEL_TYP_TIME_TRACKER,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(TimeTracker.$getTracker(this.board, state)),
-			title || "Time Tracker",
-			true,
-		);
-	}
-
-	doPopulate_TextBox (content, title = "Notes") {
-		this.set$ContentTab(
-			PANEL_TYP_TEXTBOX,
-			null,
-			$(`<div class="panel-content-wrapper-inner overflow-y-hidden"/>`).append(NoteBox.make$Notebox(this.board, content)),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_ROLLBOX,
+			contentMeta: null,
+			$content: $(ee`<div class="panel-content-wrapper-inner"></div>`.appends(Renderer.dice.getRoller().addClass("rollbox-panel"))),
+			title: title || "Dice Roller",
+			tabCanRename: true,
+			tabRenamed: !!title,
+		});
 	}
 
 	doPopulate_YouTube (url, title = "YouTube") {
 		const meta = {u: url};
-		this.set$ContentTab(
-			PANEL_TYP_TUBE,
-			meta,
-			$(`<div class="panel-content-wrapper-inner"><iframe src="${url}?autoplay=1&enablejsapi=1&modestbranding=1&iv_load_policy=3" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen/></div>`),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_TUBE,
+			contentMeta: meta,
+			$content: $(`<div class="panel-content-wrapper-inner"><iframe src="${url}?autoplay=1&enablejsapi=1&modestbranding=1&iv_load_policy=3" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen ${ElementUtil.getIframeSandboxAttribute()}></iframe></div>`),
+			title: title,
+			tabCanRename: true,
+		});
 	}
 
 	doPopulate_Twitch (url, title = "Twitch") {
 		const meta = {u: url};
-		this.set$ContentTab(
-			PANEL_TYP_TWITCH,
-			meta,
-			$(`<div class="panel-content-wrapper-inner"><iframe src="${url}" frameborder="0"  scrolling="no" allowfullscreen/></div>`),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_TWITCH,
+			contentMeta: meta,
+			$content: $(`<div class="panel-content-wrapper-inner"><iframe src="${url}&parent=${location.hostname}" frameborder="0" allowfullscreen scrolling="no" ${ElementUtil.getIframeSandboxAttribute()}></iframe></div>`),
+			title: title,
+			tabCanRename: true,
+		});
 	}
 
 	doPopulate_TwitchChat (url, title = "Twitch Chat") {
 		const meta = {u: url};
 		const channelId = url.split("/").map(it => it.trim()).filter(Boolean).slice(-2)[0];
-		this.set$ContentTab(
-			PANEL_TYP_TWITCH_CHAT,
-			meta,
-			$(`<div class="panel-content-wrapper-inner"><iframe src="${url}?parent=${location.hostname}" frameborder="0" scrolling="no" id="${channelId}"/></div>`),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_TWITCH_CHAT,
+			contentMeta: meta,
+			$content: $(`<div class="panel-content-wrapper-inner"><iframe src="${url}?parent=${location.hostname}" frameborder="0" scrolling="no" id="${channelId}" ${ElementUtil.getIframeSandboxAttribute()}></iframe></div>`),
+			title: title,
+			tabCanRename: true,
+		});
 	}
 
 	doPopulate_GenericEmbed (url, title = "Embed") {
 		const meta = {u: url};
-		this.set$ContentTab(
-			PANEL_TYP_GENERIC_EMBED,
-			meta,
-			$(`<div class="panel-content-wrapper-inner"><iframe src="${url}"/></div>`),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_GENERIC_EMBED,
+			contentMeta: meta,
+			$content: $(`<div class="panel-content-wrapper-inner"><iframe src="${url}" ${ElementUtil.getIframeSandboxAttribute({url, isAllowPdf: true})}></iframe></div>`),
+			title: title,
+			tabCanRename: true,
+		});
 	}
 
 	doPopulate_Image (url, title = "Image") {
 		const meta = {u: url};
-		const $wrpPanel = $(`<div class="panel-content-wrapper-inner"/>`);
-		const $wrpImage = $(`<div class="panel-content-wrapper-img"/>`).appendTo($wrpPanel);
+		const $wrpPanel = $(`<div class="panel-content-wrapper-inner"></div>`);
+		const $wrpImage = $(`<div class="panel-content-wrapper-img"></div>`).appendTo($wrpPanel);
 		const $img = $(`<img src="${url}" alt="${title}" loading="lazy">`).appendTo($wrpImage);
-		const $iptReset = $(`<button class="panel-zoom-reset btn btn-xs btn-default"><span class="glyphicon glyphicon-refresh"/></button>`).appendTo($wrpPanel);
+		const $iptReset = $(`<button class="panel-zoom-reset ve-btn ve-btn-xs ve-btn-default"><span class="glyphicon glyphicon-refresh"></span></button>`).appendTo($wrpPanel);
 		const $iptRange = $(`<input type="range" class="panel-zoom-slider">`).appendTo($wrpPanel);
-		this.set$ContentTab(
-			PANEL_TYP_IMAGE,
-			meta,
-			$wrpPanel,
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_IMAGE,
+			contentMeta: meta,
+			$content: $wrpPanel,
+			title: title,
+			tabCanRename: true,
+		});
 		$img.panzoom({
 			$reset: $iptReset,
 			$zoomRange: $iptRange,
@@ -1616,35 +1625,25 @@ class Panel {
 		});
 	}
 
-	doPopulate_AdventureBookDynamicMap (state, title = "Map Viewer") {
-		this.set$ContentTab(
-			PANEL_TYP_ADVENTURE_DYNAMIC_MAP,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(DmMapper.$getMapper(this.board, state)),
-			title || "Map Viewer",
-			true,
-		);
-	}
-
 	doPopulate_Error (state, title = "") {
-		this.set$ContentTab(
-			PANEL_TYP_ERROR,
-			state,
-			$(`<div class="panel-content-wrapper-inner"/>`).append(`<div class="w-100 h-100 ve-flex-vh-center text-danger"><div>${state.message}</div></div>`),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_ERROR,
+			contentMeta: state,
+			$content: $(`<div class="panel-content-wrapper-inner"></div>`).append(`<div class="w-100 h-100 ve-flex-vh-center text-danger"><div>${state.message}</div></div>`),
+			title: title,
+			tabCanRename: true,
+		});
 	}
 
 	doPopulate_Blank (title = "") {
 		const meta = {};
-		this.set$ContentTab(
-			PANEL_TYP_BLANK,
-			meta,
-			$(`<div class="dm-blank__panel"/>`),
-			title,
-			true,
-		);
+		this.set$ContentTab({
+			panelType: PANEL_TYP_BLANK,
+			contentMeta: meta,
+			$content: $(`<div class="dm-blank__panel"></div>`),
+			title: title,
+			tabCanRename: true,
+		});
 	}
 
 	// endregion
@@ -1961,7 +1960,7 @@ class Panel {
 		const displayText = this.title !== TITLE_LOADING
 		&& (this.type === PANEL_TYP_STATS || this.type === PANEL_TYP_CREATURE_SCALED_CR || this.type === PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON || this.type === PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON || this.type === PANEL_TYP_RULES || this.type === PANEL_TYP_ADVENTURES || this.type === PANEL_TYP_BOOKS) ? this.title : "";
 
-		this.$pnlTitle.text(displayText);
+		this._doUpdatePanelTitleDisplay(displayText);
 		if (!displayText) this.$pnlTitle.addClass("hidden");
 		else this.$pnlTitle.removeClass("hidden");
 	}
@@ -2023,30 +2022,32 @@ class Panel {
 			});
 		};
 
-		const openAddMenu = () => {
+		const pOpenAddMenu = async () => {
 			this.board.menu.doOpen();
 			this.board.menu.setPanel(this);
-			if (!this.board.menu.hasActiveTab()) this.board.menu.setFirstTabActive();
-			else if (this.board.menu.getActiveTab().doTransitionActive) this.board.menu.getActiveTab().doTransitionActive();
+			if (!this.board.menu.hasActiveTab()) await this.board.menu.pSetFirstTabActive();
+			else if (this.board.menu.getActiveTab().pDoTransitionActive) await this.board.menu.getActiveTab().pDoTransitionActive();
 		};
 
 		function doInitialRender () {
-			const $pnl = $(`<div data-panelId="${this.id}" class="dm-screen-panel min-w-0 min-h-0" empty="true"/>`);
+			const $pnl = $(`<div data-panelId="${this.id}" class="dm-screen-panel min-w-0 min-h-0" empty="true"></div>`);
 			this.$pnl = $pnl;
-			const $ctrlBar = $(`<div class="panel-control-bar"/>`).appendTo($pnl);
-			this.$pnlTitle = $(`<div class="panel-control-bar panel-control-title"/>`).appendTo($pnl).click(() => this.$pnlTitle.toggleClass("panel-control-title--bumped"));
-			this.$pnlAddTab = $(`<div class="panel-control-bar panel-control-addtab"><div class="panel-control-icon glyphicon glyphicon-plus" title="Add Tab"/></div>`).click(() => {
-				this.setIsTabs(true);
-				this.setDirty(true);
-				this.render();
-				openAddMenu();
-			}).appendTo($pnl);
+			const $ctrlBar = $(`<div class="panel-control-bar"></div>`).appendTo($pnl);
+			this.$pnlTitle = $(`<div class="panel-control-bar panel-control-title"></div>`).appendTo($pnl).click(() => this.$pnlTitle.toggleClass("panel-control-title--bumped"));
+			this.$pnlAddTab = $(`<div class="panel-control-bar panel-control-addtab"><div class="panel-control-icon glyphicon glyphicon-plus" title="Add Tab"></div></div>`)
+				.on("click", async () => {
+					this.setIsTabs(true);
+					this.setDirty(true);
+					this.render();
+					await pOpenAddMenu();
+				})
+				.appendTo($pnl);
 
-			const $ctrlMove = $(`<div class="panel-control-icon glyphicon glyphicon-move" title="Move"/>`).appendTo($ctrlBar);
+			const $ctrlMove = $(`<div class="panel-control-icon glyphicon glyphicon-move" title="Move"></div>`).appendTo($ctrlBar);
 			$ctrlMove.on("click", () => {
 				this.toggleMovable();
 			});
-			const $ctrlEmpty = $(`<div class="panel-control-icon glyphicon glyphicon-remove" title="Close"/>`).appendTo($ctrlBar);
+			const $ctrlEmpty = $(`<div class="panel-control-icon glyphicon glyphicon-remove" title="Close"></div>`).appendTo($ctrlBar);
 			$ctrlEmpty.on("click", () => {
 				this.getReplacementPanel();
 			});
@@ -2055,23 +2056,41 @@ class Panel {
 			this.joyMenu = joyMenu;
 			joyMenu.initialise();
 
-			const $wrpContent = $(`<div class="panel-content-wrapper"/>`).appendTo($pnl);
-			const $wrpBtnAdd = $(`<div class="panel-add"/>`).appendTo($wrpContent);
-			const $btnAdd = $(`<span class="btn-panel-add glyphicon glyphicon-plus"/>`).on("click", () => {
-				openAddMenu();
-			}).appendTo($wrpBtnAdd);
+			const $wrpContent = $(`<div class="panel-content-wrapper"></div>`).appendTo($pnl);
+			const $wrpBtnAdd = $(`<div class="panel-add"></div>`).appendTo($wrpContent);
+			const $btnAdd = $(`<span class="ve-btn-panel-add glyphicon glyphicon-plus"></span>`)
+				.on("click", async () => {
+					await pOpenAddMenu();
+				})
+				.on("drop", async evt => {
+					evt = evt.originalEvent;
+
+					const data = EventUtil.getDropJson(evt);
+					if (!data) return;
+
+					if (data.type !== VeCt.DRAG_TYPE_IMPORT) return;
+
+					evt.stopPropagation();
+					evt.preventDefault();
+
+					const {page, source, hash} = data;
+					// FIXME(Future) "Stats" may not be the correct panel type, but works in most useful cases
+					this.doPopulate_Stats(page, source, hash);
+				})
+				.appendTo($wrpBtnAdd);
 			this.$btnAdd = $wrpBtnAdd;
 			this.$btnAddInner = $btnAdd;
 			this.$pnlWrpContent = $wrpContent;
 
-			const $wrpTabs = $(`<div class="content-tab-bar ve-flex"/>`).hideVe().appendTo($pnl);
-			const $wrpTabsInner = $(`<div class="content-tab-bar-inner"/>`).on("wheel", (evt) => {
+			const $wrpTabs = $(`<div class="content-tab-bar ve-flex"></div>`).hideVe().appendTo($pnl);
+			const $wrpTabsInner = $(`<div class="content-tab-bar-inner"></div>`).on("wheel", (evt) => {
 				const delta = evt.originalEvent.deltaY;
 				const curr = $wrpTabsInner.scrollLeft();
 				$wrpTabsInner.scrollLeft(Math.max(0, curr + delta));
 			}).appendTo($wrpTabs);
-			const $btnTabAdd = $(`<button class="btn btn-default content-tab"><span class="glyphicon glyphicon-plus"/></button>`)
-				.click(() => openAddMenu()).appendTo($wrpTabsInner);
+			const $btnTabAdd = $(`<button class="ve-btn ve-btn-default content-tab" title="Add Tab"><span class="glyphicon glyphicon-plus"></span></button>`)
+				.on("click", () => pOpenAddMenu())
+				.appendTo($wrpTabsInner);
 			this.$pnlWrpTabs = $wrpTabs;
 			this.$pnlTabs = $wrpTabsInner;
 
@@ -2136,7 +2155,15 @@ class Panel {
 	}
 
 	close$TabContent (ixOpt = 0) {
-		return this.set$Tab(-1 * (ixOpt + 1), PANEL_TYP_EMPTY, null, null, null, false);
+		return this.set$Tab({
+			ix: -1 * (ixOpt + 1),
+			type: PANEL_TYP_EMPTY,
+			contentMeta: null,
+			panelApp: null,
+			$content: null,
+			title: null,
+			tabCanRename: false,
+		});
 	}
 
 	set$Content (type, contentMeta, $content, title, tabCanRename, tabRenamed) {
@@ -2170,13 +2197,22 @@ class Panel {
 		this.tabCanRename = hisMeta.tabCanRename;
 		this.tabRenamed = hisMeta.tabRenamed;
 
-		this.set$Tab(hisMeta.tabIndex, hisMeta.type, hisMeta.contentMeta, $hisContent, hisMeta.title, hisMeta.tabCanRename, hisMeta.tabRenamed);
+		this.set$Tab({
+			ix: hisMeta.tabIndex,
+			type: hisMeta.type,
+			contentMeta: hisMeta.contentMeta,
+			panelApp: hisMeta.tabDatas[hisMeta.tabIndex]?.panelApp,
+			$content: $hisContent,
+			title: hisMeta.title,
+			tabCanRename: hisMeta.tabCanRename,
+			tabRenamed: hisMeta.tabRenamed,
+		});
 		hisMeta.tabDatas
 			.forEach((it, ix) => {
 				if (!it.isDeleted && it.$tabButton) {
 					// regenerate tab buttons to refer to the correct tab
 					it.$tabButton.remove();
-					it.$tabButton = this._get$BtnSelTab(ix, it.title, it.tabCanRename);
+					it.$tabButton = this._get$BtnSelTab(ix, it.title);
 					this.$pnlTabs.children().last().before(it.$tabButton);
 				}
 			});
@@ -2189,48 +2225,54 @@ class Panel {
 	}
 
 	set$TabLoading (type, contentMeta) {
-		return this.set$ContentTab(
-			type,
-			contentMeta,
-			Panel._get$eleLoading(),
-			TITLE_LOADING,
-		);
+		return this.set$ContentTab({
+			panelType: type,
+			contentMeta: contentMeta,
+			$content: Panel._get$eleLoading(),
+			title: TITLE_LOADING,
+		});
 	}
 
-	_get$BtnSelTab (ix, title, tabCanRename) {
+	_get$BtnSelTab (ix, title) {
 		title = title || "[Untitled]";
 
-		const doCloseTabWithConfirmation = () => {
-			if (!this.board.getConfirmTabClose() || (this.board.getConfirmTabClose() && confirm(`Are you sure you want to close tab "${this.tabDatas[ix].title}"?`))) this.doCloseTab(ix);
+		const doCloseTabWithConfirmation = async () => {
+			if (this.board.getConfirmTabClose()) {
+				if (!await InputUiUtil.pGetUserBoolean({title: "Close Tab", htmlDescription: `Are you sure you want to close tab "${this.tabDatas[ix].title}"?`, textYes: "Yes", textNo: "Cancel"})) return;
+			}
+			this.doCloseTab(ix);
 		};
 
-		const $btnSelTab = $(`<span class="btn btn-default content-tab ve-flex ${tabCanRename ? "content-tab-can-rename" : ""}"><span class="content-tab-title overflow-ellipsis" title="${title}">${title}</span></span>`)
-			.on("mousedown", (evt) => {
-				if (evt.which === 1) {
-					this.setActiveTab(ix);
-				} else if (evt.which === 2) {
-					doCloseTabWithConfirmation();
-				}
-			})
-			.on("contextmenu", async (evt) => {
-				evt.stopPropagation();
-				evt.preventDefault();
-				if ($btnSelTab.hasClass("content-tab-can-rename")) {
-					const existingTitle = this.getTabTitle(ix) || "";
-					const nuTitle = await InputUiUtil.pGetUserString({default: existingTitle, title: "Rename Tab"});
-					if (nuTitle && nuTitle.trim()) {
-						this.setTabTitle(ix, nuTitle);
-					}
-				}
-			});
-		const $btnCloseTab = $(`<span class="glyphicon glyphicon-remove content-tab-remove"/>`)
-			.on("mousedown", (evt) => {
+		const btnCloseTab = ee`<span class="glyphicon glyphicon-remove content-tab-remove"></span>`
+			.onn("mousedown", (evt) => {
 				if (evt.button === 0) {
 					evt.stopPropagation();
 					doCloseTabWithConfirmation();
 				}
-			}).appendTo($btnSelTab);
-		return $btnSelTab;
+			});
+
+		const btnSelTab = ee`<span class="ve-btn ve-btn-default content-tab ve-flex"><span class="content-tab-title ve-overflow-ellipsis" title="${title}">${title}</span>${btnCloseTab}</span>`
+			.onn("mousedown", (evt) => {
+				if (evt.button === 0) {
+					this.setActiveTab(ix);
+				} else if (evt.button === 1) {
+					doCloseTabWithConfirmation();
+				}
+			})
+			.onn("contextmenu", async (evt) => {
+				evt.stopPropagation();
+				evt.preventDefault();
+
+				if (!this.tabDatas[ix].tabCanRename) return;
+
+				const existingTitle = this.getTabTitle(ix) || "";
+				const nuTitle = await InputUiUtil.pGetUserString({default: existingTitle, title: "Rename Tab"});
+				if (nuTitle && nuTitle.trim()) {
+					this.setTabTitle(ix, nuTitle);
+				}
+			});
+
+		return $(btnSelTab);
 	}
 
 	getTabTitle (ix) {
@@ -2241,7 +2283,7 @@ class Panel {
 		const tabData = this.tabDatas[ix];
 
 		tabData.$tabButton.find(`.content-tab-title`).text(nuTitle).title(nuTitle);
-		this.$pnlTitle.text(nuTitle);
+		this._doUpdatePanelTitleDisplay(nuTitle);
 		const x = this.tabDatas[ix];
 		x.title = nuTitle;
 		x.tabRenamed = true;
@@ -2252,7 +2294,24 @@ class Panel {
 		this.board.doSaveStateDebounced();
 	}
 
-	set$Tab (ix, type, contentMeta, $content, title, tabCanRename, tabRenamed) {
+	_doUpdatePanelTitleDisplay (nuTitle) {
+		nuTitle = Renderer.stripTags(nuTitle);
+		this.$pnlTitle.text(nuTitle);
+		this.$pnl.attr("data-roll-name-ancestor-roller", nuTitle);
+	}
+
+	set$Tab (
+		{
+			ix,
+			type,
+			contentMeta,
+			panelApp,
+			$content,
+			title,
+			tabCanRename,
+			tabRenamed,
+		},
+	) {
 		if (ix === null) ix = 0;
 		if (ix < 0) {
 			const ixPos = Math.abs(ix + 1);
@@ -2266,6 +2325,7 @@ class Panel {
 			this.tabDatas[ix] = {
 				type: type,
 				contentMeta: contentMeta,
+				panelApp,
 				$content: $content,
 				title: title,
 				tabCanRename: !!tabCanRename,
@@ -2281,8 +2341,6 @@ class Panel {
 
 			if (!this.tabDatas[ix].$tabButton) this.tabDatas[ix].$tabButton = doAdd$BtnSelTab(ix, title);
 			else this.tabDatas[ix].$tabButton.find(`.content-tab-title`).text(title).title(title);
-
-			this.tabDatas[ix].$tabButton.toggleClass("content-tab-can-rename", tabCanRename);
 		}
 
 		this.setActiveTab(ix);
@@ -2332,10 +2390,18 @@ class Panel {
 	destroy () {
 		// do cleanup
 		if (this.type === PANEL_TYP_ROLLBOX) Renderer.dice.unbindDmScreenPanel();
-		if (this.$content && this.$content.find(`.dm__data-anchor`).data("onDestroy")) this.$content.find(`.dm__data-anchor`).data("onDestroy")();
+
+		const fnsOnDestroy = this.tabDatas
+			.filter(tabData => tabData?.panelApp?.onDestroy)
+			.map(tabData => tabData.panelApp.onDestroy.bind(tabData.panelApp));
 
 		if (this.$pnl) this.$pnl.remove();
 		this.board.destroyPanel(this.id);
+
+		fnsOnDestroy
+			.forEach(fnOnDestroy => fnOnDestroy());
+
+		this.board.fireBoardEvent({type: "panelDestroy"});
 	}
 
 	addHoverClass () {
@@ -2355,172 +2421,23 @@ class Panel {
 			t: this.type,
 		};
 
-		function getSaveableContent (type, contentMeta, $content, tabRenamed, tabTitle) {
-			const toSaveTitle = tabRenamed ? tabTitle : undefined;
-			switch (type) {
-				case PANEL_TYP_EMPTY:
-					return null;
-
-				case PANEL_TYP_ROLLBOX:
-					return {
-						t: type,
-						r: toSaveTitle,
-					};
-				case PANEL_TYP_STATS:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							p: contentMeta.p,
-							s: contentMeta.s,
-							u: contentMeta.u,
-						},
-					};
-				case PANEL_TYP_CREATURE_SCALED_CR:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							p: contentMeta.p,
-							s: contentMeta.s,
-							u: contentMeta.u,
-							cr: contentMeta.cr,
-						},
-					};
-				case PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							p: contentMeta.p,
-							s: contentMeta.s,
-							u: contentMeta.u,
-							ssl: contentMeta.ssl,
-						},
-					};
-				case PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							p: contentMeta.p,
-							s: contentMeta.s,
-							u: contentMeta.u,
-							csl: contentMeta.csl,
-						},
-					};
-				case PANEL_TYP_RULES:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							b: contentMeta.b,
-							c: contentMeta.c,
-							h: contentMeta.h,
-						},
-					};
-				case PANEL_TYP_ADVENTURES:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							a: contentMeta.a,
-							c: contentMeta.c,
-						},
-					};
-				case PANEL_TYP_BOOKS:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							b: contentMeta.b,
-							c: contentMeta.c,
-						},
-					};
-				case PANEL_TYP_TEXTBOX:
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: {
-							x: $content ? $content.find(`textarea`).val() : "",
-						},
-					};
-				case PANEL_TYP_INITIATIVE_TRACKER: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: $content.find(`.dm-init`).data("getState")(),
-					};
-				}
-				case PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V1:
-				case PANEL_TYP_INITIATIVE_TRACKER_PLAYER_V0: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: {},
-					};
-				}
-				case PANEL_TYP_COUNTER: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: $content.find(`.dm-cnt__root`).data("getState")(),
-					};
-				}
-				case PANEL_TYP_UNIT_CONVERTER: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: $content.find(`.dm-unitconv`).data("getState")(),
-					};
-				}
-				case PANEL_TYP_MONEY_CONVERTER: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: $content.find(`.dm_money`).data("getState")(),
-					};
-				}
-				case PANEL_TYP_TIME_TRACKER: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: $content.find(`.dm-time__root`).data("getState")(),
-					};
-				}
-				case PANEL_TYP_ADVENTURE_DYNAMIC_MAP: {
-					return {
-						t: type,
-						r: toSaveTitle,
-						s: $content.find(`.dm-map__root`).data("getState")(),
-					};
-				}
-				case PANEL_TYP_TUBE:
-				case PANEL_TYP_TWITCH:
-				case PANEL_TYP_TWITCH_CHAT:
-				case PANEL_TYP_GENERIC_EMBED:
-				case PANEL_TYP_IMAGE:
-					return {
-						t: type,
-						r: toSaveTitle,
-						c: {
-							u: contentMeta.u,
-						},
-					};
-				case PANEL_TYP_ERROR:
-					return {r: toSaveTitle, s: contentMeta};
-				case PANEL_TYP_BLANK:
-					return {r: toSaveTitle};
-				default:
-					throw new Error(`Unhandled panel type ${this.type}`);
-			}
-		}
-
-		const toSave = getSaveableContent(this.type, this.contentMeta, this.$content);
+		const toSave = this._getSaveableState_getSaveableContent({
+			type: this.type,
+			contentMeta: this.contentMeta,
+			panelApp: this.tabDatas[this.tabIndex]?.panelApp,
+		});
 		if (toSave) Object.assign(out, toSave);
 
 		if (this.isTabs) {
-			out.a = this.tabDatas.filter(it => !it.isDeleted).map(td => getSaveableContent(td.type, td.contentMeta, td.$content, td.tabRenamed, td.title));
+			out.a = this.tabDatas.filter(it => !it.isDeleted)
+				.map(td => this._getSaveableState_getSaveableContent({
+					type: td.type,
+					contentMeta: td.contentMeta,
+					panelApp: td.panelApp,
+					tabRenamed: td.tabRenamed,
+					tabTitle: td.title,
+				}));
+
 			// offset saved tabindex by number of deleted tabs that come before
 			let delCount = 0;
 			for (let i = 0; i < this.tabIndex; ++i) {
@@ -2530,6 +2447,133 @@ class Panel {
 		}
 
 		return out;
+	}
+
+	_getSaveableState_getSaveableContent (
+		{
+			type,
+			contentMeta,
+			panelApp,
+			tabRenamed,
+			tabTitle,
+		},
+	) {
+		const toSaveTitle = tabRenamed ? tabTitle : undefined;
+
+		// TODO(Future) refactor other panels to use this
+		const fromPcm = PanelContentManagerFactory.getSaveableContent({
+			type,
+			toSaveTitle,
+			panelApp,
+		});
+		if (fromPcm !== undefined) return fromPcm;
+
+		switch (type) {
+			case PANEL_TYP_EMPTY:
+				return null;
+
+			case PANEL_TYP_ROLLBOX:
+				return {
+					t: type,
+					r: toSaveTitle,
+				};
+			case PANEL_TYP_STATS:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						p: contentMeta.p,
+						s: contentMeta.s,
+						u: contentMeta.u,
+					},
+				};
+			case PANEL_TYP_CREATURE_SCALED_CR:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						p: contentMeta.p,
+						s: contentMeta.s,
+						u: contentMeta.u,
+						cr: contentMeta.cr,
+					},
+				};
+			case PANEL_TYP_CREATURE_SCALED_SPELL_SUMMON:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						p: contentMeta.p,
+						s: contentMeta.s,
+						u: contentMeta.u,
+						ssl: contentMeta.ssl,
+					},
+				};
+			case PANEL_TYP_CREATURE_SCALED_CLASS_SUMMON:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						p: contentMeta.p,
+						s: contentMeta.s,
+						u: contentMeta.u,
+						csl: contentMeta.csl,
+					},
+				};
+			case PANEL_TYP_RULES:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						b: contentMeta.b,
+						c: contentMeta.c,
+						h: contentMeta.h,
+					},
+				};
+			case PANEL_TYP_ADVENTURES:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						a: contentMeta.a,
+						c: contentMeta.c,
+					},
+				};
+			case PANEL_TYP_BOOKS:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						b: contentMeta.b,
+						c: contentMeta.c,
+					},
+				};
+			case PANEL_TYP_TUBE:
+			case PANEL_TYP_TWITCH:
+			case PANEL_TYP_TWITCH_CHAT:
+			case PANEL_TYP_GENERIC_EMBED:
+			case PANEL_TYP_IMAGE:
+				return {
+					t: type,
+					r: toSaveTitle,
+					c: {
+						u: contentMeta.u,
+					},
+				};
+			case PANEL_TYP_ERROR:
+				return {r: toSaveTitle, s: contentMeta};
+			case PANEL_TYP_BLANK:
+				return {r: toSaveTitle};
+			default:
+				throw new Error(`Unhandled panel type ${this.type}`);
+		}
+	}
+
+	fireBoardEvent (boardEvt) {
+		this.tabDatas
+			.filter(tabData => tabData?.panelApp?.onBoardEvent)
+			.map(tabData => tabData.panelApp.onBoardEvent.bind(tabData.panelApp))
+			.forEach(fnOnBoardEvent => fnOnBoardEvent(boardEvt));
 	}
 }
 
@@ -2551,7 +2595,7 @@ class JoystickMenu {
 		const $ctrlXpandDown = $(`<div class="panel-control-move panel-control-move--bg panel-control-move-bottom"></div>`);
 		const $ctrlXpandLeft = $(`<div class="panel-control-move panel-control-move--bg panel-control-move-left"></div>`);
 		const $ctrlBtnDone = $(`<div class="panel-control-move panel-control-move--bg panel-control-move-btn-done">
-			<div class="panel-control-move-icn-done glyphicon glyphicon-move text-center" title="Stop Moving"></div>
+			<div class="panel-control-move-icn-done glyphicon glyphicon-move ve-text-center" title="Stop Moving"></div>
 		</div>`);
 		const $ctrlBg = $(`<div class="panel-control-move panel-control-bg"></div>`);
 		this.$ctrls = [$ctrlMove, $ctrlXpandUp, $ctrlXpandRight, $ctrlXpandDown, $ctrlXpandLeft, $ctrlBtnDone, $ctrlBg];
@@ -2870,7 +2914,7 @@ class AddMenu {
 		return this.tabs.find(it => it.label === label);
 	}
 
-	setActiveTab (tab) {
+	async pSetActiveTab (tab) {
 		$(document.activeElement).blur();
 
 		this._$menuInner.find(`.panel-addmenu-tab-head`).attr(`active`, false);
@@ -2879,7 +2923,7 @@ class AddMenu {
 		this.$tabView.append(tab.get$Tab());
 		tab.$head.attr(`active`, true);
 
-		if (tab.doTransitionActive) tab.doTransitionActive();
+		if (tab.pDoTransitionActive) await tab.pDoTransitionActive();
 	}
 
 	hasActiveTab () {
@@ -2890,27 +2934,29 @@ class AddMenu {
 		return this.activeTab;
 	}
 
-	setFirstTabActive () {
+	async pSetFirstTabActive () {
 		const t = this.tabs[0];
-		this.setActiveTab(t);
+		await this.pSetActiveTab(t);
 	}
 
-	render () {
-		if (!this._$menuInner) {
-			this._$menuInner = $(`<div class="ve-flex-col w-100 h-100">`);
-			const $tabBar = $(`<div class="panel-addmenu-bar"/>`).appendTo(this._$menuInner);
-			this.$tabView = $(`<div class="panel-addmenu-view"/>`).appendTo(this._$menuInner);
+	async pRender () {
+		if (this._$menuInner) return;
 
-			this.tabs.forEach(t => {
-				t.render();
-				const $head = $(`<button class="btn btn-default panel-addmenu-tab-head">${t.label}</button>`).appendTo($tabBar);
-				const $body = $(`<div class="panel-addmenu-tab-body"/>`).appendTo($tabBar);
+		this._$menuInner = $(`<div class="ve-flex-col w-100 h-100">`);
+		const $tabBar = $(`<div class="panel-addmenu-bar"></div>`).appendTo(this._$menuInner);
+		this.$tabView = $(`<div class="panel-addmenu-view"></div>`).appendTo(this._$menuInner);
+
+		await this.tabs.pMap(t => t.pRender());
+
+		this.tabs
+			.forEach(t => {
+				const $head = $(`<button class="ve-btn ve-btn-default panel-addmenu-tab-head">${t.label}</button>`).appendTo($tabBar);
+				const $body = $(`<div class="panel-addmenu-tab-body"></div>`).appendTo($tabBar);
 				$body.append(t.get$Tab);
 				t.$head = $head;
 				t.$body = $body;
-				$head.on("click", () => this.setActiveTab(t));
+				$head.on("click", () => this.pSetActiveTab(t));
 			});
-		}
 	}
 
 	setPanel (pnl) {
@@ -2939,7 +2985,8 @@ class AddMenu {
 }
 
 class AddMenuTab {
-	constructor (label) {
+	constructor ({board, label}) {
+		this._board = board;
 		this.label = label;
 
 		this.$tab = null;
@@ -2960,22 +3007,22 @@ class AddMenuTab {
 }
 
 class AddMenuVideoTab extends AddMenuTab {
-	constructor () {
-		super("Embed");
+	constructor ({...opts}) {
+		super({...opts, label: "Embed"});
 		this.tabId = this.genTabId("tube");
 	}
 
-	render () {
+	async pRender () {
 		if (!this.$tab) {
-			const $tab = $(`<div class="ui-search__wrp-output underline-tabs" id="${this.tabId}"/>`);
+			const $tab = $(`<div class="ui-search__wrp-output underline-tabs" id="${this.tabId}"></div>`);
 
-			const $wrpYT = $(`<div class="ui-modal__row"/>`).appendTo($tab);
+			const $wrpYT = $(`<div class="ui-modal__row"></div>`).appendTo($tab);
 			const $iptUrlYT = $(`<input class="form-control" placeholder="Paste YouTube URL">`)
 				.on("keydown", (e) => {
-					if (e.which === 13) $btnAddYT.click();
+					if (e.key === "Enter") $btnAddYT.click();
 				})
 				.appendTo($wrpYT);
-			const $btnAddYT = $(`<button class="btn btn-primary btn-sm">Embed</button>`).appendTo($wrpYT);
+			const $btnAddYT = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Embed</button>`).appendTo($wrpYT);
 			$btnAddYT.on("click", () => {
 				let url = $iptUrlYT.val().trim();
 				const m = /https?:\/\/(www\.)?youtube\.com\/watch\?v=(.*?)(&.*$|$)/.exec(url);
@@ -2992,14 +3039,14 @@ class AddMenuVideoTab extends AddMenuTab {
 				}
 			});
 
-			const $wrpTwitch = $(`<div class="ui-modal__row"/>`).appendTo($tab);
+			const $wrpTwitch = $(`<div class="ui-modal__row"></div>`).appendTo($tab);
 			const $iptUrlTwitch = $(`<input class="form-control" placeholder="Paste Twitch URL">`)
 				.on("keydown", (e) => {
-					if (e.which === 13) $btnAddTwitch.click();
+					if (e.key === "Enter") $btnAddTwitch.click();
 				})
 				.appendTo($wrpTwitch);
-			const $btnAddTwitch = $(`<button class="btn btn-primary btn-sm">Embed</button>`).appendTo($wrpTwitch);
-			const $btnAddTwitchChat = $(`<button class="btn btn-primary btn-sm">Embed Chat</button>`).appendTo($wrpTwitch);
+			const $btnAddTwitch = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Embed</button>`).appendTo($wrpTwitch);
+			const $btnAddTwitchChat = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Embed Chat</button>`).appendTo($wrpTwitch);
 			const getTwitchM = (url) => {
 				return /https?:\/\/(www\.)?twitch\.tv\/(.*?)(\?.*$|$)/.exec(url);
 			};
@@ -3035,13 +3082,13 @@ class AddMenuVideoTab extends AddMenuTab {
 				}
 			});
 
-			const $wrpGeneric = $(`<div class="ui-modal__row"/>`).appendTo($tab);
+			const $wrpGeneric = $(`<div class="ui-modal__row"></div>`).appendTo($tab);
 			const $iptUrlGeneric = $(`<input class="form-control" placeholder="Paste any URL">`)
 				.on("keydown", (e) => {
-					if (e.which === 13) $iptUrlGeneric.click();
+					if (e.key === "Enter") $iptUrlGeneric.click();
 				})
 				.appendTo($wrpGeneric);
-			const $btnAddGeneric = $(`<button class="btn btn-primary btn-sm">Embed</button>`).appendTo($wrpGeneric);
+			const $btnAddGeneric = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Embed</button>`).appendTo($wrpGeneric);
 			$btnAddGeneric.on("click", () => {
 				let url = $iptUrlGeneric.val().trim();
 				if (url) {
@@ -3061,18 +3108,18 @@ class AddMenuVideoTab extends AddMenuTab {
 }
 
 class AddMenuImageTab extends AddMenuTab {
-	constructor () {
-		super("Image");
+	constructor ({...opts}) {
+		super({...opts, label: "Image"});
 		this.tabId = this.genTabId("image");
 	}
 
-	render () {
+	async pRender () {
 		if (!this.$tab) {
-			const $tab = $(`<div class="ui-search__wrp-output underline-tabs" id="${this.tabId}"/>`);
+			const $tab = $(`<div class="ui-search__wrp-output underline-tabs" id="${this.tabId}"></div>`);
 
 			// region Imgur
-			const $wrpImgur = $(`<div class="ui-modal__row"/>`).appendTo($tab);
-			$(`<span>Imgur (Anonymous Upload) <i class="text-muted">(accepts <a href="https://help.imgur.com/hc/articles/115000083326" target="_blank" rel="noopener noreferrer">imgur-friendly formats</a>)</i></span>`).appendTo($wrpImgur);
+			const $wrpImgur = $(`<div class="ui-modal__row"></div>`).appendTo($tab);
+			$(`<span>Imgur (Anonymous Upload) <i class="ve-muted">(accepts <a href="https://help.imgur.com/hc/articles/115000083326" target="_blank" rel="noopener noreferrer">imgur-friendly formats</a>)</i></span>`).appendTo($wrpImgur);
 			const $iptFile = $(`<input type="file" class="hidden">`).on("change", (evt) => {
 				const input = evt.target;
 				const reader = new FileReader();
@@ -3117,20 +3164,20 @@ class AddMenuImageTab extends AddMenuTab {
 				const ix = this.menu.pnl.doPopulate_Loading("Uploading"); // will be null if not in tabbed mode
 				this.menu.doClose();
 			}).appendTo($tab);
-			const $btnAdd = $(`<button class="btn btn-primary btn-sm">Upload</button>`).appendTo($wrpImgur);
+			const $btnAdd = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Upload</button>`).appendTo($wrpImgur);
 			$btnAdd.on("click", () => {
 				$iptFile.click();
 			});
 			// endregion
 
 			// region URL
-			const $wrpUtl = $(`<div class="ui-modal__row"/>`).appendTo($tab);
+			const $wrpUtl = $(`<div class="ui-modal__row"></div>`).appendTo($tab);
 			const $iptUrl = $(`<input class="form-control" placeholder="Paste image URL">`)
 				.on("keydown", (e) => {
-					if (e.which === 13) $btnAddUrl.click();
+					if (e.key === "Enter") $btnAddUrl.click();
 				})
 				.appendTo($wrpUtl);
-			const $btnAddUrl = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpUtl);
+			const $btnAddUrl = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`).appendTo($wrpUtl);
 			$btnAddUrl.on("click", () => {
 				let url = $iptUrl.val().trim();
 				if (url) {
@@ -3145,10 +3192,10 @@ class AddMenuImageTab extends AddMenuTab {
 			});
 			// endregion
 
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
 			// region Adventure dynamic viewer
-			const $btnSelectAdventure = $(`<button class="btn btn-primary btn-sm">Add</button>`)
+			const $btnSelectAdventure = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
 				.click(() => DmMapper.pHandleMenuButtonClick(this.menu));
 
 			$$`<div class="ui-modal__row">
@@ -3163,55 +3210,74 @@ class AddMenuImageTab extends AddMenuTab {
 }
 
 class AddMenuSpecialTab extends AddMenuTab {
-	constructor () {
-		super("Special");
+	constructor ({...opts}) {
+		super({...opts, label: "Special"});
 		this.tabId = this.genTabId("special");
 	}
 
-	render () {
+	async pRender () {
 		if (!this.$tab) {
-			const $tab = $(`<div class="ui-search__wrp-output underline-tabs overflow-y-auto pr-1" id="${this.tabId}"/>`);
+			const $tab = $(`<div class="ui-search__wrp-output underline-tabs ve-overflow-y-auto pr-1" id="${this.tabId}"></div>`);
 
-			const $wrpRoller = $(`<div class="ui-modal__row"><span>Dice Roller <i class="text-muted">(pins the existing dice roller to a panel)</i></span></div>`).appendTo($tab);
-			const $btnRoller = $(`<button class="btn btn-primary btn-sm">Pin</button>`).appendTo($wrpRoller);
+			const $wrpRoller = $(`<div class="ui-modal__row"><span>Dice Roller <i class="ve-muted">(pins the existing dice roller to a panel)</i></span></div>`).appendTo($tab);
+			const $btnRoller = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Pin</button>`).appendTo($wrpRoller);
 			$btnRoller.on("click", () => {
 				Renderer.dice.bindDmScreenPanel(this.menu.pnl);
 				this.menu.doClose();
 			});
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
-			const $wrpTracker = $(`<div class="ui-modal__row"><span>Initiative Tracker</span></div>`).appendTo($tab);
-			const $btnTracker = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpTracker);
-			$btnTracker.on("click", () => {
-				this.menu.pnl.doPopulate_InitiativeTracker();
-				this.menu.doClose();
-			});
-
-			const $btnPlayertrackerV1 = $(`<button class="btn btn-primary btn-sm">Add</button>`)
-				.click(() => {
-					this.menu.pnl.doPopulate_InitiativeTrackerPlayerV1();
+			const $btnTracker = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
+				.on("click", async () => {
+					const pcm = new PanelContentManager_InitiativeTracker({board: this._board, panel: this.menu.pnl});
 					this.menu.doClose();
+					await pcm.pDoPopulate();
+				});
+
+			$$`<div class="ui-modal__row">
+			<span>Initiative Tracker</span>
+			${$btnTracker}
+			</div>`.appendTo($tab);
+
+			const $btnTrackerCreatureViewer = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
+				.on("click", async () => {
+					const pcm = new PanelContentManager_InitiativeTrackerCreatureViewer({board: this._board, panel: this.menu.pnl});
+					this.menu.doClose();
+					await pcm.pDoPopulate();
+				});
+
+			$$`<div class="ui-modal__row">
+			<span>Initiative Tracker Creature Viewer</span>
+			${$btnTrackerCreatureViewer}
+			</div>`.appendTo($tab);
+
+			const $btnPlayerTrackerV1 = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
+				.on("click", async () => {
+					const pcm = new PanelContentManager_InitiativeTrackerPlayerViewV1({board: this._board, panel: this.menu.pnl});
+					this.menu.doClose();
+					await pcm.pDoPopulate();
 				});
 
 			$$`<div class="ui-modal__row">
 			<span>Initiative Tracker Player View (Standard)</span>
-			${$btnPlayertrackerV1}
+			${$btnPlayerTrackerV1}
 			</div>`.appendTo($tab);
 
-			const $btnPlayertrackerV0 = $(`<button class="btn btn-primary btn-sm">Add</button>`)
-				.click(() => {
-					this.menu.pnl.doPopulate_InitiativeTrackerPlayerV0();
+			const $btnPlayerTrackerV0 = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
+				.on("click", async () => {
+					const pcm = new PanelContentManager_InitiativeTrackerPlayerViewV0({board: this._board, panel: this.menu.pnl});
 					this.menu.doClose();
+					await pcm.pDoPopulate();
 				});
 
 			$$`<div class="ui-modal__row">
 			<span>Initiative Tracker Player View (Manual/Legacy)</span>
-			${$btnPlayertrackerV0}
+			${$btnPlayerTrackerV0}
 			</div>`.appendTo($tab);
 
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
-			const $btnSublist = $(`<button class="btn btn-primary btn-sm">Add</button>`)
+			const $btnSublist = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
 				.click(async evt => {
 					await this.menu.pnl.pDoMassPopulate_Entities(evt);
 					this.menu.doClose();
@@ -3222,55 +3288,60 @@ class AddMenuSpecialTab extends AddMenuTab {
 			${$btnSublist}
 			</div>`.appendTo($tab);
 
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
-			const $btnSwitchToEmbedTag = $(`<button class="btn btn-default btn-xxs">embed</button>`)
-				.click(() => {
-					this.menu.setActiveTab(this.menu.getTab({label: "Embed"}));
+			const $btnSwitchToEmbedTag = $(`<button class="ve-btn ve-btn-default ve-btn-xxs">embed</button>`)
+				.on("click", async () => {
+					await this.menu.pSetActiveTab(this.menu.getTab({label: "Embed"}));
 				});
 
-			const $wrpText = $$`<div class="ui-modal__row"><span>Basic Text Box <i class="text-muted">(for a feature-rich editor, ${$btnSwitchToEmbedTag} a Google Doc or similar)</i></span></div>`.appendTo($tab);
-			const $btnText = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpText);
-			$btnText.on("click", () => {
-				this.menu.pnl.doPopulate_TextBox();
+			const $wrpText = $$`<div class="ui-modal__row"><span>Basic Text Box <i class="ve-muted">(for a feature-rich editor, ${$btnSwitchToEmbedTag} a Google Doc or similar)</i></span></div>`.appendTo($tab);
+			const $btnText = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`).appendTo($wrpText);
+			$btnText.on("click", async () => {
+				const pcm = new PanelContentManager_NoteBox({board: this._board, panel: this.menu.pnl});
 				this.menu.doClose();
+				await pcm.pDoPopulate();
 			});
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
 			const $wrpUnitConverter = $(`<div class="ui-modal__row"><span>Unit Converter</span></div>`).appendTo($tab);
-			const $btnUnitConverter = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpUnitConverter);
-			$btnUnitConverter.on("click", () => {
-				this.menu.pnl.doPopulate_UnitConverter();
+			const $btnUnitConverter = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`).appendTo($wrpUnitConverter);
+			$btnUnitConverter.on("click", async () => {
+				const pcm = new PanelContentManager_UnitConverter({board: this._board, panel: this.menu.pnl});
 				this.menu.doClose();
+				await pcm.pDoPopulate();
 			});
 
 			const $wrpMoneyConverter = $(`<div class="ui-modal__row"><span>Coin Converter</span></div>`).appendTo($tab);
-			const $btnMoneyConverter = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpMoneyConverter);
-			$btnMoneyConverter.on("click", () => {
-				this.menu.pnl.doPopulate_MoneyConverter();
+			const $btnMoneyConverter = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`).appendTo($wrpMoneyConverter);
+			$btnMoneyConverter.on("click", async () => {
+				const pcm = new PanelContentManager_MoneyConverter({board: this._board, panel: this.menu.pnl});
 				this.menu.doClose();
+				await pcm.pDoPopulate();
 			});
 
 			const $wrpCounter = $(`<div class="ui-modal__row"><span>Counter</span></div>`).appendTo($tab);
-			const $btnCounter = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpCounter);
-			$btnCounter.on("click", () => {
-				this.menu.pnl.doPopulate_Counter();
+			const $btnCounter = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`).appendTo($wrpCounter);
+			$btnCounter.on("click", async () => {
+				const pcm = new PanelContentManager_Counter({board: this._board, panel: this.menu.pnl});
 				this.menu.doClose();
+				await pcm.pDoPopulate();
 			});
 
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
 			const $wrpTimeTracker = $(`<div class="ui-modal__row"><span>In-Game Clock/Calendar</span></div>`).appendTo($tab);
-			const $btnTimeTracker = $(`<button class="btn btn-primary btn-sm">Add</button>`).appendTo($wrpTimeTracker);
-			$btnTimeTracker.on("click", () => {
-				this.menu.pnl.doPopulate_TimeTracker();
+			const $btnTimeTracker = $(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`).appendTo($wrpTimeTracker);
+			$btnTimeTracker.on("click", async () => {
+				const pcm = new PanelContentManager_TimeTracker({board: this._board, panel: this.menu.pnl});
 				this.menu.doClose();
+				await pcm.pDoPopulate();
 			});
 
-			$(`<hr class="ui-modal__row-sep"/>`).appendTo($tab);
+			$(`<hr class="hr-2">`).appendTo($tab);
 
 			const $wrpBlank = $(`<div class="ui-modal__row"><span class="help" title="For those who don't like plus signs.">Blank Space</span></div>`).appendTo($tab);
-			$(`<button class="btn btn-primary btn-sm">Add</button>`)
+			$(`<button class="ve-btn ve-btn-primary ve-btn-sm">Add</button>`)
 				.on("click", () => {
 					this.menu.pnl.doPopulate_Blank();
 					this.menu.doClose();
@@ -3293,8 +3364,14 @@ class AddMenuSearchTab extends AddMenuTab {
 		}
 	}
 
-	constructor (indexes, subType = "content", adventureOrBookIdToSource) {
-		super(AddMenuSearchTab._getTitle(subType));
+	/**
+	 * @param {?object} indexes
+	 * @param {?string} subType
+	 * @param {?object} adventureOrBookIdToSource
+	 * @param opts
+	 */
+	constructor ({indexes, subType = "content", adventureOrBookIdToSource = null, ...opts}) {
+		super({...opts, label: AddMenuSearchTab._getTitle(subType)});
 		this.tabId = this.genTabId(subType);
 		this.indexes = indexes;
 		this.cat = "ALL";
@@ -3302,11 +3379,11 @@ class AddMenuSearchTab extends AddMenuTab {
 		this._adventureOrBookIdToSource = adventureOrBookIdToSource;
 
 		this.$selCat = null;
-		this.$srch = null;
-		this.$results = null;
+		this.iptSearch = null;
+		this.wrpResults = null;
 		this.showMsgIpt = null;
-		this.doSearch = null;
-		this._$ptrRows = null;
+		this._pDoSearch = null;
+		this._ptrRows = null;
 	}
 
 	_getSearchOptions () {
@@ -3340,27 +3417,27 @@ class AddMenuSearchTab extends AddMenuTab {
 		}
 	}
 
-	_$getRow (r) {
+	_getRow (r) {
 		switch (this.subType) {
-			case "content": return $(`
+			case "content": return ee`
 				<div class="ui-search__row" tabindex="0">
-					<span>${r.doc.n}</span>
+					<span><span class="ve-muted">${r.doc.cf}</span> ${r.doc.n}</span>
 					<span>${r.doc.s ? `<i title="${Parser.sourceJsonToFull(r.doc.s)}">${Parser.sourceJsonToAbv(r.doc.s)}${r.doc.p ? ` p${r.doc.p}` : ""}</i>` : ""}</span>
 				</div>
-			`);
-			case "rule": return $(`
+			`;
+			case "rule": return ee`
 				<div class="ui-search__row" tabindex="0">
 					<span>${r.doc.h}</span>
 					<span><i>${r.doc.n}, ${r.doc.s}</i></span>
 				</div>
-			`);
+			`;
 			case "adventure":
-			case "book": return $(`
+			case "book": return ee`
 				<div class="ui-search__row" tabindex="0">
 					<span>${r.doc.c}</span>
 					<span><i>${r.doc.n}${r.doc.o ? `, ${r.doc.o}` : ""}</i></span>
 				</div>
-			`);
+			`;
 			default: throw new Error(`Unhandled search tab subtype: "${this.subType}"`);
 		}
 	}
@@ -3388,7 +3465,7 @@ class AddMenuSearchTab extends AddMenuTab {
 		}
 	}
 
-	render () {
+	async pRender () {
 		const flags = {
 			doClickFirst: false,
 			isWait: false,
@@ -3396,31 +3473,36 @@ class AddMenuSearchTab extends AddMenuTab {
 
 		this.showMsgIpt = () => {
 			flags.isWait = true;
-			this.$results.empty().append(SearchWidget.getSearchEnter());
+			this.wrpResults.empty().appends(SearchWidget.getSearchEnter());
 		};
 
 		const showMsgDots = () => {
-			this.$results.empty().append(SearchWidget.getSearchLoading());
+			this.wrpResults.empty().appends(SearchWidget.getSearchLoading());
 		};
 
 		const showNoResults = () => {
 			flags.isWait = true;
-			this.$results.empty().append(SearchWidget.getSearchEnter());
+			this.wrpResults.empty().appends(SearchWidget.getSearchEnter());
 		};
 
-		this._$ptrRows = {_: []};
+		this._ptrRows = {_: []};
 
-		this.doSearch = () => {
-			const srch = this.$srch.val().trim();
+		this._pDoSearch = async () => {
+			const srch = this.iptSearch.val().trim();
 
 			const searchOptions = this._getSearchOptions();
 			const index = this.indexes[this.cat];
-			const results = index.search(srch, searchOptions);
+			let results = index.search(srch, searchOptions);
+
+			if (this.subType === "content") {
+				results = await OmnisearchBacking.pGetFilteredResults(results);
+			}
+
 			const resultCount = results.length ? results.length : index.documentStore.length;
 			const toProcess = results.length ? results : Object.values(index.documentStore.docs).slice(0, UiUtil.SEARCH_RESULTS_CAP).map(it => ({doc: it}));
 
-			this.$results.empty();
-			this._$ptrRows._ = [];
+			this.wrpResults.empty();
+			this._ptrRows._ = [];
 
 			if (toProcess.length) {
 				const handleClick = (r) => {
@@ -3459,14 +3541,14 @@ class AddMenuSearchTab extends AddMenuTab {
 				const res = toProcess.slice(0, UiUtil.SEARCH_RESULTS_CAP);
 
 				res.forEach(r => {
-					const $row = this._$getRow(r).appendTo(this.$results);
-					SearchWidget.bindRowHandlers({result: r, $row, $ptrRows: this._$ptrRows, fnHandleClick: handleClick});
-					this._$ptrRows._.push($row);
+					const row = this._getRow(r).appendTo(this.wrpResults);
+					SearchWidget.bindRowHandlers({result: r, row, ptrRows: this._ptrRows, fnHandleClick: handleClick, iptSearch: this.iptSearch});
+					this._ptrRows._.push(row);
 				});
 
 				if (resultCount > UiUtil.SEARCH_RESULTS_CAP) {
 					const diff = resultCount - UiUtil.SEARCH_RESULTS_CAP;
-					this.$results.append(`<div class="ui-search__row ui-search__row--readonly">...${diff} more result${diff === 1 ? " was" : "s were"} hidden. Refine your search!</div>`);
+					this.wrpResults.appends(`<div class="ui-search__row ui-search__row--readonly">...${diff} more result${diff === 1 ? " was" : "s were"} hidden. Refine your search!</div>`);
 				}
 			} else {
 				if (!srch.trim()) this.showMsgIpt();
@@ -3475,8 +3557,8 @@ class AddMenuSearchTab extends AddMenuTab {
 		};
 
 		if (!this.$tab) {
-			const $tab = $(`<div class="ui-search__wrp-output" id="${this.tabId}"/>`);
-			const $wrpCtrls = $(`<div class="ui-search__wrp-controls ui-search__wrp-controls--in-tabs"/>`).appendTo($tab);
+			const $tab = $(`<div class="ui-search__wrp-output" id="${this.tabId}"></div>`);
+			const $wrpCtrls = $(`<div class="ui-search__wrp-controls ui-search__wrp-controls--in-tabs"></div>`).appendTo($tab);
 
 			const $selCat = $(`
 				<select class="form-control ui-search__sel-category">
@@ -3486,33 +3568,33 @@ class AddMenuSearchTab extends AddMenuTab {
 			Object.keys(this.indexes).sort().filter(it => it !== "ALL").forEach(it => {
 				$selCat.append(`<option value="${it}">${this._getCatOptionText(it)}</option>`);
 			});
-			$selCat.on("change", () => {
+			$selCat.on("change", async () => {
 				this.cat = $selCat.val();
-				this.doSearch();
+				await this._pDoSearch();
 			});
 
-			const $srch = $(`<input class="ui-search__ipt-search search form-control" autocomplete="off" placeholder="Search...">`).blurOnEsc().appendTo($wrpCtrls);
-			const $results = $(`<div class="ui-search__wrp-results"/>`).appendTo($tab);
+			const iptSearch = ee`<input class="ui-search__ipt-search search form-control" autocomplete="off" placeholder="Search...">`.appendTo($wrpCtrls[0]);
+			const wrpResults = ee`<div class="ui-search__wrp-results"></div>`.appendTo($tab[0]);
 
-			SearchWidget.bindAutoSearch($srch, {
+			SearchWidget.bindAutoSearch(iptSearch, {
 				flags,
-				fnSearch: this.doSearch,
+				pFnSearch: this._pDoSearch,
 				fnShowWait: showMsgDots,
-				$ptrRows: this._$ptrRows,
+				ptrRows: this._ptrRows,
 			});
 
 			this.$tab = $tab;
 			this.$selCat = $selCat;
-			this.$srch = $srch;
-			this.$results = $results;
+			this.iptSearch = iptSearch;
+			this.wrpResults = wrpResults;
 
-			this.doSearch();
+			await this._pDoSearch();
 		}
 	}
 
-	doTransitionActive () {
-		this.$srch.val("").focus();
-		if (this.doSearch) this.doSearch();
+	async pDoTransitionActive () {
+		this.iptSearch.val("").focuse();
+		if (this._pDoSearch) await this._pDoSearch();
 	}
 }
 
@@ -3636,213 +3718,6 @@ class BookLoader extends AdventureOrBookLoader { constructor () { super("book");
 const adventureLoader = new AdventureLoader();
 const bookLoader = new BookLoader();
 
-class NoteBox {
-	static make$Notebox (board, content) {
-		const $iptText = $(`<textarea class="panel-content-textarea" placeholder="Supports inline rolls and content tags (CTRL-q with the caret in the text to activate the embed):\n • Inline rolls,  [[1d20+2]]\n • Content tags (as per the Demo page), {@creature goblin}, {@spell fireball}\n • Link tags, {@link https://5e.tools}">${content || ""}</textarea>`)
-			.on("keydown", async evt => {
-				const key = EventUtil.getKeyIgnoreCapsLock(evt);
-
-				const isCtrlQ = (evt.ctrlKey || evt.metaKey) && key === "q";
-
-				if (!isCtrlQ) {
-					board.doSaveStateDebounced();
-					return;
-				}
-
-				const txt = $iptText[0];
-				if (txt.selectionStart === txt.selectionEnd) {
-					const pos = txt.selectionStart - 1;
-					const text = txt.value;
-					const l = text.length;
-					let beltStack = [];
-					let braceStack = [];
-					let belts = 0;
-					let braces = 0;
-					let beltsAtPos = null;
-					let bracesAtPos = null;
-					let lastBeltPos = null;
-					let lastBracePos = null;
-					outer: for (let i = 0; i < l; ++i) {
-						const c = text[i];
-						switch (c) {
-							case "[":
-								belts = Math.min(belts + 1, 2);
-								if (belts === 2) beltStack = [];
-								lastBeltPos = i;
-								break;
-							case "]":
-								belts = Math.max(belts - 1, 0);
-								if (belts === 0 && i > pos) break outer;
-								break;
-							case "{":
-								if (text[i + 1] === "@") {
-									braces = 1;
-									braceStack = [];
-									lastBracePos = i;
-								}
-								break;
-							case "}":
-								braces = 0;
-								if (i >= pos) break outer;
-								break;
-							default:
-								if (belts === 2) {
-									beltStack.push(c);
-								}
-								if (braces) {
-									braceStack.push(c);
-								}
-						}
-						if (i === pos) {
-							beltsAtPos = belts;
-							bracesAtPos = braces;
-						}
-					}
-
-					if (beltsAtPos === 2 && belts === 0) {
-						const str = beltStack.join("");
-						await Renderer.dice.pRoll2(str.replace(`[[`, "").replace(`]]`, ""), {
-							isUser: false,
-							name: "DM Screen",
-						});
-					} else if (bracesAtPos === 1 && braces === 0) {
-						const str = braceStack.join("");
-						const tag = str.split(" ")[0].replace(/^@/, "");
-						const text = str.split(" ").slice(1).join(" ");
-						if (Renderer.hover.TAG_TO_PAGE[tag]) {
-							const r = Renderer.get().render(`{${str}}`);
-							evt.type = "mouseover";
-							evt.shiftKey = true;
-							evt.ctrlKey = false;
-							evt.metaKey = false;
-							$(r).trigger(evt);
-						} else if (tag === "link") {
-							const [txt, link] = Renderer.splitTagByPipe(text);
-							window.open(link && link.trim() ? link : txt);
-						}
-					}
-				}
-			});
-
-		return $iptText;
-	}
-}
-
-class UnitConverter {
-	static make$Converter (board, state) {
-		const units = [
-			new UnitConverterUnit("Inches", "2.54", "Centimetres", "0.394"),
-			new UnitConverterUnit("Feet", "0.305", "Metres", "3.28"),
-			new UnitConverterUnit("Miles", "1.61", "Kilometres", "0.620"),
-			new UnitConverterUnit("Pounds", "0.454", "Kilograms", "2.20"),
-			new UnitConverterUnit("Gallons", "3.79", "Litres", "0.264"),
-			new UnitConverterUnit("Gallons", "8", "Pints", "0.125"),
-		];
-
-		let ixConv = state.c || 0;
-		let dirConv = state.d || 0;
-
-		const $wrpConverter = $(`<div class="dm-unitconv dm__panel-bg split-column"/>`);
-
-		const $tblConvert = $(`<table class="w-100 table-striped"/>`).appendTo($wrpConverter);
-		const $tbodyConvert = $(`<tbody/>`).appendTo($tblConvert);
-		units.forEach((u, i) => {
-			const $tr = $(`<tr class="row clickable"/>`).appendTo($tbodyConvert);
-			const clickL = () => {
-				ixConv = i;
-				dirConv = 0;
-				updateDisplay();
-			};
-			const clickR = () => {
-				ixConv = i;
-				dirConv = 1;
-				updateDisplay();
-			};
-			$(`<td class="col-3">${u.n1}</td>`).click(clickL).appendTo($tr);
-			$(`<td class="col-3 code">×${u.x1.padStart(5)}</td>`).click(clickL).appendTo($tr);
-			$(`<td class="col-3">${u.n2}</td>`).click(clickR).appendTo($tr);
-			$(`<td class="col-3 code">×${u.x2.padStart(5)}</td>`).click(clickR).appendTo($tr);
-		});
-
-		const $wrpIpt = $(`<div class="split dm-unitconv__wrp-ipt"/>`).appendTo($wrpConverter);
-
-		const $wrpLeft = $(`<div class="split-column dm-unitconv__wrp-ipt-inner"/>`).appendTo($wrpIpt);
-		const $lblLeft = $(`<span class="bold"/>`).appendTo($wrpLeft);
-		const $iptLeft = $(`<textarea class="dm-unitconv__ipt form-control">${state.i || ""}</textarea>`).appendTo($wrpLeft);
-
-		const $btnSwitch = $(`<button class="btn btn-primary dm-unitconv__btn-switch">⇆</button>`).click(() => {
-			dirConv = Number(!dirConv);
-			updateDisplay();
-		}).appendTo($wrpIpt);
-
-		const $wrpRight = $(`<div class="split-column dm-unitconv__wrp-ipt-inner"/>`).appendTo($wrpIpt);
-		const $lblRight = $(`<span class="bold"/>`).appendTo($wrpRight);
-		const $iptRight = $(`<textarea class="dm-unitconv__ipt form-control" disabled style="background: #0000"/>`).appendTo($wrpRight);
-
-		const updateDisplay = () => {
-			const it = units[ixConv];
-			const [lblL, lblR] = dirConv === 0 ? [it.n1, it.n2] : [it.n2, it.n1];
-			$lblLeft.text(lblL);
-			$lblRight.text(lblR);
-			handleInput();
-		};
-
-		const mMaths = /^([0-9.+\-*/ ()e])*$/;
-		const handleInput = () => {
-			const showInvalid = () => {
-				$iptLeft.addClass(`ipt-invalid`);
-				$iptRight.val("");
-			};
-			const showValid = () => {
-				$iptLeft.removeClass(`ipt-invalid`);
-			};
-
-			const val = ($iptLeft.val() || "").trim();
-			if (!val) {
-				showValid();
-				$iptRight.val("");
-			} else if (mMaths.exec(val)) {
-				showValid();
-				const it = units[ixConv];
-				const mL = [Number(it.x1), Number(it.x2)][dirConv];
-				try {
-					/* eslint-disable */
-					const total = eval(val);
-					/* eslint-enable */
-					$iptRight.val(Number((total * mL).toFixed(5)));
-				} catch (e) {
-					$iptLeft.addClass(`ipt-invalid`);
-					$iptRight.val("");
-				}
-			} else showInvalid();
-			board.doSaveStateDebounced();
-		};
-
-		UiUtil.bindTypingEnd({$ipt: $iptLeft, fnKeyup: handleInput});
-
-		updateDisplay();
-
-		$wrpConverter.data("getState", () => {
-			return {
-				c: ixConv,
-				d: dirConv,
-				i: $iptLeft.val(),
-			};
-		});
-
-		return $wrpConverter;
-	}
-}
-
-class UnitConverterUnit {
-	constructor (n1, x1, n2, x2) {
-		this.n1 = n1;
-		this.x1 = x1;
-		this.n2 = n2;
-		this.x2 = x2;
-	}
-}
-
 class AdventureOrBookView {
 	constructor (prop, panel, loader, tabIx, contentMeta) {
 		this._prop = prop;
@@ -3858,17 +3733,17 @@ class AdventureOrBookView {
 	}
 
 	$getEle () {
-		this._$titlePrev = $(`<div class="dm-book__controls-title overflow-ellipsis text-right"/>`);
-		this._$titleNext = $(`<div class="dm-book__controls-title overflow-ellipsis"/>`);
+		this._$titlePrev = $(`<div class="dm-book__controls-title ve-overflow-ellipsis ve-text-right"></div>`);
+		this._$titleNext = $(`<div class="dm-book__controls-title ve-overflow-ellipsis"></div>`);
 
-		const $btnPrev = $(`<button class="btn btn-xs btn-default mr-2" title="Previous Chapter"><span class="glyphicon glyphicon-chevron-left"/></button>`)
+		const $btnPrev = $(`<button class="ve-btn ve-btn-xs ve-btn-default mr-2" title="Previous Chapter"><span class="glyphicon glyphicon-chevron-left"></span></button>`)
 			.click(() => this._handleButtonClick(-1));
-		const $btnNext = $(`<button class="btn btn-xs btn-default" title="Next Chapter"><span class="glyphicon glyphicon-chevron-right"/></button>`)
+		const $btnNext = $(`<button class="ve-btn ve-btn-xs ve-btn-default" title="Next Chapter"><span class="glyphicon glyphicon-chevron-right"></span></button>`)
 			.click(() => this._handleButtonClick(1));
 
-		this._$wrpContent = $(`<div class="h-100"/>`);
+		this._$wrpContent = $(`<div class="h-100"></div>`);
 		this._$wrpContentOuter = $$`<div class="h-100 dm-book__wrp-content">
-			<table class="w-100 stats stats--book stats--book-hover"><tr class="text"><td colspan="6">${this._$wrpContent}</td></tr></table>
+			<table class="w-100 stats stats--book stats--book-hover"><tr><td colspan="6" class="pb-3">${this._$wrpContent}</td></tr></table>
 		</div>`;
 
 		const $wrp = $$`<div class="ve-flex-col h-100">

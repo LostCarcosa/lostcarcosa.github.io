@@ -130,7 +130,7 @@
 					"items": [
 						"A grappled creature's speed becomes 0, and it can't benefit from any bonus to its speed.",
 						"The condition ends if the grappler is {@condition incapacitated}.",
-						"The condition also ends if an effect removes the grappled creature from the reach of the grappler or grappling effect, such as when a creature is hurled away by the {@spell thunderwave} spell."
+						"The condition also ends if an effect removes the grappled creature from the reach of the grappler or grappling effect, such as when a creature is hurled away by the {@spell thunderwave|MOD} spell."
 					]
 				}
 			],
@@ -306,7 +306,7 @@
 			"page": 227,
 			"entries": [
 				"Pain grips the creature's mind, and its eyes turn milky white. The creature has disadvantage on Wisdom checks and Wisdom saving throws and is {@condition blinded}.",
-				"{@note This disease can be inflicted with the {@spell contagion} spell.}"
+				"{@note This disease can be inflicted with the {@spell contagion|MOD} spell.}"
 			]
 		},
 		{
@@ -314,7 +314,7 @@
 			"source": "ToA",
 			"page": 40,
 			"entries": [
-				"A magical mist creeps through the jungles of Chult. Contact with this thin, blue, odorless mist can infect giants and humanoids with blue mist fever. A {@spell dispel magic} spell destroys the mist in a 20-foot square starting at a point chosen by the caster within the spell's range. An encounter with this mist typically covers {@dice 1d6} such areas (400-2,400 square feet).",
+				"A magical mist creeps through the jungles of Chult. Contact with this thin, blue, odorless mist can infect giants and humanoids with blue mist fever. A {@spell dispel magic|MOD} spell destroys the mist in a 20-foot square starting at a point chosen by the caster within the spell's range. An encounter with this mist typically covers {@dice 1d6} such areas (400-2,400 square feet).",
 				"A giant or humanoid that comes into contact with the mist must succeed on a DC 13 Constitution saving throw or become infected with blue mist fever. An infected creature begins seeing vivid hallucinations of blue monkeys {@dice 1d6} hours after failing the save, and the hallucinations last until the disease ends on the creature. A creature can repeat the saving throw every 24 hours, ending the effect on itself on a success."
 			]
 		},
@@ -362,7 +362,7 @@
 			"page": 227,
 			"entries": [
 				"A raging fever sweeps through the creature's body. The creature has disadvantage on Strength checks, Strength saving throws, and attack rolls that use Strength.",
-				"{@note This disease can be inflicted with the {@spell contagion} spell.}"
+				"{@note This disease can be inflicted with the {@spell contagion|MOD} spell.}"
 			]
 		},
 		{
@@ -371,7 +371,7 @@
 			"page": 227,
 			"entries": [
 				"The creature's flesh decays. The creature has disadvantage on Charisma checks and vulnerability to all damage.",
-				"{@note This disease can be inflicted with the {@spell contagion} spell.}"
+				"{@note This disease can be inflicted with the {@spell contagion|MOD} spell.}"
 			]
 		},
 		{
@@ -380,7 +380,7 @@
 			"page": 227,
 			"entries": [
 				"The creature's mind becomes feverish. The creature has disadvantage on Intelligence checks and Intelligence saving throws, and the creature behaves as if under the effects of the {@spell confusion} spell during combat.",
-				"{@note This disease can be inflicted with the {@spell contagion} spell.}"
+				"{@note This disease can be inflicted with the {@spell contagion|MOD} spell.}"
 			]
 		},
 		{
@@ -389,7 +389,7 @@
 			"page": 227,
 			"entries": [
 				"The creature is overcome with shaking. The creature has disadvantage on Dexterity checks, Dexterity saving throws, and attack rolls that use Dexterity.",
-				"{@note This disease can be inflicted with the {@spell contagion} spell.}"
+				"{@note This disease can be inflicted with the {@spell contagion|MOD} spell.}"
 			]
 		},
 		{
@@ -433,7 +433,7 @@
 			"page": 227,
 			"entries": [
 				"The creature begins to bleed uncontrollably. The creature has disadvantage on Constitution checks and Constitution saving throws. In addition, whenever the creature takes damage, it is {@condition stunned} until the end of its next turn.",
-				"{@note This disease can be inflicted with the {@spell contagion} spell.}"
+				"{@note This disease can be inflicted with the {@spell contagion|MOD} spell.}"
 			]
 		},
 		{

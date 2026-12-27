@@ -1,7 +1,19 @@
-"use strict";
+import {EncounterBuilderCacheBestiaryPage} from "./bestiary/bestiary-encounterbuilder-cache.js";
+import {EncounterBuilderComponentBestiary} from "./bestiary/bestiary-encounterbuilder-component.js";
+import {EncounterBuilderUiBestiary} from "./bestiary/bestiary-encounterbuilder-ui.js";
+import {EncounterBuilderSublistPlugin} from "./bestiary/bestiary-encounterbuilder-sublistplugin.js";
+import {RenderBestiary} from "./render-bestiary.js";
+import {EncounterBuilderRulesClassic} from "./encounterbuilder/rules/encounterbuilder-rules-classic.js";
+import {EncounterBuilderRulesOne} from "./encounterbuilder/rules/encounterbuilder-rules-one.js";
+import {EncounterBuilderRulesMcdmFleeMortals} from "./encounterbuilder/rules/encounterbuilder-rules-mcdmfleemortals.js";
+import {EncounterBuilderShapesLookup} from "./encounterbuilder/encounterbuilder-shapeslookup.js";
 
-window.PROF_MODE_BONUS = "bonus";
-window.PROF_MODE_DICE = "dice";
+class _BestiaryConsts {
+	static PROF_MODE_BONUS = "bonus";
+	static PROF_MODE_DICE = "dice";
+
+	static STORAGE_KEY_ENCOUNTER_BUILDER_UI_STATE = "encounterBuilderUiStateState";
+}
 
 class _BestiaryUtil {
 	static getUrlSubhashes (mon, {isAddLeadingSep = true} = {}) {
@@ -16,8 +28,8 @@ class _BestiaryUtil {
 	}
 
 	static getListDisplayType (mon) {
-		let type = mon._pTypes.asText.uppercaseFirst();
-		if (mon._pTypes.asTextSidekick) type += `, ${mon._pTypes.asTextSidekick.toTitleCase()}`;
+		let type = mon._pTypes.asTextShort.uppercaseFirst();
+		if (mon._pTypes.asTextSidekick) type += `, ${mon._pTypes.asTextSidekick}`;
 		return type;
 	}
 }
@@ -25,7 +37,6 @@ class _BestiaryUtil {
 class BestiarySublistManager extends SublistManager {
 	constructor () {
 		super({
-			sublistClass: "submonsters",
 			sublistListOptions: {
 				fnSort: PageFilterBestiary.sortMonsters,
 			},
@@ -33,7 +44,6 @@ class BestiarySublistManager extends SublistManager {
 			isSublistItemsCountable: true,
 		});
 
-		this._$dispCrTotal = null;
 		this._encounterBuilder = null;
 	}
 
@@ -44,24 +54,49 @@ class BestiarySublistManager extends SublistManager {
 	}
 
 	_getSerializedPinnedItemData (listItem) {
-		return {l: listItem.data.isLocked ? listItem.data.isLocked : undefined};
+		return {cId: listItem.data.collectionId, l: listItem.data.isLocked ? listItem.data.isLocked : undefined};
 	}
 
 	_getDeserializedPinnedItemData (serialData) {
-		return {isLocked: !!serialData.l};
+		return {collectionId: serialData.cId, isLocked: !!serialData.l};
+	}
+
+	_isDisplaySublist () {
+		if (super._isDisplaySublist()) return true;
+		return this._encounterBuilder.isActive();
 	}
 
 	_onSublistChange () {
-		this._$dispCrTotal = this._$dispCrTotal || $(`#totalcr`);
-
-		const xp = this._encounterBuilder.calculateListEncounterXp();
-		const monCount = this.sublistItems.map(it => it.data.count).reduce((a, b) => a + b, 0);
-		this._$dispCrTotal.html(`${monCount} creature${monCount === 1 ? "" : "s"}; ${xp.baseXp.toLocaleString()} XP (<span class="help" title="Adjusted Encounter XP">Enc</span>: ${(xp.adjustedXp).toLocaleString()} XP)`);
-		if (this._encounterBuilder.isActive()) this._encounterBuilder.updateDifficulty();
+		this._encounterBuilder.onSublistChange();
 	}
 
 	_getSublistFullHash ({entity}) {
 		return `${super._getSublistFullHash({entity})}${_BestiaryUtil.getUrlSubhashes(entity)}`;
+	}
+
+	static _getRowTemplate () {
+		return [
+			new SublistCellTemplate({
+				name: "Name",
+				css: "bold ve-col-5 pl-0 pr-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Type",
+				css: "ve-col-3-8 px-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "CR",
+				css: "ve-col-1-2 px-1 ve-text-center",
+				colStyle: "text-center",
+			}),
+			new SublistCellTemplate({
+				name: "Number",
+				css: "ve-col-2 pl-1 pr-0 ve-text-center",
+				colStyle: "text-center",
+			}),
+		];
 	}
 
 	async pGetSublistItem (mon, hash, {count = 1, customHashId = null, initialData} = {}) {
@@ -69,40 +104,70 @@ class BestiarySublistManager extends SublistManager {
 		const type = _BestiaryUtil.getListDisplayType(mon);
 		const cr = mon._pCr;
 		const hashBase = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BESTIARY](mon);
-		const isLocked = !!initialData?.isLocked; // If e.g. reloading from a save
+		// If e.g. reloading from a save
+		const collectionId = initialData?.collectionId;
+		const isLocked = !!initialData?.isLocked;
 
-		const $hovStatblock = $(`<span class="col-1-4 help help--hover ecgen__visible">Stat Block</span>`)
-			.mouseover(evt => this._encounterBuilder.doStatblockMouseOver({
+		const cellsText = [name, type, cr];
+
+		const hovStatblock = ee`<span class="ve-col-1-4 help help--hover best-ecgen__visible">Stat Block</span>`
+			.onn("mouseover", evt => this._encounterBuilder.doStatblockMouseOver({
 				evt,
-				ele: $hovStatblock[0],
+				ele: hovStatblock,
 				source: mon.source,
 				hash: hashBase,
 				customHashId: this._getCustomHashId({entity: mon}),
 			}))
-			.mousemove(evt => Renderer.hover.handleLinkMouseMove(evt, $hovStatblock[0]))
-			.mouseleave(evt => Renderer.hover.handleLinkMouseLeave(evt, $hovStatblock[0]));
+			.onn("mousemove", evt => Renderer.hover.handleLinkMouseMove(evt, hovStatblock))
+			.onn("mouseleave", evt => Renderer.hover.handleLinkMouseLeave(evt, hovStatblock));
 
-		const hovTokenMeta = EncounterBuilder.getTokenHoverMeta(mon);
-		const $hovToken = !hovTokenMeta ? $(`<span class="col-1-2 ecgen__visible"></span>`) : $(`<span class="col-1-2 ecgen__visible help help--hover">Token</span>`)
-			.mouseover(evt => hovTokenMeta.mouseOver(evt, $hovToken[0]))
-			.mousemove(evt => hovTokenMeta.mouseMove(evt, $hovToken[0]))
-			.mouseleave(evt => hovTokenMeta.mouseLeave(evt, $hovToken[0]));
+		const hovTokenMeta = EncounterBuilderUiBestiary.getTokenHoverMeta(mon);
+		const hovToken = !hovTokenMeta ? ee`<span class="ve-col-1-2 best-ecgen__visible"></span>` : ee`<span class="ve-col-1-2 best-ecgen__visible help help--hover">Token</span>`
+			.onn("mouseover", evt => hovTokenMeta.mouseOver(evt, hovToken))
+			.onn("mousemove", evt => hovTokenMeta.mouseMove(evt, hovToken))
+			.onn("mouseleave", evt => hovTokenMeta.mouseLeave(evt, hovToken));
 
-		const $hovImage = $(`<span class="col-1-2 ecgen__visible help help--hover">Image</span>`)
-			.mouseover(evt => this._encounterBuilder.handleImageMouseOver(evt, $hovImage, mon));
+		const hovImage = ee`<span class="ve-col-1-2 best-ecgen__visible help help--hover">Image</span>`;
+		Renderer.monster.hover.bindFluffImageMouseover({mon, ele: hovImage});
 
-		const $ptCr = (() => {
-			if (!ScaleCreature.isCrInScaleRange(mon)) return $(`<span class="col-1-2 text-center">${cr}</span>`);
+		const ptCr = (() => {
+			if (!ScaleCreature.isCrInScaleRange(mon)) return ee`<span class="ve-col-1-2 ve-text-center">${cr}</span>`;
 
-			const $iptCr = $(`<input value="${cr}" class="w-100 text-center form-control form-control--minimal input-xs">`)
-				.click(() => $iptCr.select())
-				.change(() => this._encounterBuilder.pDoCrChange($iptCr, mon, mon._scaledCr));
+			const iptCr = ee`<input value="${cr}" class="w-100 ve-text-center form-control form-control--minimal input-xs">`
+				.onn("click", () => iptCr.selecte())
+				.onn("change", () => this._encounterBuilder.pDoCrChange(iptCr, mon, mon._scaledCr));
 
-			return $$`<span class="col-1-2 text-center">${$iptCr}</span>`;
+			return ee`<span class="ve-col-1-2 ve-text-center pr-1p">${iptCr}</span>`;
 		})();
 
-		const $eleCount1 = $(`<span class="col-2 text-center">${count}</span>`);
-		const $eleCount2 = $(`<span class="col-2 pr-0 text-center">${count}</span>`);
+		const eleCount1 = ee`<span class="ve-col-2 ve-text-center">${count}</span>`;
+
+		const {stg: stgCount2, comp: compCount2} = (() => {
+			const comp = BaseComponent.fromObject({count});
+
+			const ipt = ComponentUiUtil.getIptNumber(
+				comp,
+				"count",
+				1,
+				{
+					fallbackOnNaN: count,
+					html: `<input class="w-100 ve-text-center form-control form-control--minimal input-xs">`,
+				},
+			);
+
+			comp._addHookBase("count", () => {
+				if (comp._state.count <= 0) {
+					this.pDoSublistRemove({entity: mon, doFinalize: true}).then(null);
+					return;
+				}
+
+				this.pDoSublistSetCount({entity: mon, doFinalize: true, count: comp._state.count}).then(null);
+			});
+
+			const stg = ee`<span class="ve-col-2 pr-0 ve-text-center pl-1p">${ipt}</span>`;
+
+			return {stg, ipt, comp};
+		})();
 
 		const listItem = new ListItem(
 			hash,
@@ -113,67 +178,132 @@ class BestiarySublistManager extends SublistManager {
 				source: Parser.sourceJsonToAbv(mon.source),
 				type,
 				cr,
+				page: mon.page,
 			},
 			{
 				count,
 				customHashId,
-				approxHp: this._getApproxHp(mon),
-				approxAc: this._getApproxAc(mon),
+				collectionId,
 				isLocked,
-				$elesCount: [$eleCount1, $eleCount2],
-				fnsUpdate: [],
+				elesCount: [eleCount1],
+				fnsUpdate: [({sublistItem}) => compCount2._state.count = sublistItem.data.count],
 				entity: mon,
 				entityBase: await DataLoader.pCacheAndGetHash(
 					UrlUtil.PG_BESTIARY,
 					hashBase,
 				),
+				mdRow: [...cellsText, ({listItem}) => listItem.data.count],
 			},
 		);
 
 		const sublistButtonsMeta = this._encounterBuilder.getSublistButtonsMeta(listItem);
 		listItem.data.fnsUpdate.push(sublistButtonsMeta.fnUpdate);
 
-		listItem.ele = $$`<div class="lst__row lst__row--sublist ve-flex-col lst__row--bestiary-sublist">
-			<a href="#${hash}" draggable="false" class="ecgen__hidden lst--border lst__row-inner">
-				<span class="bold col-5 pl-0">${name}</span>
-				<span class="col-3-8">${type}</span>
-				<span class="col-1-2 text-center">${cr}</span>
-				${$eleCount1}
+		listItem.ele = ee`<div class="lst__row lst__row--sublist ve-flex-col lst__row--bestiary-sublist">
+			<a href="#${hash}" draggable="false" class="best-ecgen__hidden lst__row-border lst__row-inner">
+				${this.constructor._getRowCellsHtml({values: cellsText, templates: this.constructor._ROW_TEMPLATE.slice(0, 3)})}
+				${eleCount1}
 			</a>
 
-			<div class="lst__wrp-cells ecgen__visible--flex lst--border lst__row-inner">
-				${sublistButtonsMeta.$wrp}
-				<span class="ecgen__name--sub col-3-5">${name}</span>
-				${$hovStatblock}
-				${$hovToken}
-				${$hovImage}
-				${$ptCr}
-				${$eleCount2}
+			<div class="lst__wrp-cells best-ecgen__visible--flex lst__row-border lst__row-inner">
+				${sublistButtonsMeta.wrp}
+				<span class="best-ecgen__name--sub ve-col-3-5">${name}</span>
+				${hovStatblock}
+				${hovToken}
+				${hovImage}
+				${ptCr}
+				${stgCount2}
 			</div>
 		</div>`
-			.contextmenu(evt => this._handleSublistItemContextMenu(evt, listItem))
-			.click(evt => this._handleBestiaryLinkClickSub(evt, listItem));
+			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.onn("click", evt => this._handleBestiaryLinkClickSub(evt, listItem));
 
 		return listItem;
-	}
-
-	_getApproxHp (mon) {
-		if (mon.hp && mon.hp.average && !isNaN(mon.hp.average)) return Number(mon.hp.average);
-		return null;
-	}
-
-	_getApproxAc (mon) {
-		// Use the first AC listed, as this is usually the "primary"
-		if (mon.ac && mon.ac[0] != null) {
-			if (mon.ac[0].ac) return mon.ac[0].ac;
-			if (typeof mon.ac[0] === "number") return mon.ac[0];
-		}
-		return null;
 	}
 
 	_handleBestiaryLinkClickSub (evt, listItem) {
 		if (this._encounterBuilder.isActive()) evt.preventDefault();
 		else this._listSub.doSelect(listItem, evt);
+	}
+}
+
+class BestiaryPageBookView extends ListPageBookView {
+	constructor (opts) {
+		super({
+			nameSingular: "creature",
+			namePlural: "creatures",
+			pageTitle: "Bestiary Printer View",
+			...opts,
+		});
+	}
+
+	async _pGetWrpControls ({wrpContent}) {
+		const out = await super._pGetWrpControls({wrpContent});
+		const {wrpPrint} = out;
+
+		// region Markdown
+		// TODO refactor this and spell markdown section
+		const pGetAsMarkdown = async () => {
+			const toRender = this._bookViewToShow.length ? this._bookViewToShow.map(({entity}) => entity) : [this._fnGetEntLastLoaded()];
+			return RendererMarkdown.monster.pGetMarkdownDoc(toRender);
+		};
+
+		const btnDownloadMarkdown = ee`<button class="ve-btn ve-btn-default ve-btn-sm">Download as Markdown</button>`
+			.onn("click", async () => DataUtil.userDownloadText("bestiary.md", await pGetAsMarkdown()));
+
+		const btnCopyMarkdown = ee`<button class="ve-btn ve-btn-default ve-btn-sm px-2" title="Copy Markdown to Clipboard"><span class="glyphicon glyphicon-copy"></span></button>`
+			.onn("click", async () => {
+				await MiscUtil.pCopyTextToClipboard(await pGetAsMarkdown());
+				JqueryUtil.showCopiedEffect(btnCopyMarkdown);
+			});
+
+		const btnDownloadMarkdownSettings = ee`<button class="ve-btn ve-btn-default ve-btn-sm px-2" title="Markdown Settings"><span class="glyphicon glyphicon-cog"></span></button>`
+			.onn("click", async () => RendererMarkdown.pShowSettingsModal());
+
+		ee`<div class="ve-flex-v-center ve-btn-group ml-2">
+			${btnDownloadMarkdown}
+			${btnCopyMarkdown}
+			${btnDownloadMarkdownSettings}
+		</div>`.appendTo(wrpPrint);
+		// endregion
+
+		return out;
+	}
+
+	async _pGetRenderContentMeta ({wrpContent}) {
+		this._bookViewToShow = this._sublistManager.getSublistedEntityMetas()
+			.sort(this._getSorted.bind(this));
+
+		let cntSelectedEnts = 0;
+		let isAnyEntityRendered = false;
+
+		const stack = [];
+
+		const renderCreature = (mon) => {
+			isAnyEntityRendered = true;
+			stack.push(`<div class="bkmv__wrp-item ve-inline-block print__ve-block print__my-2"><table class="w-100 stats stats--book stats--bkmv"><tbody>`);
+			stack.push(Renderer.monster.getCompactRenderedString(mon));
+			stack.push(`</tbody></table></div>`);
+		};
+
+		this._bookViewToShow
+			.filter(Boolean)
+			.forEach(({entity, count}) => Array.from({length: this._comp._state.isRenderCopies ? count : 1}, () => renderCreature(entity)));
+
+		if (!this._bookViewToShow.length && Hist.lastLoadedId != null) {
+			renderCreature(this._fnGetEntLastLoaded());
+		}
+
+		cntSelectedEnts += this._bookViewToShow.length;
+		wrpContent.appends(stack.join(""));
+
+		return {cntSelectedEnts, isAnyEntityRendered};
+	}
+
+	_getSorted (a, b) {
+		a = a.entity;
+		b = b.entity;
+		return SortUtil.ascSort(a._displayName || a.name, b._displayName || b.name);
 	}
 }
 
@@ -184,13 +314,22 @@ class BestiaryPage extends ListPageMultiSource {
 		return brew;
 	}
 
+	static _tableView_getEntryPropTransform ({mon, fnGet}) {
+		const fnGetSpellTraits = Renderer.monster.getSpellcastingRenderedTraits.bind(Renderer.monster, Renderer.get());
+		const allEntries = fnGet(mon, {fnGetSpellTraits});
+		return (allEntries || []).map(it => it.rendered || Renderer.get().render(it, 2)).join("\n");
+	}
+
 	constructor () {
 		const pFnGetFluff = Renderer.monster.pGetFluff.bind(Renderer.monster);
 
 		super({
-			pageFilter: new PageFilterBestiary(),
+			pageFilter: new PageFilterBestiary({
+				sourceFilterOpts: {
+					pFnOnChange: (...args) => this._pLoadSource(...args),
+				},
+			}),
 
-			listClass: "monsters",
 			listOptions: {
 				fnSort: PageFilterBestiary.sortMonsters,
 			},
@@ -204,9 +343,8 @@ class BestiaryPage extends ListPageMultiSource {
 			hasAudio: true,
 
 			bookViewOptions: {
-				$btnOpen: $(`#btn-printbook`),
-				$eleNoneVisible: $(`<span class="initial-message">If you wish to view multiple creatures, please first make a list</span>`),
-				pageTitle: "Bestiary Printer View",
+				ClsBookView: BestiaryPageBookView,
+				isSublistItemsCountable: true,
 			},
 
 			tableViewOptions: {
@@ -214,11 +352,12 @@ class BestiaryPage extends ListPageMultiSource {
 				colTransforms: {
 					name: UtilsTableview.COL_TRANSFORM_NAME,
 					source: UtilsTableview.COL_TRANSFORM_SOURCE,
+					page: UtilsTableview.COL_TRANSFORM_PAGE,
 					size: {name: "Size", transform: size => Renderer.utils.getRenderedSize(size)},
 					type: {name: "Type", transform: type => Parser.monTypeToFullObj(type).asText},
 					alignment: {name: "Alignment", transform: align => Parser.alignmentListToFull(align)},
-					ac: {name: "AC", transform: ac => Parser.acToFull(ac)},
-					hp: {name: "HP", transform: hp => Renderer.monster.getRenderedHp(hp)},
+					ac: {name: "AC", transform: ac => ac != null ? Parser.acToFull(ac) : ""},
+					hp: {name: "HP", transform: hp => hp != null ? Renderer.monster.getRenderedHp(hp) : ""},
 					_speed: {name: "Speed", transform: mon => Parser.getSpeedString(mon)},
 					...Parser.ABIL_ABVS.mergeMap(ab => ({[ab]: {name: Parser.attAbvToFull(ab)}})),
 					_save: {name: "Saving Throws", transform: mon => Renderer.monster.getSavesPart(mon)},
@@ -227,35 +366,43 @@ class BestiaryPage extends ListPageMultiSource {
 					resist: {name: "Damage Resistances", transform: it => Parser.getFullImmRes(it)},
 					immune: {name: "Damage Immunities", transform: it => Parser.getFullImmRes(it)},
 					conditionImmune: {name: "Condition Immunities", transform: it => Parser.getFullCondImm(it)},
-					_senses: {name: "Senses", transform: mon => Renderer.monster.getSensesPart(mon)},
+					_senses: {name: "Senses", transform: mon => Renderer.monster.getSensesPart(mon, {isForcePassive: true})},
 					languages: {name: "Languages", transform: it => Renderer.monster.getRenderedLanguages(it)},
-					_cr: {name: "CR", transform: mon => Parser.monCrToFull(mon.cr, {isMythic: !!mon.mythic})},
+					_cr: {name: "CR", transform: mon => Renderer.monster.getChallengeRatingPart(mon)},
 					_trait: {
 						name: "Traits",
-						transform: mon => {
-							const fnGetSpellTraits = Renderer.monster.getSpellcastingRenderedTraits.bind(Renderer.monster, Renderer.get());
-							const allTraits = Renderer.monster.getOrderedTraits(mon, {fnGetSpellTraits});
-							return (allTraits || []).map(it => it.rendered || Renderer.get().render(it, 2)).join("");
-						},
+						transform: mon => BestiaryPage._tableView_getEntryPropTransform({mon, fnGet: Renderer.monster.getOrderedTraits}),
 						flex: 3,
 					},
 					_action: {
 						name: "Actions",
-						transform: mon => {
-							const fnGetSpellTraits = Renderer.monster.getSpellcastingRenderedTraits.bind(Renderer.monster, Renderer.get());
-							const allActions = Renderer.monster.getOrderedActions(mon, {fnGetSpellTraits});
-							return (allActions || []).map(it => it.rendered || Renderer.get().render(it, 2)).join("");
-						},
+						transform: mon => BestiaryPage._tableView_getEntryPropTransform({mon, fnGet: Renderer.monster.getOrderedActions}),
 						flex: 3,
 					},
-					bonus: {name: "Bonus Actions", transform: it => (it || []).map(x => Renderer.get().render(x, 2)).join(""), flex: 3},
-					reaction: {name: "Reactions", transform: it => (it || []).map(x => Renderer.get().render(x, 2)).join(""), flex: 3},
-					legendary: {name: "Legendary Actions", transform: it => (it || []).map(x => Renderer.get().render(x, 2)).join(""), flex: 3},
-					mythic: {name: "Mythic Actions", transform: it => (it || []).map(x => Renderer.get().render(x, 2)).join(""), flex: 3},
+					_bonus: {
+						name: "Bonus Actions",
+						transform: mon => BestiaryPage._tableView_getEntryPropTransform({mon, fnGet: Renderer.monster.getOrderedBonusActions}),
+						flex: 3,
+					},
+					_reaction: {
+						name: "Reactions",
+						transform: mon => BestiaryPage._tableView_getEntryPropTransform({mon, fnGet: Renderer.monster.getOrderedReactions}),
+						flex: 3,
+					},
+					_legendary: {
+						name: "Legendary Actions",
+						transform: mon => BestiaryPage._tableView_getEntryPropTransform({mon, fnGet: Renderer.monster.getOrderedLegendaryActions}),
+						flex: 3,
+					},
+					_mythic: {
+						name: "Mythic Actions",
+						transform: mon => BestiaryPage._tableView_getEntryPropTransform({mon, fnGet: Renderer.monster.getOrderedMythicActions}),
+						flex: 3,
+					},
 					_lairActions: {
 						name: "Lair Actions",
 						transform: mon => {
-							const legGroup = DataUtil.monster.getMetaGroup(mon);
+							const legGroup = DataUtil.monster.getLegendaryGroup(mon);
 							if (!legGroup?.lairActions?.length) return "";
 							return Renderer.get().render({entries: legGroup.lairActions});
 						},
@@ -264,17 +411,16 @@ class BestiaryPage extends ListPageMultiSource {
 					_regionalEffects: {
 						name: "Regional Effects",
 						transform: mon => {
-							const legGroup = DataUtil.monster.getMetaGroup(mon);
+							const legGroup = DataUtil.monster.getLegendaryGroup(mon);
 							if (!legGroup?.regionalEffects?.length) return "";
 							return Renderer.get().render({entries: legGroup.regionalEffects});
 						},
 						flex: 3,
 					},
 					environment: {name: "Environment", transform: it => Renderer.monster.getRenderedEnvironment(it)},
+					treasure: {name: "Treasure", transform: it => Renderer.monster.getRenderedTreasure(it)},
 				},
 			},
-
-			isMarkdownPopout: true,
 			propEntryData: "monster",
 
 			propLoader: "monster",
@@ -282,20 +428,23 @@ class BestiaryPage extends ListPageMultiSource {
 			listSyntax: new ListSyntaxBestiary({fnGetDataList: () => this._dataList, pFnGetFluff}),
 		});
 
-		this._$wrpBtnProf = null;
-		this._$btnProf = null;
+		this._wrpBtnProf = null;
+		this._btnProf = null;
 
-		this._profDicMode = PROF_MODE_BONUS;
+		this._profDiceMode = null;
 
 		this._encounterBuilder = null;
 
-		this._$dispToken = null;
+		this._tokenDisplay = new ListPageTokenDisplay({
+			fnHasToken: Renderer.monster.hasToken.bind(Renderer.monster),
+			fnGetTokenUrl: Renderer.monster.getTokenUrl.bind(Renderer.monster),
+		});
 	}
 
 	get _bindOtherButtonsOptions () {
 		return {
 			upload: {
-				pFnPreLoad: (...args) => this.pPreloadSublistSources(...args),
+				pFnPreLoad: (...args) => this._pPreloadSublistSources(...args),
 			},
 			sendToBrew: {
 				mode: "creatureBuilder",
@@ -306,7 +455,7 @@ class BestiaryPage extends ListPageMultiSource {
 				}),
 			},
 			other: [
-				this._bindOtherButtonsOptions_openAsSinglePage({slugPage: "bestiary", fnGetHash: () => UrlUtil.autoEncodeHash(this._lastRender.entity)}),
+				this._bindOtherButtonsOptions_openAsSinglePage({slugPage: "bestiary"}),
 			].filter(Boolean),
 		};
 	}
@@ -314,60 +463,6 @@ class BestiaryPage extends ListPageMultiSource {
 	set encounterBuilder (val) { this._encounterBuilder = val; }
 
 	get list_ () { return this._list; }
-
-	async _bookView_popTblGetNumShown ({$wrpContent, $dispName, $wrpControls}) {
-		this._bookViewToShow = await this._sublistManager.getPinnedEntities();
-
-		this._bookViewToShow.sort((a, b) => SortUtil.ascSort(a._displayName || a.name, b._displayName || b.name));
-
-		let numShown = 0;
-
-		const stack = [];
-
-		const renderCreature = (mon) => {
-			stack.push(`<div class="bkmv__wrp-item"><table class="w-100 stats stats--book stats--bkmv"><tbody>`);
-			stack.push(Renderer.monster.getCompactRenderedString(mon));
-			stack.push(`</tbody></table></div>`);
-		};
-
-		stack.push(`<div class="w-100 h-100">`);
-		this._bookViewToShow.forEach(mon => renderCreature(mon));
-		if (!this._bookViewToShow.length && Hist.lastLoadedId != null) {
-			renderCreature(this._dataList[Hist.lastLoadedId]);
-		}
-		stack.push(`</div>`);
-
-		numShown += this._bookViewToShow.length;
-		$wrpContent.append(stack.join(""));
-
-		// region Markdown
-		// TODO refactor this and spell markdown section
-		const pGetAsMarkdown = async () => {
-			const toRender = this._bookViewToShow.length ? this._bookViewToShow : [this._dataList[Hist.lastLoadedId]];
-			return RendererMarkdown.monster.pGetMarkdownDoc(toRender);
-		};
-
-		const $btnDownloadMarkdown = $(`<button class="btn btn-default btn-sm">Download as Markdown</button>`)
-			.click(async () => DataUtil.userDownloadText("bestiary.md", await pGetAsMarkdown()));
-
-		const $btnCopyMarkdown = $(`<button class="btn btn-default btn-sm px-2" title="Copy Markdown to Clipboard"><span class="glyphicon glyphicon-copy"/></button>`)
-			.click(async () => {
-				await MiscUtil.pCopyTextToClipboard(await pGetAsMarkdown());
-				JqueryUtil.showCopiedEffect($btnCopyMarkdown);
-			});
-
-		const $btnDownloadMarkdownSettings = $(`<button class="btn btn-default btn-sm px-2" title="Markdown Settings"><span class="glyphicon glyphicon-cog"/></button>`)
-			.click(async () => RendererMarkdown.pShowSettingsModal());
-
-		$$`<div class="ve-flex-v-center btn-group ml-2">
-			${$btnDownloadMarkdown}
-			${$btnCopyMarkdown}
-			${$btnDownloadMarkdownSettings}
-		</div>`.appendTo($wrpControls);
-		// endregion
-
-		return numShown;
-	}
 
 	getListItem (mon, mI) {
 		const hash = UrlUtil.autoEncodeHash(mon);
@@ -392,17 +487,16 @@ class BestiaryPage extends ListPageMultiSource {
 				e_({
 					tag: "a",
 					href: `#${hash}`,
-					clazz: "lst--border lst__row-inner",
+					clazz: "lst__row-border lst__row-inner",
 					click: evt => this._handleBestiaryLinkClick(evt),
 					children: [
 						this._encounterBuilder.getButtons(mI),
-						e_({tag: "span", clazz: `ecgen__name bold col-4-2 pl-0`, text: mon.name}),
-						e_({tag: "span", clazz: `col-4-1`, text: type}),
-						e_({tag: "span", clazz: `col-1-7 text-center`, text: cr}),
+						e_({tag: "span", clazz: `best-ecgen__name bold ve-col-4-2 pl-0 pr-1`, text: mon.name}),
+						e_({tag: "span", clazz: `ve-col-4-1 px-1`, text: type}),
+						e_({tag: "span", clazz: `ve-col-1-7 px-1 ve-text-center`, text: cr}),
 						e_({
 							tag: "span",
-							clazz: `col-2 text-center ${Parser.sourceJsonToColor(mon.source)} pr-0`,
-							style: Parser.sourceJsonToStylePart(mon.source),
+							clazz: `ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(mon.source)} pl-1 pr-0`,
 							title: `${Parser.sourceJsonToFull(mon.source)}${Renderer.utils.getSourceSubText(mon)}`,
 							text: source,
 						}),
@@ -420,9 +514,7 @@ class BestiaryPage extends ListPageMultiSource {
 				source,
 				type,
 				cr,
-				group: mon.group ? [mon.group].flat().join(",") : "",
-				alias: (mon.alias || []).map(it => `"${it}"`).join(","),
-				page: mon.page,
+				...ListItem.getCommonValues(mon),
 			},
 			{
 				isExcluded,
@@ -437,20 +529,17 @@ class BestiaryPage extends ListPageMultiSource {
 		this._encounterBuilder.resetCache();
 	}
 
-	pDoLoadHash (id) {
+	async _pDoLoadHash ({id, lockToken}) {
 		const mon = this._dataList[id];
 
 		this._renderStatblock(mon);
 
-		this.pDoLoadSubHash([]);
+		await this._pDoLoadSubHash({sub: [], lockToken});
 		this._updateSelected();
 	}
 
-	async pDoLoadSubHash (sub) {
-		sub = this._pageFilter.filterBox.setFromSubHashes(sub);
-		await this._sublistManager.pSetFromSubHashes(sub, this.pPreloadSublistSources.bind(this));
-
-		await this._bookView.pHandleSub(sub);
+	async _pDoLoadSubHash ({sub, lockToken}) {
+		sub = await super._pDoLoadSubHash({sub, lockToken});
 
 		const scaledHash = sub.find(it => it.startsWith(UrlUtil.HASH_START_CREATURE_SCALED));
 		const scaledSpellSummonHash = sub.find(it => it.startsWith(UrlUtil.HASH_START_CREATURE_SCALED_SPELL_SUMMON));
@@ -472,7 +561,7 @@ class BestiaryPage extends ListPageMultiSource {
 			}
 		} else if (scaledClassSummonHash) {
 			const scaleTo = Number(UrlUtil.unpackSubHash(scaledClassSummonHash)[VeCt.HASH_SCALED_CLASS_SUMMON][0]);
-			if (mon.summonedByClass != null && scaleTo > 0 && scaleTo !== this._lastRender.entity._summonedByClass_level) {
+			if ((mon.summonedByClass != null || mon.summonedScaleByPlayerLevel) && scaleTo > 0 && scaleTo !== this._lastRender.entity._summonedByClass_level) {
 				ScaleClassSummonedCreature.scale(mon, scaleTo)
 					.then(monScaled => this._renderStatblock(monScaled, {isScaledClassSummon: true}));
 			}
@@ -483,28 +572,86 @@ class BestiaryPage extends ListPageMultiSource {
 
 	async _pOnLoad_pPreDataLoad () {
 		this._encounterBuilder.initUi();
-		await DataUtil.monster.pPreloadMeta();
+		await DataUtil.monster.pPreloadLegendaryGroups();
 		this._bindProfDiceHandlers();
 	}
 
 	async _pOnLoad_pPreDataAdd () {
-		this._pPageInit_profBonusDiceToggle();
+		await this._pPageInit_pProfBonusDiceToggle();
 	}
 
-	_pPageInit_profBonusDiceToggle () {
-		const $btnProfBonusDice = $("button#profbonusdice");
+	async _pOnLoad_pPostLoad () {
+		await encounterShapesLookup.pInit();
 
-		$btnProfBonusDice.click(() => {
-			if (this._profDicMode === PROF_MODE_DICE) {
-				this._profDicMode = PROF_MODE_BONUS;
-				$btnProfBonusDice.html("Use Proficiency Dice");
-				this._$pgContent.attr("data-proficiency-dice-mode", this._profDicMode);
-			} else {
-				this._profDicMode = PROF_MODE_DICE;
-				$btnProfBonusDice.html("Use Proficiency Bonus");
-				this._$pgContent.attr("data-proficiency-dice-mode", this._profDicMode);
+		this._encounterBuilder.setStateFrom(await StorageUtil.pGetForPage(_BestiaryConsts.STORAGE_KEY_ENCOUNTER_BUILDER_UI_STATE));
+
+		this._encounterBuilder
+			.addHookOnSave(MiscUtil.throttle(
+				async () => {
+					await StorageUtil.pSetForPage(_BestiaryConsts.STORAGE_KEY_ENCOUNTER_BUILDER_UI_STATE, this._encounterBuilder.getSaveableState());
+				},
+				100,
+			));
+
+		this._encounterBuilder.render();
+
+		const btnSaveToUrl = ee`<button class="ve-btn ve-btn-default ve-btn-xs mr-2">Save to URL</button>`
+			.onn("click", () => this._sublistManager.pHandleClick_download({isUrl: true, eleCopyEffect: btnSaveToUrl}));
+		const btnSaveToFile = ee`<button class="ve-btn ve-btn-default ve-btn-xs">Save to File</button>`
+			.onn("click", () => this._sublistManager.pHandleClick_download());
+		const btnLoadFromFile = ee`<button class="ve-btn ve-btn-default ve-btn-xs">Load from File</button>`
+			.onn("click", evt => this._sublistManager.pHandleClick_upload({isAdditive: evt.shiftKey}));
+		const btnCopyAsText = ee`<button class="ve-btn ve-btn-default ve-btn-xs mr-2" title="SHIFT for Multi-Line Format">Copy as Text</button>`
+			.onn("click", (evt) => this._encounterBuilder.handleClickCopyAsText(evt));
+		const btnReset = ee`<button class="ve-btn ve-btn-danger ve-btn-xs" title="SHIFT to Reset Players">Reset</button>`
+			.onn("click", (evt) => this._sublistManager.pHandleClick_new(evt));
+
+		const btnBackToStatblocks = ee`<button class="ve-btn ve-btn-success ve-btn-xs">Back to Stat Blocks</button>`
+			.onn("click", (evt) => this._encounterBuilder.handleClickBackToStatblocks(evt));
+
+		ee`<div class="ve-flex-col w-100">
+			<hr class="hr-1">
+
+			<div class="ve-flex-v-center mb-2">
+				${btnSaveToUrl}
+				<div class="ve-btn-group ve-flex-v-center mr-2">
+					${btnSaveToFile}
+					${btnLoadFromFile}
+				</div>
+				${btnCopyAsText}
+				${btnReset}
+			</div>
+
+			<div class="ve-flex">
+				${btnBackToStatblocks}
+			</div>
+		</div>`
+			.appendTo(es(`#wrp-encounterbuild-footer`));
+	}
+
+	async _pPageInit_pProfBonusDiceToggle () {
+		this._btnProf = e_(document.getElementById("profbonusdice"));
+
+		this._profDiceMode = await StorageUtil.pGetForPage("proficiencyDiceMode") || _BestiaryConsts.PROF_MODE_BONUS;
+
+		const hk = () => {
+			this._btnProf.toggleClass("active", this._profDiceMode === _BestiaryConsts.PROF_MODE_DICE);
+			this._pgContent.attr("data-proficiency-dice-mode", this._profDiceMode);
+			StorageUtil.pSetForPage("proficiencyDiceMode", this._profDiceMode).then(null);
+		};
+
+		this._btnProf.onn("click", () => {
+			if (this._profDiceMode === _BestiaryConsts.PROF_MODE_DICE) {
+				this._profDiceMode = _BestiaryConsts.PROF_MODE_BONUS;
+				hk();
+				return;
 			}
+
+			this._profDiceMode = _BestiaryConsts.PROF_MODE_DICE;
+			hk();
 		});
+
+		hk();
 	}
 
 	_handleBestiaryLiClick (evt, listItem) {
@@ -521,21 +668,23 @@ class BestiaryPage extends ListPageMultiSource {
 	}
 
 	_bindProfDiceHandlers () {
-		this._$pgContent.attr("data-proficiency-dice-mode", this._profDicMode);
+		this._pgContent
+			.onn(`mousedown`, evt => {
+				if (!evt.target.parentElement?.getAttribute("data-roll-prof-type")) return;
 
-		this._$pgContent
-			.on(`mousedown`, `[data-roll-prof-type]`, evt => {
-				if (this._profDicMode !== PROF_MODE_BONUS) evt.preventDefault();
+				if (this._profDiceMode !== _BestiaryConsts.PROF_MODE_BONUS) evt.preventDefault();
 			})
-			.on(`click`, `[data-roll-prof-type]`, evt => {
-				const parent = evt.currentTarget.closest(`[data-roll-prof-type]`);
+			.onn(`click`, evt => {
+				if (!evt.target.parentElement?.getAttribute("data-roll-prof-type")) return;
+
+				const parent = evt.target.closest(`[data-roll-prof-type]`);
 
 				const type = parent?.dataset?.rollProfType;
 				if (!type) return;
 
 				switch (type) {
 					case "d20": {
-						if (this._profDicMode === PROF_MODE_BONUS) return;
+						if (this._profDiceMode === _BestiaryConsts.PROF_MODE_BONUS) return;
 
 						evt.stopPropagation();
 						evt.preventDefault();
@@ -549,7 +698,7 @@ class BestiaryPage extends ListPageMultiSource {
 					}
 
 					case "dc": {
-						if (this._profDicMode === PROF_MODE_BONUS) {
+						if (this._profDiceMode === _BestiaryConsts.PROF_MODE_BONUS) {
 							evt.stopPropagation();
 							evt.preventDefault();
 							return;
@@ -571,21 +720,19 @@ class BestiaryPage extends ListPageMultiSource {
 		this._lastRender.isScaledSpellSummon = isScaledSpellSummon;
 		this._lastRender.isScaledClassSummon = isScaledClassSummon;
 
-		this._$wrpBtnProf = this._$wrpBtnProf || $(`#wrp-profbonusdice`);
-		this._$dispToken = this._$dispToken || $(`#float-token`);
+		this._wrpBtnProf = this._wrpBtnProf || e_(document.getElementById("wrp-profbonusdice"));
 
-		this._$pgContent.empty();
+		this._pgContent.empty();
 
-		if (this._$btnProf != null) {
-			this._$wrpBtnProf.append(this._$btnProf);
-			this._$btnProf = null;
+		if (this._btnProf != null) {
+			this._wrpBtnProf.appends(this._btnProf);
 		}
 
 		const tabMetaStats = new Renderer.utils.TabButton({
 			label: "Stat Block",
 			fnChange: () => {
-				this._$wrpBtnProf.append(this._$btnProf);
-				this._$dispToken.showVe();
+				if (this._btnProf) this._wrpBtnProf.appends(this._btnProf);
+				this._tokenDisplay.doShow();
 			},
 			fnPopulate: () => this._renderStatblock_doBuildStatsTab({mon, isScaledCr, isScaledSpellSummon, isScaledClassSummon}),
 			isVisible: true,
@@ -594,8 +741,8 @@ class BestiaryPage extends ListPageMultiSource {
 		Renderer.utils.bindTabButtons({
 			tabButtons: [tabMetaStats],
 			tabLabelReference: [tabMetaStats].map(it => it.label),
-			$wrpTabs: this._$wrpTabs,
-			$pgContent: this._$pgContent,
+			wrpTabs: this._wrpTabs,
+			pgContent: this._pgContent,
 		});
 
 		Promise.all([
@@ -612,8 +759,7 @@ class BestiaryPage extends ListPageMultiSource {
 					new Renderer.utils.TabButton({
 						label: "Info",
 						fnChange: () => {
-							this._$btnProf = this._$wrpBtnProf.children().length ? this._$wrpBtnProf.children().detach() : this._$btnProf;
-							this._$dispToken.hideVe();
+							this._tokenDisplay.doHide();
 						},
 						fnPopulate: () => this._renderStats_doBuildFluffTab({ent: mon}),
 						isVisible: hasFluffText,
@@ -621,8 +767,7 @@ class BestiaryPage extends ListPageMultiSource {
 					new Renderer.utils.TabButton({
 						label: "Images",
 						fnChange: () => {
-							this._$btnProf = this._$wrpBtnProf.children().length ? this._$wrpBtnProf.children().detach() : this._$btnProf;
-							this._$dispToken.hideVe();
+							this._tokenDisplay.doHide();
 						},
 						fnPopulate: () => this._renderStats_doBuildFluffTab({ent: mon, isImageTab: true}),
 						isVisible: hasFluffImages,
@@ -632,8 +777,8 @@ class BestiaryPage extends ListPageMultiSource {
 				Renderer.utils.bindTabButtons({
 					tabButtons: tabMetas.filter(it => it.isVisible),
 					tabLabelReference: tabMetas.map(it => it.label),
-					$wrpTabs: this._$wrpTabs,
-					$pgContent: this._$pgContent,
+					wrpTabs: this._wrpTabs,
+					pgContent: this._pgContent,
 				});
 			});
 	}
@@ -648,15 +793,15 @@ class BestiaryPage extends ListPageMultiSource {
 	) {
 		Renderer.get().setFirstSection(true);
 
-		const $btnScaleCr = !ScaleCreature.isCrInScaleRange(mon) ? null : $(`<button id="btn-scale-cr" title="Scale Creature By CR (Highly Experimental)" class="mon__btn-scale-cr btn btn-xs btn-default ve-popwindow__hidden"><span class="glyphicon glyphicon-signal"></span></button>`)
-			.click((evt) => {
+		const btnScaleCr = !ScaleCreature.isCrInScaleRange(mon) ? null : ee`<button id="btn-scale-cr" title="Scale Creature By CR (Highly Experimental)" class="mon__btn-scale-cr ve-btn ve-btn-xs ve-btn-default ve-popwindow__hidden no-print lst-is-exporting-image__hidden"><span class="glyphicon glyphicon-signal"></span></button>`
+			.onn("click", (evt) => {
 				evt.stopPropagation();
 				const win = (evt.view || {}).window;
 				const mon = this._dataList[Hist.lastLoadedId];
 				const lastCr = this._lastRender.entity ? this._lastRender.entity.cr.cr || this._lastRender.entity.cr : mon.cr.cr || mon.cr;
 				Renderer.monster.getCrScaleTarget({
 					win,
-					$btnScale: $btnScaleCr,
+					btnScale: btnScaleCr,
 					initialCr: lastCr,
 					cbRender: (targetCr) => {
 						if (targetCr === Parser.crToNumber(mon.cr)) this._renderStatblock(mon);
@@ -665,9 +810,9 @@ class BestiaryPage extends ListPageMultiSource {
 				});
 			});
 
-		const $btnResetScaleCr = !ScaleCreature.isCrInScaleRange(mon) ? null : $(`<button id="btn-reset-cr" title="Reset CR Scaling" class="mon__btn-reset-cr btn btn-xs btn-default ve-popwindow__hidden"><span class="glyphicon glyphicon-refresh"></span></button>`)
-			.click(() => Hist.setSubhash(VeCt.HASH_SCALED, null))
-			.toggle(isScaledCr);
+		const btnResetScaleCr = !ScaleCreature.isCrInScaleRange(mon) ? null : ee`<button id="btn-reset-cr" title="Reset CR Scaling" class="mon__btn-reset-cr ve-btn ve-btn-xs ve-btn-default ve-popwindow__hidden no-print lst-is-exporting-image__hidden ml-2"><span class="glyphicon glyphicon-refresh"></span></button>`
+			.onn("click", () => Hist.setSubhash(VeCt.HASH_SCALED, null))
+			.toggleVe(isScaledCr);
 
 		const selSummonSpellLevel = Renderer.monster.getSelSummonSpellLevel(mon);
 		if (selSummonSpellLevel) {
@@ -679,7 +824,7 @@ class BestiaryPage extends ListPageMultiSource {
 					else Hist.setSubhash(VeCt.HASH_SCALED_SPELL_SUMMON, scaleTo);
 				});
 		}
-		if (isScaledSpellSummon) selSummonSpellLevel.val(`${mon._summonedBySpell_level}`);
+		if (isScaledSpellSummon) selSummonSpellLevel.val(`${mon._summonedBySpell_level}`, {isSetAttribute: true});
 
 		const selSummonClassLevel = Renderer.monster.getSelSummonClassLevel(mon);
 		if (selSummonClassLevel) {
@@ -691,21 +836,21 @@ class BestiaryPage extends ListPageMultiSource {
 					else Hist.setSubhash(VeCt.HASH_SCALED_CLASS_SUMMON, scaleTo);
 				});
 		}
-		if (isScaledClassSummon) selSummonClassLevel.val(`${mon._summonedByClass_level}`);
+		if (isScaledClassSummon) selSummonClassLevel.val(`${mon._summonedByClass_level}`, {isSetAttribute: true});
 
 		// region dice rollers
 		const expectedPB = Parser.crToPb(mon.cr);
 
-		const pluginDc = (tag, text) => {
+		const pluginDc = (commonArgs, {input: {tag, text}}) => {
 			if (isNaN(text) || expectedPB <= 0) return null;
 
 			const withoutPB = Number(text) - expectedPB;
-			const profDiceString = BestiaryPage._addSpacesToDiceExp(`+1d${(expectedPB * 2)}${withoutPB >= 0 ? "+" : ""}${withoutPB}`);
+			const profDiceString = BestiaryPage._addSpacesToDiceExp(`1d${(expectedPB * 2)}${withoutPB >= 0 ? "+" : ""}${withoutPB}`);
 
 			return `DC <span class="rd__dc rd__dc--rollable" data-roll-prof-type="dc" data-roll-prof-dice="${profDiceString.qq()}"><span class="rd__dc--rollable-text">${text}</span><span class="rd__dc--rollable-dice">${profDiceString}</span></span>`;
 		};
 
-		const pluginDice = (entry, textStack, meta, options) => {
+		const pluginDice = (commonArgs, {input: entry}) => {
 			if (expectedPB <= 0 || entry.subType !== "d20" || entry.context?.type == null) return null;
 
 			const text = Renderer.getEntryDiceDisplayText(entry);
@@ -734,10 +879,10 @@ class BestiaryPage extends ListPageMultiSource {
 
 				// add proficiency dice stuff for attack rolls, since those _generally_ have proficiency
 				// this is not 100% accurate; for example, ghouls don't get their prof bonus on bite attacks
-				// fixing it would probably involve machine learning though; we need an AI to figure it out on-the-fly
-				// (Siri integration forthcoming)
+				// fixing this would require additional context, which is not (yet) available in the renderer
 				case "hit": break;
 
+				case "initiative":
 				case "abilityCheck": return null;
 
 				default: throw new Error(`Unhandled roll context "${entry.context.type}"`);
@@ -759,136 +904,21 @@ class BestiaryPage extends ListPageMultiSource {
 			Renderer.get().addPlugin("string_@dc", pluginDc);
 			Renderer.get().addPlugin("dice", pluginDice);
 
-			this._$pgContent.empty().append(RenderBestiary.$getRenderedCreature(mon, {$btnScaleCr, $btnResetScaleCr, selSummonSpellLevel, selSummonClassLevel}));
+			this._pgContent.empty().appends(RenderBestiary.getRenderedCreature(mon, {btnScaleCr, btnResetScaleCr, selSummonSpellLevel, selSummonClassLevel, classLevelScalerClass: mon.summonedByClass}));
 		} finally {
 			Renderer.get().removePlugin("dice", pluginDice);
 			Renderer.get().removePlugin("string_@dc", pluginDc);
 		}
 		// endregion
 
-		// tokens
-		this._renderStatblock_doBuildStatsTab_token(mon);
-	}
-
-	_renderStatblock_doBuildStatsTab_token (mon) {
-		const $tokenImages = [];
-
-		// statblock scrolling handler
-		$(`#wrp-pagecontent`).off("scroll").on("scroll", function () {
-			$tokenImages.forEach($img => {
-				$img
-					.toggle(this.scrollTop < 32)
-					.css({
-						opacity: (32 - this.scrollTop) / 32,
-						top: -this.scrollTop,
-					});
-			});
-		});
-
-		const $floatToken = this._$dispToken.empty();
-
-		const hasToken = mon.tokenUrl || mon.hasToken;
-		if (!hasToken) return;
-
-		const imgLink = Renderer.monster.getTokenUrl(mon);
-		const $img = $(`<img src="${imgLink}" class="mon__token" alt="Token Image: ${(mon.name || "").qq()}" loading="lazy">`);
-		$tokenImages.push($img);
-		const $lnkToken = $$`<a href="${imgLink}" class="mon__wrp-token" target="_blank" rel="noopener noreferrer">${$img}</a>`
-			.appendTo($floatToken);
-
-		const altArtMeta = [];
-
-		if (mon.altArt) altArtMeta.push(...MiscUtil.copy(mon.altArt));
-		if (mon.variant) {
-			const variantTokens = mon.variant.filter(it => it.token).map(it => it.token);
-			if (variantTokens.length) altArtMeta.push(...MiscUtil.copy(variantTokens).map(it => ({...it, displayName: `Variant; ${it.name}`})));
-		}
-
-		if (altArtMeta.length) {
-			// make a fake entry for the original token
-			altArtMeta.unshift({$ele: $lnkToken});
-
-			const buildEle = (meta) => {
-				if (!meta.$ele) {
-					const imgLink = Renderer.monster.getTokenUrl({name: meta.name, source: meta.source, tokenUrl: meta.tokenUrl});
-					const $img = $(`<img src="${imgLink}" class="mon__token" alt="Token Image: ${(meta.displayName || meta.name || "").qq()}" loading="lazy">`)
-						.on("error", () => {
-							$img.attr(
-								"src",
-								`data:image/svg+xml,${encodeURIComponent(`
-										<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
-											<circle cx="200" cy="200" r="175" fill="#b00"/>
-											<rect x="190" y="40" height="320" width="20" fill="#ddd" transform="rotate(45 200 200)"/>
-											<rect x="190" y="40" height="320" width="20" fill="#ddd" transform="rotate(135 200 200)"/>
-										</svg>`,
-								)}`,
-							);
-						});
-					$tokenImages.push($img);
-					meta.$ele = $$`<a href="${imgLink}" class="mon__wrp-token" target="_blank" rel="noopener noreferrer">${$img}</a>`
-						.hide()
-						.css("max-width", "100%") // hack to ensure the token gets shown at max width on first look
-						.appendTo($floatToken);
-				}
-			};
-			altArtMeta.forEach(buildEle);
-
-			let ix = 0;
-			const handleClick = (evt, direction) => {
-				evt.stopPropagation();
-				evt.preventDefault();
-
-				// avoid going off the edge of the list
-				if (ix === 0 && !~direction) return;
-				if (ix === altArtMeta.length - 1 && ~direction) return;
-
-				ix += direction;
-
-				if (!~direction) { // left
-					if (ix === 0) {
-						$btnLeft.hide();
-						$wrpFooter.hide();
-					}
-					$btnRight.show();
-				} else {
-					$btnLeft.show();
-					$wrpFooter.show();
-					if (ix === altArtMeta.length - 1) {
-						$btnRight.hide();
-					}
-				}
-				altArtMeta.filter(it => it.$ele).forEach(it => it.$ele.hide());
-
-				const meta = altArtMeta[ix];
-				meta.$ele.show();
-				setTimeout(() => meta.$ele.css("max-width", ""), 10); // hack to clear the earlier 100% width
-
-				if (meta.name && meta.source) $footer.html(Renderer.monster.getRenderedAltArtEntry(meta));
-				else $footer.html("");
-
-				$wrpFooter.detach().appendTo(meta.$ele);
-				$btnLeft.detach().appendTo(meta.$ele);
-				$btnRight.detach().appendTo(meta.$ele);
-			};
-
-			// append footer first to be behind buttons
-			const $footer = $(`<div class="mon__token-footer"/>`);
-			const $wrpFooter = $$`<div class="mon__wrp-token-footer">${$footer}</div>`.hide().appendTo($lnkToken);
-
-			const $btnLeft = $$`<div class="mon__btn-token-cycle mon__btn-token-cycle--left"><span class="glyphicon glyphicon-chevron-left"/></div>`
-				.click(evt => handleClick(evt, -1)).appendTo($lnkToken)
-				.hide();
-
-			const $btnRight = $$`<div class="mon__btn-token-cycle mon__btn-token-cycle--right"><span class="glyphicon glyphicon-chevron-right"/></div>`
-				.click(evt => handleClick(evt, 1)).appendTo($lnkToken);
-		}
+		this._tokenDisplay.render(mon);
 	}
 
 	static _addSpacesToDiceExp (exp) {
 		return exp.replace(/([^0-9d])/gi, " $1 ").replace(/\s+/g, " ").trim().replace(/^([-+])\s*/, "$1");
 	}
 
-	async pPreloadSublistSources (json) {
+	async _pPreloadSublistSources (json) {
 		if (json.l && json.l.items && json.l.sources) { // if it's an encounter file
 			json.items = json.l.items;
 			json.sources = json.l.sources;
@@ -905,15 +935,6 @@ class BestiaryPage extends ListPageMultiSource {
 		}
 	}
 
-	async pHandleUnknownHash (link, sub) {
-		const src = Object.keys(this._loadedSources)
-			.find(src => src.toLowerCase() === (UrlUtil.decodeHash(link)[1] || "").toLowerCase());
-		if (src) {
-			await this._pLoadSource(src, "yes");
-			Hist.hashChange();
-		}
-	}
-
 	_pOnLoad_initVisibleItemsDisplay (...args) {
 		super._pOnLoad_initVisibleItemsDisplay(...arguments);
 
@@ -924,8 +945,34 @@ class BestiaryPage extends ListPageMultiSource {
 }
 
 const bestiaryPage = new BestiaryPage();
-const encounterBuilder = new EncounterBuilder();
+window.bestiaryPage = bestiaryPage;
 const sublistManager = new BestiarySublistManager();
+
+const encounterBuilderCache = new EncounterBuilderCacheBestiaryPage({bestiaryPage});
+const encounterShapesLookup = new EncounterBuilderShapesLookup();
+const encounterBuilderComp = new EncounterBuilderComponentBestiary({cache: encounterBuilderCache});
+const rulesBaseArgs = {comp: encounterBuilderComp, cache: encounterBuilderCache, encounterShapesLookup};
+const rulesClassic = new EncounterBuilderRulesClassic({...rulesBaseArgs});
+const rulesOne = new EncounterBuilderRulesOne({...rulesBaseArgs});
+const rulesMcdmFleeMortals = new EncounterBuilderRulesMcdmFleeMortals({...rulesBaseArgs});
+const encounterBuilder = new EncounterBuilderUiBestiary({
+	cache: encounterBuilderCache,
+	comp: encounterBuilderComp,
+	rulesComps: [
+		rulesOne,
+		rulesClassic,
+		rulesMcdmFleeMortals,
+	],
+	encounterShapesLookup,
+	bestiaryPage,
+	sublistManager,
+});
+const sublistPlugin = new EncounterBuilderSublistPlugin({
+	sublistManager,
+	encounterBuilder,
+	encounterBuilderComp,
+});
+sublistManager.addPlugin(sublistPlugin);
 
 bestiaryPage.encounterBuilder = encounterBuilder;
 bestiaryPage.sublistManager = sublistManager;
@@ -934,3 +981,5 @@ encounterBuilder.sublistManager = sublistManager;
 sublistManager.encounterBuilder = encounterBuilder;
 
 window.addEventListener("load", () => bestiaryPage.pOnLoad());
+
+globalThis.dbg_page = bestiaryPage;

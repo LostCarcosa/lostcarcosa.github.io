@@ -1,87 +1,208 @@
-"use strict";
+export class StyleSwitcher {
+	static _STORAGE_KEY_THEME = "StyleSwitcher_style";
+	static _STORAGE_KEY_ROLLBOX = "StyleSwitcher_style-rollbox";
+	static _STORAGE_KEY_WIDE = "StyleSwitcher_style-wide";
 
-class StyleSwitcher {
-	constructor () {
-		this.currentStylesheet = StyleSwitcher._STYLE_DAY;
+	static _STORAGE_KEYS = [
+		this._STORAGE_KEY_THEME,
+		this._STORAGE_KEY_ROLLBOX,
+		this._STORAGE_KEY_WIDE,
+	];
 
-		// If the user has never manually specified a style, always load the default from their OS
-		const isManualMode = StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_IS_MANUAL_MODE);
-		if (isManualMode) {
-			this._setActiveDayNight(StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_DAY_NIGHT) || StyleSwitcher._getDefaultStyleDayNight());
-		} else {
-			this._setActiveDayNight(StyleSwitcher._getDefaultStyleDayNight());
-		}
+	static _STYLE_THEME_AUTOMATIC = "auto";
+	static _STYLE_THEME_DAY = "day";
+	static _STYLE_THEME_NIGHT = "night";
+	static _STYLE_THEME_NIGHT_ALT = "nightAlt";
+	static _STYLE_THEME_NIGHT_CLEAN = "nightClean";
 
-		this._setActiveWide(StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_WIDE) === "true");
+	static _CLASS_THEME_NIGHT = "ve-night-mode";
+	static _CLASS_THEME_NIGHT_STANDARD = "ve-night-mode--standard";
+	static _CLASS_THEME_NIGHT_ALT = "ve-night-mode--classic";
+	static _CLASS_THEME_NIGHT_CLEAN = "ve-night-mode--clean";
+
+	static _STYLE_ROLLBOX_DEFAULT = "default";
+	static _STYLE_ROLLBOX_RIGHT = "right";
+	static _STYLE_ROLLBOX_LEFT = "left";
+
+	static _CLASS_ROLLBOX_DEFAULT = "ve-rollbox-mode--default";
+	static _CLASS_ROLLBOX_RIGHT = "ve-rollbox-mode--right";
+	static _CLASS_ROLLBOX_LEFT = "ve-rollbox-mode--left";
+
+	static _WIDE_ID = "style-switch__wide";
+
+	static _STYLE_THEME_TO_DISPLAY_NAME = {
+		[this._STYLE_THEME_AUTOMATIC]: "Browser Default",
+		[this._STYLE_THEME_DAY]: "Day Mode",
+		[this._STYLE_THEME_NIGHT]: "Night Mode",
+		[this._STYLE_THEME_NIGHT_ALT]: "Night Mode (Classic)",
+		[this._STYLE_THEME_NIGHT_CLEAN]: "Night Mode (Clean)",
+	};
+
+	static _STYLE_ROLLBOX_TO_DISPLAY_NAME = {
+		[this._STYLE_ROLLBOX_DEFAULT]: "Default",
+		[this._STYLE_ROLLBOX_RIGHT]: "Right",
+		[this._STYLE_ROLLBOX_LEFT]: "Left",
+	};
+
+	static _CLASSES_THEME = [
+		this._CLASS_THEME_NIGHT,
+		this._CLASS_THEME_NIGHT_STANDARD,
+		this._CLASS_THEME_NIGHT_ALT,
+		this._CLASS_THEME_NIGHT_CLEAN,
+	];
+
+	static _CLASSES_ROLLBOX = [
+		this._CLASS_ROLLBOX_DEFAULT,
+		this._CLASS_ROLLBOX_RIGHT,
+		this._CLASS_ROLLBOX_LEFT,
+	];
+
+	/* -------------------------------------------- */
+
+	static getSelStyle () {
+		const selStyle = e_({
+			tag: "select",
+			clazz: "form-control input-xs",
+			children: Object.entries(this._STYLE_THEME_TO_DISPLAY_NAME)
+				.map(([id, name]) => ee`<option value="${id}">${name}</option>`),
+			change: () => {
+				styleSwitcher._setActiveStyleTheme(selStyle.val());
+			},
+		})
+			.val(styleSwitcher._styleTheme);
+
+		return selStyle;
 	}
 
-	static _setButtonText (btnClassName, text) {
-		[...document.getElementsByClassName(btnClassName)].forEach(ele => ele.innerHTML = text);
+	/* -------------------------------------------- */
+
+	static getSelRollboxPosition () {
+		const selStyle = e_({
+			tag: "select",
+			clazz: "form-control input-xs",
+			children: Object.entries(this._STYLE_ROLLBOX_TO_DISPLAY_NAME)
+				.map(([id, name]) => ee`<option value="${id}">${name}</option>`),
+			change: () => {
+				styleSwitcher._setActiveStyleRollbox(selStyle.val());
+			},
+		})
+			.val(styleSwitcher._styleRollbox);
+
+		return selStyle;
+	}
+
+	/* -------------------------------------------- */
+
+	static getCbWide () {
+		const cbWide = e_({
+			tag: "input",
+			type: "checkbox",
+			change: () => {
+				styleSwitcher._setActiveWide(cbWide.checked);
+			},
+		});
+
+		if (StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_KEY_WIDE) === "true") cbWide.checked = true;
+
+		return cbWide;
+	}
+
+	/* -------------------------------------------- */
+
+	_styleTheme;
+	_styleRollbox;
+
+	constructor () {
+		if (typeof window === "undefined") return;
+		this._setActiveStyleTheme(StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_KEY_THEME) || StyleSwitcher._STYLE_THEME_AUTOMATIC);
+		this._setActiveStyleRollbox(StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_KEY_ROLLBOX) || StyleSwitcher._STYLE_ROLLBOX_DEFAULT);
+		this._setActiveWide(StyleSwitcher.storage.getItem(StyleSwitcher._STORAGE_KEY_WIDE) === "true");
 	}
 
 	getSummary () {
-		return {isNight: this.currentStylesheet !== StyleSwitcher._STYLE_DAY};
+		return {isNight: this._getResolvedStyleTheme() !== StyleSwitcher._STYLE_THEME_DAY};
 	}
 
-	_fnsOnChange = [];
-	addFnOnChange (fn) { this._fnsOnChange.push(fn); }
+	_fnsOnChangeTheme = [];
+	addFnOnChangeTheme (fn) { this._fnsOnChangeTheme.push(fn); }
 
 	// region Night Mode
-	_setActiveDayNight (style) {
-		this.currentStylesheet = style;
+	_getResolvedStyleTheme () {
+		if (this._styleTheme === StyleSwitcher._STYLE_THEME_AUTOMATIC) return this.constructor._getDefaultStyleTheme();
+		return this._styleTheme;
+	}
 
-		switch (style) {
-			case StyleSwitcher._STYLE_DAY: {
-				document.documentElement.classList.remove(StyleSwitcher._NIGHT_CLASS);
-				document.documentElement.classList.remove(StyleSwitcher._NIGHT_CLASS_ALT);
+	static _getDefaultStyleTheme () {
+		if (window.matchMedia("(prefers-color-scheme: dark)").matches) return StyleSwitcher._STYLE_THEME_NIGHT;
+		return StyleSwitcher._STYLE_THEME_DAY;
+	}
+
+	_setActiveStyleTheme (style) {
+		this._styleTheme = style;
+		const styleResolved = this._getResolvedStyleTheme();
+
+		this.constructor._CLASSES_THEME
+			.forEach(clazzName => document.documentElement.classList.remove(clazzName));
+
+		switch (styleResolved) {
+			case StyleSwitcher._STYLE_THEME_DAY: {
 				break;
 			}
-			case StyleSwitcher._STYLE_NIGHT: {
-				document.documentElement.classList.add(StyleSwitcher._NIGHT_CLASS);
-				document.documentElement.classList.remove(StyleSwitcher._NIGHT_CLASS_ALT);
+			case StyleSwitcher._STYLE_THEME_NIGHT: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT);
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT_STANDARD);
 				break;
 			}
-			case StyleSwitcher._STYLE_NIGHT_ALT: {
-				document.documentElement.classList.add(StyleSwitcher._NIGHT_CLASS);
-				document.documentElement.classList.add(StyleSwitcher._NIGHT_CLASS_ALT);
+			case StyleSwitcher._STYLE_THEME_NIGHT_ALT: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT);
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT_ALT);
+				break;
+			}
+			case StyleSwitcher._STYLE_THEME_NIGHT_CLEAN: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT);
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT_CLEAN);
 				break;
 			}
 		}
 
-		StyleSwitcher._setButtonText("nightModeToggle", this.getDayNightButtonText(style));
+		StyleSwitcher.storage.setItem(StyleSwitcher._STORAGE_KEY_THEME, this._styleTheme);
 
-		StyleSwitcher.storage.setItem(StyleSwitcher._STORAGE_DAY_NIGHT, this.currentStylesheet);
-
-		this._fnsOnChange.forEach(fn => fn());
+		this._fnsOnChangeTheme.forEach(fn => fn());
 	}
 
-	getDayNightClassNames () {
-		switch (this.currentStylesheet) {
-			case StyleSwitcher._STYLE_DAY: return "";
-			case StyleSwitcher._STYLE_NIGHT: return StyleSwitcher._NIGHT_CLASS;
-			case StyleSwitcher._STYLE_NIGHT_ALT: return [StyleSwitcher._NIGHT_CLASS, StyleSwitcher._NIGHT_CLASS_ALT].join(" ");
+	getClassNamesStyleTheme () {
+		switch (this._getResolvedStyleTheme()) {
+			case StyleSwitcher._STYLE_THEME_DAY: return "";
+			case StyleSwitcher._STYLE_THEME_NIGHT: return [StyleSwitcher._CLASS_THEME_NIGHT, StyleSwitcher._CLASS_THEME_NIGHT_STANDARD].join(" ");
+			case StyleSwitcher._STYLE_THEME_NIGHT_ALT: return [StyleSwitcher._CLASS_THEME_NIGHT, StyleSwitcher._CLASS_THEME_NIGHT_ALT].join(" ");
+			case StyleSwitcher._STYLE_THEME_NIGHT_CLEAN: return [StyleSwitcher._CLASS_THEME_NIGHT, StyleSwitcher._CLASS_THEME_NIGHT_CLEAN].join(" ");
 		}
 	}
+	// endregion
 
-	getDayNightButtonText () {
-		switch (this.currentStylesheet) {
-			case StyleSwitcher._STYLE_NIGHT_ALT: return "Day Mode";
-			case StyleSwitcher._STYLE_DAY: return "Night Mode";
-			case StyleSwitcher._STYLE_NIGHT: return "Night Mode (Alt)";
+	// region Rollbox
+	_setActiveStyleRollbox (style) {
+		this._styleRollbox = style;
+
+		this.constructor._CLASSES_ROLLBOX
+			.forEach(clazzName => document.documentElement.classList.remove(clazzName));
+
+		switch (this._styleRollbox) {
+			case StyleSwitcher._STYLE_ROLLBOX_DEFAULT: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_ROLLBOX_DEFAULT);
+				break;
+			}
+			case StyleSwitcher._STYLE_ROLLBOX_RIGHT: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_ROLLBOX_RIGHT);
+				break;
+			}
+			case StyleSwitcher._STYLE_ROLLBOX_LEFT: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_ROLLBOX_LEFT);
+				break;
+			}
 		}
-	}
 
-	static _getDefaultStyleDayNight () {
-		if (window.matchMedia("(prefers-color-scheme: dark)").matches) return StyleSwitcher._STYLE_NIGHT;
-		return StyleSwitcher._STYLE_DAY;
-	}
-
-	cycleDayNightMode (direction) {
-		const newStyle = direction === -1
-			? this.currentStylesheet === StyleSwitcher._STYLE_DAY ? StyleSwitcher._STYLE_NIGHT_ALT : this.currentStylesheet === StyleSwitcher._STYLE_NIGHT ? StyleSwitcher._STYLE_DAY : StyleSwitcher._STYLE_NIGHT
-			: this.currentStylesheet === StyleSwitcher._STYLE_DAY ? StyleSwitcher._STYLE_NIGHT : this.currentStylesheet === StyleSwitcher._STYLE_NIGHT ? StyleSwitcher._STYLE_NIGHT_ALT : StyleSwitcher._STYLE_DAY;
-		this._setActiveDayNight(newStyle);
-		StyleSwitcher.storage.setItem(StyleSwitcher._STORAGE_IS_MANUAL_MODE, true);
+		StyleSwitcher.storage.setItem(StyleSwitcher._STORAGE_KEY_ROLLBOX, this._styleRollbox);
 	}
 	// endregion
 
@@ -131,34 +252,38 @@ class StyleSwitcher {
 				document.documentElement.appendChild(eleScript);
 			}
 		}
-		StyleSwitcher._setButtonText("wideModeToggle", isActive ? "Disable Wide Mode" : "Enable Wide Mode (Experimental)");
-		StyleSwitcher.storage.setItem(StyleSwitcher._STORAGE_WIDE, isActive);
+		StyleSwitcher.storage.setItem(StyleSwitcher._STORAGE_KEY_WIDE, isActive);
 	}
-
-	toggleWide () {
-		if (this.getActiveWide()) this._setActiveWide(false);
-		else this._setActiveWide(true);
-	}
-
-	getActiveWide () { return document.getElementById(StyleSwitcher._WIDE_ID) != null; }
 	// endregion
+
+	/* -------------------------------------------- */
+
+	static syncGetStorageDump () {
+		return Object.fromEntries(
+			this._STORAGE_KEYS
+				.map(storageKey => [storageKey, this.storage.getItem(storageKey)]),
+		);
+	}
+
+	static syncSetFromStorageDump (dump) {
+		if (!dump) return;
+		this._STORAGE_KEYS
+			.filter(storageKey => storageKey in dump)
+			.forEach(storageKey => this.storage.setItem(storageKey, dump[storageKey]));
+	}
 }
-StyleSwitcher._STORAGE_DAY_NIGHT = "StyleSwitcher_style";
-StyleSwitcher._STORAGE_IS_MANUAL_MODE = "StyleSwitcher_style-is-manual-mode";
-StyleSwitcher._STORAGE_WIDE = "StyleSwitcher_style-wide";
-StyleSwitcher._STYLE_DAY = "day";
-StyleSwitcher._STYLE_NIGHT = "night";
-StyleSwitcher._STYLE_NIGHT_ALT = "nightAlt";
-StyleSwitcher._NIGHT_CLASS = "night-mode";
-StyleSwitcher._NIGHT_CLASS_ALT = "night-mode--alt";
-StyleSwitcher._WIDE_ID = "style-switch__wide";
 
 try {
 	StyleSwitcher.storage = window.localStorage;
 } catch (e) { // cookies are disabled
 	StyleSwitcher.storage = {
-		getItem () {
-			return StyleSwitcher._STYLE_DAY;
+		getItem (k) {
+			switch (k) {
+				case StyleSwitcher._STORAGE_KEY_THEME: return StyleSwitcher._STYLE_THEME_AUTOMATIC;
+				case StyleSwitcher._STORAGE_KEY_ROLLBOX: return StyleSwitcher._STYLE_ROLLBOX_DEFAULT;
+				case StyleSwitcher._STORAGE_KEY_WIDE: return false;
+			}
+			return null;
 		},
 
 		setItem (k, v) {},
@@ -166,3 +291,4 @@ try {
 }
 
 const styleSwitcher = new StyleSwitcher();
+globalThis.styleSwitcher = styleSwitcher;

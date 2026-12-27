@@ -1,45 +1,176 @@
-"use strict";
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "./consts.js";
+import {VetoolsConfig} from "./utils-config/utils-config-config.js";
+import {RenderPageImplBase} from "./render-page-base.js";
 
-class RenderItems {
-	static _getRenderedSeeAlso (
+/** @abstract */
+class _RenderItemsImplBase extends RenderPageImplBase {
+	_style;
+	_page = UrlUtil.PG_ITEMS;
+	_dataProp = "item";
+
+	/* -------------------------------------------- */
+
+	_getCommonHtmlParts (
 		{
-			item,
+			ent,
+			renderer,
+			opts,
+		},
+	) {
+		return {
+			...super._getCommonHtmlParts({ent, renderer, opts}),
+
+			htmlPtTypeRarityAttunement: this._getCommonHtmlParts_typeRarityAttunement({ent, renderer}),
+			htmlPtTextLeftRight: this._getCommonHtmlParts_textLeftRight({ent, renderer}),
+
+			htmlPtEntries: this._getCommonHtmlParts_entries({ent, renderer}),
+		};
+	}
+
+	/* ----- */
+
+	_getCommonHtmlParts_textLeftRight ({ent, renderer}) {
+		const [ptDamage, ptProperties] = Renderer.item.getRenderedDamageAndProperties(ent);
+		const ptMastery = Renderer.item.getRenderedMastery(ent);
+
+		const textLeft = [Parser.itemValueToFullMultiCurrency(ent, {styleHint: this._style}), Parser.itemWeightToFull(ent)].filter(Boolean).join(", ").uppercaseFirst();
+		const textRight = [
+			ptDamage,
+			ptProperties,
+			ptMastery,
+		]
+			.filter(Boolean)
+			.map(pt => `<div class="ve-text-wrap-balance ve-text-right">${pt.uppercaseFirst()}</div>`)
+			.join("");
+
+		return textLeft && textRight
+			? `<tr>
+				<td colspan="2">${textLeft}</td>
+				<td class="ve-text-right" colspan="4">${textRight}</td>
+			</tr>`
+			: `<tr>
+				<td colspan="6">${textLeft || textRight}</td>
+			</tr>`;
+	}
+
+	/* ----- */
+
+	_getCommonHtmlParts_typeRarityAttunement ({ent, renderer}) {
+		const {typeRarityHtml, subTypeHtml, tierHtml} = Renderer.item.getTypeRarityAndAttunementHtmlParts(ent, {styleHint: this._style});
+
+		return `<tr>
+			<td class="rd-item__type-rarity-attunement" colSpan="6">${Renderer.item.getTypeRarityAndAttunementHtml({typeRarityHtml, subTypeHtml, tierHtml}, {styleHint: this._style})}</td>
+		</tr>`;
+	}
+
+	/* ----- */
+
+	_getRenderedSeeAlso (
+		{
+			ent,
 			prop,
 			tag,
 		},
 	) {
-		if (!item[prop]) return "";
+		if (!ent[prop]) return "";
 
-		return `<div>${Renderer.get().render(`{@note See also: ${item[prop].map(it => `{@${tag} ${it}}`).join(", ")}.}`)}</div>`;
+		return `<div>${Renderer.get().render(`{@note See also: ${ent[prop].map(it => `{@${tag} ${it}}`).join(", ")}.}`)}</div>`;
 	}
 
-	static $getRenderedItem (item) {
-		const [damage, damageType, propertiesTxt] = Renderer.item.getDamageAndPropertiesText(item);
-		const [typeRarityText, subTypeText, tierText] = Renderer.item.getTypeRarityAndAttunementText(item);
+	_getCommonHtmlParts_entries ({ent, renderer}) {
+		let renderedText = Renderer.item.getRenderedEntries(ent);
+		renderedText += this._getRenderedSeeAlso({ent, prop: "seeAlsoDeck", tag: "deck"});
+		renderedText += this._getRenderedSeeAlso({ent, prop: "seeAlsoVehicle", tag: "vehicle"});
 
-		let renderedText = Renderer.item.getRenderedEntries(item);
-		renderedText += this._getRenderedSeeAlso({item, prop: "seeAlsoDeck", tag: "deck"});
-		renderedText += this._getRenderedSeeAlso({item, prop: "seeAlsoVehicle", tag: "vehicle"});
+		return renderedText ? `<tr><td colspan="6" class="py-0"><div class="ve-tbl-divider"></div></td></tr>
+			<tr><td colspan="6">${renderedText}</td></tr>` : "";
+	}
+}
 
-		const textLeft = [Parser.itemValueToFullMultiCurrency(item), Parser.itemWeightToFull(item)].filter(Boolean).join(", ").uppercaseFirst();
-		const textRight = [damage, damageType, propertiesTxt].filter(Boolean).join(" ");
+class _RenderItemsImplClassic extends _RenderItemsImplBase {
+	_style = SITE_STYLE__CLASSIC;
 
-		return $$`
+	_getRendered ({ent, opts, renderer}) {
+		const {
+			htmlPtIsExcluded,
+			htmlPtName,
+
+			htmlPtTypeRarityAttunement,
+			htmlPtTextLeftRight,
+
+			htmlPtEntries,
+
+			htmlPtPage,
+		} = this._getCommonHtmlParts({
+			ent,
+			renderer,
+			opts,
+		});
+
+		return `
 			${Renderer.utils.getBorderTr()}
-			${Renderer.utils.getExcludedTr({isExcluded: Renderer.item.isExcluded(item)})}
-			${Renderer.utils.getNameTr(item, {page: UrlUtil.PG_ITEMS})}
 
-			<tr><td class="rd-item__type-rarity-attunement" colspan="6">${Renderer.item.getTypeRarityAndAttunementHtml(typeRarityText, subTypeText, tierText)}</td></tr>
+			${htmlPtIsExcluded}
+			${htmlPtName}
 
-			${textLeft && textRight ? `<tr>
-				<td colspan="2">${textLeft}</td>
-				<td class="text-right" colspan="4">${textRight}</td>
-			</tr>` : `<tr><td colspan="6" class="${textRight ? "text-right" : ""}">${textLeft || textRight}</td></tr>`}
+			${htmlPtTypeRarityAttunement}
+			${htmlPtTextLeftRight}
 
-			${renderedText ? `<tr><td class="divider" colspan="6"><div/></td></tr>
-			<tr class="text"><td colspan="6">${renderedText}</td></tr>` : ""}
-			${Renderer.utils.getPageTr(item)}
+			${htmlPtEntries}
+
+			${htmlPtPage}
 			${Renderer.utils.getBorderTr()}
 		`;
+	}
+}
+
+class _RenderItemsImplOne extends _RenderItemsImplBase {
+	_style = SITE_STYLE__ONE;
+
+	_getRendered ({ent, opts, renderer}) {
+		const {
+			htmlPtIsExcluded,
+			htmlPtName,
+
+			htmlPtTypeRarityAttunement,
+			htmlPtTextLeftRight,
+
+			htmlPtEntries,
+
+			htmlPtPage,
+		} = this._getCommonHtmlParts({
+			ent,
+			renderer,
+			opts,
+		});
+
+		return `
+			${Renderer.utils.getBorderTr()}
+
+			${htmlPtIsExcluded}
+			${htmlPtName}
+
+			${htmlPtTypeRarityAttunement}
+			${htmlPtTextLeftRight}
+
+			${htmlPtEntries}
+
+			${htmlPtPage}
+			${Renderer.utils.getBorderTr()}
+		`;
+	}
+}
+
+export class RenderItems {
+	static _RENDER_CLASSIC = new _RenderItemsImplClassic();
+	static _RENDER_ONE = new _RenderItemsImplOne();
+
+	static getRenderedItem (ent) {
+		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+		switch (styleHint) {
+			case SITE_STYLE__CLASSIC: return this._RENDER_CLASSIC.getRendered(ent);
+			case SITE_STYLE__ONE: return this._RENDER_ONE.getRendered(ent);
+			default: throw new Error(`Unhandled style "${styleHint}"!`);
+		}
 	}
 }

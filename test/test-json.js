@@ -1,9 +1,14 @@
-import * as fs from "fs";
+import fs from "fs";
 
 import {Um, Uf, JsonTester} from "5etools-utils";
 
 const LOG_TAG = "JSON";
 const _IS_FAIL_SLOW = !!process.env.FAIL_SLOW;
+
+const _GENERATED_ALLOWLIST = new Set([
+	"bookref-quick.json",
+	"gendata-spell-source-lookup.json",
+]);
 
 async function main () {
 	const jsonTester = new JsonTester({
@@ -18,6 +23,7 @@ async function main () {
 			if (relativeFilePath.startsWith("bestiary/fluff-bestiary-")) return "bestiary/fluff-bestiary.json";
 
 			if (relativeFilePath.startsWith("class/class-")) return "class/class.json";
+			if (relativeFilePath.startsWith("class/fluff-class-")) return "class/fluff-class.json";
 
 			if (relativeFilePath.startsWith("spells/spells-")) return "spells/spells.json";
 			if (relativeFilePath.startsWith("spells/fluff-spells-")) return "spells/fluff-spells.json";
@@ -25,15 +31,13 @@ async function main () {
 			return relativeFilePath;
 		},
 	});
+	await jsonTester.pInit();
 
-	const fileList = Uf.listJsonFiles(
-		"data",
-		{
-			dirBlocklist: new Set([
-				"data/generated",
-			]),
-		},
-	);
+	const fileList = Uf.listJsonFiles("data")
+		.filter(filePath => {
+			if (filePath.includes("data/generated")) return _GENERATED_ALLOWLIST.has(filePath.split("/").at(-1));
+			return true;
+		});
 
 	const results = await jsonTester.pGetErrorsOnDirsWorkers({
 		isFailFast: !_IS_FAIL_SLOW,
@@ -44,7 +48,7 @@ async function main () {
 
 	if (errors.length) {
 		if (!process.env.CI) fs.writeFileSync(`test/test-json.error.log`, errorsFull.join("\n\n=====\n\n"));
-		console.error(`Schema test failed (${errors.length} failure${errors.length === 1 ? "" : "s"}).`);
+		console.error(`Schema test failed (${errors.length} failure${errors.length === 1 ? "`" : "s"}).`);
 		return false;
 	}
 

@@ -333,10 +333,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/000-0-01.png"
+										"path": "book/ERLW/000-0-01.webp"
 									},
 									"width": 514,
-									"height": 1000
+									"height": 1000,
+									"credit": "Michael Komarck"
 								},
 								"Eberron is a world in need of heroes. Lingering tensions of war remain. From the fanatics of the Emerald Claw and the mad cults of the Dragon Below to the flesh-warping daelkyr and ancient archfiends, Eberron faces many threats, and few people besides the player characters are able to stop them. The gods are distant and don't directly intervene. The Silver Flame is a divine force of light, but it can act only through mortal champions. The few powerful benevolent NPCs have limitations: the Keeper of the Flame loses her powers if she leaves her citadel. The Great Druid, the spiritual leader of the Eldeen Reaches, is a tree. Most of the powerful people in the world focus on selfish goals. If an angry dragon attacks Sharn, there's no one else to deal with the problem: the fate of the city is in your hands.",
 								"Consider a dynamic backstory when developing your character and choosing your background, whether you take a background from the {@book Player's Handbook|PHB} or the house agent background in {@book chapter 1|ERLW|1} of this book. If you take the soldier background, you might have played a role in events of the last few years. What did you do during the Last War? What was your greatest triumph or defeat? If you're a spy, are you a prized agent or did you disavow your organization after they pushed you too far? Don't think of your character as a set of numbers: even at 1st level, you're remarkable in Eberron.",
@@ -537,7 +538,7 @@
 					"id": "016",
 					"entries": [
 						"The Five Nations were built on a magical foundation. To them, magic is a form of science, which can be studied and taught. Nevertheless, few people possess the skill required to become a wizard or an artificer, and high-level magic remains rare. Resurrection and teleportation aren't part of everyday life, but citizens harness lesser effects and use them for the common good.",
-						"Artisans called magewrights provide much of this magic. Compared to a wizard or an artificer, a magewright's knowledge of magic is narrow: a locksmith might master the {@spell arcane lock} and {@spell knock} spells to supplement the use of physical tools; a magewright healer could cast {@spell lesser restoration} and {@spell cure wounds} in addition to using healer's kits and the {@skill Medicine} skill. A magewright's casting is also slow and expensive: they typically cast their spells as rituals. They are artisans, not adventurers, and the prosperity of the Five Nations was built on their foundation.",
+						"Artisans called magewrights provide much of this magic. Compared to a wizard or an artificer, a magewright's knowledge of magic is narrow: a locksmith might master the {@spell arcane lock|MOD} and {@spell knock|MOD} spells to supplement the use of physical tools; a magewright healer could cast {@spell lesser restoration} and {@spell cure wounds} in addition to using healer's kits and the {@skill Medicine} skill. A magewright's casting is also slow and expensive: they typically cast their spells as rituals. They are artisans, not adventurers, and the prosperity of the Five Nations was built on their foundation.",
 						"Game statistics are given for magewrights in {@book chapter 6|ERLW|13}, including how much it costs them to cast a spell of 1st level or higher. In chapter 2, prices are given for magewright services in the city of Sharn, but those prices can be used elsewhere in the world as well.",
 						{
 							"type": "entries",
@@ -557,7 +558,7 @@
 							"id": "018",
 							"entries": [
 								"The Courier's Guild of House Orien operates a mail service, carrying messages and packages across Khorvaire by horse and the house's lightning rail. Sending a letter by mail is inexpensive; sending a package or a message by way of a courier is more secure but more expensive.",
-								"If security is particularly important, House Sivis can protect written messages using magic, such as the {@spell illusory script} spell, and House Kundarak can secure packages with the {@spell glyph of warding} spell.",
+								"If security is particularly important, House Sivis can protect written messages using magic, such as the {@spell illusory script|MOD} spell, and House Kundarak can secure packages with the {@spell glyph of warding|MOD} spell.",
 								"The gnomes of House Sivis also maintain a network of {@item speaking stone|ERLW|speaking stones} (described in {@book chapter 5|ERLW|12}) to facilitate instantaneous communication across long distances. Short messages pass from one stone to another one within a network of message stations.",
 								"The Communication and Security Services table shows typical prices.",
 								{
@@ -573,7 +574,7 @@
 									],
 									"rows": [
 										[
-											"{@spell Arcane lock} (House Kundarak)",
+											"{@spell Arcane lock|MOD} (House Kundarak)",
 											"20 gp"
 										],
 										[
@@ -581,11 +582,11 @@
 											"1 sp per mile"
 										],
 										[
-											"{@spell Glyph of warding} (House Kundarak)",
+											"{@spell Glyph of warding|MOD} (House Kundarak)",
 											"350 gp"
 										],
 										[
-											"{@spell Illusory script} (House Sivis)",
+											"{@spell Illusory script|MOD} (House Sivis)",
 											"15 gp"
 										],
 										[
@@ -629,7 +630,7 @@
 							"page": 10,
 							"id": "01b",
 							"entries": [
-								"The dragonmarked House Jorasco maintains houses of healing across Khorvaire. The simplest service is the expert application of the {@skill Medicine} skill. For those with desperate need and gold to pay, most Jorasco outposts can provide {@spell lesser restoration}; the best healers can also provide {@spell greater restoration}. In the finest Jorasco enclaves, it's even possible to raise the dead.",
+								"The dragonmarked House Jorasco maintains houses of healing across Khorvaire. The simplest service is the expert application of the {@skill Medicine} skill. For those with desperate need and gold to pay, most Jorasco outposts can provide {@spell lesser restoration}; the best healers can also provide {@spell greater restoration|MOD}. In the finest Jorasco enclaves, it's even possible to raise the dead.",
 								"The Healing Services table summarizes typical prices for the services provided by House Jorasco.",
 								{
 									"type": "table",
@@ -664,11 +665,11 @@
 											"75 gp"
 										],
 										[
-											"{@spell Greater restoration}",
+											"{@spell Greater restoration|MOD}",
 											"150 gp"
 										],
 										[
-											"{@spell Raise dead}",
+											"{@spell Raise dead|MOD}",
 											"750 gp"
 										]
 									]
@@ -685,10 +686,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/001-0-02.png"
+										"path": "book/ERLW/001-0-02.webp"
 									},
 									"width": 1600,
-									"height": 1069
+									"height": 1069,
+									"credit": "Chippy"
 								},
 								"An excellent system of roads connects the central nations of Khorvaire. Travelers can always make their way by horse or coach, which might employ draft animals magebred by House Vadalis for speed or endurance. House Vadalis also supplies exotic mounts such as hippogriffs and griffons. Elemental galleons use bound air or water elementals to propel them.",
 								"Two main options provide long-distance travel across land. Major cities in Khorvaire are linked by the lightning rail of House Orien, which allows you to avoid the perils\u2014and tedium\u2014of the roads. The lightning rail uses bound elementals to pull a train of carriages over a path of magical stones, between which a rail-like stream of lightning arcs.",
@@ -740,7 +742,7 @@
 											"5 mph"
 										],
 										[
-											"{@spell Teleportation circle} (House Orien)",
+											"{@spell Teleportation circle|MOD} (House Orien)",
 											"2,500 gp",
 											"Instant"
 										]
@@ -754,7 +756,7 @@
 							"page": 11,
 							"id": "01d",
 							"entries": [
-								"After a century of war, magic plays an ever-increasing role on the battlefield. Massive magical siege staffs fill the role of artillery. Semi-sentient warforged titans can scatter squads of infantry. Arcane sappers may spread {@spell Glyph of Warding||glyphs of warding} to deny a region to an enemy. Wands and rods haven't replaced the swords or bows, but elite wandslingers, as military spellcasters are often known, are becoming ever more common.",
+								"After a century of war, magic plays an ever-increasing role on the battlefield. Massive magical siege staffs fill the role of artillery. Semi-sentient warforged titans can scatter squads of infantry. Arcane sappers may spread {@spell Glyph of Warding|MOD|glyphs of warding} to deny a region to an enemy. Wands and rods haven't replaced the swords or bows, but elite wandslingers, as military spellcasters are often known, are becoming ever more common.",
 								"The nations of Khorvaire all employed different forms of battle magic during the war. Aundair fielded the greatest number of wizards, while Breland produced floating fortresses and other engines of war. The nation of Karrnath embraced the practice of necromancy and animated hordes of undead soldiers.",
 								"In the final decades of the war, House Cannith created the warforged: tireless soldiers formed of metal and other materials. The Treaty of Thronehold forbade the creation of new warforged and granted freedom to those that survived the conflict. Warforged now seek places to call home across Khorvaire, but these living weapons struggle to find their place in a world at peace."
 							]
@@ -771,10 +773,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/002-0-03.png"
+								"path": "book/ERLW/002-0-03.webp"
 							},
 							"width": 1600,
-							"height": 518
+							"height": 518,
+							"credit": "Wayne Reynolds"
 						},
 						"For hundreds of years, the continent of Khorvaire was united under the kingdom of Galifar. This peace came to an end with the death of King Jarot in 894 YK, just over a century ago. Conflict over the succession spiraled into outright war between the Five Nations.",
 						"The Last War was a bitter struggle that forever changed the shape of Khorvaire. It was a century marked by shifting alliances, with years of stalemate interspersed with periods of intense battles. This grueling conflict left deep scars on the land and the people, but there was worse to come. On 20 Olarune 994 YK, the nation of Cyre was consumed in a magical cataclysm now known as the Mourning. The cause of the Mourning remains unknown; many fear it was caused by unbridled use of war magic. Shock and fear brought the nations to the negotiating table, and the Last War came to an end in 996 YK with the Treaty of Thronehold.",
@@ -901,10 +904,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/003-0-04.png"
+								"path": "book/ERLW/003-0-04.webp"
 							},
 							"width": 1600,
-							"height": 1047
+							"height": 1047,
+							"credit": "Dan Scott"
 						},
 						"There are patterns hidden in the world. Secrets lie in the conjunctions of the planes and moons, in strange symbols formed by the flowing lava of a volcanic eruption or the fissures caused by an earthquake. Carved in the walls of ancient citadels and on primeval megaliths, knot patterns appear to have meaning that only the contemplative mind can hope to comprehend. To those who can read them, these myriad events and signs form a map of possible futures, a map that can be used to shape the course of history.",
 						"Scholars call this map the Draconic Prophecy, attributing it to the Progenitor Dragons: Eberron, Siberys, and Khyber. The Prophecy is vast and complex, its signs scattered across the world. Few humans or even elves have the time or resources to unravel its secrets. The foremost students of the Prophecy are ancient dragons, immortal fiends, and others who have devoted thousands of years to this work.",
@@ -925,11 +929,12 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/004-1-01.jpg"
+						"path": "book/ERLW/004-1-01.webp"
 					},
 					"title": "With a homunculus on her shoulder, the gnome artificer Vi brandishes her Arcane Firearm, as a heavily armored warforged stands guard.",
 					"width": 1132,
-					"height": 1500
+					"height": 1500,
+					"credit": "Ben Oliver"
 				},
 				"Building on the book's introduction, this chapter reveals how you can create a character shaped by Eberron and its war-filled history. The chapter offers you the following choices:",
 				"{@b Race}. Choose one of the playable races detailed in this chapter, or pick a race from the {@book Player's Handbook|PHB} and learn here how Eberron has affected that species' development.",
@@ -991,11 +996,12 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/006-1-03.png"
+								"path": "book/ERLW/006-1-03.webp"
 							},
 							"title": "Dwarf with a Tentacle Whip",
 							"width": 654,
-							"height": 1000
+							"height": 1000,
+							"credit": "Sam Keiser"
 						},
 						{
 							"type": "quote",
@@ -1111,11 +1117,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/007-1-04.png"
+										"path": "book/ERLW/007-1-04.webp"
 									},
 									"title": "Aereni Elf with a Symbol of the Undying Court",
 									"width": 647,
-									"height": 1000
+									"height": 1000,
+									"credit": "Efflam Mercier"
 								},
 								"For thousands of years, the island nation of Aerenal has been ruled and protected by the godlike power of the Undying Court, a council of undead high elves. The greatest heroes of the Aereni join the Undying Court after death, joining their heroic ancestors in immortality.",
 								"The Aereni are isolationists who have little interest in the world beyond their island. The Five Nations are a place of chaos and war, so why would any sensible elf venture into that madness? As you make an Aereni elf character, decide what has caused you to leave your island home and the protection of the Undying Court in order to wander the world. Are you in search of a power that could earn you your place in the Undying Court? Have you been given a quest by one of your own deathless ancestors? Or are you an exile, banished from your homeland for some crime against your people's rulers?",
@@ -1132,11 +1139,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/008-1-05.png"
+										"path": "book/ERLW/008-1-05.webp"
 									},
 									"title": "Tairnadal Elf in Vulkoori Armor",
 									"width": 672,
-									"height": 1000
+									"height": 1000,
+									"credit": "Efflam Mercier"
 								},
 								"Tairnadal elves dedicate themselves to the arts of war. The greatest heroes of the Tairnadal's many wars\u2014against giants, dragons, and the champions of Dhakaan\u2014live on after death, becoming the patron ancestors of the Tairnadal. Upon reaching adulthood, a Tairnadal elf forms a bond with one of these ancestors and strives to follow in the footsteps of this ancestor, living as the patron did. In this way, the champion comes to embody their ancestor, allowing the dead to live on.",
 								"The Tairnadal have three distinct lines: the Draleus Tairn, the Silaes Tairn, and the Valaes Tairn. All three lines roam the northern plains of Aerenal, having left the forest long ago, but the Valaes Tairn now reside mostly in Valenar, being the Tairnadal most often encountered in Khorvaire. Despite sharing a homeland with the Aereni, the Tairnadal have distinct religious traditions, revering their patron ancestors rather than the Undying Court.",
@@ -1239,7 +1247,7 @@
 										],
 										[
 											"2",
-											"You have an anonymous contact who sends you missions via the {@spell sending} spell. When you do as you're asked, you receive handsome rewards."
+											"You have an anonymous contact who sends you missions via the {@spell sending|MOD} spell. When you do as you're asked, you receive handsome rewards."
 										],
 										[
 											"3",
@@ -1279,11 +1287,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/009-1-06.png"
+										"path": "book/ERLW/009-1-06.webp"
 									},
 									"title": "Zil Gnome",
 									"width": 776,
-									"height": 1000
+									"height": 1000,
+									"credit": "Suzanne Helmigh"
 								},
 								"Additionally, consider your relationship to Zilargo: why you have left, and what ties do you still have to it? Your scheme could provide a good reason for you to leave. Or you could be a sage gathering information for the Library of Korranberg or an investigator sending stories of your adventures back to the {@i Korranberg Chronicle}. Family is important to the Zil, and you could be pursuing your family's interests. You could even be working for the mysterious Trust, the conspiracy behind the Triumvirate's throne that quietly maintains order in Zilargo. If you are working for the Trust, you could have a specific mission, but you could also be a sleeper agent\u2014gathering information and allies until you're activated and you are put to your intended use.",
 								{
@@ -1335,10 +1344,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/010-1-07.png"
+								"path": "book/ERLW/010-1-07.webp"
 							},
 							"width": 1000,
-							"height": 647
+							"height": 647,
+							"credit": "Cory Trego-Erdner"
 						},
 						{
 							"type": "quote",
@@ -1385,7 +1395,7 @@
 							"entries": [
 								"Though the Dhakaani Empire defeated the alien daelkyr, the war left seeds of corruption strewn throughout the empire. As Dhakaan began to fall, a number of generals and governors gathered their forces and retreated into shelters deep within the earth, determined to preserve their civilization until the Empire could finally be restored. After thousands of years, their descendants have finally emerged, competing among themselves to determine which leader deserves the imperial crown. Once this is settled, they will turn to the conquest of Darguun and Khorvaire.",
 								"The Dhakaani are far fewer in number than the Ghaal'dar; they had to carefully limit their population in the underground vaults they've dwelled in for the past age. However, they have held onto the martial discipline and techniques that allowed their ancestors to dominate the continent. Their weaponsmiths are superior even to the artificers of House Cannith, and they are experts in the working of adamantine and other exotic metals. Anyone who presumes to look down upon goblinoids should be surprised by the skills of the Dhakaani.",
-								"The Heirs of Dhakaan are an agnostic society and don't have clerics, paladins, or druids. Their focus is on martial excellence, and their spiritual leaders are bards, who tell tales of past glory. Among the Dhakaan, goblinoids work together. Hobgoblins are the strategists and commanders, typically having the skills of fighters, bards, or rangers. Bugbears cultivate a focused battle rage and are typically barbarians. Goblins are largely artisans and laborers, but exceptional goblins join the {@i khesh'dar} (\"silent folk\"), learning the skills of rogues, monks, or rangers. The khesh'dar spread agents across the Five Nations, and one can never know when a city goblin might turn out to be an assassin.",
+								"The Heirs of Dhakaan are an agnostic society and don't have clerics, paladins, or druids. Their focus is on martial excellence, and their spiritual leaders are bards, who tell tales of past glory. Among the Dhakaan, goblinoids work together. Hobgoblins are the strategists and commanders, typically having the skills of fighters, bards, or rangers. Bugbears cultivate a focused battle rage and are typically barbarians. Goblins are largely artisans and laborers, but exceptional goblins join the {@i Khesh'dar} (\"silent folk\"), learning the skills of rogues, monks, or rangers. The Khesh'dar spread agents across the Five Nations, and one can never know when a city goblin might turn out to be an assassin.",
 								"As an adventurer from a Dhakaani clan, consider why are you working with the other player characters? Are you a scout gathering information? Are you searching for allies to defeat a rival clan, or to support your own unlikely bid for the Imperial throne? Are you an exile? If so, do you hope to regain your position, or have you abandoned your ties to the Dhakaani?"
 							]
 						},
@@ -1617,10 +1627,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/011-1-08.png"
+										"path": "book/ERLW/011-1-08.webp"
 									},
 									"width": 1000,
-									"height": 442
+									"height": 442,
+									"credit": "Wayne Reynolds"
 								}
 							]
 						}
@@ -1835,10 +1846,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/013-1-10.png"
+										"path": "book/ERLW/013-1-10.webp"
 									},
 									"width": 1000,
-									"height": 711
+									"height": 711,
+									"credit": "Wayne Reynolds"
 								}
 							]
 						}
@@ -2131,121 +2143,133 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/016-1-13-detection.png"
+												"path": "book/ERLW/016-1-13-detection.webp"
 											},
 											"title": "Mark of Detection",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/017-1-13-finding.png"
+												"path": "book/ERLW/017-1-13-finding.webp"
 											},
 											"title": "Mark of Finding",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/018-1-13-handling.png"
+												"path": "book/ERLW/018-1-13-handling.webp"
 											},
 											"title": "Mark of Handling",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/019-1-13-healing.png"
+												"path": "book/ERLW/019-1-13-healing.webp"
 											},
 											"title": "Mark of Healing",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/020-1-13-hospitality.png"
+												"path": "book/ERLW/020-1-13-hospitality.webp"
 											},
 											"title": "Mark of Hospitality",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/021-1-13-making.png"
+												"path": "book/ERLW/021-1-13-making.webp"
 											},
 											"title": "Mark of Making",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/022-1-13-passage.png"
+												"path": "book/ERLW/022-1-13-passage.webp"
 											},
 											"title": "Mark of Passage",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/023-1-13-scribing.png"
+												"path": "book/ERLW/023-1-13-scribing.webp"
 											},
 											"title": "Mark of Scribing",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/024-1-13-sentinel.png"
+												"path": "book/ERLW/024-1-13-sentinel.webp"
 											},
 											"title": "Mark of Sentinel",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/025-1-13-shadow.png"
+												"path": "book/ERLW/025-1-13-shadow.webp"
 											},
 											"title": "Mark of Shadow",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/026-1-13-storm.png"
+												"path": "book/ERLW/026-1-13-storm.webp"
 											},
 											"title": "Mark of Storm",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										},
 										{
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/027-1-13-warding.png"
+												"path": "book/ERLW/027-1-13-warding.webp"
 											},
 											"title": "Mark of Warding",
 											"width": 500,
-											"height": 525
+											"height": 525,
+											"credit": "Lee Moyer"
 										}
 									]
 								}
@@ -2263,7 +2287,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/028-1-14.png"
+								"path": "book/ERLW/028-1-14.webp"
 							},
 							"width": 403,
 							"height": 402
@@ -2286,10 +2310,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/029-1-15.png"
+										"path": "book/ERLW/029-1-15.webp"
 									},
 									"width": 870,
-									"height": 1000
+									"height": 1000,
+									"credit": "Caroline Gariba"
 								},
 								"{@b Leader}: Baron Trelib d'Medani",
 								"{@b Headquarters}: Tower of Inquisition (Wroat, Breland)",
@@ -2318,7 +2343,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/030-1-16.png"
+								"path": "book/ERLW/030-1-16.webp"
 							},
 							"width": 321,
 							"height": 396
@@ -2340,7 +2365,7 @@
 								"{@b Leader}: The Triumvirate (Maagrim Torrn, Khandar'aashta, and Daric Velderan)",
 								"{@b Headquarters}: Zarash'ak, Shadow Marches",
 								"House Tharashk traditionally licenses inquisitives and bounty hunters. Recently the house's Finder's Guild has expanded into dragonshard prospecting. As dragonshards are the lifeblood of the magical economy, the house's talent has given them new wealth and influence.",
-								"Tharashk is the youngest of the dragonmarked houses and hasn't embraced all the customs of the others. The distinct clans that united to form the house remain important, and heirs of the family usually retain their family names rather than adopting \"d'Tharashk\" as tradition dictates. Each of the three major clans\u2014the Aashta, the Torrn, and the Velderan\u2014has a representative on the Triumvirate that governs the house, and the city of Zarash'ak in the Shadow Marches. Together, they stand as one under the emblem of the dragonne (a lion-dragon hybrid)."
+								"Tharashk is the youngest of the dragonmarked houses and hasn't embraced all the customs of the others. The distinct clans that united to form the house remain important, and heirs of the family usually retain their family names rather than adopting \"d'Tharashk\" as tradition dictates. Each of the three major clans\u2014the Aashta, the Torrn, and the Velderan\u2014has a representative on the Triumvirate that governs the house, and the city of Zarash'ak in the Shadow Marches. Together, they stand as one under the emblem of the {@creature Liondrake|FTD|dragonne} (a lion-dragon hybrid)."
 							]
 						},
 						{
@@ -2353,10 +2378,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/031-1-17.png"
+										"path": "book/ERLW/031-1-17.webp"
 									},
 									"width": 439,
-									"height": 1000
+									"height": 1000,
+									"credit": "Craig J Spearing"
 								},
 								"See the {@race Half-Orc (Variant; Mark of Finding)|ERLW} and {@race Human (Variant; Mark of Finding)|ERLW} entries."
 							]
@@ -2373,7 +2399,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/032-1-18.png"
+								"path": "book/ERLW/032-1-18.webp"
 							},
 							"width": 292,
 							"height": 407
@@ -2396,10 +2422,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/033-1-19.png"
+										"path": "book/ERLW/033-1-19.webp"
 									},
 									"width": 1000,
-									"height": 931
+									"height": 931,
+									"credit": "Paul Scott Canavan"
 								},
 								"{@b Leader}: Dalin d'Vadalis",
 								"{@b Headquarters}: Foalswood (near Varna, Eldeen Reaches)",
@@ -2428,7 +2455,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/034-1-20.png"
+								"path": "book/ERLW/034-1-20.webp"
 							},
 							"width": 312,
 							"height": 384
@@ -2451,10 +2478,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/035-1-21.png"
+										"path": "book/ERLW/035-1-21.webp"
 									},
 									"width": 974,
-									"height": 1000
+									"height": 1000,
+									"credit": "Ron Lemen"
 								},
 								"{@b Leader}: Ulara d'Jorasco",
 								"{@b Headquarters}: Vedkyar Enclave (Vedykar, Karrnath)",
@@ -2484,7 +2512,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/036-1-22.png"
+								"path": "book/ERLW/036-1-22.webp"
 							},
 							"width": 549,
 							"height": 294
@@ -2507,10 +2535,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/037-1-23.png"
+										"path": "book/ERLW/037-1-23.webp"
 									},
 									"width": 908,
-									"height": 1000
+									"height": 1000,
+									"credit": "Jason A. Engle"
 								},
 								"{@b Leader}: Yoren d'Ghallanda",
 								"{@b Headquarters}: Gatherhold (Talenta Plains)",
@@ -2540,7 +2569,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/038-1-24.png"
+								"path": "book/ERLW/038-1-24.webp"
 							},
 							"width": 301,
 							"height": 393
@@ -2563,10 +2592,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/039-1-25.png"
+										"path": "book/ERLW/039-1-25.webp"
 									},
 									"width": 1000,
-									"height": 858
+									"height": 858,
+									"credit": "Wayne Reynolds"
 								},
 								"{@b Leaders}: Cannith East, Zorlan d'Cannith; Cannith West, Jorlanna d'Cannith; Cannith South, Merrix d'Cannith",
 								"{@b Headquarters}: Cannith East, Korth Enclave (Karrnath); Cannith West, Aundair Enclave (near Fairhaven, Aundair); Cannith South, Cannith Tower (Sharn, Breland)",
@@ -2595,7 +2625,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/040-1-26.png"
+								"path": "book/ERLW/040-1-26.webp"
 							},
 							"width": 482,
 							"height": 330
@@ -2618,10 +2648,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/041-1-27.png"
+										"path": "book/ERLW/041-1-27.webp"
 									},
 									"width": 794,
-									"height": 1000
+									"height": 1000,
+									"credit": "Colin Boyer"
 								},
 								"{@b Leader}: Kwanti d'Orien",
 								"{@b Headquarters}: Journey's Home (Passage, Aundair)",
@@ -2651,7 +2682,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/042-1-28.png"
+								"path": "book/ERLW/042-1-28.webp"
 							},
 							"width": 343,
 							"height": 386
@@ -2674,10 +2705,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/043-1-29.png"
+										"path": "book/ERLW/043-1-29.webp"
 									},
 									"width": 720,
-									"height": 1000
+									"height": 1000,
+									"credit": "Matias Tapia"
 								},
 								"{@b Leader}: Lysse Lyrriman d'Sivis",
 								"{@b Headquarters}: The Labyrinth (Korranberg, Zilargo)",
@@ -2706,7 +2738,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/044-1-30.png"
+								"path": "book/ERLW/044-1-30.webp"
 							},
 							"width": 352,
 							"height": 379
@@ -2729,10 +2761,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/045-1-31.png"
+										"path": "book/ERLW/045-1-31.webp"
 									},
 									"width": 580,
-									"height": 1000
+									"height": 1000,
+									"credit": "Suzanne Helmigh"
 								},
 								"{@b Leader}: Breven d'Deneith",
 								"{@b Headquarters}: Sentinel Tower (Karrlakton, Karrnath)",
@@ -2761,7 +2794,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/046-1-32.png"
+								"path": "book/ERLW/046-1-32.webp"
 							},
 							"width": 700,
 							"height": 334
@@ -2784,15 +2817,16 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/047-1-33.png"
+										"path": "book/ERLW/047-1-33.webp"
 									},
 									"width": 871,
-									"height": 1000
+									"height": 1000,
+									"credit": "Wayne Reynolds"
 								},
 								"{@b Leader}: House Phiarlan, Elvinor Elorrenthi d'Phiarlan; House Thuranni, Elar d'Thuranni",
 								"{@b Headquarters}: House Phiarlan, the Demesnes (various); House Thuranni, Regalport (Lhazaar Principalities)",
 								"Elves have carried the Mark of Shadow for thousands of years. The mark's bearers left Aerenal after the conflict that wiped out the Mark of Death and established House Phiarlan in Khorvaire. These elves are expert entertainers, giving them access to all manner of places and secrets. Known to few, there has always been an elite force of spies and assassins within House Phiarlan. Only special clients\u2014nobles, merchant lords, and the like\u2014have access to these spies.",
-								"Toward the end of the Last War, a bitter feud broke out between the major families of the house. Known as the Shadow Schism, it resulted in a split withinin Phiarlan\u2014and the foundation of House Thuranni. House Phiarlan continues to offer entertainment and espionage in the lands west of the Mournland, while Thuranni operates in the eastern lands. As a rule, Phiarlan elves are the better spies and Thuranni agents are superior assassins. Thuranni and Phiarlan maintain a peaceful relationship, but rivalries run deep.",
+								"Toward the end of the Last War, a bitter feud broke out between the major families of the house. Known as the Shadow Schism, it resulted in a split within Phiarlan\u2014and the foundation of House Thuranni. House Phiarlan continues to offer entertainment and espionage in the lands west of the Mournland, while Thuranni operates in the eastern lands. As a rule, Phiarlan elves are the better spies and Thuranni agents are superior assassins. Thuranni and Phiarlan maintain a peaceful relationship, but rivalries run deep.",
 								"Baron Elar d'Thuranni is said to be responsible for the Shadow Schism. Ruling the house from an enclave in Regalport, he is always accompanied by a shadowy pair, rumored to be embodiments of shadow itself. The displacer beast serves as the young house's emblem.",
 								"The lands of House Phiarlan, known as the Demesnes, are the foremost centers of the arts in the Five Nations, each focusing on a specific artistic tradition: the written word, movement arts, music, material arts, and the arts of illusion, puppetry, oratory, and acting. Baron Elvinor Elorrenthi leads the house from the last of those, the Demesne of Shadow, which is located in Sharn. The hydra serves as House Phiarlan's emblem."
 							]
@@ -2818,7 +2852,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/048-1-34.png"
+								"path": "book/ERLW/048-1-34.webp"
 							},
 							"width": 175,
 							"height": 464
@@ -2841,10 +2875,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/049-1-35.png"
+										"path": "book/ERLW/049-1-35.webp"
 									},
 									"width": 780,
-									"height": 1000
+									"height": 1000,
+									"credit": "Kieran Yanner"
 								},
 								"{@b Leader}: Esravash d'Lyrandar",
 								"{@b Headquarters}: Stormhome (Aundair)",
@@ -2874,7 +2909,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/050-1-36.png"
+								"path": "book/ERLW/050-1-36.webp"
 							},
 							"width": 426,
 							"height": 420
@@ -2897,11 +2932,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/051-1-37.png"
+										"path": "book/ERLW/051-1-37.webp"
 									},
 									"title": "Kundarak Vault",
 									"width": 891,
-									"height": 872
+									"height": 872,
+									"credit": "Howard Lyon"
 								},
 								"{@b Leader}: Morrikan d'Kundarak",
 								"{@b Headquarters}: Korunda Gate (Mror Holds)",
@@ -2938,10 +2974,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/052-1-38.png"
+								"path": "book/ERLW/052-1-38.webp"
 							},
 							"width": 833,
-							"height": 1000
+							"height": 1000,
+							"credit": "Ron Lemen"
 						},
 						"The twelve dragonmarks are predictable, and their powers are generally constructive. But there is another kind of dragonmark, which is dangerous to both the bearer and the people around them. Aberrant marks often appear when people from different dragonmarked families produce a child, and for this reason such unions are forbidden by the Twelve. But aberrant dragonmarks can appear on members of any race, at any age, regardless of bloodline. No two aberrant dragonmarks are exactly alike\u2014even if they grant the same power, they might manifest in different ways.",
 						"It usually takes time for a character to learn to control an aberrant mark, and in time, people might be hurt by it. This factor has led to the general superstition that people with aberrant dragonmarks are dangerous.",
@@ -2981,31 +3018,34 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/053-1-39.png"
+								"path": "book/ERLW/053-1-39.webp"
 							},
 							"title": "Alchemist with Homunculus Servant",
 							"width": 803,
-							"height": 1000
+							"height": 1000,
+							"credit": "Mark Behm"
 						},
 						{
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/054-1-41.png"
+								"path": "book/ERLW/054-1-41.webp"
 							},
 							"title": "Artillerist",
 							"width": 429,
-							"height": 1000
+							"height": 1000,
+							"credit": "Paul Scott Canavan"
 						},
 						{
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/055-1-40.png"
+								"path": "book/ERLW/055-1-40.webp"
 							},
 							"title": "Battle Smith with Steel Defender",
 							"width": 741,
-							"height": 1000
+							"height": 1000,
+							"credit": "Paul Scott Canavan"
 						}
 					]
 				},
@@ -3200,7 +3240,7 @@
 												"{@b Affiliated guilds}. Beyond Sharn, the guild has established good relations with adventuring guilds across Khorvaire, many of which have reciprocal agreements: their members can use the Clifftop facilities when they are in Sharn, and Clifftop guild members can make use of their facilities as well. Lists of these other guilds are kept in the Sharn guildhall.",
 												"{@b Clifftop businesses}. The guild is a prominent feature in its neighborhood, and much of the area is dedicated to meeting guild's needs. Some businesses there offer small (5 percent) discounts to guild members, and all businesses are eager to avoid angering members of the guild lest they lose the business of other members.",
 												"{@b House Sivis}. A Speakers' Guild enclave in Clifftop specializes in translating texts from Xen'drik. It also provides legal services for adventurers in trouble.",
-												"{@b House Tharashk}. The Tharashk enclave in Clifftop provides the services of guides with extensive experience exploring Xend'rik, and it is careful to retain only guides who receive positive referrals from guild members. House Tharashk also uses the guild as a means to hire adventurers to serve as bodyguards on their own prospecting expeditions."
+												"{@b House Tharashk}. The Tharashk enclave in Clifftop provides the services of guides with extensive experience exploring Xen'drik, and it is careful to retain only guides who receive positive referrals from guild members. House Tharashk also uses the guild as a means to hire adventurers to serve as bodyguards on their own prospecting expeditions."
 											]
 										},
 										{
@@ -3306,11 +3346,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/057-1-42.png"
+										"path": "book/ERLW/057-1-42.webp"
 									},
 									"title": "Headquarters of the Clifftop Adventurers' Guild",
 									"width": 1200,
-									"height": 802
+									"height": 802,
+									"credit": "Julian Kok"
 								}
 							]
 						},
@@ -3627,11 +3668,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/058-1-43.png"
+										"path": "book/ERLW/058-1-43.webp"
 									},
 									"title": "Boromar Clan Nightclub",
 									"width": 1200,
-									"height": 802
+									"height": 802,
+									"credit": "Suzanne Helmigh"
 								}
 							]
 						},
@@ -4054,11 +4096,12 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/059-1-44.png"
+														"path": "book/ERLW/059-1-44.webp"
 													},
 													"title": "Headquarters of the Twelve",
 													"width": 364,
-													"height": 1000
+													"height": 1000,
+													"credit": "Julian Kok"
 												},
 												"{@b Dragonmarked Houses}. Above all, the Twelve has the almost universal support of the dragonmarked houses, which provide the funding to support its continued operation. One of the few things that all the houses agree on is that the Twelve should be allowed to do its work in peace. Agents of the Twelve can count on at least a minimal level of assistance from the houses in case of dire need.",
 												"{@b King Kaius}. Not every nation shares the same goodwill toward the Twelve, but the institutes's location above the city of Korth makes its relationship with Karrnath particularly important. The kings of Karrnath have regularly sought council from the Twelve, and Kaius has not abandoned this practice. Agents of Karrnath's government are inclined to trust agents of the Twelve and side with them in times of trouble.",
@@ -4113,10 +4156,11 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/060-1-45.png"
+														"path": "book/ERLW/060-1-45.webp"
 													},
 													"width": 1000,
-													"height": 995
+													"height": 995,
+													"credit": "Colin Boyer"
 												}
 											]
 										},
@@ -4179,7 +4223,7 @@
 								"{@b Chameleon}. A master of disguise, sleight of hand, and deception, the Chameleon can perform the work of the Investigator or a Confiscator right under a target's nose\u2014or provide cover to agents with different specialties as they do their jobs. A high Charisma, proficiency with the disguise kit (or access to spells that cloak or disguise one's appearance), and proficiency with skills such as {@skill Deception}, {@skill Performance}, and {@skill Sleight of Hand} all greatly benefit the Chameleon. Bards and rogues, as well as characters with the charlatan, entertainer, or urchin background, often excel in this role.",
 								{
 									"type": "insetReadaloud",
-									"name": "Breland Ledger\u2014Lies on trial! karrn Spy faces justice",
+									"name": "Breland Ledger\u2014Lies on trial! Karrn Spy faces justice",
 									"page": 78,
 									"id": "1cc",
 									"entries": [
@@ -4478,11 +4522,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/061-1-46.png"
+										"path": "book/ERLW/061-1-46.webp"
 									},
-									"title": "Prince Oargev Ir'wynarn",
+									"title": "Prince Oargev ir'Wynarn",
 									"width": 804,
-									"height": 1000
+									"height": 1000,
+									"credit": "Paul Scott Canavan"
 								},
 								"{@b Civil Servant}. The vast majority of work performed on behalf of a head of state has very little to do with deadly adventure: it's about prosecuting and judging criminals in the courts of law, hearing the petitions and complaints of citizens, collecting taxes, and interminable amounts of paperwork. Once in a while, though, a faithful Civil Servant gets forcefully pulled from this work and thrust into life-or-death situations, with or without help from more hardened adventurers. The knowledge and experience of a Civil Servant can often be useful, with some developing skills as clerics, rogues, wizards, or other classes. Such characters often come from the sage background and have proficiency in skills that reflect their studies, such as {@skill Arcana}, {@skill History}, {@skill Nature}, and {@skill Religion}.",
 								"{@b Diplomat}. Negotiating treaties, de-escalating conflicts, and issuing ultimatums are tasks that fall within the purview of the Diplomat, who typically puts their high Charisma to work in the service of the state. These characters often come from a noble background and bring proficiency in skills such as {@skill Intimidation} and {@skill Persuasion} to their work. Bards are natural fits in this role, as are paladins\u2014as long as they aren't asked to do things that violate the tenets of their oaths.",
@@ -4728,11 +4773,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/062-1-47.png"
+										"path": "book/ERLW/062-1-47.webp"
 									},
 									"title": "Sora Kell and a Dreamer",
 									"width": 409,
-									"height": 1000
+									"height": 1000,
+									"credit": "Suzanne Helmigh"
 								},
 								{
 									"type": "entries",
@@ -5091,10 +5137,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/063-1-48.png"
+										"path": "book/ERLW/063-1-48.webp"
 									},
 									"width": 698,
-									"height": 1000
+									"height": 1000,
+									"credit": "Michael Komarck"
 								},
 								"{@b Interrogator}. The Interrogator specializes in interaction with suspects, witnesses, or others who need persuasion to reveal what they know. A high Charisma combined with proficiency in both {@skill Persuasion} and {@skill Intimidation} prove helpful in this role. Bards, paladins, and sorcerers have both the requisite talents and the ability to supplement their interrogations with magic.",
 								"{@b Investigator}. Investigators piece evidence into a coherent whole that explains a mystery. This character combines a high Intelligence score with proficiency in skills such as {@skill Investigation}, {@skill Perception}, and sometimes {@skill Medicine}. The Investigator might also use divination and other forms of magic to supplement those skills, making wizards a natural fit for this role.",
@@ -5291,10 +5338,11 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/064-1-49.png"
+														"path": "book/ERLW/064-1-49.webp"
 													},
 													"width": 1000,
-													"height": 836
+													"height": 836,
+													"credit": "Cory Trego-Erdner"
 												},
 												"{@b King Boranel}. The king of Breland is a cautious advocate of the Redcloaks. He values their contributions but fears their power, which is why he divided the battalion after the end of the war. Still, he rewards loyalty among the Redcloaks by showing loyalty to them in return. Again and again, he has proven himself willing to exercise his power on behalf of a loyal Redcloak.",
 												"{@b Other Redcloaks}. The first place any Redcloak turns for help is another Redcloak. No one else is as reliable and competent, while being unerringly faithful to the Brelish king and the battalion. Every Redcloak readily provides aid to other members, with no questions asked and no favor expected in return."
@@ -5626,7 +5674,7 @@
 											"entries": [
 												"The {@i Korranberg Chronicle} is widely known and respected as a source of balanced news coverage. As such, it has friends in many places, including some in positions of power. Some of the {@i Chronicle}'s closest allies come from the following groups:",
 												"{@b House Orien}. House Orien distributes the {@i Chronicle} along its mail and lightning rail runs across Khorvaire, helping the newspaper reach a huge audience. Employees of the {@i Chronicle} can travel on lightning rail coaches at a discounted rate of 15 cp/mile (instead of the usual 2 sp/mile).",
-												"{@b House Sivis}. The newspaper also cooperates closely with House Sivis to facilitate communication between the main office and the field offices, as well as between reporters and their editors. The house bills the {@i Chronicle} directly for communications using {@item speaking stone|ERLW|speaking stones} or {@spell sending} spells directed to the newspaper's main office.",
+												"{@b House Sivis}. The newspaper also cooperates closely with House Sivis to facilitate communication between the main office and the field offices, as well as between reporters and their editors. The house bills the {@i Chronicle} directly for communications using {@item speaking stone|ERLW|speaking stones} or {@spell sending|MOD} spells directed to the newspaper's main office.",
 												"{@b Zilargo}. The gnome nation of Zilargo is generally friendly to the newspaper. The senior editors, publisher, and owners of the {@i Chronicle} are influential people in the city of Korranberg and Zilargo as a whole. In extreme circumstances Zilargo officials might be persuaded to advocate for the newspaper's employees."
 											]
 										},
@@ -5644,10 +5692,11 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/065-1-50.png"
+														"path": "book/ERLW/065-1-50.webp"
 													},
 													"width": 1200,
-													"height": 784
+													"height": 784,
+													"credit": "Efflam Mercier"
 												}
 											]
 										}
@@ -5974,10 +6023,11 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/066-1-51.png"
+														"path": "book/ERLW/066-1-51.webp"
 													},
 													"width": 557,
-													"height": 1000
+													"height": 1000,
+													"credit": "Ron Lemen"
 												},
 												"Knights templar are free to wander the world in pursuit of the order's aims. When leaving the jurisdiction of one commander and entering that of another, it is a knight's responsibility to promptly report to the commander of the new area, in case that commander has a pressing need for a knight to perform a mission. The commanders try to keep each other informed about where knights are operating and what they are doing, but this system works better in some places\u2014and between some commanders\u2014than others."
 											]
@@ -6280,11 +6330,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/067-1-52.png"
+										"path": "book/ERLW/067-1-52.webp"
 									},
 									"title": "Morgrave University",
 									"width": 442,
-									"height": 1000
+									"height": 1000,
+									"credit": "Eric Deschamps"
 								},
 								"{@b Financier}. Whether they're hunting for grants or seeking donations from wealthy philanthropists, the Financier seeks the funds to pay for academic expeditions. Such characters might know their ways around ballrooms, boardrooms, and seedy taverns, willing to do whats necessary to get what they need. Those in this role often exude Charisma and might be adept with the {@skill Deception}, {@skill Intimidation}, and {@skill Persuasion} skills. Bards and rogues make natural academic Financiers, as do those with the charlatan and noble backgrounds.",
 								"{@b Research Assistant}. Whether their seeking to graduate, get published, or make their academic mark, the Research Assistant's fate is likely tied up in the success of another scholar or a specific project. Alternatively, the Research Assistant might just be along for the ride, helping a professor merely to pass a course. Regardless, such characters might come from any class or background and could have skills gathered from experiences far outside the academic sphere. While there are certainly legitimate Research Assistants who honestly pursue their studies, this role might suit characters without academic interests.",
@@ -6484,16 +6535,17 @@
 					],
 					"by": "Lyrian Das, Morgrave historian"
 				},
-				"Most player characters begin their adventures on the continent of Khorvaire, as shown on the poster map included with this book and on {@book map 2.1|ERLW|5|Map 2.1: THE CONTINENT OF KHORVAIRE}. Although humans make up the majority of the population in the nations of Khorvaire, the continent is home to a wide range of peoples and cultures. Once largely unified under the Kingdom of Galifar, today Khorvaire is split into many nations\u2014some old, others newly born from the crucible of war. This chapter provides an overview of Khorvaire, a glimpse of the world that lies beyond it, and the predominant faiths of Eberron.",
+				"Most player characters begin their adventures on the continent of Khorvaire, as shown on the poster map included with this book and on {@book map 2.1|ERLW|5|Map 2.1: The Continent of Khorvaire}. Although humans make up the majority of the population in the nations of Khorvaire, the continent is home to a wide range of peoples and cultures. Once largely unified under the Kingdom of Galifar, today Khorvaire is split into many nations\u2014some old, others newly born from the crucible of war. This chapter provides an overview of Khorvaire, a glimpse of the world that lies beyond it, and the predominant faiths of Eberron.",
 				{
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/068-2-01.jpg"
+						"path": "book/ERLW/068-2-01.webp"
 					},
 					"title": "A Lyrandar airship ventures toward the dead-gray mist of the Mournland.",
 					"width": 1000,
-					"height": 1323
+					"height": 1323,
+					"credit": "Vincent Proce"
 				},
 				{
 					"type": "section",
@@ -6507,7 +6559,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/069-map-khorvaire.jpg"
+								"path": "book/ERLW/069-map-khorvaire.webp"
 							},
 							"title": "Map 2.1: The Continent of Khorvaire",
 							"width": 5033,
@@ -6518,7 +6570,9 @@
 								"distance": 1000,
 								"units": "miles"
 							},
-							"imageType": "map"
+							"imageType": "map",
+							"credit": "Lee Moyer",
+							"id": "059"
 						}
 					]
 				},
@@ -6572,11 +6626,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/070-2-02.png"
+										"path": "book/ERLW/070-2-02.webp"
 									},
 									"title": "Arcanix",
 									"width": 1200,
-									"height": 634
+									"height": 634,
+									"credit": "Titus Lunter"
 								},
 								{
 									"type": "entries",
@@ -6597,7 +6652,7 @@
 										"The capital of Aundair is one of the most beautiful cities in Eberron. Stunning displays of magical light and other arcane wonders enhance the exquisite architecture. This is the seat of the University of Wynarn, a prestigious institution that draws students from across Khorvaire. As a noble, entertainer, or sage, you might have your roots in the City of Lights.",
 										{
 											"type": "insetReadaloud",
-											"name": "The Korranberg Chronicle\u2014wizard war brewing at arcanix?",
+											"name": "The Korranberg Chronicle\u2014wizard war brewing at Arcanix?",
 											"page": 107,
 											"id": "239",
 											"entries": [
@@ -6748,11 +6803,12 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/071-2-03.png"
+												"path": "book/ERLW/071-2-03.webp"
 											},
 											"title": "Argonth",
 											"width": 1200,
-											"height": 617
+											"height": 617,
+											"credit": "Titus Lunter"
 										}
 									]
 								}
@@ -6968,11 +7024,12 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/072-2-04.png"
+												"path": "book/ERLW/072-2-04.webp"
 											},
 											"title": "Dhakaani Ruins in the Seawall Mountains",
 											"width": 1200,
-											"height": 833
+											"height": 833,
+											"credit": "Brian Hagan"
 										}
 									]
 								}
@@ -7040,10 +7097,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/073-2-05.png"
+										"path": "book/ERLW/073-2-05.webp"
 									},
 									"width": 450,
-									"height": 1000
+									"height": 1000,
+									"credit": "Brian Valenzuela"
 								},
 								"{@b Sworn to an Overlord.} Your tribe is devoted to an archfiend. This can serve as the roots of a warlock's pact or the inspiration for a barbarian's rage. Are you still loyal to your dark lord, or did you break free from its influence? Either way, work with the DM to develop the details of your overlord.",
 								"{@b Child of a Savage Land.} You were born into a lawless realm where violence was the only constant. How have you adapted to life on the other side of the Labyrinth? Are you superstitious, refusing to adapt to this new world, or are you doing your best to learn the ways of this strange realm?",
@@ -7101,7 +7159,7 @@
 							"id": "264",
 							"entries": [
 								"{@i We're all going to die.} That thought echoed through my mind as the wagon carried us toward the Great Crag. The diplomats around me intended to speak with the Daughters of Sora Kell. All I could think about was the stories my grandmother used to tell me. {@i Sora Maenya can crush a giant with her bare hands. She can eat the whole creature and still be hungry. If you're bad, she'll come in the night and carry you away. She'll make a lantern of your skull and torment you until the end of time.} And she's the {@i least} frightening member of the Daughters of Sora Kell!",
-								"When I could set aside my sheer terror, I was learning a great deal about this strange nation. The Daughters invested power in warlords, each of whom rules a territory in their name. It's sort of like Karrnath, except each of the warlords of Droaam is a horrifying monster. We were traveling through the territory of the Prince of Bones, an ancient troll said to be too evil to die. We'd already passed through the domain of Queen Sheska the medusa, where even the trees are turning to stone. Harpies. Gargoyles. There's even a king of the kobolds. Our caravan was being protected by gnolls. Not protected {@i from} gnolls, protected {@i by} gnolls. I thought things couldn't get any stranger. I couldn't have been more wrong...."
+								"When I could set aside my sheer terror, I was learning a great deal about this strange nation. The Daughters invested power in warlords, each of whom rules a territory in their name. It's sort of like Karrnath, except each of the warlords of Droaam is a horrifying monster. We were traveling through the territory of the Prince of Bones, an ancient troll said to be too evil to die. We'd already passed through the domain of Queen Sheshka the medusa, where even the trees are turning to stone. Harpies. Gargoyles. There's even a king of the kobolds. Our caravan was being protected by gnolls. Not protected {@i from} gnolls, protected {@i by} gnolls. I thought things couldn't get any stranger. I couldn't have been more wrong...."
 							]
 						},
 						"{@b Capital}: The Great Crag",
@@ -7208,7 +7266,7 @@
 									"items": [
 										"The Towering Wood is vast and untamed. The Wardens of the Wood seek to protect travelers, but swathes of forest remain entirely untouched by human or shifter. Such areas could hold giant beasts never seen in the outside world, or relics from a previous age\u2014artifacts or ruins created by demons or the terrifying daelkyr.",
 										"The fey have a strong presence in the Towering Wood. Even outside the fey stronghold of the Twilight Demesne, manifest zones tied to Thelanis (see {@book chapter 4|ERLW|5|Eldeen Reaches}) allow passage between worlds. The Eldeen Reaches are a logical origin for a character with ties to the fey.",
-										"Druidic magic is a vital tool in the Eldeen Reaches. Residents use animal messengers to carry communications between villages, and beasts perform vital services. {@spell Goodberry} wine takes the place of House Vadalis healing. Communities include awakened animals and plants as members."
+										"Druidic magic is a vital tool in the Eldeen Reaches. Residents use animal messengers to carry communications between villages, and beasts perform vital services. {@spell Goodberry|MOD} wine takes the place of House Vadalis healing. Communities include awakened animals and plants as members."
 									]
 								}
 							]
@@ -7270,11 +7328,12 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/074-2-06.png"
+												"path": "book/ERLW/074-2-06.webp"
 											},
 											"title": "Planar Observatory in the Eldeen Reaches",
 											"width": 1200,
-											"height": 802
+											"height": 802,
+											"credit": "Steve Prescott"
 										}
 									]
 								}
@@ -7396,11 +7455,12 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/075-2-07.png"
+												"path": "book/ERLW/075-2-07.webp"
 											},
 											"title": "Fort Bones",
 											"width": 1200,
-											"height": 802
+											"height": 802,
+											"credit": "Titus Lunter"
 										}
 									]
 								}
@@ -7529,10 +7589,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/076-2-08.png"
+								"path": "book/ERLW/076-2-08.webp"
 							},
 							"width": 450,
-							"height": 1000
+							"height": 1000,
+							"credit": "John Avon"
 						},
 						"In the early days of the Last War, Mror miners made an astonishing discovery: the ruins of an ancient dwarven empire, vast halls deep within the Ironroot Mountains. Explorers uncovered mines still brimming with jewels and precious ores and vaults filled with riches and powerful artifacts. The Mror restored these ancient fortresses and worked to reclaim the secrets of their ancestors. Seeing the untapped potential of the Realm Below and the broken Kingdom of Galifar, the clan lords joined together to form the Iron Council and to declare the independence and sovereignty of the Mror Holds.",
 						"One question remained: What had become of the ancient dwarves? The answer soon became apparent. As the Mror delved deeper into the Realm Below, they woke an ancient evil: {@creature Dyrrn|ERLW} the Corruptor, a daelkyr lord of madness. Hordes of aberrations and derro rose from the depths to challenge the explorers. For decades, the Mror lords have been fighting a battle in the depths, struggling to drive the darkness from their ancestral halls. Many dwarves revile anything to do with the daelkyr. Others believe that the daelkyr can grant the Mror dwarves the power to overcome any enemy. Some clans have taken up symbionts and living weapons recovered from the depths, and cabals of warlocks draw on the power of the Plane of Xoriat (see {@book chapter 4|ERLW|10}).",
@@ -7637,10 +7698,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/077-2-09.png"
+										"path": "book/ERLW/077-2-09.webp"
 									},
 									"width": 1000,
-									"height": 654
+									"height": 654,
+									"credit": "Howard Lyon"
 								}
 							]
 						}
@@ -7850,10 +7912,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/078-2-10.png"
+										"path": "book/ERLW/078-2-10.webp"
 									},
 									"width": 1200,
-									"height": 766
+									"height": 766,
+									"credit": "Eric Deschamps"
 								}
 							]
 						},
@@ -7959,11 +8022,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/079-2-11.png"
+										"path": "book/ERLW/079-2-11.webp"
 									},
 									"title": "Cathedral of the Silver Flame",
 									"width": 1200,
-									"height": 769
+									"height": 769,
+									"credit": "Titus Lunter"
 								}
 							]
 						},
@@ -8057,10 +8121,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/080-2-12.png"
+										"path": "book/ERLW/080-2-12.webp"
 									},
 									"width": 1000,
-									"height": 598
+									"height": 598,
+									"credit": "James Zhang"
 								}
 							]
 						},
@@ -8175,14 +8240,15 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/081-2-13.png"
+								"path": "book/ERLW/081-2-13.webp"
 							},
 							"width": 462,
-							"height": 1000
+							"height": 1000,
+							"credit": "Fred Hooper"
 						},
 						"Zilargo isn't a tyranny. Each major city has a democratically elected ruling council and a seat on the Triumvirate that governs the nation; the Trust reports to the Triumvirate. The Zil gnomes built this system, and they are quite happy with it. Their streets are safe, and as long as you play by the rules of the game, the Trust ignores you. Outsiders find this casual acceptance of preemptive assassination to be terrifying, but the Zil genuinely trust the Trust.",
 						"Zil gnomes live within a web of intrigues. The Trust condones their actions, as long as they break no laws and don't threaten the state or the status quo. A gnome charlatan can connive to steal a jewel mine from another gnome\u2014as long as the charlatan accomplishes the deed through cunning, negotiation, or deception rather than violence or outright theft, and as long as the mine stays in Zil hands. The same applies to adventurers planning schemes in Zilargo. Violence draws attention and deadly consequences from the Trust, but intrigue is perfectly acceptable.",
-						"The Trust is a network of spies and assassins. Most agents of the Trust simply pass information through dead drops; some estimate that a third of the nation works for the Trust in this capacity. When the Trust identifies a threat, it acts preemptively. Trust agents prefer to solve a problem without violence\u2014by sharing a piece of information or a whispered warning sent via a {@spell message} spell. But the Trust won't hesitate to eliminate a threat, whether with poison, spell, or blade. Typically, a target never sees the agent of their demise.",
+						"The Trust is a network of spies and assassins. Most agents of the Trust simply pass information through dead drops; some estimate that a third of the nation works for the Trust in this capacity. When the Trust identifies a threat, it acts preemptively. Trust agents prefer to solve a problem without violence\u2014by sharing a piece of information or a whispered warning sent via a {@spell message|MOD} spell. But the Trust won't hesitate to eliminate a threat, whether with poison, spell, or blade. Typically, a target never sees the agent of their demise.",
 						{
 							"type": "entries",
 							"name": "Interesting Things About Zilargo",
@@ -8274,7 +8340,7 @@
 		},
 		{
 			"type": "section",
-			"name": "Chapter 2: Khorvaire Gazeteer - Distant Lands",
+			"name": "Chapter 2: Khorvaire Gazetteer - Distant Lands",
 			"page": 132,
 			"id": "2c8",
 			"entries": [
@@ -8286,7 +8352,7 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/082-map-aerenal-small.png"
+								"path": "book/ERLW/082-map-aerenal-small.webp"
 							},
 							"title": "Map 2.2: Islands of Aerenal",
 							"width": 850,
@@ -8298,13 +8364,14 @@
 								"units": "miles"
 							},
 							"imageType": "map",
-							"id": "02e"
+							"id": "02e",
+							"credit": "Lee Moyer"
 						},
 						{
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/083-map-aerenal-large.jpg"
+								"path": "book/ERLW/083-map-aerenal-large.webp"
 							},
 							"title": "Player Version",
 							"width": 2550,
@@ -8319,7 +8386,8 @@
 							"mapParent": {
 								"id": "02e",
 								"autoScale": true
-							}
+							},
+							"credit": "Lee Moyer"
 						}
 					]
 				},
@@ -8346,11 +8414,12 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/084-2-14.png"
+								"path": "book/ERLW/084-2-14.webp"
 							},
 							"title": "Shae Mordai",
 							"width": 1000,
-							"height": 647
+							"height": 647,
+							"credit": "Mark Tedin"
 						},
 						{
 							"type": "entries",
@@ -8426,50 +8495,10 @@
 								"The magewrights and artificers of Aerenal are more advanced than those of Khorvaire. Aereni artisans fashion rods, staffs, and wands, and other rare or even legendary items may come from Aerenal. However, the nation is less industrialized than Khorvaire. Legendary items aren't mass produced; some are personally crafted by members of the Undying Court.",
 								"Aereni goods make use of exotic plants and woods. Bronzewood has the density and even some of the properties of steel; an Aereni cleric might wear a bronzewood breastplate, while a paladin of the Undying Court could wear a suit of elaborated engraved bronzewood plate armor. Bronzewood leaves are remarkably tough, and the Aereni craft \"leaf weave\" armor functionally equivalent to leather, studded leather, or chain mail. Bronzewood can also be crafted into weapons, and Aereni warriors use spears or swords made from a single piece of bronzewood.",
 								{
-									"type": "table",
-									"caption": "Trinkets from Aerenal",
-									"colLabels": [
-										"d8",
-										"Trinket"
-									],
-									"colStyles": [
-										"col-2 text-center",
-										"col-10"
-									],
-									"rows": [
-										[
-											"1",
-											"A bronzewood ring inscribed with the Elvish word for \"hope\""
-										],
-										[
-											"2",
-											"A dried flower; if it's placed in water, it blooms"
-										],
-										[
-											"3",
-											"An ebony locket; when it's opened, an elven voice whispers \"Always\""
-										],
-										[
-											"4",
-											"A tiny skull carved from dark wood"
-										],
-										[
-											"5",
-											"A finger bone inscribed with an unknown sigil"
-										],
-										[
-											"6",
-											"An ivory flute which produces no sound"
-										],
-										[
-											"7",
-											"A small journal made from preserved leaves"
-										],
-										[
-											"8",
-											"A book of poetry written by undead elves"
-										]
-									]
+									"type": "statblock",
+									"name": "Aerenal Trinket",
+									"source": "ERLW",
+									"tag": "item"
 								}
 							]
 						}
@@ -8511,58 +8540,10 @@
 								"Some say the mysterious dragons of Argonnessen hide in plain sight, that shapechanged dragons scattered across Khorvaire pull the strings of civilization. According to some stories, the dragons seek to protect the younger races from vile fiends. In other tales, the dragons see the people of Khorvaire as fodder for arcane experiments. A dragon could be encountered as an ally or as a cruel enemy who casually crushes humanoids.",
 								"The magic of Argonnessen is far more powerful than the forces wielded by the wizards of Khorvaire. Many of the greatest artifacts in history were made in Argonnessen. Dragons are infused with magic, and their creations are made from the bones and scales of their kind.",
 								{
-									"type": "table",
-									"caption": "Trinkets from Argonnessen",
-									"colLabels": [
-										"d10",
-										"Trinket"
-									],
-									"colStyles": [
-										"col-2 text-center",
-										"col-10"
-									],
-									"rows": [
-										[
-											"1",
-											"A pierced dragon scale on a cord"
-										],
-										[
-											"2",
-											"A statuette of a dragon carved from black bone"
-										],
-										[
-											"3",
-											"A dragon's tooth, engraved with an unknown sigil"
-										],
-										[
-											"4",
-											"A child's doll of a dragon, woven from leather cords"
-										],
-										[
-											"5",
-											"A dagger carved from a dragon's talon"
-										],
-										[
-											"6",
-											"A brass disk bearing the silhouette of a black dragon"
-										],
-										[
-											"7",
-											"A small egg-shaped piece of polished bone"
-										],
-										[
-											"8",
-											"A bone fragment with brass inlaid runes"
-										],
-										[
-											"9",
-											"A leather pouch filled with tiny draconic teeth"
-										],
-										[
-											"10",
-											"A single large seed that's warm to the touch"
-										]
-									]
+									"type": "statblock",
+									"name": "Argonnessen Trinket",
+									"source": "ERLW",
+									"tag": "item"
 								}
 							]
 						}
@@ -8609,68 +8590,21 @@
 								"Cults of the Dragon Below often have ties to Khyber. Some serve aberrations or fight alongside dolgrims and dolgaunts (see {@book chapter 6|ERLW|13}). Others can unintentionally threaten a community by releasing something from the underworld: an unnatural disease, a malevolent demon, or a strange and addictive drug. In dealing with such a cult, the question is not only how to stop their current machinations, but how to seal the passage or prevent it from posing an ongoing threat.",
 								"Treasures from Khyber can take many forms. The daelkyr create living tools, including symbionts (see {@book chapter 5|ERLW|12}), but any magic item could be presented as an organic creation: a living {@item Cape of the Mountebank||cloak of the mountebank} that teleports its wearer through the plane of madness; a {@item dagger of venom} made from chitin and muscle, similar to a scorpion's barb; a {@item crystal ball} made by the daelkyr {@creature Belashyrra|ERLW} that looks like a giant eye, casting visions of distant places directly into the wielder's mind. Items recovered from fiendish demiplanes might be constructed from standard materials but have a sinister aspect or appearance, such as a {@item sword of life stealing} from the Abyssal Forest of Khar made of jagged, blackened steel. Shadows trail the blade, and it issues a hungry moan any time it draws blood.",
 								{
-									"type": "table",
-									"caption": "Trinkets from Khyber",
-									"colLabels": [
-										"d10",
-										"Trinket"
-									],
-									"colStyles": [
-										"col-2 text-center",
-										"col-10"
-									],
-									"rows": [
-										[
-											"1",
-											"A pressed flower with vivid green petals; when you smell it, you hear eerie music"
-										],
-										[
-											"2",
-											"A tiny ball of putty; if you set it down, it begins to slowly crawl around"
-										],
-										[
-											"3",
-											"A perpetually warm disk of dark iron"
-										],
-										[
-											"4",
-											"A small journal with leathery pages; any words you write in it slowly disappear"
-										],
-										[
-											"5",
-											"A four-sided die carved with strange markings"
-										],
-										[
-											"6",
-											"A cameo with the silhouette of an unknown species"
-										],
-										[
-											"7",
-											"A preserved finger with purple flesh and four joints"
-										],
-										[
-											"8",
-											"A perfectly preserved eye; if you set it down, it rotates to follow your movement"
-										],
-										[
-											"9",
-											"A small box; when opened, you alone hear screaming"
-										],
-										[
-											"10",
-											"A preserved insect; you've never seen another like it"
-										]
-									]
+									"type": "statblock",
+									"name": "Khyber Trinket",
+									"source": "ERLW",
+									"tag": "item"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/085-2-15.png"
+										"path": "book/ERLW/085-2-15.webp"
 									},
 									"title": "Frostfell",
 									"width": 1200,
-									"height": 800
+									"height": 800,
+									"credit": "Philip Straub"
 								}
 							]
 						}
@@ -8713,50 +8647,10 @@
 								"The people of Khorvaire have no commerce with the arctic regions and no certainty about what lives there. If a threat comes from Everice, it might take time for people to identify its origin.",
 								"With this in mind, relics from Everice or the Frostfell could take any form. Are these treasures created by giants, fey, or dwarves? Are they carved from eternal ice, or are they forged from dwarven steel? If the civilization of the dwarves truly began in the Frostfell, did it fall into ruin, or are there progenitor dwarves who possess spells and weapons beyond anything known in Khorvaire? And how would these ancient dwarf lords react to their Mror descendants?",
 								{
-									"type": "table",
-									"caption": "Trinkets from the Frostfell and Everice",
-									"colLabels": [
-										"d8",
-										"Trinket"
-									],
-									"colStyles": [
-										"col-2 text-center",
-										"col-10"
-									],
-									"rows": [
-										[
-											"1",
-											"A small prism carved from ice that doesn't melt"
-										],
-										[
-											"2",
-											"A rusted iron coin, depicting a dwarf lord and the worlds \"Five Rex Undra\""
-										],
-										[
-											"3",
-											"A pair of eight-sided dice carved from ice that doesn't melt"
-										],
-										[
-											"4",
-											"A swatch of silvery fur that's cold to the touch, possibly from a winter wolf"
-										],
-										[
-											"5",
-											"A snowball; it doesn't melt and can't be compressed into ice"
-										],
-										[
-											"6",
-											"A tiny white dragon sculpted from ice that doesn't melt"
-										],
-										[
-											"7",
-											"A key carved from ice that doesn't melt"
-										],
-										[
-											"8",
-											"A single scale from a white dragon"
-										]
-									]
+									"type": "statblock",
+									"name": "Frostfell and Everice Trinket",
+									"source": "ERLW",
+									"tag": "item"
 								}
 							]
 						}
@@ -8847,50 +8741,10 @@
 								"Both the Inspired of Riedra and the kalashtar of Adar possess psychic powers, and treasures from Sarlona reflect this. A set of Sarlonan {@item sending stones} might take the form of crystals that allow telepathic communication. The {@item rod of rulership}, {@item ring of mind shielding}, {@item ring of telekinesis}, {@item potion of mind reading}, and the {@item medallion of thoughts} could represent psychic items from Sarlona.",
 								"In addition to psychic treasures, Sarlona is a source of a number of exotic plants and medicines. Dreamlily (described in chapter 4) is a useful Sarlonan narcotic, but over the course of the past few decades it has become a common recreational drug.",
 								{
-									"type": "table",
-									"caption": "Trinkets from Sarlona",
-									"colLabels": [
-										"d8",
-										"Trinket"
-									],
-									"colStyles": [
-										"col-2 text-center",
-										"col-10"
-									],
-									"rows": [
-										[
-											"1",
-											"A polished crystal sphere; when you clutch it in your fist, a telepathic voice recites a story in your mind"
-										],
-										[
-											"2",
-											"A teardrop pendant made from polished shell; when you hold it, you see the image of a young Riedran man"
-										],
-										[
-											"3",
-											"A six-sided crystal die; when you roll it, you feel a surge of emotion for six seconds"
-										],
-										[
-											"4",
-											"A sealed vial filled with faintly luminescent blue mist"
-										],
-										[
-											"5",
-											"A crystal disk engraved with a labyrinthine pattern"
-										],
-										[
-											"6",
-											"A leather-bound collection of kalashtar poetry called {@i Shards of the Light}"
-										],
-										[
-											"7",
-											"A sphere of polished crystal; when you hold it in your palm, you feel that it knows you and understands you"
-										],
-										[
-											"8",
-											"A cup and ball toy; when you successfully catch the ball in the cup, you feel a momentary surge of joy"
-										]
-									]
+									"type": "statblock",
+									"name": "Sarlona Trinket",
+									"source": "ERLW",
+									"tag": "item"
 								}
 							]
 						}
@@ -8909,7 +8763,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/086-map-xendrik-small.png"
+										"path": "book/ERLW/086-map-xendrik-small.webp"
 									},
 									"title": "Map 2.3: Continent of Xen'drik",
 									"width": 850,
@@ -8921,13 +8775,14 @@
 										"units": "miles"
 									},
 									"imageType": "map",
-									"id": "02f"
+									"id": "02f",
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/087-map-xendrik-large.jpg"
+										"path": "book/ERLW/087-map-xendrik-large.webp"
 									},
 									"title": "Player Version",
 									"width": 2550,
@@ -8942,7 +8797,8 @@
 									"mapParent": {
 										"id": "02f",
 										"autoScale": true
-									}
+									},
+									"credit": "Lee Moyer"
 								}
 							]
 						},
@@ -9011,50 +8867,10 @@
 								},
 								"The tremendous diversity of the people of Xen'drik means that no single trait defines objects and artifacts from this land. The primitive drow make armor comparable to studded leather using the chitin of giant scorpions. Rumors abound of more advanced drow civilizations in the layers of Khyber that lie beneath Xen'drik. The elves lived and fought in Xen'drik before the exodus that took them to Aerenal, and elven artifacts remain scattered across the region. And the grandest treasures include the work of the giants\u2014which can often be difficult to use because of their size. The spellbook of a giant wizard might hold priceless secrets, but the bulky tome can be quite awkward for smaller folk.",
 								{
-									"type": "table",
-									"caption": "Trinkets from Xen'drik",
-									"colLabels": [
-										"d8",
-										"Trinket"
-									],
-									"colStyles": [
-										"col-2 text-center",
-										"col-10"
-									],
-									"rows": [
-										[
-											"1",
-											"A punched ticket for a voyage from Sharn to Stormreach"
-										],
-										[
-											"2",
-											"A scorpion's barb engraved with a single Elvish letter"
-										],
-										[
-											"3",
-											"A copper coin so big you could use it as a dinner plate"
-										],
-										[
-											"4",
-											"An image of an elf warrior engraved on a giant's tooth"
-										],
-										[
-											"5",
-											"A single page from a giant wizard's spellbook, bearing an incomplete spell"
-										],
-										[
-											"6",
-											"A scrap of parchment, part of a map of Stormreach"
-										],
-										[
-											"7",
-											"A small book titled {@i Feersome Beests of Zendrik}"
-										],
-										[
-											"8",
-											"A scrimshaw carving of a sahuagin"
-										]
-									]
+									"type": "statblock",
+									"name": "Xen'drik Trinket",
+									"source": "ERLW",
+									"tag": "item"
 								}
 							]
 						}
@@ -9064,7 +8880,7 @@
 		},
 		{
 			"type": "section",
-			"name": "Chapter 2: Khorvaire Gazeteer - Faiths of Khorvaire",
+			"name": "Chapter 2: Khorvaire Gazetteer - Faiths of Khorvaire",
 			"page": 140,
 			"id": "2e4",
 			"entries": [
@@ -9170,55 +8986,55 @@
 							],
 							"rows": [
 								[
-									"{@deity Arawai|eberron|erlw}",
+									"{@deity Arawai|Eberron|erlw}",
 									"Life, love",
 									"Life, Nature",
 									"Sheaf of wheat tied with green ribbon {@i or} bronze dragon"
 								],
 								[
-									"{@deity Aureon|eberron|erlw}",
+									"{@deity Aureon|Eberron|erlw}",
 									"Knowledge, law",
 									"Knowledge, Order*",
 									"Open tome {@i or} blue dragon"
 								],
 								[
-									"{@deity Balinor|eberron|erlw}",
+									"{@deity Balinor|Eberron|erlw}",
 									"Beasts, the hunt",
 									"Nature, War",
 									"Pair of antlers {@i or} green dragon"
 								],
 								[
-									"{@deity Boldrei|eberron|erlw}",
+									"{@deity Boldrei|Eberron|erlw}",
 									"Community, home",
 									"Life",
 									"Fire in a stone hearth {@i or} copper dragon"
 								],
 								[
-									"{@deity Dol Arrah|eberron|erlw}",
+									"{@deity Dol Arrah|Eberron|erlw}",
 									"Honor, sunlight",
 									"Light, War",
 									"Rising sun {@i or} red dragon"
 								],
 								[
-									"{@deity Dol Dorn|eberron|erlw}",
+									"{@deity Dol Dorn|Eberron|erlw}",
 									"Strength at arms",
 									"War",
 									"Longsword crossed over a shield {@i or} silver dragon"
 								],
 								[
-									"{@deity Kol Korran|eberron|erlw}",
+									"{@deity Kol Korran|Eberron|erlw}",
 									"Trade, travel",
 									"Trickery",
 									"Nine-sided gold coin {@i or} white dragon"
 								],
 								[
-									"{@deity Olladra|eberron|erlw}",
+									"{@deity Olladra|Eberron|erlw}",
 									"Good fortune",
 									"Life, Trickery",
 									"Domino {@i or} black dragon"
 								],
 								[
-									"{@deity Onatar|eberron|erlw}",
+									"{@deity Onatar|Eberron|erlw}",
 									"Artifice, the forge",
 									"Forge**, Knowledge",
 									"Crossed hammer and tongs {@i or} brass dragon"
@@ -9241,37 +9057,37 @@
 							],
 							"rows": [
 								[
-									"{@deity The Devourer|eberron|erlw}",
+									"{@deity The Devourer|Eberron|erlw}",
 									"Nature's wrath",
 									"Tempest",
 									"Bundle of five sharpened bones {@i or} dragon turtle"
 								],
 								[
-									"{@deity The Fury|eberron|erlw}",
+									"{@deity The Fury|Eberron|erlw}",
 									"Passion, revenge",
 									"War",
 									"Winged wyrm with woman's head and arms"
 								],
 								[
-									"{@deity The Keeper|eberron|erlw}",
+									"{@deity The Keeper|Eberron|erlw}",
 									"Death, greed",
 									"Death",
 									"Dragonshard in the shape of a fang {@i or} dracolich"
 								],
 								[
-									"{@deity The Mockery|eberron|erlw}",
+									"{@deity The Mockery|Eberron|erlw}",
 									"Betrayal, bloodshed",
 									"Trickery, War",
 									"Five blood-spattered blades {@i or} flayed dragon"
 								],
 								[
-									"{@deity The Shadow|eberron|erlw}",
+									"{@deity The Shadow|Eberron|erlw}",
 									"Ambition, dark magic",
 									"Knowledge",
 									"Obsidian tower"
 								],
 								[
-									"{@deity The Traveler|eberron|erlw}",
+									"{@deity The Traveler|Eberron|erlw}",
 									"Change, chaos",
 									"Forge**, Knowledge, Trickery",
 									"Four crossed, rune-inscribed bones"
@@ -9294,37 +9110,37 @@
 							],
 							"rows": [
 								[
-									"{@deity The Silver Flame|eberron|erlw}",
+									"{@deity The Silver Flame|Eberron|erlw}",
 									"Good, protection",
 									"Life, Light, War",
 									"Flame drawn on silver or molded from silver"
 								],
 								[
-									"{@deity The Blood of Vol|eberron|erlw}",
+									"{@deity The Blood of Vol|Eberron|erlw}",
 									"Immortality",
 									"Death, Life",
 									"Red teardrop gem"
 								],
 								[
-									"{@deity Cults of the Dragon Below|eberron|erlw}",
+									"{@deity Cults of the Dragon Below|Eberron|erlw}",
 									"Madness",
 									"Trickery",
 									"Varies"
 								],
 								[
-									"{@deity The Path of Light|eberron|erlw}",
+									"{@deity The Path of Light|Eberron|erlw}",
 									"Light, self-improvement",
 									"Life, Light",
 									"Brilliant crystal"
 								],
 								[
-									"{@deity The Spirits of the Past|eberron|erlw}",
+									"{@deity The Spirits of the Past|Eberron|erlw}",
 									"Elven ancestors",
 									"Nature, War",
 									"Varies"
 								],
 								[
-									"{@deity The Undying Court|eberron|erlw}",
+									"{@deity The Undying Court|Eberron|erlw}",
 									"Elven ancestors",
 									"Grave**, Knowledge, Life",
 									"Golden mask"
@@ -9341,71 +9157,78 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/088-2-16b.png"
+										"path": "book/ERLW/088-2-16b.webp"
 									},
 									"title": "The Sovereign Host",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/089-2-16e.png"
+										"path": "book/ERLW/089-2-16e.webp"
 									},
 									"title": "The Dark Six",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/090-2-16a.png"
+										"path": "book/ERLW/090-2-16a.webp"
 									},
 									"title": "The Blood of Vol",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/091-2-16d.png"
+										"path": "book/ERLW/091-2-16d.webp"
 									},
 									"title": "Cults of Khyber",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/092-2-16g.png"
+										"path": "book/ERLW/092-2-16g.webp"
 									},
 									"title": "The Undying Court",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/093-2-16c.png"
+										"path": "book/ERLW/093-2-16c.webp"
 									},
 									"title": "The Silver Flame",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/094-2-16f.png"
+										"path": "book/ERLW/094-2-16f.webp"
 									},
 									"title": "The Path of Light",
 									"width": 700,
-									"height": 800
+									"height": 800,
+									"credit": "Lee Moyer"
 								}
 							]
 						}
@@ -9782,7 +9605,7 @@
 						},
 						{
 							"type": "insetReadaloud",
-							"name": "Voice of Breland\u2014The KaLashtar prophecy you can't ignore!",
+							"name": "Voice of Breland\u2014The Kalashtar prophecy you can't ignore!",
 							"page": 147,
 							"id": "305",
 							"entries": [
@@ -9871,11 +9694,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/095-2-17.png"
+										"path": "book/ERLW/095-2-17.webp"
 									},
 									"title": "Oalian of the Towering Wood",
 									"width": 1000,
-									"height": 656
+									"height": 656,
+									"credit": "Ben Wootten"
 								}
 							]
 						}
@@ -9986,11 +9810,12 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/096-3-01.jpg"
+						"path": "book/ERLW/096-3-01.webp"
 					},
 					"title": "An illusory dragon roars as flying ships zoom among the skyscrapers of Sharn at night",
 					"width": 1932,
-					"height": 2560
+					"height": 2560,
+					"credit": "Julian Kok"
 				},
 				{
 					"type": "section",
@@ -10070,10 +9895,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/097-3-02.png"
+								"path": "book/ERLW/097-3-02.webp"
 							},
 							"width": 365,
-							"height": 1000
+							"height": 1000,
+							"credit": "Eric Belisle"
 						},
 						{
 							"type": "quote",
@@ -10144,7 +9970,7 @@
 										],
 										[
 											"5",
-											"You fall past a {@creature hippogriff}\u2014make a successful DC 15 Dexterity ({@skill Acrobatics}) check to catch its leg!"
+											"You fall past a {@creature hippogriff}\u2014make a successful {@dc 15} Dexterity ({@skill Acrobatics}) check to catch its leg!"
 										],
 										[
 											"6",
@@ -10168,7 +9994,7 @@
 							"page": 153,
 							"id": "31e",
 							"entries": [
-								"Need to get a message to someone? If you're not in a hurry, the Orien post has boxes throughout the city; you can mail a letter for 1 cp. Hiring a courier generally costs between 5 cp and 5 gp, depending on the size of the package and where you need it delivered. You can find Sivis message stations in almost every upper and middle ward, and if you absolutely have to contact someone instantly, the Sivis enclave in the Dragon Towers district (Middle Central) can perform a {@spell sending} spell for 200 gp.",
+								"Need to get a message to someone? If you're not in a hurry, the Orien post has boxes throughout the city; you can mail a letter for 1 cp. Hiring a courier generally costs between 5 cp and 5 gp, depending on the size of the package and where you need it delivered. You can find Sivis message stations in almost every upper and middle ward, and if you absolutely have to contact someone instantly, the Sivis enclave in the Dragon Towers district (Middle Central) can perform a {@spell sending|MOD} spell for 200 gp.",
 								"House Tharashk has brought an innovation to message delivery in Sharn: the use of {@creature Gargoyle||gargoyles}. Tharashk has several of these creatures in its employ, and these flying couriers are a quick way to get a message across the city. If you spot a gargoyle without a burden, you can flag it down, and it costs 5 gp to deliver a letter or a small package."
 							]
 						},
@@ -10245,7 +10071,7 @@
 							"id": "323",
 							"entries": [
 								"House Jorasco operates houses of healing throughout the city, largely in the middle and upper wards. The Panaceum in Dragon Towers (Middle Central) is the primary Jorasco enclave. The houses' services use the prices in this book's introduction.",
-								"The Panaceum has an altar that can be used to perform {@spell raise dead}, but this service isn't without its risks. Sometimes the wrong spirit returns to a body, or malevolent ghosts or wraiths might escape from the netherworld along with the person being raised. Before the healers take gold to perform a resurrection, a Jorasco adept will first cast {@spell augury}. If this divination indicates looming disaster, the adept will reject the request.",
+								"The Panaceum has an altar that can be used to perform {@spell raise dead|MOD}, but this service isn't without its risks. Sometimes the wrong spirit returns to a body, or malevolent ghosts or wraiths might escape from the netherworld along with the person being raised. Before the healers take gold to perform a resurrection, a Jorasco adept will first cast {@spell augury|MOD}. If this divination indicates looming disaster, the adept will reject the request.",
 								"A few divine spellcasters in Sharn can raise the dead, notably the high priest of the Undying Court in Shae Lias. These devout clerics rarely sell their services, however, and the high priest would need a compelling reason to help someone who has different beliefs."
 							]
 						},
@@ -10649,10 +10475,11 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/098-3-03.png"
+														"path": "book/ERLW/098-3-03.webp"
 													},
 													"width": 1000,
-													"height": 646
+													"height": 646,
+													"credit": "Mark Tedin"
 												}
 											]
 										}
@@ -10679,10 +10506,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/099-3-04.jpg"
+								"path": "book/ERLW/099-3-04.webp"
 							},
 							"width": 2625,
-							"height": 3370
+							"height": 3370,
+							"credit": "Lee Moyer"
 						},
 						{
 							"type": "entries",
@@ -11201,13 +11029,13 @@
 										},
 										{
 											"type": "insetReadaloud",
-											"name": "The Sharn Inquisitive\u2014Who owns sharn? Portrait of The ir'Tains and the 60 Families",
+											"name": "The Sharn Inquisitive\u2014Who owns Sharn? Portrait of The ir'Tains and the 60 Families",
 											"page": 165,
 											"id": "34d",
 											"entries": [
 												"If you've read more than two issues of the {@i Sharn Inquisitive}, you've seen at least two stories about the ir'Tain family. King Boranel might rule Breland, and the Lord Mayor might be our highest appointed official, but the ir'Tains are the true royalty of our city. What citizen of Sharn doesn't have an opinion about the fate of Lord Dalian ir'Tain, lost at sea a decade ago? Many are sure that he's a prisoner of the sahuagin, which would explain why Lady Celyria has been funding expeditions into the sahuagin realms. Another camp maintains that Lord Dalian staged his death so he could embrace a swashbuckling life as a pirate king. If the truth ever comes out, you can be sure you'll read about it here!",
 												"Matriarch Lady Celyria ir'Tain is the queen of high society in Sharn. Her activities and those of the ir'Tain children account for just as much newsprint as their father used to. Dalian's eldest son, Dalas ir'Tain, shocked society last week when he publicly denounced the Brelish monarchy. The dalliances of younger siblings Cyra and Daral sell more issues of the {@i Inquisitive} whenever such are reported, and the wedding of middle sister Cariana ir'Tain and Mayne Jhaelian of Aerenal will surely be the biggest social event of 998 YK.",
-												"The ir'Tain fortune is tied to the City of Towers. Tain gold funded the construction of many of the towers of Sharn, and the family owns vast sections of the city. You've likely heard of the Sixty Families of Sharn, considered the guiding lights of the city. Most assume that these luminaries are ancient and established, their status tied to a royal decree. In fact, when the Tains built their mansion on Skyway, they ordered the architects to design a banquet hall that would seat sixty families and their servants. The original Sixty Families were those that received standing invitations to the first Tain Gala. Though the list has remained generally stable through the years, just last year Celyria expelled the ir'Moros family and gave their place to Saiden Boromar\u2014a surprising advancement for a family that began as Cliffside hooligans.",
+												"The ir'Tain fortune is tied to the City of Towers. Tain gold funded the construction of many of the towers of Sharn, and the family owns vast sections of the city. You've likely heard of the Sixty Families of Sharn, considered the guiding lights of the city. Most assume that these luminaries are ancient and established, their status tied to a royal decree. In fact, when the ir'Tains built their mansion on Skyway, they ordered the architects to design a banquet hall that would seat sixty families and their servants. The original Sixty Families were those that received standing invitations to the first Tain Gala. Though the list has remained generally stable through the years, just last year Celyria expelled the ir'Moros family and gave their place to Saiden Boromar\u2014a surprising advancement for a family that began as Cliffside hooligans.",
 												"Anyone who strives to rise in Sharn society must earn the favor of the Sixty. Similarly, those who seek to explore and adventure in the wake of the Last War can surely find patrons among these elite. And from our desks, we will be watching to see which families will be next to rise and fall."
 											]
 										}
@@ -11468,11 +11296,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/100-3-05.png"
+										"path": "book/ERLW/100-3-05.webp"
 									},
 									"title": "The Drunken Dragon in Upper Dura",
 									"width": 1000,
-									"height": 665
+									"height": 665,
+									"credit": "Craig J Spearing"
 								}
 							]
 						},
@@ -11867,7 +11696,7 @@
 									"entries": [
 										"I challenge anyone to leave a performance of {@i The Broken Sword} with dry eyes. I believe that even a warforged would be moved to tears by this unflinching look at the spiritual cost of war. It's brutal, painful, and true\u2014which is why it was all the more shocking when it first opened at the Diamond Theater. The Downstairs district of Lower Menthis is mainly known for its bawdy entertainment and base comedy, not cutting-edge political commentary. Thus, we critics assumed that this dramatic work was a singular event, until a new play titled {@i Fallen Angels} exceeded our every expectation. Month after month in recent times, the Diamond has struck us to the quick with emotional works about the Last War and the psychic wounds we're still struggling with.",
 										"Who is the playwright of the Diamond Theater responsible for these stirring stories? Her name is Luca Syara, but beyond that, she's an enigma. There's no such person on the rolls of the bardic colleges of Breland, and House Phiarlan and House Thuranni claim to know nothing about her. Syara shuns the spotlight and refuses all interviews. While her works are being debated and celebrated in classrooms and taverns, the artist spends her days in the dingy back rooms of the Diamond Theater. This seclusion has led to a number of fanciful rumors. Some say Syara fought in the Last War and that she was in Metrol on the Day of Mourning. A wilder rumor maintains that she is an exile from the Faerie Court of Thelanis, an archfey bound to human form.",
-										"While we wait for answers to this mystery, we encourage you to sample Syara's latest work. {@i Five Lives} is a gutwrenching tragedy that forces us to look at our darkest hours, and to consider the suffering of our enemies and the common threads that unite us all. If you're looking to forget your troubles, by all means, go see {@i Facade} or {@i The Late Count}. But if you want to take in a performance that might make you a better person, do whatever it takes to get tickets to {@i Five Lives}."
+										"While we wait for answers to this mystery, we encourage you to sample Syara's latest work. {@i Five Lives} is a gut-wrenching tragedy that forces us to look at our darkest hours, and to consider the suffering of our enemies and the common threads that unite us all. If you're looking to forget your troubles, by all means, go see {@i Facade} or {@i The Late Count}. But if you want to take in a performance that might make you a better person, do whatever it takes to get tickets to {@i Five Lives}."
 									]
 								},
 								"Upper Northedge is the perfect place for the noble who can afford a manor in the clouds but wants to avoid the bustle of Upper Central. The districts of Crystal Bridge and Oak Towers are filled with spire-topped manors and grand estates. A host of rooftop parks and gardens provide lovely spaces to sit and reflect.",
@@ -11882,7 +11711,7 @@
 							"id": "361",
 							"entries": [
 								"This ward caters to the middle class of Sharn, offering a wide range of comfortable housing. Dwarves make up most of the population, with the highest concentration in the district of Holdfast. In contrast to the residents of Highhold in Upper Dura, the dwarves of Holdfast have deep roots in Sharn and feel no strong connection to the Mror Holds or its traditions.",
-								"High Hope is a temple district; although the city's most impressive churches and shrines are located in Upper Central, it's commonly known that if you're looking for a truly devoted priest, you should go to High Hope. The most notable feature of the district is Daca's Watch. Twelve feet high, this pillar is thought to have once held a statue or monument. Over a century ago, a gnome named Daca climbed atop the pedastal. She has remained there ever since, and shouts advice to anyone who passes by. Although Daca doesn't claim to be a priest, the people of the community say that she's blessed by the god Boldrei and speaks with the Sovereign's voice. True or not, Daca's advice has proven to be remarkably sound, and she and her pillar have become a tourist attraction."
+								"High Hope is a temple district; although the city's most impressive churches and shrines are located in Upper Central, it's commonly known that if you're looking for a truly devoted priest, you should go to High Hope. The most notable feature of the district is Daca's Watch. Twelve feet high, this pillar is thought to have once held a statue or monument. Over a century ago, a gnome named Daca climbed atop the pedestal. She has remained there ever since, and shouts advice to anyone who passes by. Although Daca doesn't claim to be a priest, the people of the community say that she's blessed by the god Boldrei and speaks with the Sovereign's voice. True or not, Daca's advice has proven to be remarkably sound, and she and her pillar have become a tourist attraction."
 							]
 						},
 						{
@@ -11953,7 +11782,7 @@
 								],
 								[
 									"The Bloody Mug",
-									"A comfortable tavern catering to Sharn's Karrnathi immigrants. Travelers from Karrnath always receive a warm welcome and a tankard of nightwood ale in exchange for stories from the old country.",
+									"A comfortable tavern catering to Sharn's Karrnathi immigrants. Travelers from Karrnath always receive a warm welcome and a tankard of Nightwood ale in exchange for stories from the old country.",
 									"Graywall, Middle Tavick's Landing"
 								],
 								[
@@ -12044,11 +11873,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/101-3-06.png"
+										"path": "book/ERLW/101-3-06.webp"
 									},
 									"title": "House Jorasco's House of Healing in Middle Tavick's Landing",
 									"width": 1000,
-									"height": 842
+									"height": 842,
+									"credit": "Howard Lyon"
 								}
 							]
 						},
@@ -12071,7 +11901,7 @@
 							"entries": [
 								{
 									"type": "insetReadaloud",
-									"name": "Voice of Breland\u2014is your Neighbor a cyran invader?",
+									"name": "Voice of Breland\u2014is your Neighbor a Cyran invader?",
 									"page": 175,
 									"id": "36a",
 									"entries": [
@@ -12100,7 +11930,7 @@
 							"caption": "Above and Below Sharn: Noteworthy Locations",
 							"colLabels": [
 								"Location",
-								"Deascription",
+								"Description",
 								"District"
 							],
 							"colStyles": [
@@ -12176,10 +12006,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/102-3-07.png"
+										"path": "book/ERLW/102-3-07.webp"
 									},
 									"width": 421,
-									"height": 1000
+									"height": 1000,
+									"credit": "Steve Prescott"
 								},
 								"A number of floating towers drift above the upper wards of Sharn, but these are dwarfed by Skyway, an entire district suspended above and between Central Plateau and Menthis Plateau. Built on an island of solidified cloud, Skyway holds the mansions of the wealthiest people in Khorvaire\u2014nobles whose feet never touch the ground. It's a realm of wonders, filled with the finest examples of luxury and extravagance that gold can buy and magic can produce. For instance, Cloudpool Park is formed from sculpted cloudstuff, with window panels of ice that provide a view of the city below.",
 								"Skyway is home to lavish estates. Prior to the Last War, noble families from across the Five Nations maintained mansions here. Though some of these places remain in the hands of their original owners, others were seized by the crown during the Last War and sold to wealthy citizens of Breland. The resulting influx of residents has brought more diversity to the district, with dragonmarked heirs and even wealthy criminals living alongside the nobility. The grandest estate in Skyway is Tain Manor, home of the ir'Tain family and the monthly Tain Gala (see \"{@book Holidays|ERLW|8|Holidays}\" earlier in this chapter).",
@@ -12504,11 +12335,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/103-3-08.png"
+										"path": "book/ERLW/103-3-08.webp"
 									},
 									"title": "An Artificer, with Two Eldritch Cannons, Spies on a Member of the Sharn Watch",
 									"width": 1000,
-									"height": 666
+									"height": 666,
+									"credit": "Zoltan Boros"
 								}
 							]
 						},
@@ -12547,7 +12379,7 @@
 							"id": "37f",
 							"entries": [
 								"Officers of the watch can levy fines on the spot when they catch culprits, which is the typical way that minor crimes are dealt with. For a serious offense, the perpetrator is taken to a garrison and held until a trial can be arranged. A criminal who is considered to be a serious flight risk will be taken to the most secure facility in Sharn\u2014the King's Citadel headquarters.",
-								"Typically, a prisoner's case comes to the attention of a local magistrate within {@dice 1d4} days. The magistrate reviews the facts of the case and asks the victim to confirm or deny their role in the crime while under the influence of a {@spell zone of truth} spell. The magistrate will then propose a punishment to the accused; if the offer is refused, the case goes to trial.",
+								"Typically, a prisoner's case comes to the attention of a local magistrate within {@dice 1d4} days. The magistrate reviews the facts of the case and asks the victim to confirm or deny their role in the crime while under the influence of a {@spell zone of truth|MOD} spell. The magistrate will then propose a punishment to the accused; if the offer is refused, the case goes to trial.",
 								"Punishment for convicted criminals varies, but long-term imprisonment is quite rare. Prisoners who deemed to be too dangerous to be allowed to roam free are more likely to be executed than imprisoned. Typically, a long prison sentence is used only for criminals who can't be allowed to go free, but whose deaths would have negative diplomatic repercussions.",
 								"Fines are the typical form of punishment. The amount of a fine is generally based on the nature of the crime, but a magistrate has the right to increase a fine to ensure that it is an effective punishment. For example, a fine of 10 gp is crippling to a commoner but can be inconsequential to an adventurer or a member of the Aurum, and in such cases it will be increased. Also, the court can confiscate possessions in lieu of receiving payments in gold; you might not care about having to pay a fine of 100 gp, but having your grandfather's magic sword confiscated instead might sting. If a criminal can't afford to pay a fine, the sentence might be changed to hard labor\u2014or, in the case of adventurers, performing special services on behalf of the city or the Crown.",
 								"Other kinds of punishment include branding (generally in a visible location, warning others of your criminal actions), exile, or several magical measures: an ongoing curse, a period of induced blindness, and so on. A repeat offender might be declared an outlaw, which status is often indicated by a brand. An outlaw is stripped of the protection of the law, and anyone can take any action against them without fear of legal retribution."
@@ -12571,11 +12403,12 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/104-4-01.jpg"
+						"path": "book/ERLW/104-4-01.webp"
 					},
 					"title": "Passengers from all over Khorvaire disembark from a lightning train.",
 					"width": 1933,
-					"height": 2560
+					"height": 2560,
+					"credit": "Titus Lunter"
 				},
 				{
 					"type": "section",
@@ -12731,10 +12564,11 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/105-4-02.png"
+												"path": "book/ERLW/105-4-02.webp"
 											},
 											"width": 800,
-											"height": 1000
+											"height": 1000,
+											"credit": "Miles Johnston"
 										},
 										"In contrast to a villain who is a part of the characters' everyday life, an otherworldly villain isn't only anonymous but also fundamentally mysterious. It's not just a question of {@i who} the villain is, but also of {@i what} the villain is, and what extraordinary measures might be required to put a stop to their villainy. Even after the adventurers discover that their long-term nemesis is one of the Inspired, for example, they still need to learn the secrets of the Inspired and their quori masters in order to figure out how to deal with this threat.",
 										"Sometimes the mystery is enough to make such a villain compelling, with curiosity driving the adventurers to delve ever deeper into their foe's secrets. When the time is right, you can turn a mysterious villain into an unnervingly familiar villain\u2014as a quori spirit takes delight in speaking through the mouths of multiple different Inspired hosts, taunting the adventurers for their inability to reach the spirit itself. Then resentment combines with curiosity to drive the adventurers to further exploration. When characters dig deeply into the mysteries of the world, your campaign benefits as they become more immersed in and attached to the setting.",
@@ -13381,7 +13215,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/106-map41_arcaneworkshop.jpg"
+														"path": "book/ERLW/106-map41_arcaneworkshop.webp"
 													},
 													"title": "Map 4.1: Arcane Workshop",
 													"width": 2498,
@@ -13393,13 +13227,14 @@
 														"offsetY": 37
 													},
 													"imageType": "map",
-													"id": "030"
+													"id": "030",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/107-map41_arcaneworkshop-player.jpg"
+														"path": "book/ERLW/107-map41_arcaneworkshop-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2500,
@@ -13414,7 +13249,8 @@
 													"mapParent": {
 														"id": "030",
 														"autoScale": true
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										},
@@ -13626,7 +13462,7 @@
 										],
 										[
 											"11",
-											"A House Tharaskh mine collapses, and time is running out for the trapped miners."
+											"A House Tharashk mine collapses, and time is running out for the trapped miners."
 										],
 										[
 											"12",
@@ -13700,7 +13536,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/108-map42_planarobservatory.jpg"
+														"path": "book/ERLW/108-map42_planarobservatory.webp"
 													},
 													"title": "Map 4.2: Planar Observatory",
 													"width": 4200,
@@ -13709,13 +13545,14 @@
 													"grid": {
 														"type": "square"
 													},
-													"id": "031"
+													"id": "031",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/109-map42_planarobservatory-player.jpg"
+														"path": "book/ERLW/109-map42_planarobservatory-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2947,
@@ -13730,7 +13567,8 @@
 													"mapParent": {
 														"id": "031",
 														"autoScale": true
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										},
@@ -14152,7 +13990,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/110-map43_ruindhakaanifort.jpg"
+														"path": "book/ERLW/110-map43_ruindhakaanifort.webp"
 													},
 													"title": "Map 4.3: Ruined Dhakaani Fort",
 													"width": 2945,
@@ -14163,13 +14001,14 @@
 														"offsetX": 12
 													},
 													"imageType": "map",
-													"id": "032"
+													"id": "032",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/111-map43_ruindhakaanifort-player.jpg"
+														"path": "book/ERLW/111-map43_ruindhakaanifort-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2945,
@@ -14182,7 +14021,8 @@
 													"imageType": "mapPlayer",
 													"mapParent": {
 														"id": "032"
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -14363,7 +14203,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/112-map44_gatekeeperseal.jpg"
+														"path": "book/ERLW/112-map44_gatekeeperseal.webp"
 													},
 													"title": "Map 4.4: Gatekeeper Seal",
 													"width": 2947,
@@ -14375,13 +14215,14 @@
 														"offsetY": 7
 													},
 													"imageType": "map",
-													"id": "033"
+													"id": "033",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/113-map44_gatekeeperseal-player.jpg"
+														"path": "book/ERLW/113-map44_gatekeeperseal-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2947,
@@ -14395,7 +14236,8 @@
 													"imageType": "mapPlayer",
 													"mapParent": {
 														"id": "033"
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -14786,7 +14628,7 @@
 		},
 		{
 			"type": "section",
-			"name": "Chapter 4: Building Eberron Adventures",
+			"name": "Chapter 4: Building Eberron Adventures - The Last War",
 			"page": 206,
 			"id": "3cd",
 			"entries": [
@@ -14794,10 +14636,11 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/114-4-03.png"
+						"path": "book/ERLW/114-4-03.webp"
 					},
 					"width": 1200,
-					"height": 800
+					"height": 800,
+					"credit": "Adam Cook"
 				},
 				{
 					"type": "section",
@@ -15104,7 +14947,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/115-map45_fortifiedoutpost.jpg"
+														"path": "book/ERLW/115-map45_fortifiedoutpost.webp"
 													},
 													"title": "Map 4.5: Fortified Outpost",
 													"width": 2947,
@@ -15116,13 +14959,14 @@
 														"offsetY": 29
 													},
 													"imageType": "map",
-													"id": "034"
+													"id": "034",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/116-map45_fortifiedoutpost-player.jpg"
+														"path": "book/ERLW/116-map45_fortifiedoutpost-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2607,
@@ -15136,7 +14980,8 @@
 													"mapParent": {
 														"id": "034",
 														"autoScale": true
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -15211,10 +15056,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/117-4-04.png"
+								"path": "book/ERLW/117-4-04.webp"
 							},
 							"width": 1000,
-							"height": 660
+							"height": 660,
+							"credit": "Zoltan Boros"
 						},
 						"Stalking the Mournland like a spectral juggernaut, {@creature the Lord of Blades|ERLW} has emerged from the turmoil of the Last War as a symbol that calls to all the warforged of Khorvaire. Regardless of what they have become, the warforged were created to fight and die on the orders of their creators. Some warforged accept their history for what it is and look toward the future, but others hold a grudge because of how they were exploited by their creators. Those warforged make up the followers of {@creature the Lord of Blades|ERLW}.",
 						"{@creature The Lord of Blades|ERLW} preaches of an apocalyptic future in which the warforged will destroy or enslave the nations of flesh and blood. \"We were made as weapons,\" {@creature the Lord of Blades|ERLW} has declared over and over. \"Let us be weapons! Let the nations of the land reap what they have sown!\"",
@@ -15253,7 +15099,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/118-map46_warforgedossuary.jpg"
+														"path": "book/ERLW/118-map46_warforgedossuary.webp"
 													},
 													"title": "Map 4.6: Warforged Ossuary",
 													"width": 3063,
@@ -15265,13 +15111,14 @@
 														"offsetY": -7
 													},
 													"imageType": "map",
-													"id": "035"
+													"id": "035",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/119-map46_warforgedossuary-player.jpg"
+														"path": "book/ERLW/119-map46_warforgedossuary-player.webp"
 													},
 													"title": "Player Version",
 													"width": 3055,
@@ -15286,7 +15133,8 @@
 													"mapParent": {
 														"id": "035",
 														"autoScale": true
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -15499,7 +15347,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/120-map47_demonruin.jpg"
+														"path": "book/ERLW/120-map47_demonruin.webp"
 													},
 													"title": "Map 4.7: Demon Ruin",
 													"width": 2947,
@@ -15511,13 +15359,14 @@
 														"offsetY": 3
 													},
 													"imageType": "map",
-													"id": "036"
+													"id": "036",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/121-map47_demonruin-player.jpg"
+														"path": "book/ERLW/121-map47_demonruin-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2947,
@@ -15531,7 +15380,8 @@
 													"imageType": "mapPlayer",
 													"mapParent": {
 														"id": "036"
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -15687,10 +15537,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/122-4-05.png"
+										"path": "book/ERLW/122-4-05.webp"
 									},
 									"width": 1000,
-									"height": 656
+									"height": 656,
+									"credit": "Howard Lyon"
 								}
 							]
 						}
@@ -15718,11 +15569,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/123-4-06.png"
+										"path": "book/ERLW/123-4-06.webp"
 									},
 									"title": "Mutated Worgs in the Mournland",
 									"width": 1000,
-									"height": 518
+									"height": 518,
+									"credit": "Brian Hagan"
 								}
 							]
 						},
@@ -15990,11 +15842,12 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/124-4-07.png"
+												"path": "book/ERLW/124-4-07.webp"
 											},
 											"title": "Metrol",
 											"width": 1200,
-											"height": 627
+											"height": 627,
+											"credit": "Titus Lunter"
 										}
 									]
 								}
@@ -16141,58 +15994,10 @@
 											]
 										},
 										{
-											"type": "table",
-											"caption": "Mournland Trinkets",
-											"colLabels": [
-												"d10",
-												"Trinket"
-											],
-											"colStyles": [
-												"col-2 text-center",
-												"col-10"
-											],
-											"rows": [
-												[
-													"1",
-													"The favorite childhood toy of one of the adventurers, floating in midair"
-												],
-												[
-													"2",
-													"A tin whistle that makes beautiful colors and patterns magically appear when it's played"
-												],
-												[
-													"3",
-													"A toy lightning rail car"
-												],
-												[
-													"4",
-													"A glass eye"
-												],
-												[
-													"5",
-													"A silver lapel pin of a finely detailed gorgon's head with ruby eyes"
-												],
-												[
-													"6",
-													"A monocle that can be used as a telescope"
-												],
-												[
-													"7",
-													"A six-inch-tall mechanical marmoset in need of minor repairs"
-												],
-												[
-													"8",
-													"A small medallion made of silver, depicting a tower with an eye at the top of it and other smaller eyes embedded in the sides"
-												],
-												[
-													"9",
-													"A cloak pin made of iron in the shape of two hammers joined by a semicircular haft"
-												],
-												[
-													"10",
-													"A wooden dinosaur toy that has movable legs"
-												]
-											]
+											"type": "statblock",
+											"name": "Mournland Trinket",
+											"source": "ERLW",
+											"tag": "item"
 										}
 									]
 								}
@@ -16303,7 +16108,7 @@
 															"type": "image",
 															"href": {
 																"type": "internal",
-																"path": "book/ERLW/125-map48_fallenwarforge.jpg"
+																"path": "book/ERLW/125-map48_fallenwarforge.webp"
 															},
 															"title": "Map 4.8: Fallen Warforged Colossus",
 															"width": 2947,
@@ -16315,13 +16120,14 @@
 																"offsetY": 1
 															},
 															"imageType": "map",
-															"id": "037"
+															"id": "037",
+															"credit": "Dyson Logos"
 														},
 														{
 															"type": "image",
 															"href": {
 																"type": "internal",
-																"path": "book/ERLW/126-map48_fallenwarforge-player.jpg"
+																"path": "book/ERLW/126-map48_fallenwarforge-player.webp"
 															},
 															"title": "Player Version",
 															"width": 2947,
@@ -16335,7 +16141,8 @@
 															"imageType": "mapPlayer",
 															"mapParent": {
 																"id": "037"
-															}
+															},
+															"credit": "Dyson Logos"
 														}
 													]
 												}
@@ -16387,7 +16194,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/127-map49_libraryvault.jpg"
+														"path": "book/ERLW/127-map49_libraryvault.webp"
 													},
 													"title": "Map 4.9: Library Vault",
 													"width": 2960,
@@ -16399,13 +16206,14 @@
 														"offsetY": 74
 													},
 													"imageType": "map",
-													"id": "038"
+													"id": "038",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/128-map49_libraryvault-player.jpg"
+														"path": "book/ERLW/128-map49_libraryvault-player.webp"
 													},
 													"title": "Player Version",
 													"width": 3017,
@@ -16420,7 +16228,8 @@
 													"mapParent": {
 														"id": "038",
 														"autoScale": true
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -16605,7 +16414,7 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/129-map-planes.png"
+										"path": "book/ERLW/129-map-planes.webp"
 									},
 									"title": "Planes of Existence",
 									"width": 850,
@@ -16614,13 +16423,14 @@
 										"type": "none"
 									},
 									"imageType": "map",
-									"id": "053"
+									"id": "053",
+									"credit": "Lee Moyer"
 								},
 								{
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/130-map-planes-large.jpg"
+										"path": "book/ERLW/130-map-planes-large.webp"
 									},
 									"title": "Player Version",
 									"width": 1788,
@@ -16632,7 +16442,8 @@
 									"mapParent": {
 										"id": "053",
 										"autoScale": true
-									}
+									},
+									"credit": "Lee Moyer"
 								}
 							]
 						},
@@ -16741,7 +16552,7 @@
 										],
 										[
 											"3",
-											"Spells and abilities that raise the dead have a {@chance 50|50 percent} chance to bring back {@dice 1d4} angry spirits as well. These might be banshees, ghosts, shadows, specters, wraiths, or other incorporeal undead."
+											"Spells and abilities that raise the dead have a {@chance 50} chance to bring back {@dice 1d4} angry spirits as well. These might be banshees, ghosts, shadows, specters, wraiths, or other incorporeal undead."
 										],
 										[
 											"4",
@@ -16784,7 +16595,7 @@
 										],
 										[
 											"4",
-											"Motes of {@spell continual flame} are spontaneously generated in this region, typically attached to some vegetation or minerals from the area. These flames persist even if they are removed from the region."
+											"Motes of {@spell continual flame|MOD} are spontaneously generated in this region, typically attached to some vegetation or minerals from the area. These flames persist even if they are removed from the region."
 										]
 									]
 								}
@@ -16851,7 +16662,7 @@
 									"rows": [
 										[
 											"1",
-											"The earth here is highly changeable and unstable. A creature that succeeds on a DC 14 Wisdom ({@skill Nature}) check as an action can alter a 20-by-20-foot square of terrain in some way. For example, they might choose to turn the earth to mud, cause stony spikes to erupt from the soil, or warp local plant life. Failing the check causes random, uncontrolled effects."
+											"The earth here is highly changeable and unstable. A creature that succeeds on a {@dc 14} Wisdom ({@skill Nature}) check as an action can alter a 20-by-20-foot square of terrain in some way. For example, they might choose to turn the earth to mud, cause stony spikes to erupt from the soil, or warp local plant life. Failing the check causes random, uncontrolled effects."
 										],
 										[
 											"2",
@@ -17048,7 +16859,7 @@
 									"rows": [
 										[
 											"1",
-											"This zone suppresses all aggressive thought. Any creature that wants to make an attack or cast a damaging spell must succeed on a DC 13 Wisdom saving throw or it doesn't make the attack or cast the spell, but loses its action."
+											"This zone suppresses all aggressive thought. Any creature that wants to make an attack or cast a damaging spell must succeed on a {@dc 13} Wisdom saving throw or it doesn't make the attack or cast the spell, but loses its action."
 										],
 										[
 											"2",
@@ -17131,7 +16942,7 @@
 										],
 										[
 											"2",
-											"A character must make a DC 14 Charisma saving throw at the end of each hour spent in this place. On a failed save, the character is afflicted with a random form of short-term madness (see {@book chapter 8|DMG|8|Madness} of the {@book Dungeon Master's Guide|DMG})."
+											"A character must make a {@dc 14} Charisma saving throw at the end of each hour spent in this place. On a failed save, the character is afflicted with a random form of short-term madness (see {@book chapter 8|DMG|8|Madness} of the {@book Dungeon Master's Guide|DMG})."
 										],
 										[
 											"3",
@@ -17243,8 +17054,8 @@
 									"entries": [
 										"Piloting an elemental vessel requires effective communication between the pilot and the bound elemental. The elemental controls the vehicle's movement, and everything from basic propulsion to delicate maneuvering is dependent on the ability of the pilot to control the elemental. If the elemental is uncontrolled and not suppressed, the vehicle moves according to the elemental's whim until a pilot asserts control again.",
 										"A dragonmarked heir at the helm of a vessel can command the elemental easily. Without such a pilot, it's very difficult to control the vessel. A character who is touching either the Khyber dragonshard where the bound elemental is housed or the magic item at the vessel's helm can try to communicate with the elemental, but with no guarantee of success.",
-										"A character can make a DC 20 Charisma ({@skill Persuasion} or {@skill Intimidation}) check to persuade the elemental to cooperate or demand its obedience. On a successful check, the elemental obeys the character for 1 minute.",
-										"The {@spell dominate monster} spell can also enable a character without a dragonmark to control an elemental vessel, even wresting control away from a dragonmarked pilot. The {@spell charm monster|XGE} spell (found in {@book Xanathar's Guide to Everything|XGE}) also makes the elemental compliant to the caster's wishes, but the elemental remains obedient to the commands of a dragonmarked pilot at the helm."
+										"A character can make a {@dc 20} Charisma ({@skill Persuasion} or {@skill Intimidation}) check to persuade the elemental to cooperate or demand its obedience. On a successful check, the elemental obeys the character for 1 minute.",
+										"The {@spell dominate monster|MOD} spell can also enable a character without a dragonmark to control an elemental vessel, even wresting control away from a dragonmarked pilot. The {@spell charm monster|XGE} spell (found in {@book Xanathar's Guide to Everything|XGE}) also makes the elemental compliant to the caster's wishes, but the elemental remains obedient to the commands of a dragonmarked pilot at the helm."
 									]
 								},
 								{
@@ -17253,7 +17064,7 @@
 									"page": 234,
 									"id": "434",
 									"entries": [
-										"Shattering the Khyber dragonshard that binds it can free an elemental, preventing the vehicle from moving. On most elemental vessels, the shard is sealed in a protective metal chest with 10 ({@dice 3d6}) hit points, usually made of iron (AC 19) but sometimes of mithral (AC 21) or adamantine (AC 23). The chest is often guarded with a {@spell glyph of warding} and housed in a room behind locked and possibly trapped doors. The shard itself has AC 17 and 10 ({@dice 3d6}) hit points."
+										"Shattering the Khyber dragonshard that binds it can free an elemental, preventing the vehicle from moving. On most elemental vessels, the shard is sealed in a protective metal chest with 10 ({@dice 3d6}) hit points, usually made of iron (AC 19) but sometimes of mithral (AC 21) or adamantine (AC 23). The chest is often guarded with a {@spell glyph of warding|MOD} and housed in a room behind locked and possibly trapped doors. The shard itself has AC 17 and 10 ({@dice 3d6}) hit points."
 									]
 								}
 							]
@@ -17297,10 +17108,11 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/131-4-08.png"
+														"path": "book/ERLW/131-4-08.webp"
 													},
 													"width": 1000,
-													"height": 669
+													"height": 669,
+													"credit": "Howard Lyon"
 												}
 											]
 										}
@@ -17351,7 +17163,7 @@
 															"type": "image",
 															"href": {
 																"type": "internal",
-																"path": "book/ERLW/132-map410_lightningrailcars.jpg"
+																"path": "book/ERLW/132-map410_lightningrailcars.webp"
 															},
 															"title": "Map 4.10: Lightning Rail Train Carriages",
 															"width": 2947,
@@ -17364,13 +17176,14 @@
 																"distance": 2.5
 															},
 															"imageType": "map",
-															"id": "054"
+															"id": "054",
+															"credit": "Dyson Logos"
 														},
 														{
 															"type": "image",
 															"href": {
 																"type": "internal",
-																"path": "book/ERLW/133-map410_lightningrailcars-player.jpg"
+																"path": "book/ERLW/133-map410_lightningrailcars-player.webp"
 															},
 															"title": "Player Version",
 															"width": 2947,
@@ -17385,7 +17198,8 @@
 															"imageType": "mapPlayer",
 															"mapParent": {
 																"id": "054"
-															}
+															},
+															"credit": "Dyson Logos"
 														}
 													]
 												}
@@ -17645,7 +17459,7 @@
 									"entries": [
 										"Every Gold Dragon Inn provides a standard menu of reliable services at reasonable rates. Prices are fixed (equal to those given in {@book chapter 5|PHB|4} of the {@book Player's Handbook|PHB}), and the quality of services is reliably modest, with some comfortable upgrades available. Every inn uses one of a small number of possible floor plans, and every inn's restaurant offers the same menu.",
 										"The size and number of guest rooms can vary from inn to inn: a small roadside inn has four rooms and a moderately sized common room, while a thriving inn in a large city has forty rooms, a restaurant, and a separate common room, with two stages for entertainment. Because the inns are owned by House Ghallanda, the buildings all include accommodations for halfling-sized guests as well as taller folk.",
-										"Because travelers often carry valuables with them, each inn has a heavy strongbox secured with an {@spell arcane lock} spell. To make a traveler's stay more enjoyable, perhaps even memorable, House Ghallanda has arranged with House Thuranni and House Phiarlan to employ guild-licensed entertainers at almost every Gold Dragon Inn.",
+										"Because travelers often carry valuables with them, each inn has a heavy strongbox secured with an {@spell arcane lock|MOD} spell. To make a traveler's stay more enjoyable, perhaps even memorable, House Ghallanda has arranged with House Thuranni and House Phiarlan to employ guild-licensed entertainers at almost every Gold Dragon Inn.",
 										"To populate an inn with some distinctive individuals, you can use the {@book Mysterious Passengers table|ERLW|10|Mysterious Passengers}."
 									]
 								},
@@ -17698,10 +17512,11 @@
 											"type": "image",
 											"href": {
 												"type": "internal",
-												"path": "book/ERLW/134-4-09.png"
+												"path": "book/ERLW/134-4-09.webp"
 											},
 											"width": 1000,
-											"height": 666
+											"height": 666,
+											"credit": "Jenn Ravenna"
 										}
 									]
 								}
@@ -17725,7 +17540,7 @@
 					"entries": [
 						"Chapter 3 describes the city of Sharn in detail; the following sections focus on the adventures that can happen there. These adventures can unfold among the tallest towers of Skyway, in the deepest depths of the Cogs, or anywhere in between. At the end of this chapter is an introductory adventure, \"{@adventure Forgotten Relics|EFR|0},\" set in Sharn.",
 						"Sharn can be a grim place that makes good people bad and bad people worse. In its mean streets, gritty detectives contend with corrupt law officers while trying to foil the efforts of merciless gangs and monstrous thugs. In the highest towers, wealthy barons from the dragonmarked houses make shady deals with crime bosses, each of them making profits by exploiting both the ordinary folk and the well-heeled upper crust alike. Corruption can be found among the ranks of government, the watch, the temples, and large businesses. This atmosphere makes Sharn a perfect location for adventures inspired by the noir genre.",
-						"Sharn can also be a place of unrelenting action, ranging from soarsleds speeding between the towertops to confrontations in the dungeon depths far beneath the city's lowest tier. Fallen angels, sinister shapeshifters, and monstrous mercenaries do battle with heroes from all walks of life, while unscrupulous collectors and smugglers carry on a brisk trade in artifacts brought back from the cyclopean ruins of Xen'drik. All these factors make Sharn an equally ideal location for adventures inspired by pulp action.",
+						"Sharn can also be a place of unrelenting action, ranging from soarsleds speeding between the tower tops to confrontations in the dungeon depths far beneath the city's lowest tier. Fallen angels, sinister shapeshifters, and monstrous mercenaries do battle with heroes from all walks of life, while unscrupulous collectors and smugglers carry on a brisk trade in artifacts brought back from the cyclopean ruins of Xen'drik. All these factors make Sharn an equally ideal location for adventures inspired by pulp action.",
 						"You can use the Life in the City table to generate ideas for adventures set in Sharn.",
 						{
 							"type": "table",
@@ -18265,7 +18080,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/135-map411_sharn_flat_gs.jpg"
+														"path": "book/ERLW/135-map411_sharn_flat_gs.webp"
 													},
 													"title": "Map 4.11: Sharn Heights",
 													"width": 2947,
@@ -18277,13 +18092,14 @@
 														"offsetY": 3
 													},
 													"imageType": "map",
-													"id": "055"
+													"id": "055",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/136-map411_sharn_flat_gs-player.jpg"
+														"path": "book/ERLW/136-map411_sharn_flat_gs-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2947,
@@ -18297,7 +18113,8 @@
 													"imageType": "mapPlayer",
 													"mapParent": {
 														"id": "055"
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -18365,7 +18182,7 @@
 							"id": "44b",
 							"entries": [
 								"From the owners of incense-clouded dens to fast-talking street dealers, many entrepreneurs\u2014legitimate and otherwise\u2014make a profitable business selling narcotics in Sharn. The following drugs are just two of the most notorious substances available in the City of Towers and beyond.",
-								"{@b Dragon's Blood}. Introduced into Sharn by Daask, dragon's blood is a potent and highly addictive stimulant. In addition to inducing euphoria, it can enhance spellcasting ability or even temporarily imbue a user with the ability to cast sorcerer spells. The drug's effects are potentially dangerous and always unpredictable. This isn't something a player character should want to use; adventurers are more likely to interfere with Daask smugglers or deal with an addict who accidentally casts a {@spell fireball} in a crowded street. The specific effects of dragon's blood are up to you, but you can take inspiration from the {@table Wild Magic Surge|PHB} table in the {@book Player's Handbook|PHB}.",
+								"{@b Dragon's Blood}. Introduced into Sharn by Daask, dragon's blood is a potent and highly addictive stimulant. In addition to inducing euphoria, it can enhance spellcasting ability or even temporarily imbue a user with the ability to cast sorcerer spells. The drug's effects are potentially dangerous and always unpredictable. This isn't something a player character should want to use; adventurers are more likely to interfere with Daask smugglers or deal with an addict who accidentally casts a {@spell fireball|MOD} in a crowded street. The specific effects of dragon's blood are up to you, but you can take inspiration from the {@table Wild Magic Surge|PHB} table in the {@book Player's Handbook|PHB}.",
 								"{@b Dreamlily}. A psychoactive liquid that smells and tastes like your favorite beverage, essence of dreamlily is a Sarlonan opiate. First imported to help manage pain during the Last War, it's now the most commonly abused substance in Sharn. Though dreamlily isn't illegal if used for medicinal purposes, it's heavily taxed, and thus most dreamlily is smuggled in and sold on the black market. Dreamlily dens can be found across the lower wards. Consuming dreamlily causes disorienting euphoria and brings about remarkable resistance to pain. A creature under the effects of dreamlily is {@condition poisoned} for 1 hour. While {@condition poisoned} in this way, the creature is immune to fear, and the first time it drops to 0 hit points without being killed outright, it drops to 1 hit point instead. A dose of dreamlily costs around 1 gp, or up to ten times that if purchased through legal channels. There are many varieties of the drug, however, and the duration or the price might vary accordingly."
 							]
 						},
@@ -18466,11 +18283,12 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/137-4-10.png"
+								"path": "book/ERLW/137-4-10.webp"
 							},
 							"title": "Clawfoot Dinosaur",
 							"width": 805,
-							"height": 1000
+							"height": 1000,
+							"credit": "Olga Drebas"
 						},
 						"The Boromars' influence extends beyond criminal enterprises into many legitimate circles of power. Ilyra Boromar sits on the city council, and a number of other councilors are close allies of the clan. The family has ties by marriage to House Jorasco. A Boromar attends every Skyway party. The family owns tenements throughout Sharn and invests in shipping, storing both legal goods and contraband in many of the warehouses in Precarious and Cogsgate. In many districts, local officials and Sharn Watch officers have been taking bribes from the Boromars for generations.",
 						"The criminal nature of the Boromar Clan is an open secret, and in some districts the Boromars are seen as hometown heroes. They are immigrants who've made good, common people who've risen to rival the barons and kings. They give the people what they want, whether it's untaxed gambling, cheap spirits, or dreamlily. The clan operates with a degree of impunity because its operatives adhere to an unspoken rule: whenever possible, criminal acts against individuals should target tourists and travelers. Boromar pickpockets don't prey on the people they see every day. Instead, they seek out the many strangers who move around the city all the time. The Watch officer who turns a blind eye to a pickpocket thus feels justified, since it's not the citizens of Sharn that are victimized.",
@@ -18533,7 +18351,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/138-map412_nightclub.jpg"
+														"path": "book/ERLW/138-map412_nightclub.webp"
 													},
 													"title": "Map 4.12: Nightclub",
 													"width": 2947,
@@ -18544,13 +18362,14 @@
 														"offsetY": -15
 													},
 													"imageType": "map",
-													"id": "056"
+													"id": "056",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/139-map412_nightclub-player.jpg"
+														"path": "book/ERLW/139-map412_nightclub-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2947,
@@ -18564,7 +18383,8 @@
 													"imageType": "mapPlayer",
 													"mapParent": {
 														"id": "056"
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -18821,7 +18641,7 @@
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/140-map413_coghub.jpg"
+														"path": "book/ERLW/140-map413_coghub.webp"
 													},
 													"title": "Map 4.13: Cog Hub",
 													"width": 2947,
@@ -18833,13 +18653,14 @@
 														"offsetY": 4
 													},
 													"imageType": "map",
-													"id": "057"
+													"id": "057",
+													"credit": "Dyson Logos"
 												},
 												{
 													"type": "image",
 													"href": {
 														"type": "internal",
-														"path": "book/ERLW/141-map413_coghub-player.jpg"
+														"path": "book/ERLW/141-map413_coghub-player.webp"
 													},
 													"title": "Player Version",
 													"width": 2947,
@@ -18853,7 +18674,8 @@
 													"imageType": "mapPlayer",
 													"mapParent": {
 														"id": "057"
-													}
+													},
+													"credit": "Dyson Logos"
 												}
 											]
 										}
@@ -19423,10 +19245,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/142-4-11.png"
+										"path": "book/ERLW/142-4-11.webp"
 									},
 									"width": 1000,
-									"height": 606
+									"height": 606,
+									"credit": "James Zhang"
 								}
 							]
 						}
@@ -19439,9 +19262,9 @@
 					"id": "46c",
 					"entries": [
 						"A common viewpoint among the citizens of Sharn is that in the upper wards, the Sharn Watch works for the wealthy; in the middle wards, it works for the Boromar Clan; and in the lower wards, it doesn't work at all. This assessment is close enough to the truth. There's an important undercurrent in the situation, however. Although most officers of the Watch take bribes, that doesn't mean all of them don't care about their city and won't try to keep their communities safe; they do so because they see their benefactors as being an important part of the continued health of their community. For instance, those officers who take gold from the Boromar Clan believe that the Boromars help keep the city running and give the people what they want. But if some strangers in town break the law, they're just troublemakers who deserve to be run in.",
-						"As another example, the guards of the Dura Bazaar have an understanding with the gang of pickpockets known as the Little Fingers. As long as the thieves target only tourists and foreigners, the Watch will dismiss any charges brought against them. Why should an officer of the Sharn Watch care if some Aundarian with more gold than sense gets robbed? But if the Little Fingers pick on a local, they're asking for trouble. The relationship works both ways; the pickpockets are privy to things the Watch officers aren't, and they often warn the Watch about suspicious people or activities they witness.",
+						"As another example, the guards of the Dura Bazaar have an understanding with the gang of pickpockets known as the Little Fingers. As long as the thieves target only tourists and foreigners, the Watch will dismiss any charges brought against them. Why should an officer of the Sharn Watch care if some Aundairian with more gold than sense gets robbed? But if the Little Fingers pick on a local, they're asking for trouble. The relationship works both ways; the pickpockets are privy to things the Watch officers aren't, and they often warn the Watch about suspicious people or activities they witness.",
 						"Watch officers do exist who are entirely crooked and care nothing for the law. At the other extreme, some officers are entirely honorable and place the law above all else, and most of those are willing to risk their lives to save an innocent bystander from a rampaging Daask troll. But most members of the Watch are pragmatists who put the needs of their clients uppermost, the needs of the citizenry second, and generally don't take action against locals.",
-						"The upshot of all this is that the Watch's response to a crime can vary significantly depending on the nature of the crime and where it's committed. As a rule, when a crime is committed in Skyway, any of the upper or middle wards, Lower Central, Lower Tavick's Landing, or Precarious, members of the Watch arrive to intervene and investigate as soon as possible. In Cliffside, Lower Menthis, and Lower Northedge, the few Watch members in these locations address crimes in order of priority. In Lower Dura and the Cogs, the Watch's reponse is typically very slow.",
+						"The upshot of all this is that the Watch's response to a crime can vary significantly depending on the nature of the crime and where it's committed. As a rule, when a crime is committed in Skyway, any of the upper or middle wards, Lower Central, Lower Tavick's Landing, or Precarious, members of the Watch arrive to intervene and investigate as soon as possible. In Cliffside, Lower Menthis, and Lower Northedge, the few Watch members in these locations address crimes in order of priority. In Lower Dura and the Cogs, the Watch's response is typically very slow.",
 						{
 							"type": "entries",
 							"name": "Sharn Watch Divisions",
@@ -19460,7 +19283,7 @@
 							"page": 257,
 							"id": "46e",
 							"entries": [
-								"The Sharn Watch includes people from all walks of life: veterans of the Last War, retired adventurers, lifelong residents of the city, and immigrants who have become Brelish citizens. You can select from or roll on the Sharn Watch Races and Sharn Watch Personalities tables to generate a Watch NPC. There is a {@chance 75|75 percent} chance the NPC is taking bribes from the Boromar Clan or another wealthy patron. This doesn't necessarily mean that the officer is willing to take a bribe from one of the adventurers.",
+								"The Sharn Watch includes people from all walks of life: veterans of the Last War, retired adventurers, lifelong residents of the city, and immigrants who have become Brelish citizens. You can select from or roll on the Sharn Watch Races and Sharn Watch Personalities tables to generate a Watch NPC. There is a {@chance 75} chance the NPC is taking bribes from the Boromar Clan or another wealthy patron. This doesn't necessarily mean that the officer is willing to take a bribe from one of the adventurers.",
 								{
 									"type": "insetReadaloud",
 									"name": "The Sharn Inquisitive\u2014A Life of Watchful Service",
@@ -19762,10 +19585,11 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/143-4-12.png"
+										"path": "book/ERLW/143-4-12.webp"
 									},
 									"width": 453,
-									"height": 1000
+									"height": 1000,
+									"credit": "Lucio Parillo"
 								},
 								"The Sharn Watch Adventure Hooks table presents ideas for additional adventures themed around the Sharn Watch.",
 								{
@@ -19815,11 +19639,12 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/148-5-01.jpg"
+						"path": "book/ERLW/148-5-01.webp"
 					},
 					"title": "Khyber dragonshards glimmer as a dolgaunt and dolgrims try to pry open a Gatekeeper seal",
 					"width": 1933,
-					"height": 2560
+					"height": 2560,
+					"credit": "Sidharth Chaturvedi"
 				},
 				{
 					"type": "section",
@@ -19832,10 +19657,11 @@
 							"type": "image",
 							"href": {
 								"type": "internal",
-								"path": "book/ERLW/149-5-02.png"
+								"path": "book/ERLW/149-5-02.webp"
 							},
 							"width": 691,
-							"height": 1000
+							"height": 1000,
+							"credit": "Matias Tapia"
 						},
 						"{@b Eberron dragonshards} are found in shallow soil and often encased in geode-like stone shells. Eberron dragonshards can be found almost anywhere, but the most significant deposits have been discovered in jungle environments, notably Q'barra and Xen'drik. In their raw form, Eberron dragonshards are rosy crystals with crimson swirls flowing in their depths and are typically refined into a glowing powder. This dragonshard dust can be used to fuel almost any act of magic. When casting a spell, you can use Eberron dragonshard dust in place of any spell component that has a cost, unless the DM says otherwise (the dust's market value is the same as the replaced component). Eberron dragonshard dust is used in the creation of some magic items, and many powerful tools\u2014such as the lightning rail and elemental airships\u2014require an ongoing expenditure of Eberron dragonshards to maintain their enchantments.",
 						"{@b Khyber dragonshards} are found deep in the earth, often near layers of magma. These crystals typically grow on cavern walls, and superstition says they flourish in areas with significant fiendish activity. Khyber dragonshards are deep blue or dark violet, laced with gleaming veins. Khyber dragonshards have an affinity for binding magics. Elemental binding\u2014which is behind airships, the lightning rail, and elemental galleons\u2014requires a Khyber dragonshard to hold the elemental. Khyber shards are used for phylacteries, planar binding, and other effects that trap or manipulate spirits. Khyber dragonshards can also be used for necromantic rites.",
@@ -19929,11 +19755,12 @@
 									"type": "image",
 									"href": {
 										"type": "internal",
-										"path": "book/ERLW/151-5-04.png"
+										"path": "book/ERLW/151-5-04.webp"
 									},
 									"title": "Storm Spire",
 									"width": 357,
-									"height": 1000
+									"height": 1000,
+									"credit": "Jenn Ravenna"
 								}
 							]
 						},
@@ -19943,7 +19770,7 @@
 							"page": 281,
 							"id": "50c",
 							"entries": [
-								"While this looks like a scrap heap assembled from shattered constructs, this eldritch machine possesses great power. A creature in control of it can sense the presence and location of all warforged within 10 miles of the device and can, as an action, send a telepathic message to them laced with enchantment magic. Such a message can be sent no more than once every 24 hours. A warforged who receives the message is compelled to follow one command contained within it, unless the warforged succeeds on a DC 12 Wisdom saving throw. The affected warforged breaks free of the command after 24 hours."
+								"While this looks like a scrap heap assembled from shattered constructs, this eldritch machine possesses great power. A creature in control of it can sense the presence and location of all warforged within 10 miles of the device and can, as an action, send a telepathic message to them laced with enchantment magic. Such a message can be sent no more than once every 24 hours. A warforged who receives the message is compelled to follow one command contained within it, unless the warforged succeeds on a {@dc 12} Wisdom saving throw. The affected warforged breaks free of the command after 24 hours."
 							]
 						},
 						{
@@ -20036,7 +19863,7 @@
 							"page": 281,
 							"id": "512",
 							"entries": [
-								"If the DM is using the crafting rules in {@book Xanathar's Guide to Everything|XGE} for items that aren't common, the creation process can involve complications. Assume there's a {@chance 10|10 percent} chance of a complication arising for every five workweeks (25 days) spent on crafting the item. {@book Xanathar's Guide to Everything|XGE} presents a number of possible complications, or you can use the Eberron Crafting Complications table.",
+								"If the DM is using the crafting rules in {@book Xanathar's Guide to Everything|XGE} for items that aren't common, the creation process can involve complications. Assume there's a {@chance 10} chance of a complication arising for every five workweeks (25 days) spent on crafting the item. {@book Xanathar's Guide to Everything|XGE} presents a number of possible complications, or you can use the Eberron Crafting Complications table.",
 								{
 									"type": "table",
 									"caption": "Eberron Crafting Complications",
@@ -20094,11 +19921,12 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "book/ERLW/152-6-01.jpg"
+						"path": "book/ERLW/152-6-01.webp"
 					},
 					"title": "Aboard a lightning train, a heroic monk, aided by her magical arm, strikes at a member of the villainous Emerald Claw.",
 					"width": 1931,
-					"height": 2560
+					"height": 2560,
+					"credit": "Steve Prescott"
 				},
 				{
 					"type": "list",
@@ -20385,7 +20213,7 @@
 								"{@b Damage Immunity}. Replace the living spell's damage immunity with immunity to the type (or types) of damage dealt by the chosen spell.",
 								"{@b Magical Strike}. Replace the damage that Magical Strike deals with one type of damage dealt by the chosen spell.",
 								"{@b Spell Mimicry}. Replace the effect of Spell Mimicry with the effect of the chosen spell. If that spell requires a saving throw, use spell save DC from the replaced spell, and if the spell involves an attack roll, use the attack bonus from the living spell's Magical Strike.",
-								"For example, if you turn {@spell fireball} (a 3rd-level spell) into a living spell, customize the {@creature living lightning bolt|ERLW}. The living fireball has immunity to fire damage, instead of lightning damage; deals fire damage with its Magical Strike; and replicates {@spell fireball} with Spell Mimicry."
+								"For example, if you turn {@spell fireball|MOD} (a 3rd-level spell) into a living spell, customize the {@creature living lightning bolt|ERLW}. The living fireball has immunity to fire damage, instead of lightning damage; deals fire damage with its Magical Strike; and replicates {@spell fireball|MOD} with Spell Mimicry."
 							],
 							"id": "02d"
 						}
@@ -20393,6 +20221,191 @@
 					"id": "02c"
 				}
 			]
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Lead Designers:",
+							"entry": "Jeremy Crawford, James Wyatt, Keith Baker"
+						},
+						{
+							"type": "item",
+							"name": "Designers:",
+							"entry": "Ben Petrisor, Bill Benham, Dan Dillon, James Introcaso, Adam Lee"
+						},
+						{
+							"type": "item",
+							"name": "Story Consultants:",
+							"entry": "Joe Manganiello, Jim Zub"
+						},
+						{
+							"type": "item",
+							"name": "Developers:",
+							"entry": "Jeremy Crawford, Dan Dillon, Mike Mearls, Christopher Perkins, Ben Petrisor"
+						},
+						{
+							"type": "item",
+							"name": "Editors:",
+							"entry": "Christopher Perkins, F. Wesley Schneider, Michele Carter, Kim Mohan, Scott Fitzgerald Gray"
+						},
+						{
+							"type": "item",
+							"name": "Managing Editor:",
+							"entry": "Christopher Perkins"
+						},
+						{
+							"type": "item",
+							"name": "Art Director:",
+							"entry": "Kate Irwin"
+						},
+						{
+							"type": "item",
+							"name": "Graphic Designers:",
+							"entry": "Trish Yochum"
+						},
+						{
+							"type": "item",
+							"name": "Concept Art Director:",
+							"entry": "Richard Whitters"
+						},
+						{
+							"type": "item",
+							"name": "Creative Art Director:",
+							"entry": "Shauna Narciso"
+						},
+						{
+							"type": "item",
+							"name": "Cover Illustrators:",
+							"entry": "Wesley Burt, Vance Kelly"
+						},
+						{
+							"type": "item",
+							"name": "Interior Illustrators:",
+							"entry": "Dave Allsop, John Avon, Mark Behm, Eric Belisle, Zoltan Boros, Colin Boyer, Christopher Burdett, Paul Scott Canavan, Sidharth Chaturvedi, Chippy, Adam Cook, Eric Deschamps, Olga Drebas, Jason A. Engle, Caroline Gariba, Tomas Giorello, Brian Hagan, Leesha Hannigan, Suzanne Helmigh, Fred Hooper, Lake Hurwitz, Miles Johnston, Andrew Jones, Sam Keiser, Julian Kok, Michael Komarck, Ron Lemen, Titus Lunter, Howard Lyon, Efflam Mercier, Lee Moyer, Ben Oliver, Lucio Parillo, Claudio Pozas, Steve Prescott, Vincent Proce, Jenn Ravenna, Wayne Reynolds, Dan Scott, Craig J Spearing, Zack Stella, Matt Stewart, Philip Straub, Matias Tapia, Mark Tedin, Cory Trego-Erdner, Brian Valenzuela, Brian Valeza, Charlie Wen, Shawn Wood, Ben Wootten, Kieran Yanner, James Zhang"
+						},
+						{
+							"type": "item",
+							"name": "Concept Illustrators:",
+							"entry": "Richard Whitters, Shawn Wood"
+						},
+						{
+							"type": "item",
+							"name": "Infernal Font Designer:",
+							"entry": "Daniel Reeve"
+						},
+						{
+							"type": "item",
+							"name": "Interior Cartographers:",
+							"entry": "Dyson Logos, Lee Moyer"
+						},
+						{
+							"type": "item",
+							"name": "Poster Map Cartographer:",
+							"entry": "Lee Moyer"
+						},
+						{
+							"type": "item",
+							"name": "Producers:",
+							"entry": "Dan Tovar, Bill Benham"
+						},
+						{
+							"type": "item",
+							"name": "Product Engineer:",
+							"entry": "Cynda Callaway"
+						},
+						{
+							"type": "item",
+							"name": "Imaging Technicians:",
+							"entry": "Sven Bolen, Carmen Cheung, Kevin Yee"
+						},
+						{
+							"type": "item",
+							"name": "Art Administration:",
+							"entry": "David Gershman"
+						},
+						{
+							"type": "item",
+							"name": "Prepress Specialist:",
+							"entry": "Jefferson Dunlap"
+						},
+						{
+							"type": "item",
+							"name": "Franchise & Global Brand Strategy:",
+							"entry": "Nathan Stewart"
+						},
+						{
+							"type": "item",
+							"name": "Director Licensing & Publishing:",
+							"entry": "Liz Schuh"
+						},
+						{
+							"type": "item",
+							"name": "Licensing Manager:",
+							"entry": "Hilary Ross"
+						},
+						{
+							"type": "item",
+							"name": "Marketing and Communications:",
+							"entry": "Bart Carroll, Pelham Greene, Greg Tito, Anna Vo"
+						},
+						{
+							"type": "item",
+							"name": "Brand Manager:",
+							"entry": "Shelly Mazzanoble"
+						},
+						{
+							"type": "item",
+							"name": "Game Designers:",
+							"entry": "Ari Levitch, Kate Welch"
+						},
+						{
+							"type": "item",
+							"name": "Art Director:",
+							"entry": "Emi Tanji"
+						},
+						{
+							"type": "item",
+							"name": "Product Marketing Specialist:",
+							"entry": "Chris Lindsay"
+						},
+						{
+							"type": "item",
+							"name": "The following D&D books provided material and inspiration:",
+							"entries": [
+								{
+									"type": "list",
+									"style": "list-hang-notitle",
+									"items": [
+										"Baker, Keith. Wayfinder's Guide to Eberron. 2018.",
+										"Baker, Keith, Bill Slavicsek & James Wyatt. Eberron Campaign Setting. 2004.",
+										"Baker, Keith & James Wyatt. Sharn: City of Towers. 2004.",
+										"Noonan, David, Frank Brunner & Rich Burlew. Explorer's Handbook. 2005.",
+										"Slavicsek, Bill, David Noonan & Christopher Perkins. Five Nations. 2005.",
+										"Wyatt, James, Keith Baker, Ari Marmell, Robert J. Schwalb & Chris Sims. Eberron Campaign Guide. 2009.",
+										"Wyatt, James, Wolfgang Baur & Ari Marmell. The Forge of War. 2007."
+									]
+								}
+							]
+						},
+						"Many thanks to the hundreds of fans who playtested this book!"
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						"{@note Disclaimer: Published by the brilliant gnomes of House Sivis, this illustrious volume exposes truths you won't believe about the Last War! You might think that's enough to satisfy you, dear reader, but there's more! The book also contains dice-fueled rules for reenacting thrilling events in the world of Eberron (dice not included). Also, don't forget to recharge this book's magic with a dragonshard about once a week. If you don't, the book will turn back into a potato.}"
+					],
+					"id": "05a"
+				}
+			],
+			"id": "058"
 		}
 	]
 }

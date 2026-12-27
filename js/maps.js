@@ -1,10 +1,11 @@
-"use strict";
+import {MapsUtil} from "./maps-util.js";
 
 class MapsPage extends BaseComponent {
 	static _STORAGE_STATE = "state";
-	static _PROPS_STORABLE_STATE = [
-		"imageScale",
+	static _PROPS_NON_STORABLE_STATE = [
+		"search",
 	];
+	static _PROP_PREFIX_DISPLAY = "isDisplay";
 
 	static _RenderState = class {
 		constructor () {
@@ -21,9 +22,39 @@ class MapsPage extends BaseComponent {
 	}
 
 	getBaseSaveableState () {
+		const cpy = MiscUtil.copyFast(this.__state);
+
+		this.constructor._PROPS_NON_STORABLE_STATE
+			.forEach(prop => delete cpy[prop]);
+
 		return {
-			state: this.constructor._PROPS_STORABLE_STATE.mergeMap(prop => ({[prop]: this._state[prop]})),
+			state: cpy,
 		};
+	}
+
+	async _pGetStoredState ({mapData}) {
+		const savedState = await StorageUtil.pGetForPage(this.constructor._STORAGE_STATE);
+		if (!savedState) return savedState;
+
+		const cpy = MiscUtil.copyFast(savedState);
+
+		// region Remove keys for invalid sources/chapters
+		const validPropsDisplay = new Set(
+			Object.values(mapData)
+				.flatMap(sourceMeta => [
+					this._getPropsId(sourceMeta.id).propDisplaySource,
+					...sourceMeta.chapters
+						.map((_, ixChapter) => this._getPropsChapter(sourceMeta.id, ixChapter).propDisplayChapter),
+				]),
+		);
+
+		Object.keys(cpy)
+			.filter(k => k.startsWith(this.constructor._PROP_PREFIX_DISPLAY))
+			.filter(k => !validPropsDisplay.has(k))
+			.forEach(k => delete cpy[k]);
+		// endregion
+
+		return cpy;
 	}
 
 	async pOnLoad () {
@@ -33,18 +64,14 @@ class MapsPage extends BaseComponent {
 		]);
 		await ExcludeUtil.pInitialise();
 
-		const savedState = await StorageUtil.pGetForPage(this.constructor._STORAGE_STATE);
-		if (savedState) this.setBaseSaveableStateFrom(savedState);
-
-		const hkSave = () => this.saveSettingsDebounced();
-		this.constructor._PROPS_STORABLE_STATE.forEach(prop => this._addHookBase(prop, hkSave));
-
 		const mapData = await this._pGetMapData();
 
-		Renderer.get().setLazyImages(true);
-		this._renderContent({mapData});
-		Renderer.initLazyImageLoaders();
-		Renderer.get().setLazyImages(false);
+		const savedState = await this._pGetStoredState({mapData});
+		if (savedState) this.setBaseSaveableStateFrom(savedState);
+
+		this._addHookAllBase(() => this.saveSettingsDebounced());
+
+		Renderer.get().withLazyImages(() => this._renderContent({mapData}), {isAllowCanvas: true});
 
 		window.dispatchEvent(new Event("toolsLoaded"));
 	}
@@ -55,9 +82,9 @@ class MapsPage extends BaseComponent {
 		const mapData = {};
 
 		// Apply the prerelease/brew data first, so the "official" data takes precedence, where required
-		Object.assign(mapData, MiscUtil.copy(await this._pGetPrereleaseBrewMaps({brewUtil: BrewUtil2})));
-		Object.assign(mapData, MiscUtil.copy(await this._pGetPrereleaseBrewMaps({brewUtil: PrereleaseUtil})));
-		Object.assign(mapData, MiscUtil.copy(mapDataBase));
+		Object.assign(mapData, MiscUtil.copyFast(await this._pGetPrereleaseBrewMaps({brewUtil: BrewUtil2})));
+		Object.assign(mapData, MiscUtil.copyFast(await this._pGetPrereleaseBrewMaps({brewUtil: PrereleaseUtil})));
+		Object.assign(mapData, MiscUtil.copyFast(mapDataBase));
 
 		return mapData;
 	}
@@ -88,13 +115,13 @@ class MapsPage extends BaseComponent {
 
 	_getPropsId (id) {
 		return {
-			propDisplaySource: `isDisplayId_${id}`,
+			propDisplaySource: `${this.constructor._PROP_PREFIX_DISPLAY}Id_${id}`,
 		};
 	}
 
 	_getPropsChapter (id, ixCh) {
 		return {
-			propDisplayChapter: `isDisplayChapter_${id}_${ixCh}`,
+			propDisplayChapter: `${this.constructor._PROP_PREFIX_DISPLAY}Chapter_${id}_${ixCh}`,
 		};
 	}
 
@@ -104,31 +131,31 @@ class MapsPage extends BaseComponent {
 		propsDisplaySource.push(propDisplaySource);
 
 		const shortNameHtml = this._getShortNameHtml({source, sourceMeta});
-		const titleName = this._getTitleName({source, sourceMeta});
-		const searchName = this._getSearchName({source, sourceMeta});
+		const titleName = this._getTitleName({sourceMeta});
+		const searchName = this._getSearchName({sourceMeta});
 
 		const propsDisplayChapter = [];
 		const rendersChapter = sourceMeta.chapters
 			.map((chapter, ixChapter) => this._render_chapter({chapter, ixChapter, propsDisplayChapter, renderState, source, sourceMeta, propDisplaySource}));
 
 		// region Display
-		const $wrpContent = $$`<div class="ve-flex-col w-100 px-4 py-2 maps-gallery__wrp-book">
+		const wrpContent = ee`<div class="ve-flex-col w-100 px-4 py-2 maps-gallery__wrp-book">
 			<h3 class="mt-0 mb-2">${Renderer.get().render(`{@${sourceMeta.prop} ${Parser.sourceJsonToFull(source)}|${sourceMeta.id}}`)}</h3>
-			${rendersChapter.map(({$wrpContent}) => $wrpContent)}
+			${rendersChapter.map(({wrpContent}) => wrpContent)}
 			<hr class="hr-4">
 		</div>`;
 		// endregion
 
 		// region Menu
-		const $cbSource = ComponentUiUtil.$getCbBool(this, propDisplaySource, {displayNullAsIndeterminate: true});
+		const cbSource = ComponentUiUtil.getCbBool(this, propDisplaySource, {isDisplayNullAsIndeterminate: true, isTreatIndeterminateNullAsPositive: true});
 
-		const $wrpMenu = $$`<div class="ve-flex-col w-100">
+		const wrpMenu = ee`<div class="ve-flex-col w-100">
 			<label class="split-v-center maps-menu__label-cb pl-2 clickable">
 				<div class="mr-3 text-clip-ellipsis" title="${titleName.qq()}">${shortNameHtml}</div>
-				${$cbSource.addClass("no-shrink")}
+				${cbSource.addClass("no-shrink")}
 			</label>
 			<div class="ve-flex-col">
-				${rendersChapter.map(({$wrpMenu}) => $wrpMenu)}
+				${rendersChapter.map(({wrpMenu}) => wrpMenu)}
 			</div>
 		</div>`;
 		// endregion
@@ -160,15 +187,15 @@ class MapsPage extends BaseComponent {
 		};
 		this._addHookBase(propDisplaySource, hkBubbleDown);
 
-		const hkDisplaySource = () => $wrpContent.toggleVe(this._state[propDisplaySource] !== false);
+		const hkDisplaySource = () => wrpContent.toggleVe(this._state[propDisplaySource] !== false);
 		this._addHookBase(propDisplaySource, hkDisplaySource);
 		hkDisplaySource();
 
-		const hkSearch = () => $wrpMenu.toggleVe(this._isVisibleSourceSearch({searchName}));
+		const hkSearch = () => wrpMenu.toggleVe(this._isVisibleSourceSearch({searchName}));
 		this._addHookBase("search", hkSearch);
 		hkSearch();
 
-		return {$wrpMenu, $wrpContent, searchName, propDisplaySource};
+		return {wrpMenu, wrpContent, searchName, propDisplaySource};
 	}
 
 	_render_chapter ({chapter, ixChapter, propsDisplayChapter, renderState, source, sourceMeta, propDisplaySource}) {
@@ -189,54 +216,72 @@ class MapsPage extends BaseComponent {
 		};
 		this._addHookBase(propDisplayChapter, hkBubbleUp);
 
-		const $btnScrollTo = $(`<button class="btn btn-default btn-xxs maps-menu__btn-chapter-scroll no-shrink" title="Scroll To"><span class="glyphicon glyphicon-triangle-right"></span></button>`)
-			.click(() => {
+		const btnScrollTo = ee`<button class="ve-btn ve-btn-default ve-btn-xxs maps-menu__btn-chapter-scroll no-shrink" title="Scroll To"><span class="glyphicon glyphicon-triangle-right"></span></button>`
+			.onn("click", () => {
 				if (!this._state[propDisplayChapter]) this._state[propDisplayChapter] = true;
-				$wrpContent[0].scrollIntoView({block: "nearest", inline: "nearest"});
+				wrpContent[0].scrollIntoView({block: "nearest", inline: "nearest"});
 			});
 
-		const $cbChapter = ComponentUiUtil.$getCbBool(this, propDisplayChapter, {displayNullAsIndeterminate: true});
+		const cbChapter = ComponentUiUtil.getCbBool(this, propDisplayChapter, {isDisplayNullAsIndeterminate: true, isTreatIndeterminateNullAsPositive: true});
 
-		const $wrpMenu = $$`<div class="ve-flex-v-center maps-menu__label-cb">
-			${$btnScrollTo}
+		const wrpMenu = ee`<div class="ve-flex-v-center maps-menu__label-cb">
+			${btnScrollTo}
 			<label class="split-v-center clickable w-100 min-w-0">
 				<div class="mr-3 text-clip-ellipsis" title="${chapter.name.qq()}">${chapter.name}</div>
-				${$cbChapter.addClass("no-shrink")}
+				${cbChapter.addClass("no-shrink")}
 			</label>
 		</div>`;
 
-		const $wrpContent = $$`<div class="ve-flex-col w-100 maps-gallery__wrp-chapter px-2 py-3 my-2 shadow-big">
+		const wrpContent = ee`<div class="ve-flex-col w-100 maps-gallery__wrp-chapter px-2 py-3 my-2 shadow-big">
 			<h4 class="mt-0 mb-2">${Renderer.get().render(`{@${sourceMeta.prop} ${chapter.name}|${sourceMeta.id}|${chapter.ix}}`)}</h4>
 			<div class="ve-flex ve-flex-wrap">${chapter.images.map(it => Renderer.get().render(it))}</div>
 		</div>`;
 
-		const hkDisplayChapter = () => $wrpContent.toggleVe(this._state[propDisplayChapter]);
+		const hkDisplayChapter = () => wrpContent.toggleVe(this._state[propDisplayChapter]);
 		this._addHookBase(propDisplayChapter, hkDisplayChapter);
 		hkDisplayChapter();
 
-		return {$wrpMenu, $wrpContent};
+		return {wrpMenu, wrpContent};
 	}
 
 	_getShortNameHtml ({source, sourceMeta}) {
-		if (!sourceMeta.parentSource) return Parser.sourceJsonToFull(source).qq();
-		const fullSource = Parser.sourceJsonToFull(source);
+		const titleName = this._getTitleName({sourceMeta});
+
+		if (!sourceMeta.parentSource) return titleName.qq();
+
 		const fullParentSource = Parser.sourceJsonToFull(sourceMeta.parentSource);
-		return fullSource.replace(new RegExp(`^${fullParentSource.escapeRegexp()}: `, "i"), `<span title="${Parser.sourceJsonToFull(sourceMeta.parentSource).qq()}">${Parser.sourceJsonToAbv(sourceMeta.parentSource).qq()}</span>: `);
+		const ptPrefixParent = `<span title="${Parser.sourceJsonToFull(sourceMeta.parentSource).qq()}">${Parser.sourceJsonToAbv(sourceMeta.parentSource).qq()}</span>: `;
+
+		let isIncludesParent = false;
+		let out = titleName
+			.replace(new RegExp(`^${fullParentSource.escapeRegexp()}: `, "i"), () => {
+				isIncludesParent = true;
+				return ptPrefixParent;
+			});
+		if (isIncludesParent) return out;
+
+		return `${ptPrefixParent}${out}`;
 	}
 
-	_getTitleName ({source, sourceMeta}) {
-		if (!sourceMeta.parentSource) return Parser.sourceJsonToFull(source).toLowerCase().trim();
-		return `${Parser.sourceJsonToFull(sourceMeta.parentSource)}: ${Parser.sourceJsonToFull(source)}`.toLowerCase().trim();
+	_getTitleName ({sourceMeta}) {
+		if (sourceMeta.name) return sourceMeta.name;
+		return Parser.sourceJsonToFull(sourceMeta.source).trim();
 	}
 
-	_getSearchName ({source, sourceMeta}) {
-		return this._getTitleName({source, sourceMeta}).toLowerCase().trim();
+	_getSearchName ({sourceMeta}) {
+		return [
+			this._getTitleName({sourceMeta}),
+			Parser.sourceJsonToAbv(sourceMeta.source),
+		]
+			.join(" - ")
+			.toLowerCase()
+			.trim();
 	}
 
 	_isVisibleSourceSearch ({searchName}) { return searchName.includes(this._state.search.trim().toLowerCase()); }
 
 	_renderContent ({mapData}) {
-		const $root = $(`#content`);
+		const root = es(`#content`);
 
 		const renderState = new this.constructor._RenderState();
 
@@ -264,11 +309,11 @@ class MapsPage extends BaseComponent {
 		};
 		this._addHookBase("isAllChecked", hkBubbleDown);
 
-		const {$wrp: $wrpIptSearch} = ComponentUiUtil.$getIptStr(this, "search", {placeholder: "Search sources...", decorationLeft: "search", decorationRight: "clear", asMeta: true});
+		const {wrp: wrpIptSearch} = ComponentUiUtil.getIptStr(this, "search", {placeholder: "Search sources...", decorationLeft: "search", decorationRight: "clear", asMeta: true});
 
-		const $cbIsAllChecked = ComponentUiUtil.$getCbBool(this, "isAllChecked", {displayNullAsIndeterminate: true});
+		const cbIsAllChecked = ComponentUiUtil.getCbBool(this, "isAllChecked", {isDisplayNullAsIndeterminate: true, isTreatIndeterminateNullAsPositive: true});
 
-		const $sldImageScale = ComponentUiUtil.$getSliderNumber(this, "imageScale", {min: 0.1, max: 2.0, step: 0.1});
+		const sldImageScale = ComponentUiUtil.getSliderNumber(this, "imageScale", {min: 0.1, max: 2.0, step: 0.1});
 
 		const hkImageScale = () => {
 			if (!renderState.eleStyle) renderState.eleStyle = e_({tag: "style"}).appendTo(document.head);
@@ -279,31 +324,33 @@ class MapsPage extends BaseComponent {
 		this._addHookBase("imageScale", hkImageScale);
 		hkImageScale();
 
-		const $dispNoneVisible = $(`<div class="ve-flex-vh-center ve-muted w-100 h-100 initial-message italic">Select some sources to view from the sidebar</div>`);
-		const hkAnyVisible = () => $dispNoneVisible.toggleVe(this._state.isAllChecked === false);
+		const dispNoneVisible = ee`<div class="ve-flex-vh-center h-100 w-100">
+			<div class="ve-flex ve-muted initial-message initial-message--med italic maps__disp-message-initial px-3">Select some sources to view from the sidebar</div>
+		</div>`;
+		const hkAnyVisible = () => dispNoneVisible.toggleVe(this._state.isAllChecked === false);
 		this._addHookBase("isAllChecked", hkAnyVisible);
 		hkAnyVisible();
 
-		$$($root.empty())`
-			<div class="ve-flex-col h-100 no-shrink maps-menu pr-4 py-3 shadow-big overflow-y-auto smooth-scroll scrollbar-stable mobile__w-100 mobile__my-4">
+		ee(root.empty())`
+			<div class="ve-flex-col h-100 no-shrink maps-menu pr-4 py-3 shadow-big ve-overflow-y-auto smooth-scroll scrollbar-stable mobile-sm__w-100 mobile-sm__my-4">
 				<label class="split-v-center pl-2 py-1">
 					<div class="mr-3 no-shrink">Image Scale</div>
-					${$sldImageScale}
+					${sldImageScale}
 				</label>
 
 				<div class="split-v-center pl-2 py-1">
-					${$wrpIptSearch.addClass("mr-3")}
-					${$cbIsAllChecked.title("Select All")}
+					${wrpIptSearch.addClass("mr-3")}
+					${cbIsAllChecked.tooltip("Select All")}
 				</div>
 
 				<hr class="hr-3">
 
-				${rendersSource.map(({$wrpMenu}) => $wrpMenu)}
+				${rendersSource.map(({wrpMenu}) => wrpMenu)}
 			</div>
 
-			<div class="w-100 h-100 mobile__h-initial overflow-y-auto smooth-scroll ve-flex-col">
-				${$dispNoneVisible}
-				${rendersSource.map(({$wrpContent}) => $wrpContent)}
+			<div class="w-100 h-100 mobile-sm__h-initial ve-overflow-y-auto smooth-scroll ve-flex-col">
+				${dispNoneVisible}
+				${rendersSource.map(({wrpContent}) => wrpContent)}
 			</div>
 		`;
 	}

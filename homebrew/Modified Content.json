@@ -1,4 +1,5 @@
 {
+	"$schema": "file:///D:/TTRPGs/DnD/star.tools/lostcarcosa-beta.github.io/schema-brew/homebrew.json",
 	"_meta": {
 		"sources": [
 			{
@@ -13,7 +14,7 @@
 				],
 				"version": "1",
 				"color": "b20000",
-				"url": "no",
+				"url": "notavail",
 				"targetSchema": "1"
 			}
 		],
@@ -21,9 +22,10 @@
 			"F:BR": "Fighter; Banneret Rallies"
 		},
 		"dateAdded": 1647935526,
-		"dateLastModified": 1647935526
+		"dateLastModified": 1647935526,
+		"edition": "classic"
 	},
-	"skills": [
+	"skill": [
 		{
 			"name": "Network",
 			"source": "MOD",
@@ -508,6 +510,19 @@
 			]
 		},
 		{
+			"name": "Immobilized",
+			"source": "MOD",
+			"entries": [
+				{
+					"type": "list",
+					"items": [
+						"An immobilized creature can't move voluntarily. It can't spend movement, and can't move itself with an action, spell or feature, including by teleporting.",
+						"Other creatures and effects can still move it."
+					]
+				}
+			]
+		},
+		{
 			"name": "Suffocating",
 			"source": "MOD",
 			"entries": [
@@ -654,7 +669,7 @@
 				"Whether for utility or survival, you've exalted your innate shapeshifting abilities. When you use your Facethief ability, you gain the following benefits:",
 				{
 					"type": "list",
-					"items":[ 
+					"items": [
 						"You can now retain a stolen appearance for much longer; your facethief transformations can be kept until you complete a long rest.",
 						"You may take a specific memory rather than a random one using Sympathetic Memory, though you must have some idea of what memory you are looking for. Similarly, you may choose what skill proficiency you gain from a target as long as you know (or can guess) that they have a certain proficiency."
 					]
@@ -2754,7 +2769,6 @@
 		{
 			"name": "Banished Noble",
 			"source": "MOD",
-			"basicRules": true,
 			"skillProficiencies": [
 				{
 					"history": true,
@@ -3029,7 +3043,6 @@
 		{
 			"name": "Occult Sage",
 			"source": "MOD",
-			"basicRules": true,
 			"skillProficiencies": [
 				{
 					"arcana": true,
@@ -3178,8 +3191,6 @@
 			"name": "Elf",
 			"source": "MOD",
 			"page": 21,
-			"srd": true,
-			"basicRules": true,
 			"hasFluff": true,
 			"size": [
 				"M"
@@ -3188,19 +3199,20 @@
 			"ability": [
 				{
 					"choose": {
-						"from": [
-							"str",
-							"dex",
-							"con",
-							"int",
-							"wis",
-							"cha"
-						],
-						"count": 2,
-						"amount": [
-							2,
-							1
-						]
+						"weighted": {
+							"from": [
+								"str",
+								"dex",
+								"con",
+								"int",
+								"wis",
+								"cha"
+							],
+							"weights": [
+								2,
+								1
+							]
+						}
 					}
 				}
 			],
@@ -3215,7 +3227,7 @@
 			],
 			"languageProficiencies": [
 				{
-					"anyStandard": true,
+					"anyStandard": 1,
 					"elvish": true
 				}
 			],
@@ -4017,6 +4029,7 @@
 					"type": "entries"
 				},
 				{
+					"type": "entries",
 					"name": "Northern Heart",
 					"entries": [
 						"Starting at 3rd level, you can use your action to call upon the inner strength that lies into every sons and daughters of the north. Your strength lasts for 1 minute or until you end it as a bonus action. During it, you have advantage on all Strength and Constitution saving throws, and you gain temporary hit points at the start of each of your turns. The temporary hit points equal half your level (rounded up) + your Constitution modifier.",
@@ -4063,7 +4076,7 @@
 				{
 					"innate": {
 						"1": [
-							"beast bond|MOD"
+							"beast bond|xge"
 						],
 						"3": [
 							"beast sense"
@@ -4100,7 +4113,7 @@
 				{
 					"name": "Natural Attunement",
 					"entries": [
-						"You know the {@spell druidcraft} cantrip. You also know the {@spell beast bond|MOD} spell, which you can cast without expending a spell slot once per long rest. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you pick this race)."
+						"You know the {@spell druidcraft} cantrip. You also know the {@spell beast bond|XGE} spell, which you can cast without expending a spell slot once per long rest. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you pick this race)."
 					]
 				}
 			],
@@ -5115,7 +5128,6 @@
 		{
 			"name": "Healer's Kit",
 			"source": "MOD",
-			"basicRules": true,
 			"type": "G",
 			"rarity": "none",
 			"weight": 1,
@@ -5569,6 +5581,363 @@
 			]
 		},
 		{
+			"name": "Area Templates",
+			"source": "MOD",
+			"entries": [
+				{
+					"type": "entries",
+					"entries": [
+						"Many spells have been reformatted to (hopefully) make them more readable/parseable in-session, which has involved some reformatting of the templates. Many spells now list their areas in the format Range X Area Y, where X, Y are measured in grid spaces rather than feet.",
+						"This section serves to formally define the keywords used. Realistically, the precise definitions of the area templates are of minimal importance (since we just use the area measurements on Foundry), but the later keywords may be relevant.",
+						{
+							"name": "Range X (Target Y)",
+							"type": "entries",
+							"entries": [
+								"Target up to Y targets who are within Range X of you. If Y is not listed, then it defaults to 1 target."
+							]
+						},
+						{
+							"name": "Sight",
+							"type": "entries",
+							"entries": [
+								"Targeting requires Sight. Generally this is appended to other range designations, such as 'Range X, Sight'. When appended to an area template, you only need to be able to see the origin point of the area, not the entire region."
+							]
+						},
+						{
+							"name": "(Range Y) Sphere X",
+							"type": "entries",
+							"entries": [
+								"A (Range Y) Sphere X template is centered on a single tile within Range Y, and includes all tiles within distance X of that origin tile.",
+								"Line of Effect and Cover are traced from the origin.",
+								"If Range Y is not included, then it defaults to Range 0 (originating in the caster's own space)."
+							]
+						},
+						{
+							"name": "(Range Y) Circle X",
+							"type": "entries",
+							"entries": [
+								"A (Range Y) Sphere X template is centered on a single tile within Range Y, and includes all tiles on the same vertical level and within distance X of that origin tile.",
+								"By default, Circles have no height and must be placed on a valid surface.",
+								"Line of Effect and Cover are traced from the origin.",
+								"If Range Y is not included, then it defaults to Range 0 (originating in the caster's own space)."
+							]
+						},
+						{
+							"name": "(Range Y) Cube X",
+							"type": "entries",
+							"entries": [
+								"The origin point of a (Range Y) Cube X is a single tile within Range Y; that tile serves as one corner of an X by X by X cube."
+							]
+						},
+						{
+							"name": "(Range Y) Square X",
+							"type": "entries",
+							"entries": [
+								"The origin point of a (Range Y) Cube X is a single tile within Range Y; that tile serves as one corner of an X by X square.",
+								"By default, Squares have no height and must be placed on a valid surface."
+							]
+						},
+						{
+							"name": "Line X (Width Y)",
+							"type": "entries",
+							"entries": [
+								"A Line X template is a straight line of length X pointing directly away from its origin. When originating from a character, it originates from the center of the character.",
+								"By default, a line is Width 1, and should hit at most 1 tile at a given distance. (For example, it should hit exactly 1 tile that is 1 away from the origin, 1 tile that is 2 away, etc). If a line has (Width Y), then it is Y tiles wide, hitting at most Y tiles at a given distance.",
+								"A Line does not include its originating character."
+							]
+						},
+						{
+							"name": "Cone X",
+							"type": "entries",
+							"entries": [
+								"A Cone X is a triangle with base of length X and height of length X. When originating from a character, it originates from any of their spaces."
+							]
+						},
+						{
+							"name": "(Range Y) Cylinder X Height Z",
+							"type": "entries",
+							"entries": [
+								"A (Range Y) Cylinder X Height Z is a Circle X that is Z spaces tall.",
+								"Line of Effect and Cover are traced from the origin."
+							]
+						},
+						{
+							"name": "(Range Y) Wall X (Width W) (Height Z)",
+							"type": "entries",
+							"entries": [
+								"A (Range Y) Wall X is a line of X tiles with at least one tile within Range Y, placed on a valid surface.",
+								"It is 1 tile wide and 1 space tall unless a Width or Height is listed. Any extra Width goes on one side of your choice."
+							]
+						},
+						{
+							"name": "Aura X",
+							"type": "entries",
+							"entries": [
+								"See {@variantrule Aura|MOD}."
+							]
+						},
+						{
+							"name": "Nexus",
+							"type": "entries",
+							"entries": [
+								"See {@variantrule Nexus|MOD}."
+							]
+						},
+						{
+							"name": "Totem",
+							"type": "entries",
+							"entries": [
+								"A Totem is an object placed on the map by a spell or effect. Totems serve as specific reference points for its originating effect. By default, a Totem must be created in a free and valid space, and if no range is specified are placed adjacent to their creator.",
+								"By default, a Totem occupies and obstructs its space, and have AC 15, HP 20, +0 to saves, immunity to psychic/poison damage. Totems take damage as if they were creatures, but are generally immune to other conditions/effects."
+							]
+						},
+						{
+							"name": "Summon",
+							"type": "entries",
+							"entries": [
+								"See {@variantrule Summon|MOD}."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Spell Keywords",
+			"source": "MOD",
+			"entries": [
+				"Many spells use the keywords below to keep their text short. Hover over a keyword in a spell to see its rule. The shapes and ranges in a spell's Target line are explained in {@variantrule Area Templates|MOD}.",
+				{
+					"type": "entries",
+					"name": "How to Read a Spell",
+					"entries": [
+						{
+							"type": "list",
+							"items": [
+								"{@b Target} is listed with the range and duration at the top of the spell.",
+								"{@b Effect} covers anything that happens without a roll. If it mentions a save, the save is described right below it.",
+								"{@b Save} names the ability. {@b Fail} and {@b Pass} say what happens on each result. If there is no Pass line, nothing happens on a success.",
+								"{@b Attack} is a spell attack, and {@b Hit} says what happens if it lands.",
+								"{@b Action}, {@b Bonus Action} and {@b Reaction} boxes are things you can keep doing while the spell lasts. See {@variantrule Action Box|MOD}.",
+								"{@b Upcast} is what each spell slot level above the spell's own adds, unless it lists specific levels.",
+								"Names in {@b {@style Small Caps|small-caps}} refer to something the spell creates, and only have a meaning within that spell."
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Areas",
+					"entries": [
+						{
+							"type": "list",
+							"items": [
+								"{@variantrule Hazard|MOD}",
+								"{@variantrule Linger|MOD}",
+								"{@variantrule Aura|MOD}",
+								"{@variantrule Nexus|MOD}",
+								"{@variantrule Size|MOD}"
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Effects",
+					"entries": [
+						{
+							"type": "list",
+							"items": [
+								"{@variantrule Save Ends|MOD}",
+								"{@variantrule Escape|MOD}",
+								"{@variantrule Afflicted|MOD}",
+								"{@variantrule Imbue|MOD}",
+								"{@variantrule Push and Pull|MOD}",
+								"{@variantrule Charm Effect|MOD}",
+								"{@variantrule Fear Effect|MOD}",
+								"{@variantrule Fragile|MOD}",
+								"{@variantrule Tolerance|MOD}",
+								"{@variantrule Summon|MOD}",
+								"{@condition Immobilized|MOD}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Action Box",
+			"source": "MOD",
+			"entries": [
+				"When a spell has a box titled Action, Bonus Action or Reaction, you can take that action while the spell lasts, starting on the turn you cast it. If someone else gets the action, the spell's Effect says so."
+			]
+		},
+		{
+			"name": "Afflicted",
+			"source": "MOD",
+			"entries": [
+				"{@b Afflicted (X).} The creature takes X damage at the end of each of its turns. If it also makes a save to end the effect then, it makes the save first."
+			]
+		},
+		{
+			"name": "Aura",
+			"source": "MOD",
+			"entries": [
+				"{@b Aura X.} The area within X spaces of its source, measured from the edge of the source's space. It includes the source's own space, and moves with the source.",
+				"A harmful Aura doesn't affect the creature it comes from, but it does affect anything else in that creature's space."
+			]
+		},
+		{
+			"name": "Charm Effect",
+			"source": "MOD",
+			"entries": [
+				"Creatures that are immune to being {@condition charmed} are unaffected."
+			]
+		},
+		{
+			"name": "Escape",
+			"source": "MOD",
+			"entries": [
+				"{@b Escape (Ability).} The creature can use its action to make a saving throw with that ability against your spell save DC, freeing itself on a success. If a DC is listed, use that instead."
+			]
+		},
+		{
+			"name": "Fear Effect",
+			"source": "MOD",
+			"entries": [
+				"Creatures that are immune to being {@condition frightened} are unaffected."
+			]
+		},
+		{
+			"name": "Fragile",
+			"source": "MOD",
+			"entries": [
+				"Whenever you take damage while concentrating on this spell, you must make a {@variantrule Concentration|MOD} save."
+			]
+		},
+		{
+			"name": "Hazard",
+			"source": "MOD",
+			"entries": [
+				"A Hazard affects a creature when it enters the area or starts its turn there.",
+				"Moving the area onto a creature doesn't count as the creature entering it, unless the spell says so.",
+				"An area affects each creature at most once per round, counted from the start of its source's turn. A hit when the spell is cast, or from an {@variantrule Action Box|MOD|action box}, is separate and doesn't count toward this."
+			]
+		},
+		{
+			"name": "Imbue",
+			"source": "MOD",
+			"entries": [
+				"{@b Imbue (Weapon).} The next time you hit with that kind of weapon attack before the spell ends, the listed effects are added to the hit. \"Weapon\" covers any weapon attack; \"Melee\" and \"Ranged\" cover only those."
+			]
+		},
+		{
+			"name": "Linger",
+			"source": "MOD",
+			"entries": [
+				"An area with Linger affects a creature when it ends its turn there.",
+				"An area affects each creature at most once per round, counted from the start of its source's turn. A hit when the spell is cast, or from an {@variantrule Action Box|MOD|action box}, is separate and doesn't count toward this."
+			]
+		},
+		{
+			"name": "Nexus",
+			"source": "MOD",
+			"entries": [
+				"A Nexus is essentially an effect placed on the map. Nexuses have no special mechanics by default; they are neither creatures nor objects, and cannot be attacked or affected by saves unless their originating effect assigns them an AC or Saving Throw Bonus, respectively.",
+				"Nexuses are used when a spell or ability creates an effect that moves around or otherwise needs to have its location actively tracked."
+			]
+		},
+		{
+			"name": "Push and Pull",
+			"source": "MOD",
+			"entries": [
+				"{@b Push X.} The target is moved up to X spaces directly away from the source.",
+				"{@b Pull X.} The target is moved up to X spaces directly toward the source.",
+				"Neither counts as voluntary movement."
+			]
+		},
+		{
+			"name": "Save Ends",
+			"source": "MOD",
+			"entries": [
+				"At the end of each of its turns, the target repeats the saving throw, ending the effect on itself on a success.",
+				{
+					"type": "list",
+					"items": [
+						"{@b Save Ends (start).} It repeats the save at the start of each of its turns instead.",
+						"{@b Save Ends (on damage).} It repeats the save whenever it takes damage."
+					]
+				}
+			]
+		},
+		{
+			"name": "Size",
+			"source": "MOD",
+			"entries": [
+				"{@b Size X.} It takes up as much space as a creature of that size, or the equivalent on a hex grid.",
+				{
+					"type": "table",
+					"colLabels": [
+						"Size",
+						"Creature Size",
+						"Spaces"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-5",
+						"col-5"
+					],
+					"rows": [
+						[
+							"1",
+							"Medium",
+							"1"
+						],
+						[
+							"2",
+							"Large",
+							"2 by 2"
+						],
+						[
+							"3",
+							"Huge",
+							"3 by 3"
+						],
+						[
+							"4",
+							"Gargantuan",
+							"4 by 4"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Summon",
+			"source": "MOD",
+			"entries": [
+				"A Summon is a creature summoned as part of a spell or effect.",
+				{
+					"type": "list",
+					"items": [
+						"{@b Placement:} It appears in an unoccupied space within the spell's range, or next to its summoner if there is no range.",
+						"{@b Side:} It is an ally to its summoner and their companions.",
+						"{@b Turn:} It acts directly after its summoner, starting on the turn it appears.",
+						"{@b Orders:} It obeys its summoner's verbal commands, which take no action. If the summoner can't communicate, its last order stands. If it never had one, it takes the {@action Dodge} action and moves to avoid danger.",
+						"{@b End:} It vanishes when it drops to 0 hit points or when the spell ends.",
+						"{@b Objectives:} It doesn't count as a scoring character for combat objectives."
+					]
+				}
+			]
+		},
+		{
+			"name": "Tolerance",
+			"source": "MOD",
+			"entries": [
+				"{@b Tolerance (X).} Once the effect ends on a target, that target can't be affected by it again for X. Passing the save doesn't grant Tolerance."
+			]
+		},
+		{
 			"name": "Action Options",
 			"source": "MOD",
 			"ruleType": "O",
@@ -5665,6 +6034,26 @@
 							},
 							"text": "Point Buy Calculator."
 						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Concentration",
+			"source": "MOD",
+			"entries": [
+				"Concentration has been overhauled. Standard damage no longer provokes Concentration saves for most spells. The most common means of losing concentration will now be any incapacitation effect, as well as {@condition death's door|MOD}. (Of course, many concentration spells can also be ended by the target(s) succeeding on relevant saves.)",
+				"As part of this change, many concentration spells have been modified; in particular, many incapacitation spells have their durations capped, several spells are given alternate end conditions, and a small number are still hooked into the old system.",
+				"Some number of abilities/spells, primarily those that originally imposed disadvantage on concentration saves, now provoke them instead.",
+				{
+					"type": "inset",
+					"name": "Design Notes",
+					"page": 0,
+					"entries": [
+						"The default concentration system in 5e had several undesirable points. The mathematics of the concentration save are highly skewed; notably, a character with a +9 to Constitution saves will never fail a default concentration save, but a character with a more natural +3 will be failing them about a third of the time. This makes investment into Constitution basically mandatory for anyone who wants to use concentration spells. This phenomenon is especially pronounced for NPC spellcasters; since players are generally very capable of concentrating a large amount of attacks on a single target, NPC spellcasters (especially when placed as the focal point of an encounter) either have too low of a Constitution save to meaningfully maintain concentration, or have such a high bonus that the party cannot practically break their concentration.",
+						"Behaviorally, the best way to avoid losing concentration is to avoid taking damage; however, avoiding damage in 5e is generally only really achievable by engaging in 'unfun' modes of play, such as remaining at extreme ranges or locking oneself behind a forcefield or hiding forever (essentially, becoming uninteractable).",
+						"Finally, on a gamefeel level, it feels very bad to 'waste' a spell slot (as well as the action needed to cast it). This is especially problematic with concentration spells that have delayed effects (such as those that only start working on the NPC's next turn) or are already gated behind a save, since it's possible to cast a spell only to have it knocked out before it does anything. This generally pushes players toward taking 'safer' spells, and renders a large swathe of concentration spells to be very niche picks.",
+						"The hope under these changes is that we might see a broader slate of concentration spells in play and reduce instances of these spells dropping prematurely. Probably this will require multiple rounds of spell review."
 					]
 				}
 			]
@@ -5867,7 +6256,7 @@
 					"entries": [
 						"Many spells create obvious effects: explosions of fire, walls of ice, teleportation, and the like. Other spells, such as charm person, display no visible, audible, or otherwise perceptible sign of their effects, and could easily go unnoticed by someone unaffected by them. As noted in the Player's Handbook, you normally don't know that a spell has been cast unless the spell produces a noticeable effect.",
 						"But what about the act of casting a spell? Is it possible for someone to perceive that a spell is being cast in their presence? To be perceptible, the casting of a spell must involve a verbal or somatic component. Such components are always quite audible/visible, respectively- on the level of 'chanting mystic words' and 'waving your hands about dramatically', and cannot generally be hidden through mundane means (whispering, hiding under a cloak). (The {@feat inconspicuous spellcasting|MOD} feature allows you to attempt to mask such components for certain spells, if this is something important to you.)",
-						"If the need for a spell's components has been removed by a special ability, such as the sorcerer's Subtle Spell feature or the Innate Spellcasting trait possessed by many creatures, the casting of the spell is imperceptible. If an imperceptible casting results in a perceptible effect, it may be impossible to determine who the effect originated from, though in other circumstances it is more obvious. (For example, an imperceptibly cast illusion spell may have no obvious source, but a {@spell scorching ray} or {@spell fireball} has a visible effect that emenates from its source.)"
+						"If the need for a spell's components has been removed by a special ability, such as the sorcerer's Subtle Spell feature or the Innate Spellcasting trait possessed by many creatures, the casting of the spell is imperceptible. If an imperceptible casting results in a perceptible effect, it may be impossible to determine who the effect originated from, though in other circumstances it is more obvious. (For example, an imperceptibly cast illusion spell may have no obvious source, but a {@spell scorching ray} or {@spell fireball|MOD} has a visible effect that emenates from its source.)"
 					]
 				},
 				{
@@ -5875,7 +6264,7 @@
 					"name": "Identifying a Spell",
 					"entries": [
 						"Generally, you may identify any spell as it is being cast as long as it is perceptible and of a level you can cast or lower. There may be occasional exceptions if a spell is particularly obscure, as per a mage casting spells that would not normally be available to players.",
-						"Identifying spells {@i after} they are cast is more difficult. If you did not see the original casting of the spell, you must succeed on an Intelligence (Arcana) check to identify the spell or the nature of the magic, or use an {@spell identify} spell.",
+						"Identifying spells {@i after} they are cast is more difficult. If you did not see the original casting of the spell, you must succeed on an Intelligence (Arcana) check to identify the spell or the nature of the magic, or use an {@spell identify|MOD} spell.",
 						"You may also assume that NPC spellcasters obey these rules as well, for the purpose of spells such as Counterspell."
 					]
 				},
@@ -5883,7 +6272,7 @@
 					"type": "entries",
 					"name": "Invalid Spell Targets",
 					"entries": [
-						"A spell specifies what a caster can target with it: any type of creature, a creature of a certain type (humanoid or beast, for instance), an object, an area, the caster, or something else. But what happens if a spell targets something that isn't a valid target? For example, someone might cast {@spell charm person} on a creature believed to be a humanoid, not knowing that the target is in fact a vampire. If this issue comes up, handle it using the following rule.",
+						"A spell specifies what a caster can target with it: any type of creature, a creature of a certain type (humanoid or beast, for instance), an object, an area, the caster, or something else. But what happens if a spell targets something that isn't a valid target? For example, someone might cast {@spell charm person|MOD} on a creature believed to be a humanoid, not knowing that the target is in fact a vampire. If this issue comes up, handle it using the following rule.",
 						"If you cast a spell on someone or something that can't be affected by the spell, nothing happens to that target, but if you used a spell slot to cast the spell, the slot is still expended. If the spell normally has no effect on a target that succeeds on a saving throw, the invalid target appears to have succeeded on its saving throw, even though it didn't attempt one (giving no hint that the creature is in fact an invalid target). Otherwise, you perceive that the spell did nothing to the target."
 					]
 				},
@@ -6098,7 +6487,7 @@
 							"type": "inset",
 							"name": "Death Interruption",
 							"entries": [
-								"One important exception to the negative hit points rule applies to certain death-interruption abilities, such as {@spell death ward}. Generally, if an ability activates 'when a creature drops to 0 hit points', you can assume that it can apply to any case where a creature drops to negative hit points too.",
+								"One important exception to the negative hit points rule applies to certain death-interruption abilities, such as {@spell death ward|MOD}. Generally, if an ability activates 'when a creature drops to 0 hit points', you can assume that it can apply to any case where a creature drops to negative hit points too.",
 								"Generally, death prevention abilities should be worded in a way that avoids strange interactions, but if a specific ability is worded in a way that causes the negative hit points rule to nullify the ability's effectiveness, you should bring it up with the DM. The DM will favor rulings that preserve the original intent of the ability.",
 								"For example, an ability might be worded 'when your character drops to 0 hit points, they immediately regain 5 hit points', which would be significantly weaker due to negative hit points. In this case, we would probably simply errata the ability to read 'when your character would otherwise drop to 0 hit points or below, they instead drop to 5 hit points', or similar."
 							]
@@ -6784,7 +7173,7 @@
 				],
 				[
 					"3",
-					"{@bold Pervasive Cold.} You are under the effects of the {@spell slow} spell until you spend a long rest slowly rewarming yourself."
+					"{@bold Pervasive Cold.} You are under the effects of the {@spell slow|MOD} spell until you spend a long rest slowly rewarming yourself."
 				],
 				[
 					"4",
@@ -6872,7 +7261,7 @@
 			"rows": [
 				[
 					"1",
-					"{@b Third Eye Blinded.} Something vital, yet intangible within you falls deathly silent. You feel... disconnected. You lose the ability to communicate telepathically, and all magical communication that specifically targets you fails (such as the {@spell message}, {@spell sending}, and {@spell telepathic bond} spells. Your mind cannot be magically read."
+					"{@b Third Eye Blinded.} Something vital, yet intangible within you falls deathly silent. You feel... disconnected. You lose the ability to communicate telepathically, and all magical communication that specifically targets you fails (such as the {@spell message|MOD}, {@spell sending|MOD}, and {@spell telepathic bond|MOD} spells. Your mind cannot be magically read."
 				],
 				[
 					"2",
@@ -7064,7 +7453,7 @@
 			"rows": [
 				[
 					"1",
-					"{@b A Taste of Madness.} You develop a long-term madness, which lasts until treated with a successful DC 19 Insight check by another creature over a long rest. On a failed check, the madness becomes permanent (though it may be cured by {@spell greater restoration} or similarly powerful magic)."
+					"{@b A Taste of Madness.} You develop a long-term madness, which lasts until treated with a successful DC 19 Insight check by another creature over a long rest. On a failed check, the madness becomes permanent (though it may be cured by {@spell greater restoration|MOD} or similarly powerful magic)."
 				],
 				[
 					"2",
@@ -7861,7 +8250,6 @@
 		{
 			"name": "Arcane Hand",
 			"source": "MOD",
-			"srd": "Arcane Hand",
 			"level": 5,
 			"school": "V",
 			"time": [
@@ -7953,10 +8341,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -7983,8 +8367,6 @@
 		{
 			"name": "Counterspell",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -8120,7 +8502,6 @@
 		{
 			"name": "Mask Aura",
 			"source": "MOD",
-			"srd": "Arcanist's Magic Aura",
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -8156,14 +8537,14 @@
 					"type": "entries",
 					"name": "False Aura",
 					"entries": [
-						"You change the way the target appears to spells and magical effects, such as {@spell detect magic}, that detect magical auras. You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object's magical aura so that it appears to belong to a specific school of magic that you choose. When you use this effect on an object, you can make the false magic apparent to any creature that handles the item."
+						"You change the way the target appears to spells and magical effects, such as {@spell detect magic|MOD}, that detect magical auras. You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object's magical aura so that it appears to belong to a specific school of magic that you choose. When you use this effect on an object, you can make the false magic apparent to any creature that handles the item."
 					]
 				},
 				{
 					"type": "entries",
 					"name": "Mask",
 					"entries": [
-						"You change the way the target appears to spells and magical effects that detect creature types, such as a paladin's {@classFeature Divine Sense|Paladin|PHB|1} or the trigger of a {@spell symbol} spell. You choose a creature type and other spells and magical effects treat the target as if it were a creature of that type or of that alignment."
+						"You change the way the target appears to spells and magical effects that detect creature types, such as a paladin's {@classFeature Divine Sense|Paladin|PHB|1} or the trigger of a {@spell symbol|MOD} spell. You choose a creature type and other spells and magical effects treat the target as if it were a creature of that type or of that alignment."
 					]
 				}
 			],
@@ -8197,7 +8578,6 @@
 		{
 			"name": "Telepathic Bond",
 			"source": "MOD",
-			"srd": "Telepathic Bond",
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -8278,7 +8658,6 @@
 		{
 			"name": "Slow",
 			"source": "MOD",
-			"srd": true,
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -8365,6 +8744,17 @@
 							"name": "Land",
 							"source": "PHB"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Weeping Sun",
+							"shortName": "Weeping Sun",
+							"source": "PHB"
+						}
 					}
 				]
 			},
@@ -8378,8 +8768,6 @@
 		{
 			"name": "Spare the Dying",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 0,
 			"school": "N",
 			"time": [
@@ -8428,10 +8816,6 @@
 					{
 						"name": "Cleric",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -8515,23 +8899,6 @@
 				"ST"
 			],
 			"classes": {
-				"fromClassListVariant": [
-					{
-						"name": "Sorcerer",
-						"source": "PHB",
-						"definedInSource": "TCE"
-					},
-					{
-						"name": "Warlock",
-						"source": "PHB",
-						"definedInSource": "TCE"
-					},
-					{
-						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
-					}
-				],
 				"fromSubclass": [
 					{
 						"class": {
@@ -8543,12 +8910,26 @@
 							"source": "TCE"
 						}
 					}
+				],
+				"fromClassList": [
+					{
+						"name": "Sorcerer",
+						"source": "PHB"
+					},
+					{
+						"name": "Warlock",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
+					}
 				]
 			},
 			"hasFluffImages": true
 		},
 		{
-			"name": "Otherwordly Guise",
+			"name": "Otherworldly Guise",
 			"source": "MOD",
 			"level": 6,
 			"school": "T",
@@ -8794,6 +9175,19 @@
 						"name": "Wizard",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Draconic Bloodline",
+							"shortName": "Draconic",
+							"source": "PHB"
+						}
+					}
 				]
 			},
 			"hasFluffImages": true
@@ -8923,9 +9317,13 @@
 				}
 			],
 			"entries": [
-				"This spell creates a sphere centered on a point you choose within range. The sphere can have a radius of up to 40 feet. The area within this sphere is filled with magical darkness and crushing gravitational force.",
-				"For the duration, the spell's area is difficult terrain. A creature with darkvision can't see through the magical darkness, and nonmagical light can't illuminate it. No sound can be created within or pass through the area. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are {@condition deafened} while entirely inside it. Casting a spell that includes a verbal component is impossible there.",
-				"Any creature that enters the spell's area for the first time on a turn or starts its turn there must make a Constitution saving throw. The creature takes {@damage 8d10} force damage on a failed save, or half as much damage on a successful one. A creature reduced to 0 hit points by this damage is disintegrated. A disintegrated creature and everything it is wearing and carrying, except magic items, are reduced to a pile of fine gray dust."
+				"You conjure a massive sphere of magical darkness and crushing gravitational force.",
+				"{@b Target:} Range 30 Sphere 8; you may make the Sphere radius smaller if desired.",
+				"{@b Effect:} The area in the sphere is difficult terrain, magical darkness (below), and silenced; all creatures in the sphere are {@condition deafened}, {@condition silenced|MOD}, and are immune to thunder damage. 1/round when a creature first enters the area or starts its turn there, they must make a Save (below).",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 8d10} force damage; a creature reduced to 0 hit points by this damage is disintegrated.",
+				"{@b Pass:} Half damage; disintegration effect still applies.",
+				"{@b Darkness.} The magical darkness of this spell blocks darkvision and cannot be illuminated by any light unless conjured by a spell of 9th level."
 			],
 			"damageInflict": [
 				"force"
@@ -8943,6 +9341,10 @@
 				"fromClassList": [
 					{
 						"name": "Sorcerer",
+						"source": "PHB"
+					},
+					{
+						"name": "Warlock",
 						"source": "PHB"
 					}
 				]
@@ -9293,9 +9695,10 @@
 				}
 			],
 			"entries": [
-				"You create a 20-foot-radius sphere of destructive gravitational force centered on a point you can see within range. For the spell's duration, the sphere and any space within 100 feet of it are difficult terrain, and nonmagical objects fully inside the sphere are destroyed if they aren't being worn or carried.",
-				"When the sphere appears and at the start of each of your turns until the spell ends, unsecured objects within 100 feet of the sphere are pulled toward the sphere's center, ending in an unoccupied space as close to the center as possible.",
-				"A creature that starts its turn within 100 feet of the sphere must succeed on a Strength saving throw or be pulled straight toward the sphere's center, ending in an unoccupied space as close to the center as possible. A creature that enters the sphere for the first time on a turn or starts its turn there takes {@damage 5d10} force damage and is {@condition restrained} until it is no longer in the sphere. If the sphere is in the air, the {@condition restrained} creature hovers inside the sphere. A creature can use its action to make a Strength check against your spell save DC, ending this {@condition restrained} condition on itself or another creature in the sphere that it can reach. A creature reduced to 0 hit points by this spell is annihilated, along with any nonmagical items it is wearing or carrying."
+				"You create a sphere of absolute crushing gravity, which warps a massive area around it.",
+				"{@b Target:} Range 200 Nexus",
+				"{@b Nexus:} The Nexus itself is a 20-foot radius Sphere, and the Nexus emits an Aura 20. Any loose nonmagical item in the Nexus is destroyed. 1/round when a creature enters the Nexus or starts their turn there, they take {@damage 5d10} force damage and is {@condition restrained} until they leave the sphere. Creatures reduced to 0 hit points by the Nexus are annihilated.",
+				"{@b Aura:} When a creature starts their turn in the Aura, they must make a Strength save; on fail, they are pulled as far as possible directly toward the Nexus. Whenever you start your turn, all loose objects are pulled as far as possible directly toward the Nexus."
 			],
 			"damageInflict": [
 				"force"
@@ -9320,6 +9723,10 @@
 					{
 						"name": "Sorcerer",
 						"source": "PHB"
+					},
+					{
+						"name": "Warlock",
+						"source": "PHB"
 					}
 				]
 			}
@@ -9338,8 +9745,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "feet",
-					"amount": 60
+					"type": "touch"
 				}
 			},
 			"components": {
@@ -9358,8 +9764,10 @@
 				}
 			],
 			"entries": [
-				"You shatter the barriers between realities and timelines, thrusting a creature into turmoil and madness. The target must succeed on a Wisdom saving throw, or it can't take reactions until the spell ends. The affected target must also roll a {@dice d10} at the start of each of its turns; the number rolled determines what happens to the target, as shown on the Reality Break Effects table.",
-				"At the end of each of its turns, the affected target can repeat the Wisdom saving throw, ending the spell on itself on a success.",
+				"You shatter the barriers between realities and timelines, thrusting a creature into turmoil and madness.",
+				"{@b Target:} Touch",
+				"{@b Effect:} The target cannot take reactions, and must roll a {@dice d10} on the Reality Break Effects table (below) at the start of its turns.",
+				"{@b End:} At the end of each of its turns, the target makes a Wisdom save, ending the spell on a success.",
 				{
 					"type": "table",
 					"caption": "Reality Break Effects",
@@ -9417,6 +9825,14 @@
 					{
 						"name": "Sorcerer",
 						"source": "PHB"
+					},
+					{
+						"name": "Warlock",
+						"source": "PHB"
+					},
+					{
+						"name": "Occultist",
+						"source": "OCC"
 					}
 				]
 			},
@@ -9444,7 +9860,7 @@
 				"v": true,
 				"s": true,
 				"m": {
-					"text": "a spool of platinum cord worth at least 3 COIN, which the spell consumes",
+					"text": "a spool of platinum cord worth at least 3 COIN",
 					"cost": 300,
 					"consume": true
 				}
@@ -9513,7 +9929,7 @@
 				}
 			],
 			"entries": [
-				"You target a creature you can see within range, putting its physical form through the devastation of rapid aging. The target must make a Constitution saving throw, taking {@damage 10d12} necrotic damage on a failed save, or half as much damage on a successful one. If the save fails, the target also ages to the point where it has only 30 days left before it dies of old age. In this aged state, the target has disadvantage on attack rolls, ability checks, and saving throws, and its walking speed is halved. Only the {@spell wish} spell or the {@spell greater restoration} cast with a 9th-level spell slot can end these effects and restore the target to its previous age."
+				"You target a creature you can see within range, putting its physical form through the devastation of rapid aging. The target must make a Constitution saving throw, taking {@damage 10d12} necrotic damage on a failed save, or half as much damage on a successful one. If the save fails, the target also ages to the point where it has only 30 days left before it dies of old age. In this aged state, the target has disadvantage on attack rolls, ability checks, and saving throws, and its walking speed is halved. Only the {@spell wish|MOD} spell or the {@spell greater restoration|MOD} cast with a 9th-level spell slot can end these effects and restore the target to its previous age."
 			],
 			"damageInflict": [
 				"necrotic"
@@ -9544,7 +9960,7 @@
 			"time": [
 				{
 					"number": 1,
-					"unit": "action"
+					"unit": "bonus"
 				}
 			],
 			"range": {
@@ -9588,8 +10004,6 @@
 		{
 			"name": "Guidance",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 0,
 			"school": "D",
 			"time": [
@@ -9634,10 +10048,6 @@
 					{
 						"name": "Druid",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -9667,8 +10077,6 @@
 		{
 			"name": "Resistance",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 0,
 			"school": "A",
 			"time": [
@@ -9714,10 +10122,6 @@
 					{
 						"name": "Druid",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -9782,6 +10186,28 @@
 							"name": "Crown",
 							"source": "XGE"
 						}
+					},
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of Vengeance",
+							"shortName": "Vengeance",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of the Crown",
+							"shortName": "Crown",
+							"source": "SCAG"
+						}
 					}
 				]
 			}
@@ -9790,7 +10216,6 @@
 			"name": "Detect Extraplanar Beings",
 			"source": "MOD",
 			"page": 231,
-			"srd": true,
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -9918,8 +10343,6 @@
 		{
 			"name": "Identify",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -9983,10 +10406,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -10009,6 +10428,17 @@
 							"name": "Forge",
 							"source": "XGE"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Unblinking Eye",
+							"shortName": "Unblinking Eye",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -10016,7 +10446,6 @@
 		{
 			"name": "Longstrider",
 			"source": "MOD",
-			"srd": true,
 			"level": 1,
 			"school": "T",
 			"time": [
@@ -10077,10 +10506,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -10222,8 +10647,6 @@
 		{
 			"name": "Comprehend Languages",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -10283,7 +10706,6 @@
 		{
 			"name": "Goodberry",
 			"source": "MOD",
-			"srd": true,
 			"level": 1,
 			"school": "T",
 			"time": [
@@ -10331,7 +10753,6 @@
 		{
 			"name": "Barkskin",
 			"source": "MOD",
-			"srd": true,
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -10412,6 +10833,17 @@
 							"name": "Land",
 							"source": "PHB"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Hunger of the Earth",
+							"shortName": "Hunger of the Earth",
+							"source": "PHB"
+						}
 					}
 				]
 			},
@@ -10420,8 +10852,6 @@
 		{
 			"name": "Arcane Lock",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "A",
 			"time": [
@@ -10454,7 +10884,7 @@
 				}
 			],
 			"entries": [
-				"You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 5 feet of the object, suppresses this spell for 1 minute. Casting {@spell knock} on the object suppresses {@spell arcane lock} for 10 minutes. The arcane lock cannot be dispelled by magic such as {@spell dispel magic|MOD} unless the spell is suppressed.",
+				"You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 5 feet of the object, suppresses this spell for 1 minute. Casting {@spell knock|MOD} on the object suppresses {@spell arcane lock|MOD} for 10 minutes. The arcane lock cannot be dispelled by magic such as {@spell dispel magic|MOD} unless the spell is suppressed.",
 				"While affected by this spell, the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10."
 			],
 			"classes": {
@@ -10462,10 +10892,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -10473,8 +10899,6 @@
 		{
 			"name": "Knock",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -10498,9 +10922,9 @@
 				}
 			],
 			"entries": [
-				"You touch a locked object. The object can be a door, a box, a {@item chest|phb}, a set of {@item manacles|phb}, a padlock, or another object that is locked or barred by mundane means or the {@spell arcane lock}.",
+				"You touch a locked object. The object can be a door, a box, a {@item chest|phb}, a set of {@item manacles|phb}, a padlock, or another object that is locked or barred by mundane means or the {@spell arcane lock|MOD}.",
 				"A target that is held shut by a mundane lock or that is stuck or barred becomes unlocked, unstuck, or unbarred. If the object has multiple locks, only one of them is unlocked.",
-				"If you choose a target that is held shut with {@spell arcane lock}, that spell is suppressed for 10 minutes, during which time the target can be opened and shut normally.",
+				"If you choose a target that is held shut with {@spell arcane lock|MOD}, that spell is suppressed for 10 minutes, during which time the target can be opened and shut normally.",
 				"This spell does not disarm traps upon the object, and may activate any trap associated with opening the object or picking the lock. When you cast the spell, a loud knock, audible from as far away as 300 feet, emanates from the target object."
 			],
 			"miscTags": [
@@ -10527,7 +10951,6 @@
 			"name": "Moonbeam",
 			"source": "MOD",
 			"page": 261,
-			"srd": true,
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -10561,7 +10984,7 @@
 			"entries": [
 				"A silvery beam of pale light shines down in a 5-foot-radius, 40-foot-high cylinder centered on a point within range. Until the spell ends, dim light fills the cylinder.",
 				"When a creature enters the spell's area for the first time on a turn or starts its turn there, it is engulfed in ghostly flames that cause searing pain, and it must make a Constitution saving throw. It takes {@damage 2d10} radiant damage on a failed save, or half as much damage on a successful one.",
-				"A shapechanger or {@class druid}, or a creature under the effect of a {@spell polymorph} spell, makes its saving throw with disadvantage. If it fails, it also instantly reverts to its true form and can't assume a different form until it leaves the spell's light.",
+				"A shapechanger or {@class druid}, or a creature under the effect of a {@spell polymorph|MOD} spell, makes its saving throw with disadvantage. If it fails, it also instantly reverts to its true form and can't assume a different form until it leaves the spell's light.",
 				"The true form of a shapechanger may differ based on circumstance. An infected lycanthrope may revert back to humanoid form upon failing the save of this spell, while a pure lycanthrope's true form is their hybrid form, not their human form.",
 				"On each of your turns after you cast this spell, you can use an action to move the beam up to 60 feet in any direction."
 			],
@@ -10631,7 +11054,6 @@
 			"name": "Pass without Trace",
 			"source": "MOD",
 			"page": 264,
-			"srd": true,
 			"level": 2,
 			"school": "A",
 			"time": [
@@ -10715,6 +11137,17 @@
 							"name": "Shadow",
 							"source": "PHB"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Divine Thief",
+							"shortName": "Divine Thief",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -10722,8 +11155,6 @@
 		{
 			"name": "Spider Climb",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -10778,10 +11209,6 @@
 					{
 						"name": "Warlock",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -10834,7 +11261,6 @@
 		{
 			"name": "Zone of Truth",
 			"source": "MOD",
-			"srd": true,
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -10993,16 +11419,6 @@
 					},
 					{
 						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Battle Smith",
-							"source": "TCE"
-						}
-					},
-					{
-						"class": {
 							"name": "Cleric",
 							"source": "PHB"
 						},
@@ -11057,26 +11473,12 @@
 						"name": "Ranger",
 						"source": "PHB"
 					}
-				],
-				"fromSubclass": [
-					{
-						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Battle Smith",
-							"source": "TCE"
-						}
-					}
 				]
 			}
 		},
 		{
 			"name": "Dispel Magic",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -11132,10 +11534,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -11187,6 +11585,17 @@
 						"subclass": {
 							"name": "Clockwork Soul",
 							"source": "TCE"
+						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Divine Thief",
+							"shortName": "Divine Thief",
+							"source": "PHB"
 						}
 					}
 				]
@@ -11247,10 +11656,6 @@
 					{
 						"name": "Paladin",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -11292,8 +11697,6 @@
 		{
 			"name": "Fireball",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 3,
 			"school": "V",
 			"time": [
@@ -11371,16 +11774,6 @@
 						"subclass": {
 							"name": "Fiend",
 							"source": "PHB"
-						}
-					},
-					{
-						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Artillerist",
-							"source": "TCE"
 						}
 					},
 					{
@@ -11473,7 +11866,6 @@
 		{
 			"name": "Phantom Steed",
 			"source": "MOD",
-			"srd": true,
 			"level": 3,
 			"school": "I",
 			"time": [
@@ -11565,7 +11957,9 @@
 				}
 			],
 			"entries": [
-				"Life-preserving energy radiates from you in an aura with a 30-foot radius. Until the spell ends, the aura moves with you, centered on you. Each nonhostile creature in the aura (including you) has resistance to necrotic damage, and its hit point maximum can't be reduced. In addition, a nonhostile, living creature regains 1 hit point when it starts its turn in the aura with 0 hit points."
+				"Life-preserving energy radiates from you in a large aura, shielding the living and staving off death.",
+				"{@b Target:} Aura 6",
+				"{@b Effect:} All friendly creaures (including you) in the area are resistant to necrotic damage, cannot have their hit point maximum reduced, and have a +2 bonus to death saves. Additionally, whenever a creature starts their turn in the aura with negative hit points, they heal by 2d8 hit points, although this healing cannot bring their hit points above 1."
 			],
 			"damageResist": [
 				"necrotic"
@@ -11657,16 +12051,6 @@
 				"fromSubclass": [
 					{
 						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Battle Smith",
-							"source": "TCE"
-						}
-					},
-					{
-						"class": {
 							"name": "Cleric",
 							"source": "PHB"
 						},
@@ -11691,8 +12075,6 @@
 		{
 			"name": "Death Ward",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 4,
 			"school": "A",
 			"time": [
@@ -11779,16 +12161,6 @@
 					},
 					{
 						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Alchemist",
-							"source": "TCE"
-						}
-					},
-					{
-						"class": {
 							"name": "Warlock",
 							"source": "PHB"
 						},
@@ -11803,7 +12175,6 @@
 		{
 			"name": "Giant Insect",
 			"source": "MOD",
-			"srd": true,
 			"level": 4,
 			"school": "T",
 			"time": [
@@ -11862,7 +12233,6 @@
 		{
 			"name": "Secret Chest",
 			"source": "MOD",
-			"srd": "Secret Chest",
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -11903,10 +12273,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -11926,8 +12292,6 @@
 		{
 			"name": "Locate Creature",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 4,
 			"school": "D",
 			"time": [
@@ -11952,16 +12316,15 @@
 					"type": "timed",
 					"duration": {
 						"type": "hour",
-						"amount": 1
+						"amount": 8
 					},
 					"concentration": true
 				}
 			],
 			"entries": [
-				"Describe or name a creature that is familiar to you. You sense the direction to the creature's location, as long as that creature is within 1,000 feet of you. If the creature is moving, you know the direction of its movement.",
-				"The spell can locate a specific creature known to you, or the nearest creature of a specific kind (such as a human or a {@creature unicorn}), so long as you have seen such a creature up close\u2014within 30 feet\u2014at least once. If the creature you described or named is in a different form, such as being under the effects of a {@spell polymorph} spell, this spell doesn't locate the creature.",
-				"If you know the true name of the creature and speak it while casting this spell, the range of the spell expands to ten miles, and you can find them even if they are in a different form. If the creature is in a named settlement or region, you learn the name of that area.",
-				"This spell can't locate a creature if running water at least 10 feet wide blocks a direct path between you and the creature."
+				"Describe or name a creature that is familiar to you. You sense the direction to the creature's location, as long as that creature is within 10 miles of you. If the creature is moving, you know the direction of its movement.",
+				"The spell can locate a specific creature known to you, or the nearest creature of a specific kind (such as a human or a {@creature unicorn}), so long as you have seen such a creature up close\u2014within 30 feet\u2014at least once. If the creature you described or named is in a different form, such as being under the effects of a {@spell polymorph|MOD} spell, this spell doesn't locate the creature.",
+				"If you know the true name of the creature and speak it while casting this spell, the range of the spell expands to 500 miles, and you can find them even if they are in a different form. If the creature is in a named settlement or region, you learn the name of that area."
 			],
 			"classes": {
 				"fromClassList": [
@@ -12017,6 +12380,17 @@
 							"name": "Land",
 							"source": "PHB"
 						}
+					},
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of Vengeance",
+							"shortName": "Vengeance",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -12024,7 +12398,6 @@
 		{
 			"name": "Resilient Sphere",
 			"source": "MOD",
-			"srd": "Resilient Sphere",
 			"level": 4,
 			"school": "V",
 			"time": [
@@ -12087,10 +12460,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -12120,7 +12489,6 @@
 		{
 			"name": "Polymorph",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "T",
 			"time": [
@@ -12151,11 +12519,26 @@
 				}
 			],
 			"entries": [
-				"You touch a creature and transform them into a new form. An unwilling creature must make a Wisdom saving throw to avoid the effect. The spell has no effect on a shapechanger or a creature with 0 hit points.",
-				"The transformation lasts for the duration, or until the target drops to 0 hit points or dies. The new form can be {@filter any beast|bestiary|source=MM|type=beast|miscellaneous=!swarm} from the Monster Manual whose challenge rating is equal to or less than half the target's (or the target's level, if it doesn't have a challenge rating), rounded down. The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast. It retains its alignment and personality.",
-				"The target assumes the hit points of its new form. When it reverts to its normal form, the creature returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form, and the target takes an additional {@dice 4d8} necrotic damage that cannot be resisted or reduced by any means. The target takes the same amount of damage if the caster drops concentration on the spell. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious.",
-				"The creature is limited in the actions it can perform by the nature of its new form, and it can't speak, cast spells, or take any other action that requires hands or speech.",
-				"The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment."
+				"{@b Target:} Touch",
+				"{@b Restrictions:} Not a shapechanger, not on {@condition Death's Door}",
+				"{@b Save:} Wisdom; willing creatures can automatically fail",
+				"{@b Effect:} Target is transformed into a {@filter any beast|bestiary|source=MM|type=beast|miscellaneous=!swarm} whose CR is equal to or less than the target's CR/level. The target's game statistics are replaced by the chosen beast, including their mental stats and hit points. The transformed creature retains its alignment and personality.. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak, cast spells, or take any other action that requires hands or speech. The creature's gear melds into their new form, and they cannot use or benefit from any of their equipment.",
+				"{@b End:} The spell ends early if the new form's HP is reduced to 0. When the spell ends, the creature returns to the number of hit points it had before transforming. Any excess damage carries over to its original form.  If the spell ends due to being reduced to 0 hit points, or from the caster failing a concentration save, the target also takes an additional {@damage 4d8} necrotic damage.",
+				"{@b Immunity:} Once a character has been transformed by polymorph, they cannot be transformed again for 1 minute.",
+				{
+					"type": "inset",
+					"name": "Creature Blocks",
+					"entries": [
+						"Usage of polymorph should obey the rules for {@variantrule Using Creature Statblocks for Players|MOD}."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Druids, Shapechangers, and Polymorph",
+					"entries": [
+						"Shapechangers are creatures who are explicitly tagged as 'shapechanger', or have a trait named 'Shapechanger'. Druids, despite possessing Wild Shape, are not automatically considered shapechangers."
+					]
+				}
 			],
 			"savingThrow": [
 				"wisdom"
@@ -12187,6 +12570,17 @@
 							"name": "Trickery",
 							"source": "PHB"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Divine Thief",
+							"shortName": "Divine Thief",
+							"source": "PHB"
+						}
 					}
 				]
 			},
@@ -12200,8 +12594,6 @@
 		{
 			"name": "Stoneskin",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 4,
 			"school": "A",
 			"time": [
@@ -12338,7 +12730,6 @@
 		{
 			"name": "Animate Objects",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "T",
 			"time": [
@@ -12460,10 +12851,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -12529,7 +12916,6 @@
 		{
 			"name": "Contagion",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "N",
 			"time": [
@@ -12662,6 +13048,17 @@
 							"name": "Spores",
 							"source": "TCE"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Mendicant-Sage",
+							"shortName": "Mendicant-Sage",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -12669,7 +13066,6 @@
 		{
 			"name": "Mislead",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "I",
 			"time": [
@@ -12715,6 +13111,10 @@
 					{
 						"name": "Bard",
 						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
 					}
 				],
 				"fromClassListVariant": [
@@ -12751,7 +13151,6 @@
 		{
 			"name": "Reincarnate",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "T",
 			"time": [
@@ -12993,8 +13392,9 @@
 			],
 			"entries": [
 				"You transmute your quiver so it produces an endless supply of ammunition, which seems to leap into your hand when you reach for it.",
-				"When you cast the spell, and on each of your turns until the spell ends, you can use a bonus action to make two attacks with a weapon that uses ammunition from the quiver. Each time you make such a ranged attack, your quiver magically replaces the piece of ammunition you used with a similar piece of nonmagical ammunition. Any pieces of ammunition created by this spell disintegrate when the spell ends. If the quiver leaves your possession, the spell ends.",
-				"This spell can duplicate magical ammunition contained within your quiver as long as the ammunition is not an artifact. The ammunition produced is clearly magical in nature, and looks visibly transparent."
+				"{@b Target:} Self",
+				"{@b Effect:} You may make two ranged attacks with a weapon that uses ammunition from the quiver. Your quiver produces ammunition for these attacks, which can be a copy of any non-artifact ammunition within the quiver. Any ammo produced by this spell are visibly ephemeral and disintegreates when the spell ends.",
+				"{@b Bonus:} As a bonus acton on subsequent turns, you may repeat the Effect of this spell."
 			],
 			"classes": {
 				"fromClassList": [
@@ -13008,7 +13408,6 @@
 		{
 			"name": "Instant Summons",
 			"source": "MOD",
-			"srd": "Instant Summons",
 			"level": 5,
 			"school": "C",
 			"time": [
@@ -13046,7 +13445,7 @@
 				"You touch an object weighing 10 pounds or less whose longest dimension is 6 feet or less. The spell leaves an invisible mark on its surface and invisibly inscribes the name of the item on the sapphire you use as the material component. Each time you cast this spell, you must use a different sapphire.",
 				"At any time thereafter, you can use your action to speak the item's name and crush the sapphire. The item instantly appears in your hand regardless of physical or planar distances, and the spell ends.",
 				"If another creature is holding or carrying the item, crushing the sapphire doesn't transport the item to you, but instead you learn who the creature possessing the object is and roughly where that creature is located at that moment.",
-				"{@spell Dispel magic} or a similar effect successfully applied to the sapphire ends this spell's effect."
+				"{@spell Dispel magic|MOD} or a similar effect successfully applied to the sapphire ends this spell's effect."
 			],
 			"classes": {
 				"fromClassList": [
@@ -13064,7 +13463,6 @@
 		{
 			"name": "Magic Jar",
 			"source": "MOD",
-			"srd": true,
 			"level": 7,
 			"school": "N",
 			"time": [
@@ -13097,7 +13495,7 @@
 			],
 			"entries": [
 				"Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell's material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or use reactions. The only action you can take is to project your soul up to 100 feet out of the container, either returning to your living body (and ending the spell) or attempting to possess a humanoid's body.",
-				"You can attempt to possess any humanoid within 100 feet of you that you can see (creatures warded by a {@spell protection from evil and good} or {@spell magic circle} spell can't be possessed). The target must make a Charisma saving throw. On a failure, your soul moves into the target's body, and the target's soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.",
+				"You can attempt to possess any humanoid within 100 feet of you that you can see (creatures warded by a {@spell protection from extraplanar beings|MOD} or {@spell magic circle|MOD} spell can't be possessed). The target must make a Charisma saving throw. On a failure, your soul moves into the target's body, and the target's soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.",
 				"Once you possess a creature's body, you control it. Your game statistics are replaced by the statistics of the creature, though you retain your alignment. Since your statistics are replaced, you lose the usage of all class features.",
 				"Meanwhile, the possessed creature's soul can perceive from the container using its own senses, but it can't move or take actions at all.",
 				"While possessing a body, you can use your action to return from the host body to the container if it is within 100 feet of you, returning the host creature's soul to its body. If the host body dies while you're in it, the creature dies, and you must make a Charisma saving throw against your own spellcasting DC. On a success, you return to the container if it is within 100 feet of you. Otherwise, you die.",
@@ -13126,8 +13524,6 @@
 		{
 			"name": "Irresistible Dance",
 			"source": "MOD",
-			"srd": "Irresistible Dance",
-			"basicRules": true,
 			"level": 6,
 			"school": "E",
 			"time": [
@@ -13181,7 +13577,6 @@
 		{
 			"name": "Wall of Ice",
 			"source": "MOD",
-			"srd": true,
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -13252,8 +13647,6 @@
 		{
 			"name": "Flying Sword",
 			"source": "MOD",
-			"srd": "Arcane Sword",
-			"basicRules": true,
 			"level": 7,
 			"school": "V",
 			"time": [
@@ -13321,8 +13714,6 @@
 		{
 			"name": "Fire Storm",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 7,
 			"school": "V",
 			"time": [
@@ -13406,8 +13797,10 @@
 				}
 			],
 			"entries": [
-				"You conjure a vine that sprouts from the ground in an unoccupied space of your choice that you can see within range. When you cast this spell, you can direct the vine to lash out at a creature within 30 feet of it that you can see. That creature must succeed on a Strength saving throw or be pulled 30 feet directly toward the vine and become {@condition restrained}. A {@condition restrained} creature may make a Strength or Dexterity saving throw to escape the vine at the end of its turns. If the vine is subjected to fire damage, or takes 20 or more damage in a single turn, it immediately releases any {@condition restrained} target.",
-				"Until the spell ends, you can direct the vine to lash out at the same creature or another one as a bonus action on each of your turns, although the vine can only restrain one creature."
+				"You conjure a great vine from the earth to ensnare your foes.",
+				"{@b Target:} Range 6 Totem, Sight",
+				"{@b Totem:} Great Vine, AC 15, no HP. When you cast the spell (and as a bonus action on each of your following turns) you can cause the vine to lash out at a Huge or smaller creature within Range 6 that you can see. Target must make a Strength save or become {@condition restrained} by the Vine and pulled 6 spaces directly toward it. The Vine can restrain only one target at a time. If the Vine takes any fire damage, or at least 20 damage in a single turn, it releases any restrained targets.",
+				"{@b End:} A {@condition restrained} creature may make a Strength or Dexterity save at the end of their turns to escape. Additionally, if the Vine takes any fire damage, or at least 20 other damage, it releases its target."
 			],
 			"savingThrow": [
 				"strength"
@@ -13440,6 +13833,17 @@
 							"name": "Nature",
 							"source": "PHB"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Hunger of the Earth",
+							"shortName": "Hunger of the Earth",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -13447,8 +13851,6 @@
 		{
 			"name": "Maze",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 8,
 			"school": "C",
 			"time": [
@@ -13460,8 +13862,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "feet",
-					"amount": 5
+					"type": "touch"
 				}
 			},
 			"components": {
@@ -13479,9 +13880,11 @@
 				}
 			],
 			"entries": [
-				"You banish a creature that you can see within range into a labyrinthine demiplane. The target remains there for the duration or until it escapes the maze.",
-				"The target can use its action to attempt to escape. When it does so, it makes a Intelligence saving throw against your spell save DC. If it succeeds, it escapes, and the spell ends (a {@creature minotaur} or {@creature goristro} demon automatically succeeds).",
-				"When the spell ends, the target reappears in the space it left or, if that space is occupied, in the nearest unoccupied space."
+				"You banish a single foe into a mystic labyrinthe.",
+				"{@b Target:} Touch, Sight",
+				"{@b Effect:} Target is banished into a labyrinthine demiplane. The target remains there until the spell expires or it escapes.",
+				"{@b End:} A creature can use its action to make an Intelligence save; on success, the spell ends, and the creature returns to the space it left (or the nearest unoccupied space).",
+				"{@b Special:} Certain creatures with innate mastery over mazes (such as {@creature minotaur|minotaurs} or {@creature goristro} demons) automatically pass the save to escape."
 			],
 			"miscTags": [
 				"SGT"
@@ -13501,7 +13904,6 @@
 		{
 			"name": "Wish",
 			"source": "MOD",
-			"srd": true,
 			"level": 9,
 			"school": "C",
 			"time": [
@@ -13531,10 +13933,10 @@
 					"type": "list",
 					"items": [
 						"You create one object of up to 25,000 gp in value that isn't a magic item. The object can be no more than 300 feet in any dimension, and it appears in an unoccupied space you can see on the ground.",
-						"You allow up to twenty creatures that you can see to regain all hit points, and you end all effects on them described in the {@spell greater restoration} spell.",
+						"You allow up to twenty creatures that you can see to regain all hit points, and you end all effects on them described in the {@spell greater restoration|MOD} spell.",
 						"You grant up to ten creatures that you can see resistance to a damage type you choose.",
 						"You grant up to ten creatures you can see immunity to a single spell or other magical effect for 8 hours. For instance, you could make yourself and all your companions immune to a {@creature lich}'s life drain attack.",
-						"You undo a single recent event by forcing a reroll of any roll made within the last round (including your last turn). Reality reshapes itself to accommodate the new result. For example, a {@spell wish} spell could undo an opponent's successful save, a foe's critical hit, or a friend's failed save. You can force the reroll to be made with advantage or disadvantage, and you can choose whether to use the reroll or the original roll."
+						"You undo a single recent event by forcing a reroll of any roll made within the last round (including your last turn). Reality reshapes itself to accommodate the new result. For example, a {@spell wish|MOD} spell could undo an opponent's successful save, a foe's critical hit, or a friend's failed save. You can force the reroll to be made with advantage or disadvantage, and you can choose whether to use the reroll or the original roll."
 					]
 				},
 				"You might be able to achieve something beyond the scope of the above examples. State your wish to the DM as precisely as possible. The DM has great latitude in ruling what occurs in such an instance; the greater the wish, the greater the likelihood that something goes wrong. This spell might simply fail, the effect you desire might only be partly achieved, or you might suffer some unforeseen consequence as a result of how you worded the wish. For example, wishing that a villain were dead might propel you forward in time to a period when that villain is no longer alive, effectively removing you from the game. Similarly, wishing for a legendary magic item or artifact might instantly transport you to the presence of the item's current owner.",
@@ -13562,13 +13964,23 @@
 			"miscTags": [
 				"HL",
 				"SGT"
-			]
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Sorcerer",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
+					}
+				]
+			}
 		},
 		{
 			"name": "Time Stop",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 9,
 			"school": "T",
 			"time": [
@@ -13671,7 +14083,6 @@
 		{
 			"name": "Weird",
 			"source": "MOD",
-			"srd": true,
 			"level": 9,
 			"school": "I",
 			"time": [
@@ -13729,7 +14140,6 @@
 		{
 			"name": "Storm of Vengeance",
 			"source": "MOD",
-			"srd": true,
 			"level": 9,
 			"school": "C",
 			"time": [
@@ -13822,8 +14232,6 @@
 		{
 			"name": "Suggestion",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -13854,9 +14262,12 @@
 				}
 			],
 			"entries": [
-				"You suggest a course of activity (limited to a sentence or two) and magically influence a creature you can see within range that can hear and understand you. Creatures that can't be {@condition charmed} are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act ends the spell.",
-				"The target must make a Charisma saving throw. On a failed save, it pursues the course of action you described to the best of its ability. The suggested course of action can continue for the entire duration. If the suggested activity can be completed in a shorter time, the spell ends when the subject finishes what it was asked to do.",
-				"You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a knight give her warhorse to the first beggar she meets. If the condition isn't met before the spell expires, the activity isn't performed.",
+				"You suggest a course of activity (limited to a sentence or two) and attempt to influence a creature to obey.",
+				"{@b Target:} Range 6, Sight",
+				"{@b Restrictions:} Target must be able to hear and understand you, cannot be actively in combat, and cannot be immune to {@condition charmed}. The suggestion must be worded in a way to sound reasonable to the target, and asking the creature to take acts directly harmful to them (such as injuring itself) automatically ends the spell.",
+				"{@b Save:} Charisma",
+				"{@b Fail:} The target pursues the course of action to the best of its ability. You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a knight give her warhorse to the first beggar she meets. If the condition isn't met before the spell expires, the activity isn't performed.",
+				"{@b Effect:} The spell ends when the duration expires, the target completes the suggested activity, or you/your allies damage the target.",
 				"If you or any of your companions damage the target, the spell ends."
 			],
 			"savingThrow": [
@@ -13895,7 +14306,8 @@
 						},
 						"subclass": {
 							"name": "Knowledge",
-							"source": "PHB"
+							"source": "PHB",
+							"shortName": "Knowledge"
 						}
 					}
 				]
@@ -13904,8 +14316,6 @@
 		{
 			"name": "Charm Person",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -14004,6 +14414,17 @@
 							"name": "Fey Wanderer",
 							"source": "TCE"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Divine Thief",
+							"shortName": "Divine Thief",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -14011,7 +14432,6 @@
 		{
 			"name": "Compulsion",
 			"source": "MOD",
-			"srd": true,
 			"level": 4,
 			"school": "E",
 			"time": [
@@ -14094,8 +14514,6 @@
 		{
 			"name": "Dominate Monster",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 8,
 			"school": "E",
 			"time": [
@@ -14126,10 +14544,13 @@
 				}
 			],
 			"entries": [
-				"You attempt to beguile a creature that you can see within range. It must succeed on a Charisma saving throw or be {@condition charmed} by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw.",
-				"While the creature is {@condition charmed}, you have a telepathic link with it as long as the two of you are on the same plane of existence. You can use this telepathic link to issue commands to the creature while you are conscious (no action required), which it does its best to obey. You can specify a simple and general course of action, such as \"Attack that creature,\" \"Run over there,\" or \"Fetch that object.\" If the creature completes the order and doesn't receive further direction from you, it defends and preserves itself to the best of its ability.",
-				"You can use your action to take total and precise control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn't do anything that you don't allow it to do. During this time, you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
-				"Each time the target takes damage, it makes a new Charisma saving throw against the spell. If the saving throw succeeds, the spell ends."
+				"You attempt to dominate a creature, placing them under your control.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Save:} Charisma; target has advantage on the save if you or your allies are fighting it.",
+				"{@b Pass:} The target is {@condition charmed} by you until the end of its next turn, but is not compelled to obey you.",
+				"{@b Fail:} Target is {@condition charmed} by you, and you may telepathically communicate with it as long as you are on the same plane. The target does its best to obey your orders. You can specify a simple and general course of action, such as \"Attack that creature,\" \"Run over there,\" or \"Fetch that object.\" If the creature completes the order and doesn't receive further direction from you, it defends and preserves itself to the best of its ability.",
+				"You can use your action to take total  control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn't do anything that you don't allow it to do. During this time you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
+				"{@b End:} Whenever the target takes damage, it may repeat the save, ending the spell on a success."
 			],
 			"entriesHigherLevel": [
 				{
@@ -14144,7 +14565,7 @@
 				"charmed"
 			],
 			"savingThrow": [
-				"wisdom"
+				"charisma"
 			],
 			"miscTags": [
 				"SGT"
@@ -14176,8 +14597,6 @@
 		{
 			"name": "Dominate Person",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 5,
 			"school": "E",
 			"time": [
@@ -14208,10 +14627,14 @@
 				}
 			],
 			"entries": [
-				"You attempt to beguile a humanoid that you can see within range. It must succeed on a Charisma saving throw or be {@condition charmed} by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw.",
-				"While the target is {@condition charmed}, you have a telepathic link with it as long as the two of you are on the same plane of existence. You can use this telepathic link to issue commands to the creature while you are conscious (no action required), which it does its best to obey. You can specify a simple and general course of action, such as \"Attack that creature,\" \"Run over there,\" or \"Fetch that object.\" If the creature completes the order and doesn't receive further direction from you, it defends and preserves itself to the best of its ability.",
-				"You can use your action to take total and precise control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn't do anything that you don't allow it to do. During this time you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
-				"Each time the target takes damage, it makes a new Charisma saving throw against the spell. If the saving throw succeeds, the spell ends."
+				"You attempt to dominate a humanoid, placing them under your control.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Restrictions:} Humanoid",
+				"{@b Save:} Charisma; target has advantage on the save if you or your allies are fighting it.",
+				"{@b Pass:} The target is {@condition charmed} by you until the end of its next turn, but is not compelled to obey you.",
+				"{@b Fail:} Target is {@condition charmed} by you, and you may telepathically communicate with it as long as you are on the same plane. The target does its best to obey your orders. You can specify a simple and general course of action, such as \"Attack that creature,\" \"Run over there,\" or \"Fetch that object.\" If the creature completes the order and doesn't receive further direction from you, it defends and preserves itself to the best of its ability.",
+				"You can use your action to take total  control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn't do anything that you don't allow it to do. During this time you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
+				"{@b End:} Whenever the target takes damage, it may repeat the save, ending the spell on a success."
 			],
 			"entriesHigherLevel": [
 				{
@@ -14312,6 +14735,28 @@
 							"name": "Order",
 							"source": "TCE"
 						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Divine Thief",
+							"shortName": "Divine Thief",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Aberrant Mind",
+							"shortName": "Aberrant Mind",
+							"source": "TCE"
+						}
 					}
 				]
 			}
@@ -14319,7 +14764,6 @@
 		{
 			"name": "Enthrall",
 			"source": "MOD",
-			"srd": true,
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -14376,7 +14820,6 @@
 		{
 			"name": "Geas",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "E",
 			"time": [
@@ -14407,7 +14850,7 @@
 			"entries": [
 				"You place a magical command on a creature that you can see within range, forcing it to carry out some service or refrain from some action or course of activity as you decide. If the creature can understand you, it must succeed on a Charisma saving throw or become {@condition charmed} by you for the duration. While the creature is {@condition charmed} by you, it takes {@damage 5d10} psychic damage each time it acts in a manner directly counter to your instructions, but no more than once each day. A creature that can't understand you is unaffected by the spell.",
 				"You can issue any command you choose, short of an activity that would result in certain death. Should you issue a suicidal command, the spell ends.",
-				"You can end the spell early by using an action to dismiss it. A {@spell remove curse}, {@spell greater restoration}, or {@spell wish} spell also ends it."
+				"You can end the spell early by using an action to dismiss it. A {@spell remove curse}, {@spell greater restoration|MOD}, or {@spell wish|MOD} spell also ends it."
 			],
 			"entriesHigherLevel": [
 				{
@@ -14473,8 +14916,6 @@
 		{
 			"name": "Mass Suggestion",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 6,
 			"school": "E",
 			"time": [
@@ -14828,10 +15269,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -15041,10 +15478,6 @@
 					{
 						"name": "Ranger",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -15192,10 +15625,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -15240,7 +15669,7 @@
 						"It extinguishes unprotected flames in its area that are torch-sized or smaller.",
 						"It hedges out vapor, gas, and fog that can be dispersed by strong wind.",
 						"The area is difficult terrain for creatures other than you.",
-						"The attack rolls of ranged  attacks have disadvantage if the attacks pass in or out of the wind, and any ranged attack that passes in or out of the wind automatically misses."
+						"The attack rolls of ranged attacks have disadvantage if the attacks pass in or out of the wind."
 					]
 				}
 			],
@@ -15500,10 +15929,6 @@
 					{
 						"name": "Sorcerer",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -15556,10 +15981,6 @@
 					{
 						"name": "Sorcerer",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -15693,6 +16114,19 @@
 					{
 						"name": "Warlock",
 						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Maiden of Battle",
+							"shortName": "Maiden of Battle",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -16064,7 +16498,6 @@
 		{
 			"name": "Grave Assault",
 			"source": "MOD",
-			"srd": true,
 			"level": 0,
 			"school": "N",
 			"time": [
@@ -16151,7 +16584,6 @@
 		{
 			"name": "Eldritch Blast",
 			"source": "MOD",
-			"srd": true,
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -16205,8 +16637,6 @@
 		{
 			"name": "Fire Bolt",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -16265,10 +16695,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -16276,8 +16702,6 @@
 		{
 			"name": "Sacred Flame",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -16352,7 +16776,6 @@
 		{
 			"name": "Vicious Mockery",
 			"source": "MOD",
-			"srd": true,
 			"level": 0,
 			"school": "E",
 			"time": [
@@ -16414,8 +16837,6 @@
 		{
 			"name": "Acid Splash",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 0,
 			"school": "C",
 			"time": [
@@ -16476,10 +16897,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			}
@@ -16552,8 +16969,6 @@
 		{
 			"name": "Magic Missile",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -16622,16 +17037,6 @@
 							"name": "Arcana",
 							"source": "SCAG"
 						}
-					},
-					{
-						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Armorer",
-							"source": "TCE"
-						}
 					}
 				]
 			}
@@ -16639,7 +17044,6 @@
 		{
 			"name": "Sleet Storm",
 			"source": "MOD",
-			"srd": true,
 			"level": 3,
 			"school": "C",
 			"time": [
@@ -16671,9 +17075,13 @@
 				}
 			],
 			"entries": [
-				"Until the spell ends, freezing rain and sleet fall in a 20-foot-tall cylinder with a 40-foot radius centered on a point you choose within range. The area is heavily obscured, and exposed flames in the area are doused.",
-				"The ground in the area is covered with slick ice, making it difficult terrain. When a creature enters the spell's area for the first time on a turn or starts its turn there, it must make a Strength saving throw. On a failed save, it falls {@condition prone}.",
-				"If a creature starts its turn in the spell's area and is concentrating on a spell, the creature must make a successful Constitution saving throw against your spell save DC or lose concentration."
+				"{@i Freezing rain and sleet pour down, coating the ground in ice.}",
+				"{@b Target:} Range 30 Cylinder 8 Height 4",
+				"{@b Effect:} The area is a {@variantrule Hazard|MOD}. Concentrating creatures that start their turn there also make the Constitution save. The area is {@quickref Vision and Light|PHB|2||heavily obscured} and {@quickref difficult terrain||3}, and exposed flames in it go out.",
+				"{@b Save:} Strength ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@condition Prone}",
+				"{@b Save:} Constitution (start of turn, if concentrating)",
+				"{@b Fail:} Loses concentration"
 			],
 			"conditionInflict": [
 				"prone"
@@ -16743,13 +17151,82 @@
 						}
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "cylinder",
+				"target.template.size": 40,
+				"target.template.height": 20,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"name": "Strength Save",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"name": "Constitution Save",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			]
 		},
 		{
 			"name": "Detect Magic",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -16799,10 +17276,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -16838,7 +17311,6 @@
 		{
 			"name": "Protection from Extraplanar Beings",
 			"source": "MOD",
-			"srd": true,
 			"level": 1,
 			"school": "A",
 			"time": [
@@ -16958,8 +17430,6 @@
 		{
 			"name": "Thunderwave",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -17041,26 +17511,6 @@
 					},
 					{
 						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Artillerist",
-							"source": "TCE"
-						}
-					},
-					{
-						"class": {
-							"name": "Artificer",
-							"source": "TCE"
-						},
-						"subclass": {
-							"name": "Armorer",
-							"source": "TCE"
-						}
-					},
-					{
-						"class": {
 							"name": "Warlock",
 							"source": "PHB"
 						},
@@ -17088,6 +17538,17 @@
 						"subclass": {
 							"name": "Four Elements",
 							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Storm Sorcery",
+							"shortName": "Storm",
+							"source": "XGE"
 						}
 					}
 				]
@@ -17197,7 +17658,21 @@
 				}
 			],
 			"entries": [
-				"Choose one creature you can see within range. Yellow strips of magical energy loop around the creature. The target must succeed on a Strength saving throw, or its flying speed (if any) is reduced to 0 feet for the spell's duration. An airborne creature affected by this spell safely descends at 60 feet per round until it reaches the ground or the spell ends."
+				"You try to bind a flying creature with yellow strips of magical energy.",
+				"{@b Target:} Range 60",
+				"{@b Restrictions:} Large or smaller creature",
+				"{@b Save:} Strength",
+				"{@b Fail:} The creature's flying speed is reduced to 0 for the spell's duration.",
+				"{@b Pass:} The creature cannot increase its elevation through flight until the end of its next turn."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell at 3rd level or higher, you can affect Huge creatures. When you cast this spell at 5th level or higher, you can affect Gargantuan creatures."
+					]
+				}
 			],
 			"savingThrow": [
 				"strength"
@@ -17220,8 +17695,6 @@
 		{
 			"name": "Web",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "C",
 			"time": [
@@ -17284,10 +17757,6 @@
 					{
 						"name": "Druid",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -17329,7 +17798,6 @@
 		{
 			"name": "Black Tentacles",
 			"source": "MOD",
-			"srd": "Black Tentacles",
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -17467,9 +17935,12 @@
 				}
 			],
 			"entries": [
-				"A whirlwind howls down to a point that you can see on the ground within range. The whirlwind is a 10-foot-radius, 30-foot-high cylinder centered on that point. Until the spell ends, you can use your action to move the whirlwind up to 30 feet in any direction along the ground. The whirlwind sucks up any Medium or smaller objects that aren't secured to anything and that aren't worn or carried by anyone.",
-				"A creature must make a Constitution saving throw the first time on a turn that it enters the whirlwind or that the whirlwind enters its space, including when the whirlwind first appears. A creature takes {@damage 10d6} bludgeoning damage on a failed save, or half as much damage on a successful one. In addition, a Large or smaller creature that fails the save must succeed on a Strength saving throw or become {@condition restrained} in the whirlwind until the spell ends. When a creature starts its turn {@condition restrained} by the whirlwind, the creature is pulled 5 feet higher inside it, unless the creature is at the top. A {@condition restrained} creature moves with the whirlwind and falls when the spell ends, unless the creature has some means to stay aloft.",
-				"A {@condition restrained} creature can use an action to make a Strength or Dexterity check (their choice) against your spell save DC. If successful, the creature is no longer {@condition restrained} by the whirlwind and is hurled {@dice 3d6 × 10} feet away from it in a random direction."
+				"{@b Target:} Range 20 Cylinder (2R, 6H)",
+				"{@b Action:} Move the area up to 30 feet along the ground",
+				"{@b Effect:} Ranged attacks passing through the Whirlwind automatically miss. 1/round, when a creature enters the Whirlwind, or the Whirlwind enters a creature's space, a creature must make a Save (below).",
+				"{@b Save:} Constitution",
+				"{@b Fail:} The creature takes {@damage 10d6} bludgeoning damage. If they are Large or smaller, they must then make a Strength save or become {@condition restrained} by the Whirlwind. When a creature starts their turn {@condition restrained} by the Whirlwind, they are dragged up to the top of the Whirlwind; if they are already at the top, they are hurled 40 feet in a random horizontal direction and are no longer restrained. If a {@condition restrained} creature leaves the area of the Whirlwind, they are no longer restrained.",
+				"{@b Pass:} Half damage, no other effects."
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -17505,8 +17976,6 @@
 		{
 			"name": "Levitate",
 			"source": "MOD",
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -17560,10 +18029,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				]
 			},
@@ -17577,7 +18042,6 @@
 		{
 			"name": "Planar Binding",
 			"source": "MOD",
-			"srd": true,
 			"level": 5,
 			"school": "A",
 			"time": [
@@ -17612,7 +18076,7 @@
 				}
 			],
 			"entries": [
-				"With this spell, you attempt to bind a {@filter celestial|bestiary|type=celestial|miscellaneous=!swarm}, an {@filter elemental|bestiary|type=elemental|miscellaneous=!swarm}, a {@filter fey|bestiary|type=fey|miscellaneous=!swarm}, or a {@filter fiend|bestiary|type=fiend|miscellaneous=!swarm} to your service. The creature must be within range for the entire casting of the spell. (Typically, the creature is first summoned into the center of an inverted {@spell magic circle} in order to keep it trapped while this spell is cast.) At the completion of the casting, the target must make a Charisma saving throw. On a failed save, it is bound to serve you for the duration. If the creature was summoned or created by another spell, that spell's duration is extended to match the duration of this spell.",
+				"With this spell, you attempt to bind a {@filter celestial|bestiary|type=celestial|miscellaneous=!swarm}, an {@filter elemental|bestiary|type=elemental|miscellaneous=!swarm}, a {@filter fey|bestiary|type=fey|miscellaneous=!swarm}, or a {@filter fiend|bestiary|type=fiend|miscellaneous=!swarm} to your service. The creature must be within range for the entire casting of the spell. (Typically, the creature is first summoned into the center of an inverted {@spell magic circle|MOD} in order to keep it trapped while this spell is cast.) At the completion of the casting, the target must make a Charisma saving throw. On a failed save, it is bound to serve you for the duration. If the creature was summoned or created by another spell, that spell's duration is extended to match the duration of this spell.",
 				"A bound creature must follow your instructions to the best of its ability. You might command the creature to accompany you on an adventure, to guard a location, or to deliver a message. The creature obeys the letter of your instructions, but if the creature is hostile to you, it strives to twist your words to achieve its own objectives. If the creature carries out your instructions completely before the spell ends, it travels to you to report this fact if you are on the same plane of existence. If you are on a different plane of existence, it returns to the place where you bound it and remains there until the spell ends."
 			],
 			"entriesHigherLevel": [
@@ -17673,7 +18137,6 @@
 		{
 			"name": "Darkvision",
 			"source": "MOD",
-			"srd": true,
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -17734,10 +18197,6 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "TCE"
 					}
 				],
 				"fromSubclass": [
@@ -17840,8 +18299,11 @@
 				}
 			],
 			"entries": [
-				"Dragonflame envelops your feet, granting you explosive speed. For the duration, your speed increases by 20 feet and moving doesn't provoke opportunity attacks.",
-				"When you move within 5 feet of a creature or an object that isn't being worn or carried, it takes {@damage 1d6} fire damage from your trail of heat. A creature or object can take this damage only once during a turn."
+				"Dragonflame envelops your feet, granting you explosive speed.",
+				"{@b Target:} Self",
+				"{@b Effect:} For the duration, your speed increases by 20 feet and moving doesn't provoke opportunity attacks.",
+				"When you move within 5 feet of a creature or an object that isn't being worn or carried, it takes {@damage 4} fire damage from your trail of heat. A creature or object can take this damage only once per round.",
+				"{@b End:} You may consume the spell's energy to empower a leap. You may spend movement up to your speed to jump that distance horizontally, and half that distance vertically, in any combination. The spell then ends."
 			],
 			"entriesHigherLevel": [
 				{
@@ -17858,10 +18320,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "TCE"
-					},
-					{
 						"name": "Ranger",
 						"source": "PHB"
 					},
@@ -17872,6 +18330,19 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of Vengeance",
+							"shortName": "Vengeance",
+							"source": "PHB"
+						}
 					}
 				]
 			},
@@ -17954,6 +18425,19 @@
 					{
 						"name": "Wizard",
 						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Sorcerer",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Draconic Bloodline",
+							"shortName": "Draconic",
+							"source": "PHB"
+						}
 					}
 				]
 			}
@@ -18305,7 +18789,6 @@
 			"name": "Freezing Sphere",
 			"source": "MOD",
 			"page": 263,
-			"srd": "Freezing Sphere",
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -18374,8 +18857,6 @@
 			"name": "Augury",
 			"source": "MOD",
 			"page": 215,
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -18433,7 +18914,6 @@
 			"name": "Awaken",
 			"source": "MOD",
 			"page": 216,
-			"srd": true,
 			"level": 5,
 			"school": "T",
 			"time": [
@@ -18496,7 +18976,6 @@
 			"name": "Circle of Death",
 			"source": "MOD",
 			"page": 221,
-			"srd": true,
 			"level": 6,
 			"school": "N",
 			"time": [
@@ -18567,7 +19046,6 @@
 			"name": "Clairvoyance",
 			"source": "MOD",
 			"page": 222,
-			"srd": true,
 			"level": 3,
 			"school": "D",
 			"time": [
@@ -18624,6 +19102,19 @@
 						"name": "Wizard",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Barbarian",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Path of the Ancestral Guardian",
+							"shortName": "Ancestral Guardian",
+							"source": "XGE"
+						}
+					}
 				]
 			}
 		},
@@ -18631,7 +19122,6 @@
 			"name": "Clone",
 			"source": "MOD",
 			"page": 222,
-			"srd": true,
 			"level": 8,
 			"school": "N",
 			"time": [
@@ -18680,7 +19170,6 @@
 			"name": "Contingency",
 			"source": "MOD",
 			"page": 227,
-			"srd": true,
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -18730,7 +19219,6 @@
 			"name": "Continual Flame",
 			"source": "MOD",
 			"page": 227,
-			"srd": true,
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -18774,10 +19262,6 @@
 					{
 						"name": "Cleric",
 						"source": "PHB"
-					},
-					{
-						"name": "Artificer",
-						"source": "PHB"
 					}
 				]
 			}
@@ -18786,7 +19270,6 @@
 			"name": "Create Undead",
 			"source": "MOD",
 			"page": 229,
-			"srd": true,
 			"level": 6,
 			"school": "N",
 			"time": [
@@ -18858,8 +19341,6 @@
 			"name": "Divination",
 			"source": "MOD",
 			"page": 234,
-			"srd": true,
-			"basicRules": true,
 			"level": 4,
 			"school": "D",
 			"time": [
@@ -18902,6 +19383,32 @@
 						"name": "Cleric",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of the Land",
+							"shortName": "Land",
+							"source": "PHB",
+							"subSubclass": "Forest"
+						}
+					},
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of the Land",
+							"shortName": "Land",
+							"source": "PHB",
+							"subSubclass": "Grassland"
+						}
+					}
 				]
 			}
 		},
@@ -18909,8 +19416,6 @@
 			"name": "Find the Path",
 			"source": "MOD",
 			"page": 240,
-			"srd": true,
-			"basicRules": true,
 			"level": 6,
 			"school": "D",
 			"time": [
@@ -18968,7 +19473,6 @@
 			"name": "Forbiddance",
 			"source": "MOD",
 			"page": 243,
-			"srd": true,
 			"level": 6,
 			"school": "A",
 			"time": [
@@ -19005,7 +19509,7 @@
 				"ritual": true
 			},
 			"entries": [
-				"You create a ward against magical travel that protects up to 40,000 square feet of floor space to a height of 30 feet above the floor. For the duration, creatures can't teleport into the area or use portals, such as those created by the {@spell gate} spell, to enter the area. The spell proofs the area against planar travel, and therefore prevents creatures from accessing the area by way of the Astral Plane, Ethereal Plane, Feywild, Shadowfell, or the {@spell plane shift} spell.",
+				"You create a ward against magical travel that protects up to 40,000 square feet of floor space to a height of 30 feet above the floor. For the duration, creatures can't teleport into the area or use portals, such as those created by the {@spell gate|MOD} spell, to enter the area. The spell proofs the area against planar travel, and therefore prevents creatures from accessing the area by way of the Astral Plane, Ethereal Plane, Feywild, Shadowfell, or the {@spell plane shift|MOD} spell.",
 				"In addition, the spell damages types of creatures that you choose when you cast it. Choose one or more of the following: celestials, elementals, fey, fiends, and undead. When a chosen creature enters the spell's area for the first time on a turn or starts its turn there, the creature takes {@damage 5d10} radiant or necrotic damage (your choice when you cast this spell).",
 				"When you cast this spell, you can designate a password. A creature that speaks the password as it enters the area takes no damage from the spell.",
 				"The spell's area can't overlap with the area of another forbiddance spell. If you cast forbiddance every day for 30 days in the same location, the spell lasts until it is dispelled, and the material components are consumed on the last casting."
@@ -19037,8 +19541,6 @@
 			"name": "Gate",
 			"source": "MOD",
 			"page": 244,
-			"srd": true,
-			"basicRules": true,
 			"level": 9,
 			"school": "C",
 			"time": [
@@ -19104,7 +19606,6 @@
 			"name": "Glyph of Warding",
 			"source": "MOD",
 			"page": 245,
-			"srd": true,
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -19186,10 +19687,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "PHB"
-					},
-					{
 						"name": "Bard",
 						"source": "PHB"
 					},
@@ -19204,8 +19701,6 @@
 			"name": "Greater Restoration",
 			"source": "MOD",
 			"page": 246,
-			"srd": true,
-			"basicRules": true,
 			"level": 5,
 			"school": "A",
 			"time": [
@@ -19252,10 +19747,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "PHB"
-					},
-					{
 						"name": "Bard",
 						"source": "PHB"
 					},
@@ -19267,6 +19758,19 @@
 						"name": "Druid",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Peace Domain",
+							"shortName": "Peace",
+							"source": "TCE"
+						}
+					}
 				]
 			}
 		},
@@ -19274,7 +19778,6 @@
 			"name": "Hallow",
 			"source": "MOD",
 			"page": 249,
-			"srd": true,
 			"level": 5,
 			"school": "V",
 			"time": [
@@ -19421,8 +19924,6 @@
 			"name": "Heroes' Feast",
 			"source": "MOD",
 			"page": 250,
-			"srd": true,
-			"basicRules": true,
 			"level": 6,
 			"school": "C",
 			"time": [
@@ -19482,8 +19983,6 @@
 			"name": "Holy Aura",
 			"source": "MOD",
 			"page": 251,
-			"srd": true,
-			"basicRules": true,
 			"level": 8,
 			"school": "A",
 			"time": [
@@ -19517,7 +20016,11 @@
 				}
 			],
 			"entries": [
-				"Divine light washes out from you and coalesces in a soft radiance in a 30-foot radius around you. Creatures of your choice in that radius when you cast this spell shed dim light in a 5-foot radius and have advantage on all saving throws, and other creatures have disadvantage on attack rolls against them until the spell ends. In addition, when a fiend or an undead hits an affected creature with a melee attack, the aura flashes with brilliant light. The attacker must succeed on a Constitution saving throw or be {@condition blinded} until the spell ends."
+				"You emit a protective holy aura which wards your allies and rebukes fiends and undead.",
+				"{@b Target:} Aura 6",
+				"{@b Effect:} Creatures of your choice (including yourself) within the aura have advantage on all saving throws, and incoming attack rolls have disadvantage. When an undead or fiend hits an affected creature with a melee attack, the aura flashes, provoking a Save (below).",
+				"{@b Save:} Constitution",
+				"{@b Fail:} Attacker is blinded until end of their next turn."
 			],
 			"conditionInflict": [
 				"blinded"
@@ -19544,7 +20047,6 @@
 			"name": "Illusory Script",
 			"source": "MOD",
 			"page": 252,
-			"srd": true,
 			"level": 1,
 			"school": "I",
 			"time": [
@@ -19606,8 +20108,6 @@
 			"name": "Imprisonment",
 			"source": "MOD",
 			"page": 252,
-			"srd": true,
-			"basicRules": true,
 			"level": 9,
 			"school": "A",
 			"time": [
@@ -19689,7 +20189,7 @@
 						"During the casting of the spell, in any of its versions, you can specify a condition that will cause the spell to end and release the target. The condition can be as specific or as elaborate as you choose, but the DM must agree that the condition is reasonable and has a likelihood of coming to pass. The conditions can be based on a creature's name, identity, or deity but otherwise must be based on observable actions or qualities and not based on intangibles such as level, class, or hit points."
 					]
 				},
-				"A {@spell dispel magic} spell can end the spell only if it is cast as a 9th-level spell, targeting either the prison or the special component used to create it.",
+				"A {@spell dispel magic|MOD} spell can end the spell only if it is cast as a 9th-level spell, targeting either the prison or the special component used to create it.",
 				"You can use a particular special component to create only one prison at a time. If you cast the spell again using the same component, the target of the first casting is immediately freed from its binding."
 			],
 			"conditionInflict": [
@@ -19721,7 +20221,6 @@
 			"name": "Legend Lore",
 			"source": "MOD",
 			"page": 254,
-			"srd": true,
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -19768,6 +20267,19 @@
 						"name": "Wizard",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Unblinking Eye",
+							"shortName": "Unblinking Eye",
+							"source": "PHB"
+						}
+					}
 				]
 			}
 		},
@@ -19775,7 +20287,6 @@
 			"name": "Magic Circle",
 			"source": "MOD",
 			"page": 256,
-			"srd": true,
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -19872,7 +20383,6 @@
 			"name": "Magic Mouth",
 			"source": "MOD",
 			"page": 257,
-			"srd": true,
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -19919,10 +20429,6 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "PHB"
-					},
-					{
 						"name": "Bard",
 						"source": "PHB"
 					},
@@ -19937,7 +20443,6 @@
 			"name": "Nondetection",
 			"source": "MOD",
 			"page": 263,
-			"srd": true,
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -19990,6 +20495,19 @@
 						"name": "Wizard",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of the Watchers",
+							"shortName": "Watchers",
+							"source": "TCE"
+						}
+					}
 				]
 			}
 		},
@@ -19997,7 +20515,6 @@
 			"name": "Plane Shift",
 			"source": "MOD",
 			"page": 266,
-			"srd": true,
 			"level": 7,
 			"school": "C",
 			"time": [
@@ -20073,7 +20590,6 @@
 			"name": "Programmed Illusion",
 			"source": "MOD",
 			"page": 269,
-			"srd": true,
 			"level": 6,
 			"school": "I",
 			"time": [
@@ -20131,7 +20647,6 @@
 			"name": "Project Image",
 			"source": "MOD",
 			"page": 270,
-			"srd": true,
 			"level": 7,
 			"school": "I",
 			"time": [
@@ -20198,8 +20713,6 @@
 			"name": "Raise Dead",
 			"source": "MOD",
 			"page": 270,
-			"srd": true,
-			"basicRules": true,
 			"level": 5,
 			"school": "N",
 			"time": [
@@ -20266,6 +20779,19 @@
 						"name": "Paladin",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Grave Domain",
+							"shortName": "Grave",
+							"source": "XGE"
+						}
+					}
 				]
 			}
 		},
@@ -20273,8 +20799,6 @@
 			"name": "Resurrection",
 			"source": "MOD",
 			"page": 272,
-			"srd": true,
-			"basicRules": true,
 			"level": 7,
 			"school": "N",
 			"time": [
@@ -20333,8 +20857,6 @@
 			"name": "Revivify",
 			"source": "MOD",
 			"page": 272,
-			"srd": true,
-			"basicRules": true,
 			"level": 3,
 			"school": "N",
 			"time": [
@@ -20375,16 +20897,47 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "PHB"
-					},
-					{
 						"name": "Cleric",
 						"source": "PHB"
 					},
 					{
 						"name": "Paladin",
 						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Mendicant-Sage",
+							"shortName": "Mendicant-Sage",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Grave Domain",
+							"shortName": "Grave",
+							"source": "XGE"
+						}
+					},
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of Wildfire",
+							"shortName": "Wildfire",
+							"source": "TCE"
+						}
 					}
 				]
 			}
@@ -20393,7 +20946,6 @@
 			"name": "Scrying",
 			"source": "MOD",
 			"page": 273,
-			"srd": true,
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -20509,6 +21061,65 @@
 						"name": "Wizard",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Unblinking Eye",
+							"shortName": "Unblinking Eye",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of the Land",
+							"shortName": "Land",
+							"source": "PHB",
+							"subSubclass": "Coast"
+						}
+					},
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of the Land",
+							"shortName": "Land",
+							"source": "PHB",
+							"subSubclass": "Swamp"
+						}
+					},
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of Vengeance",
+							"shortName": "Vengeance",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of the Watchers",
+							"shortName": "Watchers",
+							"source": "TCE"
+						}
+					}
 				]
 			}
 		},
@@ -20516,7 +21127,6 @@
 			"name": "Sequester",
 			"source": "MOD",
 			"page": 274,
-			"srd": true,
 			"level": 7,
 			"school": "T",
 			"time": [
@@ -20572,7 +21182,6 @@
 			"name": "Shapechange",
 			"source": "MOD",
 			"page": 274,
-			"srd": true,
 			"level": 9,
 			"school": "T",
 			"time": [
@@ -20591,7 +21200,7 @@
 				"v": true,
 				"s": true,
 				"m": {
-					"text": "a jade circlet worth at least 15 gp, which you must place on your head before you cast the spell",
+					"text": "a jade circlet worth at least 15 COIN, which you must place on your head before you cast the spell",
 					"cost": 1500
 				}
 			},
@@ -20640,7 +21249,6 @@
 			"name": "Symbol",
 			"source": "MOD",
 			"page": 280,
-			"srd": true,
 			"level": 7,
 			"school": "A",
 			"time": [
@@ -20781,7 +21389,6 @@
 			"name": "Teleportation Circle",
 			"source": "MOD",
 			"page": 282,
-			"srd": true,
 			"level": 5,
 			"school": "C",
 			"time": [
@@ -20844,6 +21451,19 @@
 						"name": "Wizard",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Ranger",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Horizon Walker",
+							"shortName": "Horizon Walker",
+							"source": "XGE"
+						}
+					}
 				]
 			}
 		},
@@ -20851,7 +21471,6 @@
 			"name": "Floating Disk",
 			"source": "MOD",
 			"page": 282,
-			"srd": "Floating Disk",
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -20913,8 +21532,6 @@
 			"name": "True Resurrection",
 			"source": "MOD",
 			"page": 284,
-			"srd": true,
-			"basicRules": true,
 			"level": 9,
 			"school": "N",
 			"time": [
@@ -20971,8 +21588,6 @@
 			"name": "Warding Bond",
 			"source": "MOD",
 			"page": 287,
-			"srd": true,
-			"basicRules": true,
 			"level": 2,
 			"school": "A",
 			"time": [
@@ -21024,6 +21639,41 @@
 						"name": "Paladin",
 						"source": "PHB"
 					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Mendicant-Sage",
+							"shortName": "Mendicant-Sage",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Peace Domain",
+							"shortName": "Peace",
+							"source": "TCE"
+						}
+					},
+					{
+						"class": {
+							"name": "Paladin",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Oath of the Crown",
+							"shortName": "Crown",
+							"source": "SCAG"
+						}
+					}
 				]
 			}
 		},
@@ -21031,8 +21681,6 @@
 			"name": "True Seeing",
 			"source": "MOD",
 			"page": 284,
-			"srd": true,
-			"basicRules": true,
 			"level": 6,
 			"school": "D",
 			"time": [
@@ -21217,7 +21865,11 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
+						"name": "Sorcerer",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
 						"source": "PHB"
 					}
 				]
@@ -21266,7 +21918,7 @@
 				"The temple opposes types of creatures you choose when you cast this spell. Choose one or more of the following: celestials, elementals, fey, fiends, or undead. If a creature of the chosen type attempts to enter the temple, that creature must make a Charisma saving throw. On a failed save, it can't enter the temple for 24 hours. Even if the creature can enter the temple, the magic there hinders it; whenever it makes an attack roll, an ability check, or a saving throw inside the temple, it must roll a {@dice d4} and subtract the number rolled from the {@dice d20} roll.",
 				"In addition, the sensors created by divination spells can't appear inside the temple, and creatures within can't be targeted by divination spells.",
 				"Finally, whenever any creature in the temple regains hit points from a spell of 1st level or higher, the creature regains additional hit points equal to your Wisdom modifier (minimum 1 hit point).",
-				"The temple is made from opaque magical force that extends into the Ethereal Plane, thus blocking ethereal travel into the temple's interior. Nothing can physically pass through the temple's exterior. It can't be dispelled by {@spell dispel magic}, and {@spell antimagic field} has no effect on it. A {@spell disintegrate} spell destroys the temple instantly.",
+				"The temple is made from opaque magical force that extends into the Ethereal Plane, thus blocking ethereal travel into the temple's interior. Nothing can physically pass through the temple's exterior. It can't be dispelled by {@spell dispel magic|MOD}, and {@spell antimagic field} has no effect on it. A {@spell disintegrate} spell destroys the temple instantly.",
 				"Casting this spell on the same spot every day for a year makes this effect permanent."
 			],
 			"savingThrow": [
@@ -21465,7 +22117,19 @@
 						"source": "PHB"
 					}
 				],
-				"fromClassListVariant": []
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Weeping Sun",
+							"shortName": "Weeping Sun",
+							"source": "PHB"
+						}
+					}
+				]
 			}
 		},
 		{
@@ -21584,16 +22248,14 @@
 						}
 					}
 				],
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Warlock",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			}
@@ -21636,15 +22298,16 @@
 				}
 			],
 			"entries": [
-				"You call forth a bestial spirit. It manifests in an unoccupied space that you can see within range. This corporeal form uses the {@creature Bestial Spirit|TCE} stat block. When you cast the spell, choose an environment: Air, Land, or Water. The creature resembles an animal of your choice that is native to the chosen environment, which determines certain traits in its stat block. The creature disappears when it drops to 0 hit points or when the spell ends.",
-				"The creature is an ally to you and your companions. In combat, the creature shares your initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge} action and uses its move to avoid danger."
+				"{@i You call forth a bestial spirit.}",
+				"{@b Target:} Range 18, Sight",
+				"{@b Effect:} Choose Air, Land or Water, then create a {@variantrule Summon|MOD} ({@creature Bestial Spirit|TCE}). It looks like an animal of your choice from that environment, which also sets some of its traits."
 			],
 			"entriesHigherLevel": [
 				{
 					"type": "entries",
-					"name": "At Higher Levels",
+					"name": "Upcast",
 					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, use the higher level wherever the spell's level appears in the stat block."
+						"The stat block uses the higher spell level."
 					]
 				}
 			],
@@ -21653,19 +22316,48 @@
 				"SMN"
 			],
 			"classes": {
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Druid",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Ranger",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Air",
+							"uuid": "@creature[bestial spirit (air)|tce]"
+						},
+						{
+							"name": "Land",
+							"uuid": "@creature[bestial spirit (land)|tce]"
+						},
+						{
+							"name": "Water",
+							"uuid": "@creature[bestial spirit (water)|tce]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 2) * 5",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true
+					}
+				}
+			]
 		},
 		{
 			"name": "Summon Celestial",
@@ -21722,16 +22414,14 @@
 				"SMN"
 			],
 			"classes": {
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Cleric",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Paladin",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			},
@@ -21794,8 +22484,8 @@
 			"classes": {
 				"fromClassList": [
 					{
-						"name": "Artificer",
-						"source": "TCE"
+						"name": "Wizard",
+						"source": "PHB"
 					}
 				],
 				"fromSubclass": [
@@ -21808,13 +22498,6 @@
 							"name": "Clockwork Soul",
 							"source": "TCE"
 						}
-					}
-				],
-				"fromClassListVariant": [
-					{
-						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
 					}
 				]
 			}
@@ -21886,21 +22569,18 @@
 						}
 					}
 				],
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Druid",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Ranger",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			}
@@ -21960,26 +22640,22 @@
 				"SMN"
 			],
 			"classes": {
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Druid",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Ranger",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Warlock",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			}
@@ -22039,16 +22715,14 @@
 				"SMN"
 			],
 			"classes": {
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Warlock",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			}
@@ -22108,16 +22782,14 @@
 				"SMN"
 			],
 			"classes": {
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Warlock",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			},
@@ -22178,16 +22850,14 @@
 				"SMN"
 			],
 			"classes": {
-				"fromClassListVariant": [
+				"fromClassList": [
 					{
 						"name": "Warlock",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					},
 					{
 						"name": "Wizard",
-						"source": "PHB",
-						"definedInSource": "TCE"
+						"source": "PHB"
 					}
 				]
 			}
@@ -22196,7 +22866,6 @@
 			"name": "Sending",
 			"source": "MOD",
 			"page": 274,
-			"srd": true,
 			"level": 3,
 			"school": "D",
 			"time": [
@@ -22228,13 +22897,41 @@
 			"entries": [
 				"You send a short message of twenty-five words or less to a creature with which you are familiar. The creature hears the message in its mind, recognizes you as the sender if it knows you, and can answer in a like manner immediately. The spell enables creatures with Intelligence scores of at least 1 to understand the meaning of your message.",
 				"You can send the message across any distance and even to other planes of existence, but if the target is on a different plane than you, there is a {@chance 5|||Message lost!|Message arrives} chance that the message doesn't arrive."
-			]
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Bard",
+						"source": "PHB"
+					},
+					{
+						"name": "Cleric",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Peace Domain",
+							"shortName": "Peace",
+							"source": "TCE"
+						}
+					}
+				]
+			}
 		},
 		{
 			"name": "Message",
 			"source": "MOD",
 			"page": 259,
-			"srd": true,
 			"level": 0,
 			"school": "D",
 			"time": [
@@ -22270,13 +22967,28 @@
 			],
 			"areaTags": [
 				"ST"
-			]
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Bard",
+						"source": "PHB"
+					},
+					{
+						"name": "Sorcerer",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
+					}
+				]
+			}
 		},
 		{
 			"name": "Gentle Repose",
 			"source": "MOD",
 			"page": 0,
-			"srd": true,
 			"level": 2,
 			"school": "N",
 			"time": [
@@ -22310,9 +23022,206 @@
 			},
 			"entries": [
 				"You touch a corpse or other remains. For the duration, the target is protected from decay and can't become undead.",
-				"The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don't count against the time limit of spells such as {@spell raise dead}.",
+				"The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don't count against the time limit of spells such as {@spell raise dead|MOD}.",
 				"Alternatively, you may touch a single {@variantrule lingering injury} and delay its progression. If the injury has a limited window in which it can be effectively treated, this extends that window by the duration of this spell. An injury cannot be affected by this spell more than once."
-			]
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Cleric",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Grave Domain",
+							"shortName": "Grave",
+							"source": "XGE"
+						}
+					},
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of Spores",
+							"shortName": "Spores",
+							"source": "TCE"
+						}
+					}
+				]
+			}
+		},
+		{
+			"name": "Minute Meteors",
+			"source": "MOD",
+			"level": 3,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "self"
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "niter, sulfur, and pine tar formed into a bead"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 10
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You create six tiny meteors in your space. They float in the air and orbit you for the spell's duration. When you cast the spell\u2014and as a bonus action on each of your turns thereafter\u2014you can expend one or two of the meteors, sending them streaking toward a point or points you choose within 120 feet of you. Once a meteor reaches its destination or impacts against a solid surface, the meteor explodes. Each creature within 5 feet of the point where the meteor explodes must make a Dexterity saving throw. A creature takes {@damage 2d6} fire damage on a failed save, or half as much damage on a successful one."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 4th level or higher, the number of meteors created increases by two for each slot level above 3rd."
+					]
+				}
+			],
+			"damageInflict": [
+				"fire"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"UBA"
+			],
+			"areaTags": [
+				"S"
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Sorcerer",
+						"source": "PHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "PHB"
+					}
+				]
+			}
+		},
+		{
+			"name": "Illuminate",
+			"source": "MOD",
+			"level": 3,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"A 60-foot-radius sphere of light spreads out from a point you choose within range. The sphere is bright light and sheds dim light for an additional 60 feet.",
+				"If you chose a point on an object you are holding or one that isn't being worn or carried, the light shines from the object and moves with it. Completely covering the affected object with an opaque object, such as a bowl or a helm, blocks the light.",
+				"If any of this spell's area overlaps with an area of darkness created by a spell of 3rd level or lower, the spell that created the darkness is dispelled."
+			],
+			"miscTags": [
+				"LGT"
+			],
+			"areaTags": [
+				"S"
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Cleric",
+						"source": "PHB"
+					},
+					{
+						"name": "Druid",
+						"source": "PHB"
+					},
+					{
+						"name": "Paladin",
+						"source": "PHB"
+					},
+					{
+						"name": "Ranger",
+						"source": "PHB"
+					},
+					{
+						"name": "Sorcerer",
+						"source": "PHB"
+					}
+				],
+				"fromSubclass": [
+					{
+						"class": {
+							"name": "Cleric",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "The Weeping Sun",
+							"shortName": "Weeping Sun",
+							"source": "PHB"
+						}
+					},
+					{
+						"class": {
+							"name": "Druid",
+							"source": "PHB"
+						},
+						"subclass": {
+							"name": "Circle of the Land",
+							"shortName": "Land",
+							"source": "PHB",
+							"subSubclass": "Grassland"
+						}
+					}
+				]
+			}
 		}
 	],
 	"itemProperty": [

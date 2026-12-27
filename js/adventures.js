@@ -1,4 +1,4 @@
-"use strict";
+import {AdventuresBooksList} from "./bookslist.js";
 
 class AdventuresList extends AdventuresBooksList {
 	static _getLevelsStr (adv) {
@@ -20,11 +20,11 @@ class AdventuresList extends AdventuresBooksList {
 			rootPage: "adventure.html",
 			rowBuilderFn: (adv) => {
 				return `
-					<span class="col-1-3 text-center mobile__text-clip-ellipsis">${AdventuresBooksList._getGroupStr(adv)}</span>
-					<span class="col-5-5 bold mobile__text-clip-ellipsis">${adv.name}</span>
-					<span class="col-2-5 mobile__text-clip-ellipsis">${adv.storyline || "\u2014"}</span>
-					<span class="col-1 text-center mobile__text-clip-ellipsis">${AdventuresList._getLevelsStr(adv)}</span>
-					<span class="col-1-7 text-center mobile__text-clip-ellipsis code">${AdventuresBooksList._getDateStr(adv)}</span>
+					<span class="ve-col-1-3 ve-text-center mobile-sm__text-clip-ellipsis">${AdventuresBooksList._getGroupHtml(adv)}</span>
+					<span class="ve-col-5-5 bold mobile-sm__text-clip-ellipsis">${adv.name}</span>
+					<span class="ve-col-2-5 mobile-sm__text-clip-ellipsis">${adv.storyline || "\u2014"}</span>
+					<span class="ve-col-1 ve-text-center mobile-sm__text-clip-ellipsis">${AdventuresList._getLevelsStr(adv)}</span>
+					<span class="ve-col-1-7 ve-text-center mobile-sm__text-clip-ellipsis code">${AdventuresBooksList._getDateStr(adv)}</span>
 				`;
 			},
 		});
@@ -33,9 +33,9 @@ class AdventuresList extends AdventuresBooksList {
 
 const adventuresList = new AdventuresList();
 
-window.addEventListener("load", () => adventuresList.pOnPageLoad());
-
 function handleBrew (homebrew) {
 	adventuresList.addData(homebrew);
 	return Promise.resolve();
 }
+
+window.addEventListener("load", () => adventuresList.pOnPageLoad({handleBrew}));

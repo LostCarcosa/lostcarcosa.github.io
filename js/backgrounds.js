@@ -1,36 +1,56 @@
-"use strict";
+import {RenderBackgrounds} from "./render-backgrounds.js";
 
 class BackgroundSublistManager extends SublistManager {
-	constructor () {
-		super({
-			sublistClass: "subbackgrounds",
-		});
+	static _getRowTemplate () {
+		return [
+			new SublistCellTemplate({
+				name: "Name",
+				css: "bold ve-col-3 pl-0 pr-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Ability",
+				css: "ve-col-5 px-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Skills",
+				css: "ve-col-4 pl-1 pr-0",
+				colStyle: "",
+			}),
+		];
 	}
 
 	pGetSublistItem (it, hash) {
 		const name = it.name.replace("Variant ", "");
-		const skills = Renderer.background.getSkillSummary(it.skillProficiencies || [], true);
+		const {summary: skills} = Renderer.generic.getSkillSummary({skillProfs: it.skillProficiencies || [], isShort: true});
+		const cellsText = [
+			name,
+			new SublistCell({text: it._slAbility, css: it._slAbility === VeCt.STR_NONE ? "italic" : ""}),
+			skills,
+		];
 
-		const $ele = $$`<div class="lst__row lst__row--sublist ve-flex-col">
-			<a href="#${hash}" class="lst--border lst__row-inner">
-				<span class="bold col-4 pl-0">${name}</span>
-				<span class="col-8 pr-0">${skills}</span>
+		const ele = ee`<div class="lst__row lst__row--sublist ve-flex-col">
+			<a href="#${hash}" class="lst__row-border lst__row-inner">
+				${this.constructor._getRowCellsHtml({values: cellsText})}
 			</a>
 		</div>`
-			.contextmenu(evt => this._handleSublistItemContextMenu(evt, listItem))
-			.click(evt => this._listSub.doSelect(listItem, evt));
+			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.onn("click", evt => this._listSub.doSelect(listItem, evt));
 
 		const listItem = new ListItem(
 			hash,
-			$ele,
+			ele,
 			name,
 			{
 				hash,
 				source: Parser.sourceJsonToAbv(it.source),
+				page: it.page,
 				skills,
 			},
 			{
 				entity: it,
+				mdRow: [...cellsText],
 			},
 		);
 		return listItem;
@@ -42,13 +62,16 @@ class BackgroundPage extends ListPage {
 		const pageFilter = new PageFilterBackgrounds();
 		super({
 			dataSource: DataUtil.background.loadJSON.bind(DataUtil.background),
-			dataSourceFluff: DataUtil.backgroundFluff.loadJSON.bind(DataUtil.backgroundFluff),
 
 			pFnGetFluff: Renderer.background.pGetFluff.bind(Renderer.background),
 
 			pageFilter,
 
-			listClass: "backgrounds",
+			bookViewOptions: {
+				nameSingular: "background",
+				namePlural: "backgrounds",
+				pageTitle: "Backgrounds Book View",
+			},
 
 			dataProps: ["background"],
 		});
@@ -64,10 +87,11 @@ class BackgroundPage extends ListPage {
 		const hash = UrlUtil.autoEncodeHash(bg);
 		const source = Parser.sourceJsonToAbv(bg.source);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="lst--border lst__row-inner">
-			<span class="bold col-4 pl-0">${name}</span>
-			<span class="col-6">${bg._skillDisplay}</span>
-			<span class="col-2 text-center ${Parser.sourceJsonToColor(bg.source)} pr-0" title="${Parser.sourceJsonToFull(bg.source)}" ${Parser.sourceJsonToStyle(bg.source)}>${source}</span>
+		eleLi.innerHTML = `<a href="#${hash}" class="lst__row-border lst__row-inner">
+			<span class="bold ve-col-2-5 pl-0 pr-1">${name}</span>
+			<span class="ve-col-3-5 px-1 ${bg._slAbility === VeCt.STR_NONE ? "italic" : ""}">${bg._slAbility}</span>
+			<span class="ve-col-4 px-1">${bg._skillDisplay}</span>
+			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(bg.source)}  pl-1 pr-0" title="${Parser.sourceJsonToFull(bg.source)}">${source}</span>
 		</a>`;
 
 		const listItem = new ListItem(
@@ -77,6 +101,8 @@ class BackgroundPage extends ListPage {
 			{
 				hash,
 				source,
+				page: bg.page,
+				ability: bg._slAbility,
 				skills: bg._skillDisplay,
 			},
 			{
@@ -91,10 +117,12 @@ class BackgroundPage extends ListPage {
 	}
 
 	_renderStats_doBuildStatsTab ({ent}) {
-		this._$pgContent.empty().append(RenderBackgrounds.$getRenderedBackground(ent));
+		this._pgContent.empty().appends(RenderBackgrounds.getRenderedBackground(ent));
 	}
 }
 
 const backgroundsPage = new BackgroundPage();
 backgroundsPage.sublistManager = new BackgroundSublistManager();
 window.addEventListener("load", () => backgroundsPage.pOnLoad());
+
+globalThis.dbg_page = backgroundsPage;

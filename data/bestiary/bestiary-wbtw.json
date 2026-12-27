@@ -1,13 +1,5 @@
 {
 	"_meta": {
-		"otherSources": {
-			"monster": {
-				"MM": "WBtW",
-				"VGM": "WBtW",
-				"GoS": "WBtW",
-				"CoS": "WBtW"
-			}
-		},
 		"dependencies": {
 			"monster": [
 				"MM"
@@ -15,7 +7,15 @@
 		},
 		"internalCopies": [
 			"monster"
-		]
+		],
+		"otherSources": {
+			"monster": {
+				"MM": "WBtW",
+				"VGM": "WBtW",
+				"GoS": "WBtW",
+				"CoS": "WBtW"
+			}
+		}
 	},
 	"monster": [
 		{
@@ -121,7 +121,7 @@
 				{
 					"name": "Quick Fingers",
 					"entries": [
-						"Agdon targets one creature within 5 feet of him that he can see and makes a Dexterity (Sleight of Hand) check, with a DC equal to 1 + the target's passive Wisdom (Perception) score. On a successful check, Agdon pilfers one object weighing 1 pound or less that the target has in its possession but not in its grasp, without the target noticing the theft."
+						"Agdon targets one creature within 5 feet of him that he can see and makes a Dexterity ({@skill Sleight of Hand}) check, with a DC equal to 1 + the target's passive Wisdom ({@skill Perception}) score. On a successful check, Agdon pilfers one object weighing 1 pound or less that the target has in its possession but not in its grasp, without the target noticing the theft."
 					]
 				}
 			],
@@ -132,6 +132,9 @@
 						"Agdon halves the damage that he takes from an attack that hits him. He must be able to see the attacker."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -145,6 +148,8 @@
 				"P"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -334,6 +339,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"rapier|phb"
+			],
 			"actionTags": [
 				"Parry"
 			],
@@ -346,6 +354,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -420,19 +429,20 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Bavlorna casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 14}):"
 					],
 					"will": [
-						"{@spell detect magic}"
+						"{@spell detect magic|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell plane shift} (self only)"
+							"{@spell plane shift|MOD} (self only)"
 						],
 						"2e": [
 							"{@spell create food and water}",
-							"{@spell polymorph}",
+							"{@spell polymorph|MOD}",
 							"{@spell remove curse}"
 						]
 					},
@@ -490,7 +500,7 @@
 				{
 					"name": "Swallow",
 					"entries": [
-						"Bavlorna swallows a Small or smaller creature she is grappling, ending the grapple on it. The swallowed creature is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside Bavlorna, and it takes 10 ({@damage 3d6}) acid damage at the start of each of its turns. If the swallowed creature is one of Bavlorna's lornlings, Bavlorna gains all the lornling's memories when the acid damage reduces it to 0 hit points.",
+						"Bavlorna swallows a Small or smaller creature she is grappling, ending the grapple on it. The swallowed creature is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside Bavlorna, and it takes 10 ({@damage 3d6}) acid damage at the start of each of its turns. If the swallowed creature is one of Bavlorna's lornlings, Bavlorna gains all the lornling's memories when the acid damage reduces it to 0 hit points.",
 						"Bavlorna can have only one creature swallowed at a time. If Bavlorna dies, a swallowed creature is no longer {@condition restrained} and can escape from the corpse using 5 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -524,6 +534,10 @@
 				"blinded",
 				"grappled",
 				"restrained"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -574,12 +588,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The brigganock casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 11}):"
 					],
 					"will": [
 						"{@spell minor illusion}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1e": [
@@ -636,7 +651,8 @@
 				}
 			],
 			"traitTags": [
-				"Fey Ancestry"
+				"Fey Ancestry",
+				"Tunneler"
 			],
 			"languageTags": [
 				"C",
@@ -659,6 +675,10 @@
 				"charmed",
 				"deafened",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -751,6 +771,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"glaive|phb"
+			],
 			"traitTags": [
 				"Amphibious"
 			],
@@ -765,11 +788,15 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH"
 			],
 			"conditionInflict": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -840,6 +867,9 @@
 					]
 				}
 			],
+			"traitTags": [
+				"Mimicry"
+			],
 			"senseTags": [
 				"T"
 			],
@@ -855,6 +885,9 @@
 			],
 			"conditionInflict": [
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -971,6 +1004,9 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -998,6 +1034,11 @@
 			"name": "Displacer Beast Kitten",
 			"source": "WBtW",
 			"page": 108,
+			"otherSources": [
+				{
+					"source": "BMT"
+				}
+			],
 			"size": [
 				"S"
 			],
@@ -1166,6 +1207,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 longsword|dmg",
+				"dagger|phb"
+			],
 			"senseTags": [
 				"D"
 			],
@@ -1181,6 +1226,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -1255,20 +1301,21 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Endelyn casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 14}):"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell mage hand}"
 					],
 					"daily": {
 						"1": [
-							"{@spell plane shift} (self only)"
+							"{@spell plane shift|MOD} (self only)"
 						],
 						"2e": [
-							"{@spell augury}",
-							"{@spell polymorph}"
+							"{@spell augury|MOD}",
+							"{@spell polymorph|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -1291,7 +1338,7 @@
 				{
 					"name": "Uncanny Awareness",
 					"entries": [
-						"Endelyn can't be {@quickref Surprise|PHB|3|0|surprised}."
+						"Endelyn can't be {@status surprised}."
 					]
 				}
 			],
@@ -1325,6 +1372,10 @@
 			],
 			"spellcastingTags": [
 				"O"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1403,7 +1454,7 @@
 				{
 					"name": "Petrifying Breath {@recharge 5}",
 					"entries": [
-						"Envy exhales petrifying gas in a 30-foot cone. Each creature in that area must succeed on a {@dc 13} Constitution saving throw. On a failed save, a target begins to turn to stone and is {@condition restrained}. The {@condition restrained} target must repeat the saving throw at the end of its next turn. On a success, the effect ends on the target. On a failure, the target is {@condition petrified} until freed by the {@spell greater restoration} spell or other magic."
+						"Envy exhales petrifying gas in a 30-foot cone. Each creature in that area must succeed on a {@dc 13} Constitution saving throw. On a failed save, a target begins to turn to stone and is {@condition restrained}. The {@condition restrained} target must repeat the saving throw at the end of its next turn. On a success, the effect ends on the target. On a failure, the target is {@condition petrified} until freed by the {@spell greater restoration|MOD} spell or other magic."
 					]
 				}
 			],
@@ -1429,6 +1480,10 @@
 				"petrified",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1494,7 +1549,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the rocking horse is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the rocking horse move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the rocking horse is animate."
+						"If the rocking horse is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the rocking horse move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the rocking horse is animate."
 					]
 				},
 				{
@@ -1718,7 +1773,7 @@
 				{
 					"name": "Keen Sight",
 					"entries": [
-						"The swan has advantage on Wisdom (Perception) checks that rely on sight."
+						"The swan has advantage on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -1736,6 +1791,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -1891,7 +1947,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the golem is embedded in a window and motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the golem move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the golem is animate."
+						"If the golem is embedded in a window and motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the golem move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the golem is animate."
 					]
 				},
 				{
@@ -1957,12 +2013,16 @@
 			"conditionInflict": [
 				"blinded"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluffImages": true
 		},
 		{
 			"name": "Gloam",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WBtW",
 			"page": 93,
 			"size": [
@@ -2006,7 +2066,7 @@
 				{
 					"name": "Keen Smell",
 					"entries": [
-						"The cat has advantage on Wisdom (Perception) checks that rely on smell."
+						"The cat has advantage on Wisdom ({@skill Perception}) checks that rely on smell."
 					]
 				}
 			],
@@ -2108,6 +2168,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"club|phb",
+				"sling|phb"
+			],
 			"traitTags": [
 				"Pack Tactics"
 			],
@@ -2119,6 +2183,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -2190,9 +2255,13 @@
 				{
 					"name": "Light Crossbow",
 					"entries": [
-						"{@atk rw} {@hit 5} to hit (the target gains no benefit from less than total cover), range 320 ft., one target. {@h}7 ({@damage 1d8 + 3}) piercing damage. Hit or Miss: Immediately after making this attack, the harengon can use the Hide action."
+						"{@atk rw} {@hit 5} to hit (the target gains no benefit from less than {@quickref Cover||3||total cover}), range 320 ft., one target. {@h}7 ({@damage 1d8 + 3}) piercing damage. {@hom}Immediately after making this attack, the harengon can use the {@action Hide} action."
 					]
 				}
+			],
+			"attachedItems": [
+				"club|phb",
+				"light crossbow|phb"
 			],
 			"languageTags": [
 				"C",
@@ -2203,6 +2272,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -2216,6 +2286,11 @@
 			"isNamedCreature": true,
 			"source": "WBtW",
 			"page": 205,
+			"otherSources": [
+				{
+					"source": "VEoR"
+				}
+			],
 			"size": [
 				"M"
 			],
@@ -2281,30 +2356,31 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Iggwilv casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save {@dc 24}, {@hit 16} to hit with spell attacks):"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell disguise self}",
 						"{@spell invisibility}",
 						"{@spell light}",
 						"{@spell mage hand}",
-						"{@spell message}",
+						"{@spell message|MOD}",
 						"{@spell prestidigitation}",
 						"{@spell Tasha's hideous laughter}"
 					],
 					"daily": {
 						"3e": [
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell fly}",
-							"{@spell polymorph}"
+							"{@spell polymorph|MOD}"
 						],
 						"1e": [
-							"{@spell maze}",
+							"{@spell maze|MOD}",
 							"{@spell telekinesis}",
 							"{@spell teleport}",
-							"{@spell wish}"
+							"{@spell wish|MOD}"
 						]
 					},
 					"ability": "int",
@@ -2436,6 +2512,16 @@
 				"prone",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"constitution",
+				"intelligence",
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2468,7 +2554,7 @@
 			"speed": {
 				"walk": 30,
 				"climb": 30,
-				"fly": 30,
+				"fly": 60,
 				"swim": 30
 			},
 			"str": 20,
@@ -2626,6 +2712,10 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"charisma",
+				"dexterity"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2687,7 +2777,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"Jingle Jangle can take the Disengage or Hide action as a bonus action on each of her turns."
+						"Jingle Jangle can take the {@action Disengage} or {@action Hide} action as a bonus action on each of her turns."
 					]
 				}
 			],
@@ -2710,6 +2800,7 @@
 				"B"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true,
@@ -2775,6 +2866,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kelek casts one of the following spells, using Charisma as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -2788,7 +2880,7 @@
 							"{@spell dominate beast}",
 							"{@spell fly}",
 							"{@spell mirror image}",
-							"{@spell web}"
+							"{@spell web|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -2799,7 +2891,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Kelek wears bracers of defense and carries a staff of striking with 10 charges. The staff regains {@dice 1d6 + 4} expended charges daily at dawn. If its last charge is expended, roll a {@dice d20}; on a 1, the staff becomes a nonmagical quarterstaff."
+						"Kelek wears {@item bracers of defense} and carries a {@item staff of striking} with 10 charges. The staff regains {@dice 1d6 + 4} expended charges daily at dawn. If its last charge is expended, roll a {@dice d20}; on a 1, the staff becomes a nonmagical quarterstaff."
 					]
 				}
 			],
@@ -2864,6 +2956,13 @@
 				"charmed",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2924,6 +3023,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Kettlesteam casts one of the following spells, using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -2948,7 +3048,7 @@
 				{
 					"name": "Mimicry",
 					"entries": [
-						"Kettlesteam can mimic any sounds she has heard, including voices. A creature that hears the sounds can tell they are imitations only with a successful {@dc 13} Wisdom (Insight) check."
+						"Kettlesteam can mimic any sounds she has heard, including voices. A creature that hears the sounds can tell they are imitations only with a successful {@dc 13} Wisdom ({@skill Insight}) check."
 					]
 				}
 			],
@@ -2972,6 +3072,12 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
+			"traitTags": [
+				"Mimicry"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -2989,12 +3095,20 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3059,7 +3173,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the doll is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the doll move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the doll is animate."
+						"If the doll is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the doll move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the doll is animate."
 					]
 				},
 				{
@@ -3111,6 +3225,9 @@
 			"conditionInflict": [
 				"grappled",
 				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3174,16 +3291,17 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Mercion casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"will": [
 						"{@spell light}",
-						"{@spell spare the dying}"
+						"{@spell spare the dying|MOD}"
 					],
 					"daily": {
 						"1": [
-							"{@spell death ward}"
+							"{@spell death ward|MOD}"
 						],
 						"2e": [
 							"{@spell command}",
@@ -3191,7 +3309,7 @@
 							"{@spell cure wounds}",
 							"{@spell faerie fire}",
 							"{@spell hold person}",
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -3202,7 +3320,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Mercion wields a +1 quarterstaff."
+						"Mercion wields a {@item +1 quarterstaff}."
 					]
 				}
 			],
@@ -3232,6 +3350,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"+1 quarterstaff|dmg"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3248,11 +3369,19 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3328,12 +3457,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"While carrying the {@item Witchlight vane|WbtW}, Light casts one of the following spells, requiring no spell components and using Charisma as the spellcasting ability (spell save {@dc 13}, {@hit 5} to hit with spell attacks):"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell polymorph} (after casting, roll a {@dice d8}; on a roll of 3 or 8, Light can't cast the spell again until the next dawn)",
+						"{@spell polymorph|MOD} (after casting, roll a {@dice d8}; on a roll of 3 or 8, Light can't cast the spell again until the next dawn)",
 						"{@spell ray of frost}"
 					],
 					"ability": "cha",
@@ -3403,6 +3533,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3468,13 +3601,14 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"While carrying the {@item Witchlight watch|WbtW}, Witch casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save {@dc 13}, {@hit 5} to hit with spell attacks):"
 					],
 					"will": [
-						"{@spell fire bolt}",
+						"{@spell fire bolt|MOD}",
 						"{@spell invisibility} (after casting, roll a {@dice d8}; on a roll of 3 or 8, Witch can't cast the spell again until the next dawn)",
-						"{@spell message}"
+						"{@spell message|MOD}"
 					],
 					"ability": "int",
 					"displayAs": "action"
@@ -3614,7 +3748,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Molliver wears  +1 leather armor and boots of levitation."
+						"Molliver wears {@item +1 leather armor} and {@item boots of levitation}."
 					]
 				}
 			],
@@ -3640,7 +3774,7 @@
 				{
 					"name": "Levitate",
 					"entries": [
-						"While wearing boots of levitation, Molliver casts {@spell levitate} (self only)."
+						"While wearing boots of levitation, Molliver casts {@spell levitate|MOD} (self only)."
 					]
 				}
 			],
@@ -3652,6 +3786,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb",
+				"shortsword|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -3662,6 +3800,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -3720,7 +3859,7 @@
 				{
 					"name": "Keen Sight",
 					"entries": [
-						"The paper bird has advantage on Wisdom (Perception) checks that rely on sight."
+						"The paper bird has advantage on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -3732,6 +3871,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses"
 			],
@@ -3784,6 +3924,7 @@
 					]
 				}
 			],
+			"familiar": true,
 			"damageTags": [
 				"P"
 			],
@@ -3860,7 +4001,7 @@
 				{
 					"name": "Cunning Action",
 					"entries": [
-						"On each of her turns, Raezil can use a bonus action to take the Dash, Disengage, or Hide action."
+						"On each of her turns, Raezil can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				},
 				{
@@ -3896,6 +4037,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Sneak Attack"
@@ -3914,6 +4059,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
@@ -3985,6 +4131,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Ringlerun casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 14}):"
 					],
@@ -3995,15 +4142,15 @@
 					],
 					"daily": {
 						"3e": [
-							"{@spell charm person}",
-							"{@spell detect magic}",
+							"{@spell charm person|MOD}",
+							"{@spell detect magic|MOD}",
 							"{@spell sleep}"
 						],
 						"1e": [
 							"{@spell banishment}",
-							"{@spell dispel magic}",
+							"{@spell dispel magic|MOD}",
 							"{@spell fly}",
-							"{@spell knock}"
+							"{@spell knock|MOD}"
 						]
 					},
 					"ability": "int",
@@ -4068,6 +4215,11 @@
 				"charmed",
 				"incapacitated",
 				"unconscious"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4156,7 +4308,7 @@
 				{
 					"name": "Moon Ray (Gleam Only; 3/Day)",
 					"entries": [
-						"{@atk rs} {@hit 5} to hit, range 60 ft., one creature. {@h}12 ({@damage 2d8 + 3}) radiant damage, and the target must succeed on a {@dc 13} Wisdom saving throw or be transformed into a bat for 1 minute, as though affected by a {@spell polymorph} spell. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+						"{@atk rs} {@hit 5} to hit, range 60 ft., one creature. {@h}12 ({@damage 2d8 + 3}) radiant damage, and the target must succeed on a {@dc 13} Wisdom saving throw or be transformed into a bat for 1 minute, as though affected by a {@spell polymorph|MOD} spell. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
 					]
 				},
 				{
@@ -4168,9 +4320,12 @@
 				{
 					"name": "Twin Sight (Recharges after a Short or Long Rest)",
 					"entries": [
-						"In her mind's eye, a Selenelion twin can see what the other twin sees for up to 1 minute, provided both twins are alive and on the same plane of existence. Maintaining this effect requires concentration (as if concentrating on a spell)."
+						"In her mind's eye, a Selenelion twin can see what the other twin sees for up to 1 minute, provided both twins are alive and on the same plane of existence. Maintaining this effect requires {@status concentration} (as if {@status concentration||concentrating} on a spell)."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"traitTags": [
 				"Fey Ancestry",
@@ -4188,12 +4343,16 @@
 				"R"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"blinded"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4249,6 +4408,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Sir Talavar's innate spellcasting ability is Charisma (spell save {@dc 13}). It can innately cast a number of spells, requiring no material components. As the dragon ages and changes color, it gains additional spells as shown below."
 					],
@@ -4256,10 +4416,10 @@
 						"1": [
 							"{@spell color spray} (Orange)",
 							"{@spell mirror image} (Yellow)",
-							"{@spell suggestion} (Green)",
+							"{@spell suggestion|MOD} (Green)",
 							"{@spell major image} (Blue)",
 							"{@spell hallucinatory terrain} (Indigo)",
-							"{@spell polymorph} (Violet)"
+							"{@spell polymorph|MOD} (Violet)"
 						],
 						"1e": [
 							"{@spell dancing lights}",
@@ -4274,7 +4434,7 @@
 				{
 					"name": "Superior Invisibility",
 					"entries": [
-						"As a bonus action, Sir Talavar can magically turn {@condition invisible} until his concentration ends (as if concentrating on a spell). Any equipment Sir Talavar wears or carries is {@condition invisible} with him."
+						"As a bonus action, Sir Talavar can magically turn {@condition invisible} until his {@status concentration} ends (as if {@status concentration||concentrating} on a spell). Any equipment Sir Talavar wears or carries is {@condition invisible} with him."
 					]
 				},
 				{
@@ -4360,6 +4520,12 @@
 			"conditionInflictSpell": [
 				"blinded"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4430,21 +4596,22 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Skabatha casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save {@dc 14}):"
 					],
 					"will": [
-						"{@spell detect magic}",
+						"{@spell detect magic|MOD}",
 						"{@spell druidcraft}",
 						"{@spell speak with animals}"
 					],
 					"daily": {
 						"1": [
-							"{@spell awaken} (as an action)",
-							"{@spell plane shift} (self only)"
+							"{@spell awaken|MOD} (as an action)",
+							"{@spell plane shift|MOD} (self only)"
 						],
 						"2e": [
-							"{@spell polymorph}",
+							"{@spell polymorph|MOD}",
 							"{@spell remove curse}",
 							"{@spell speak with plants}"
 						]
@@ -4486,7 +4653,7 @@
 					"name": "Alter Size",
 					"entries": [
 						"Skabatha magically shrinks herself to Tiny size (between 4 and 8 inches tall) or returns to her normal size. If Skabatha lacks the room to return to her normal size, she attains the maximum size possible in the space available. Anything she is wearing or carrying changes size along with her.",
-						"As a Tiny creature, Skabatha deals 2 ({@damage 1d4}) poison damage when she hits with a Claw attack. She has advantage on Dexterity (Stealth) checks, and disadvantage on Strength checks and Strength saving throws. Her statistics otherwise remain unchanged."
+						"As a Tiny creature, Skabatha deals 2 ({@damage 1d4}) poison damage when she hits with a Claw attack. She has advantage on Dexterity ({@skill Stealth}) checks, and disadvantage on Strength checks and Strength saving throws. Her statistics otherwise remain unchanged."
 					]
 				}
 			],
@@ -4516,6 +4683,10 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4576,12 +4747,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Skylla casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"daily": {
 						"1e": [
-							"{@spell detect magic}",
+							"{@spell detect magic|MOD}",
 							"{@spell disguise self}",
 							"{@spell faerie fire}",
 							"{@spell fly}",
@@ -4598,7 +4770,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Skylla carries an eldritch staff (see appendix A) with 10 charges. The staff regains {@dice 1d6 + 4} expended charges daily at dawn. If its last charge is expended, roll a {@dice d20}; on a 1, the staff is destroyed."
+						"Skylla carries an {@item Eldritch Staff|WBtW} (see appendix A) with 10 charges. The staff regains {@dice 1d6 + 4} expended charges daily at dawn. If its last charge is expended, roll a {@dice d20}; on a 1, the staff is destroyed."
 					]
 				}
 			],
@@ -4624,6 +4796,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"eldritch staff|wbtw"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -4645,6 +4820,10 @@
 				"charmed",
 				"incapacitated",
 				"invisible"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4710,7 +4889,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If Squirt is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed Squirt move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that Squirt is animate."
+						"If Squirt is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed Squirt move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that Squirt is animate."
 					]
 				},
 				{
@@ -4751,6 +4930,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4818,19 +5000,20 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Strongheart casts one of the following spells, using Charisma as the spellcasting ability (spell save {@dc 13}):"
 					],
 					"daily": {
 						"3e": [
 							"{@spell command}",
-							"{@spell detect evil and good}",
-							"{@spell protection from evil and good}"
+							"{@spell detect extraplanar beings|MOD}",
+							"{@spell protection from extraplanar beings|MOD}"
 						],
 						"1e": [
 							"{@spell lesser restoration}",
 							"{@spell remove curse}",
-							"{@spell zone of truth}"
+							"{@spell zone of truth|MOD}"
 						]
 					},
 					"ability": "cha",
@@ -4841,7 +5024,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Strongheart wields Steel, a sentient, lawful good longsword (see appendix A)."
+						"Strongheart wields {@item Steel|WBtW}, a sentient, lawful good longsword (see appendix A)."
 					]
 				}
 			],
@@ -4861,7 +5044,7 @@
 				{
 					"name": "Revivify (Recharges at the Next Dawn)",
 					"entries": [
-						"While holding Steel, Strongheart casts {@spell revivify}."
+						"While holding Steel, Strongheart casts {@spell revivify|MOD}."
 					]
 				}
 			],
@@ -4872,6 +5055,9 @@
 						"When a creature Strongheart can see attacks another creature that is within 5 feet of him, Strongheart can use his reaction to impose disadvantage on the attack roll, provided he is carrying a shield."
 					]
 				}
+			],
+			"attachedItems": [
+				"steel|wbtw"
 			],
 			"actionTags": [
 				"Multiattack"
@@ -4894,6 +5080,10 @@
 			],
 			"conditionInflictSpell": [
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"charisma",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4987,6 +5177,9 @@
 					]
 				}
 			],
+			"traitTags": [
+				"Mimicry"
+			],
 			"senseTags": [
 				"T"
 			],
@@ -5003,6 +5196,9 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5010,6 +5206,7 @@
 		{
 			"name": "Thinnings",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "WBtW",
 			"page": 15,
 			"_copy": {
@@ -5104,7 +5301,7 @@
 				{
 					"name": "Antimagic Susceptibility",
 					"entries": [
-						"The tin soldier is incapacitated while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic}, the tin soldier must succeed on a Constitution saving throw against the caster's spell save DC or fall unconscious for 1 minute."
+						"The tin soldier is incapacitated while in the area of an {@spell antimagic field}. If targeted by {@spell dispel magic|MOD}, the tin soldier must succeed on a Constitution saving throw against the caster's spell save DC or fall unconscious for 1 minute."
 					]
 				},
 				{
@@ -5201,7 +5398,7 @@
 				{
 					"name": "False Appearance",
 					"entries": [
-						"If the treant is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the treant move or act, that creature must succeed on a {@dc 18} Intelligence (Investigation) check to discern that the treant is animate."
+						"If the treant is motionless at the start of combat, it has advantage on its initiative roll. Moreover, if a creature hasn't observed the treant move or act, that creature must succeed on a {@dc 18} Intelligence ({@skill Investigation}) check to discern that the treant is animate."
 					]
 				}
 			],
@@ -5311,7 +5508,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Warduke wears a dread helm (see appendix A) and wields a flame tongue longsword."
+						"Warduke wears a {@item dread helm|XGE} (see appendix A) and wields a {@item flame tongue longsword}."
 					]
 				}
 			],
@@ -5349,6 +5546,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"actionTags": [
 				"Multiattack"
 			],
@@ -5362,6 +5562,7 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5438,12 +5639,13 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The hand casts one of the following spells, using Charisma as the spellcasting ability:"
 					],
 					"will": [
 						"{@spell dancing lights}",
-						"{@spell message}",
+						"{@spell message|MOD}",
 						"{@spell prestidigitation}"
 					],
 					"ability": "cha",
@@ -5472,6 +5674,10 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
+			],
 			"languageTags": [
 				"C",
 				"X"
@@ -5483,6 +5689,7 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5509,6 +5716,7 @@
 				"average": 7,
 				"formula": "2d6"
 			},
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -5575,7 +5783,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Zarak carries a potion of invisibility."
+						"Zarak carries a {@item potion of invisibility}."
 					]
 				}
 			],
@@ -5603,7 +5811,7 @@
 				{
 					"name": "Assassin's Whim",
 					"entries": [
-						"Zarak takes the Dash, Disengage, or Hide action."
+						"Zarak takes the {@action Dash}, {@action Disengage}, or {@action Hide} action."
 					]
 				}
 			],
@@ -5614,6 +5822,9 @@
 						"Zarak halves the damage he takes from an attack made against him, provided he can see the attacker."
 					]
 				}
+			],
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"senseTags": [
 				"D"
@@ -5630,6 +5841,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
@@ -5698,6 +5910,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Zargash casts one of the following spells, using Wisdom as the spellcasting ability (spell save {@dc 13}):"
 					],
@@ -5728,7 +5941,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Zargash wears a bat-shaped amulet that has the properties of a ring of feather falling."
+						"Zargash wears a bat-shaped amulet that has the properties of a {@item ring of feather falling}."
 					]
 				}
 			],
@@ -5750,9 +5963,12 @@
 				{
 					"name": "Animate Corpse (1/Day)",
 					"entries": [
-						"Zargash targets the lifeless corpse of one Humanoid he can see within 30 feet of him and commands it to rise, transforming it into a zombie under his control. The zombie takes its turn immediately after Zargash. Animating the zombie requires Zargash's concentration (as if concentrating on a spell). The zombie reverts to an inanimate corpse after 10 minutes, when it drops to 0 hit points, or when Zargash's concentration ends."
+						"Zargash targets the lifeless corpse of one Humanoid he can see within 30 feet of him and commands it to rise, transforming it into a zombie under his control. The zombie takes its turn immediately after Zargash. Animating the zombie requires Zargash's {@status concentration} (as if {@status concentration||concentrating} on a spell). The zombie reverts to an inanimate corpse after 10 minutes, when it drops to 0 hit points, or when Zargash's {@status concentration} ends."
 					]
 				}
+			],
+			"attachedItems": [
+				"warhammer|phb"
 			],
 			"languageTags": [
 				"C"
@@ -5765,12 +5981,17 @@
 				"O"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"conditionInflictSpell": [
 				"deafened",
 				"paralyzed",
 				"prone"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

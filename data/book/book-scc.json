@@ -7,12 +7,11 @@
 			"id": "000",
 			"entries": [
 				{
-					"type": "insetReadaloud",
-					"id": "001",
+					"type": "quote",
 					"entries": [
-						"{@i The mission of Strixhaven University is to discover and preserve magical knowledge, to disseminate that knowledge from one generation to the next, to promote free and open study of magic in all its forms, and to enhance the lives of people throughout the world through the use of magic}.",
-						"\u2014Strixhaven mission statement"
-					]
+						"The mission of Strixhaven University is to discover and preserve magical knowledge, to disseminate that knowledge from one generation to the next, to promote free and open study of magic in all its forms, and to enhance the lives of people throughout the world through the use of magic."
+					],
+					"by": "Strixhaven mission statement"
 				},
 				{
 					"type": "image",
@@ -21,7 +20,8 @@
 						"path": "book/SCC/000-00-001.welcome-splash.webp"
 					},
 					"width": 1700,
-					"height": 1250
+					"height": 1250,
+					"credit": "Daniel Ljunggren"
 				},
 				"A magical world boasts many places where students can study magic and many sages who take eager learners under their wings. But being accepted to Strixhaven University is a special honor, the dream of many young students. Strixhaven is a place of enlightenment and learning, and both its graduates and its delegates are typically welcomed and respected wherever they go.",
 				"Founded seven centuries ago by five ancient dragons, Strixhaven is the premier institution of magical learning, drawing promising young mages from all over. Each equipped with its own campus and faculty, Strixhaven's five colleges\u2014summarized in the Colleges of Strixhaven table\u2014cover a vast array of academic and magical specialties.",
@@ -198,7 +198,8 @@
 									},
 									"title": "Strixhaven University, with the (Center) Biblioplex Surrounded by (Top) Silverquill and (Going Clockwise) Quandrix, Witherbloom, Prismari, and Lorehold",
 									"width": 1700,
-									"height": 2068
+									"height": 2068,
+									"credit": "Luiza Laffitte"
 								}
 							]
 						}
@@ -221,7 +222,8 @@
 					},
 					"title": "During a duel in the Hall of Oracles, a student transforms her opponent into a goat, who is held back by a friend",
 					"width": 1700,
-					"height": 2266
+					"height": 2266,
+					"credit": "Robson Michel"
 				},
 				{
 					"type": "section",
@@ -396,7 +398,8 @@
 							},
 							"title": "Archway Commons is a favorite spot for students to gather",
 							"width": 1700,
-							"height": 1233
+							"height": 1233,
+							"credit": "Piotr Dura"
 						},
 						{
 							"type": "entries",
@@ -405,7 +408,7 @@
 							"id": "019",
 							"entries": [
 								"The central campus\u2014shown on map 1.1\u2014is the heart of Strixhaven. Its extensive grounds include residence halls for first-year students, dining halls, administration buildings, classrooms and laboratories (mostly used for first-year classes and interdisciplinary studies), and space for social gatherings.",
-								"Two of the sites on map 1.1 are described elsewhere in the book: Aerojaunt Field (see {@adventure chapter 4|SCC-HfMT|0|Map 4.2: aerojaunt field}) and Captain Dapplewing's Manor (see {@adventure chapter 3|SCC-CK|0|Map 3.4: captain dapplewing's manor}).",
+								"Two of the sites on map 1.1 are described elsewhere in the book: Aerojaunt Field (see {@adventure chapter 4|SCC-HfMT|0|Map 4.2: aerojaunt field}) and Captain Dapplewing's Manor (see {@adventure chapter 3|SCC-CK|0|Map 3.4: Captain Dapplewing's Manor}).",
 								{
 									"type": "image",
 									"href": {
@@ -418,7 +421,9 @@
 									},
 									"title": "Map 1.1: Central Campus",
 									"width": 3000,
-									"height": 2026
+									"height": 2026,
+									"credit": "Francesca Baerald",
+									"id": "07f"
 								},
 								{
 									"type": "entries",
@@ -502,7 +507,8 @@
 									},
 									"title": "The heart of Lorehold College overlooks a chasm littered with ancient ruins",
 									"width": 1700,
-									"height": 1250
+									"height": 1250,
+									"credit": "Titus Lunter"
 								},
 								{
 									"type": "entries",
@@ -679,7 +685,9 @@
 									},
 									"title": "Map 1.2: Lorehold Campus",
 									"width": 3000,
-									"height": 2026
+									"height": 2026,
+									"credit": "Francesca Baerald",
+									"id": "080"
 								},
 								{
 									"type": "entries",
@@ -706,7 +714,7 @@
 									"id": "02d",
 									"entries": [
 										"Kollema Hall is a grand, multitiered gallery built into a large outcrop at the end of Effigy Row. Here, Lorehold mages gather for large lectures. At the center of the hall towers a magnificent statue of Kollema, a wise monastic who was one of the first Lorehold professors.",
-										"{@adventure Chapter 5|SCC-TMM|0|Map 5.2: kollema hall} includes a partial map of Kollema Hall."
+										"{@adventure Chapter 5|SCC-TMM|0|Map 5.2: Kollema hall} includes a partial map of Kollema Hall."
 									]
 								}
 							]
@@ -858,7 +866,8 @@
 									},
 									"title": "Prismari College offers breathtaking views to inspire its artists",
 									"width": 1700,
-									"height": 1272
+									"height": 1272,
+									"credit": "Adam Paquette"
 								},
 								{
 									"type": "entries",
@@ -876,7 +885,7 @@
 									"page": 17,
 									"id": "035",
 									"entries": [
-										"Nassari (chaotic good genasi {@creature Prismari professor of expression|SCC}) is the current Dean of Expression. Nazzari always want to see art that is bigger, more radical in concept, and more emotionally powerful. For their final project as a mage-student, Nassari famously \"turned in\" an earthquake, which almost destroyed three campus buildings. The piece received a standing ovation from the mage-student body\u2014and a grumpy thumbs down from the campus construction golems.",
+										"Nassari (chaotic good genasi {@creature Prismari professor of expression|SCC}) is the current Dean of Expression. Nassari always wants to see art that is bigger, more radical in concept, and more emotionally powerful. For their final project as a mage-student, Nassari famously \"turned in\" an earthquake, which almost destroyed three campus buildings. The piece received a standing ovation from the mage-student body\u2014and a grumpy thumbs down from the campus construction golems.",
 										"Nassari believes that true expression comes from the heart. They encourage their students to treat the entire world as a canvas on which to spread emotion and excitement. Nassari takes little heed of Dean Mistcoiler's quiet masterpieces and often feigns forgetfulness about Dean Mistcoiler's very existence."
 									]
 								},
@@ -930,7 +939,9 @@
 									},
 									"title": "Map 1.3: Prismari Campus",
 									"width": 3000,
-									"height": 2025
+									"height": 2025,
+									"credit": "Francesca Baerald",
+									"id": "081"
 								},
 								{
 									"type": "entries",
@@ -1079,7 +1090,8 @@
 									},
 									"title": "The geometry of Torus Hall is the most prominent feature of Quandrix College",
 									"width": 1700,
-									"height": 1248
+									"height": 1248,
+									"credit": "Piotr Dura"
 								},
 								{
 									"type": "entries",
@@ -1150,7 +1162,9 @@
 									},
 									"title": "Map 1.4: Quandrix Campus",
 									"width": 3000,
-									"height": 2026
+									"height": 2026,
+									"credit": "Francesca Baerald",
+									"id": "082"
 								},
 								{
 									"type": "entries",
@@ -1308,7 +1322,8 @@
 									},
 									"title": "The stately buildings of Silverquill promote an atmosphere of dignified study",
 									"width": 1700,
-									"height": 1273
+									"height": 1273,
+									"credit": "Titus Lunter"
 								},
 								{
 									"type": "entries",
@@ -1388,7 +1403,9 @@
 									},
 									"title": "Map 1.5: Silverquill Campus",
 									"width": 3000,
-									"height": 2026
+									"height": 2026,
+									"credit": "Francesca Baerald",
+									"id": "083"
 								},
 								{
 									"type": "entries",
@@ -1537,7 +1554,8 @@
 									},
 									"title": "Deep in the bayou of Sedgemoor, Widdershins Hall is the heart of Witherbloom College",
 									"width": 1700,
-									"height": 1250
+									"height": 1250,
+									"credit": "Alayna Danner"
 								},
 								{
 									"type": "entries",
@@ -1545,7 +1563,7 @@
 									"page": 25,
 									"id": "060",
 									"entries": [
-										"Dean Lissette (neutral good human {@creature Witherbloom professor of growth|SCC}) is a world-class healer and herbalist; it's even said she once cured the Lorehold founder dragon of a secret illness. Lisette's classes lean more toward demonstration and hands-on experience than lectures. When Lisette speaks, her words are soft and full of colorful metaphors.",
+										"Dean Lisette (neutral good human {@creature Witherbloom professor of growth|SCC}) is a world-class healer and herbalist; it's even said she once cured the Lorehold founder dragon of a secret illness. Lisette's classes lean more toward demonstration and hands-on experience than lectures. When Lisette speaks, her words are soft and full of colorful metaphors.",
 										"Lisette believes in preserving nature and life, and she instills in her students a respect for all living things. While Dean Valentin's exploitation of living creatures disgusts her, she also knows she can use the results of his cruelty to help future lives."
 									]
 								},
@@ -1627,7 +1645,9 @@
 									},
 									"title": "Map 1.6: Witherbloom Campus",
 									"width": 3000,
-									"height": 2026
+									"height": 2026,
+									"credit": "Francesca Baerald",
+									"id": "084"
 								},
 								{
 									"type": "entries",
@@ -1685,7 +1705,8 @@
 					},
 					"title": "A group of Strixhaven students\u2014each from a different college\u2014descend into the depths below an ancient ruin",
 					"width": 1700,
-					"height": 2110
+					"height": 2110,
+					"credit": "Zoltan Boros"
 				},
 				{
 					"type": "section",
@@ -1768,11 +1789,11 @@
 											"type": "list",
 											"columns": 3,
 											"items": [
-												"{@table Lorehold Trinkets|SCC}",
-												"{@table Prismari Trinkets|SCC}",
-												"{@table Quandrix Trinkets|SCC}",
-												"{@table Silverquill Trinkets|SCC}",
-												"{@table Witherbloom Trinkets|SCC}"
+												"{@item Lorehold Trinket|SCC}",
+												"{@item Prismari Trinket|SCC}",
+												"{@item Quandrix Trinket|SCC}",
+												"{@item Silverquill Trinket|SCC}",
+												"{@item Witherbloom Trinket|SCC}"
 											]
 										}
 									],
@@ -1962,7 +1983,8 @@
 					},
 					"title": "Strixhaven students are often in awe of their surroundings at the famed university of magic",
 					"width": 1700,
-					"height": 2261
+					"height": 2261,
+					"credit": "Caroline Gariba"
 				},
 				{
 					"type": "section",
@@ -2058,7 +2080,7 @@
 									"page": 42,
 									"id": "0d8",
 									"entries": [
-										"If you run chapter 4, 5, or 6 as a standalone adventure, you should ask each player to choose at least one student to be a Friend, a Beloved, or a Rival, as described in the {@adventure Relationship rules|SCC-CK|0} later in this chapter. The Starting Relationship Points table lists the number of points a character has at the start with the chosen Friend, Beloved, or Rival.",
+										"If you run chapter 4, 5, or 6 as a standalone adventure, you should ask each player to choose at least one student to be a Friend, a Beloved, or a Rival, as described in the {@book Relationship rules|SCC|3|relationships} later in this chapter. The Starting Relationship Points table lists the number of points a character has at the start with the chosen Friend, Beloved, or Rival.",
 										{
 											"type": "table",
 											"caption": "Starting Relationship Points",
@@ -2093,7 +2115,8 @@
 											},
 											"title": "First-year students rush to class carrying armloads of books\u2014and all their excitement for the start of a new academic year",
 											"width": 1700,
-											"height": 1098
+											"height": 1098,
+											"credit": "Paul Scott Canavan"
 										}
 									]
 								}
@@ -2229,7 +2252,8 @@
 									},
 									"title": "Students find many magical ways to celebrate their achievements",
 									"width": 850,
-									"height": 1322
+									"height": 1322,
+									"credit": "Mathias Kollros"
 								},
 								"While a student participates in an Extracurricular, they gain a Student Die and a Relationship Point, as explained below.",
 								{
@@ -2247,7 +2271,7 @@
 									"page": 44,
 									"id": "0e3",
 									"entries": [
-										"While a student participates in an Extracurricular, the student gains either a positive or a negative Relationship Point (the player's choice) with one student NPC who is also a member of the Extracurricular (see the {@adventure Relationship rules|SCC-CK|0} later in this chapter)."
+										"While a student participates in an Extracurricular, the student gains either a positive or a negative Relationship Point (the player's choice) with one student NPC who is also a member of the Extracurricular (see the {@book Relationship rules|SCC|3|relationships} later in this chapter)."
 									]
 								}
 							]
@@ -2710,7 +2734,8 @@
 											},
 											"title": "Strixhaven student employees work beside staff members to fill the many jobs available on campus",
 											"width": 850,
-											"height": 1064
+											"height": 1064,
+											"credit": "Steve Prescott"
 										}
 									]
 								},
@@ -2720,7 +2745,7 @@
 									"page": 46,
 									"id": "10b",
 									"entries": [
-										"While a character works a Job, they gain a positive or negative Relationship Point (the player's choice) with one student NPC at that Job. This represents a coworker with whom the character is often scheduled and with whom they can easily form a connection (see the {@adventure Relationship rules|SCC-CK|0} later in this chapter)."
+										"While a character works a Job, they gain a positive or negative Relationship Point (the player's choice) with one student NPC at that Job. This represents a coworker with whom the character is often scheduled and with whom they can easily form a connection (see the {@book Relationship rules|SCC|3|relationships} later in this chapter)."
 									]
 								}
 							]
@@ -3101,7 +3126,8 @@
 							},
 							"title": "A Witherbloom student heals a friend from Silverquill",
 							"width": 1700,
-							"height": 1095
+							"height": 1095,
+							"credit": "Andrey Kuzinskiy"
 						},
 						{
 							"type": "section",
@@ -3188,7 +3214,8 @@
 											},
 											"title": "Students discuss their shared interests during a sunset date",
 											"width": 1700,
-											"height": 984
+											"height": 984,
+											"credit": "Manuel Castañón"
 										},
 										{
 											"type": "entries",
@@ -3292,7 +3319,9 @@
 												"path": "book/SCC/032-03-008.aurora.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Aurora Luna Wynterstarr",
+											"credit": "Olga Drebas"
 										},
 										{
 											"type": "inset",
@@ -3344,7 +3373,9 @@
 												"path": "book/SCC/033-03-009.bhedum.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Bhedum \"Rampart\" Sooviij",
+											"credit": "Ekaterina Burmak"
 										},
 										{
 											"type": "inset",
@@ -3396,7 +3427,9 @@
 												"path": "book/SCC/034-03-010.cadoras.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Cadoras Damellawar",
+											"credit": "Yigit Koroglu"
 										},
 										{
 											"type": "inset",
@@ -3448,7 +3481,9 @@
 												"path": "book/SCC/035-03-011.drazhomir.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Drazhomir Yarnask",
+											"credit": "Olga Drebas"
 										},
 										{
 											"type": "inset",
@@ -3500,7 +3535,9 @@
 												"path": "book/SCC/036-03-012.grayson.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Grayson Wildemere",
+											"credit": "Howard Lyon"
 										},
 										{
 											"type": "inset",
@@ -3552,7 +3589,9 @@
 												"path": "book/SCC/037-03-013.greta.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Greta Gorunn",
+											"credit": "Tony Foti"
 										},
 										"Greta makes a point to write regularly to her older brother, Grog, whom she misses terribly.",
 										{
@@ -3605,7 +3644,9 @@
 												"path": "book/SCC/038-03-014.javenesh.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Javenesh Stoutclaw",
+											"credit": "Ekaterina Burmak"
 										},
 										{
 											"type": "inset",
@@ -3656,7 +3697,9 @@
 												"path": "book/SCC/039-03-015.larine.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Larine Arneza",
+											"credit": "Jehan Choo"
 										},
 										{
 											"type": "inset",
@@ -3708,7 +3751,9 @@
 												"path": "book/SCC/040-03-016.melwythorne.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Melwythorne",
+											"credit": "Dmitry Burmak"
 										},
 										{
 											"type": "inset",
@@ -3760,7 +3805,9 @@
 												"path": "book/SCC/041-03-017.mina-lee.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Mina Lee",
+											"credit": "Lindsey Look"
 										},
 										{
 											"type": "inset",
@@ -3812,7 +3859,9 @@
 												"path": "book/SCC/042-03-018.nora-ann-wu.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Nora Ann Wu",
+											"credit": "Cristi Balanescu"
 										},
 										{
 											"type": "inset",
@@ -3863,7 +3912,9 @@
 												"path": "book/SCC/043-03-019.quentillius.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Quentillius Antiphiun Melentor III",
+											"credit": "Justine Cruz"
 										},
 										{
 											"type": "inset",
@@ -3915,7 +3966,9 @@
 												"path": "book/SCC/044-03-020.rosie.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Rosimyffenbip \"Rosie\" Wuzfeddlims",
+											"credit": "Jesper Ejsing"
 										},
 										{
 											"type": "inset",
@@ -3967,7 +4020,9 @@
 												"path": "book/SCC/045-03-021.rubina.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Rubina Larkingdale",
+											"credit": "Lie Setiawan"
 										},
 										{
 											"type": "inset",
@@ -4020,7 +4075,9 @@
 												"path": "book/SCC/046-03-022.shuvadri.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Shuvadri Glintmantle",
+											"credit": "Raoul Vitale"
 										},
 										{
 											"type": "inset",
@@ -4072,7 +4129,9 @@
 												"path": "book/SCC/047-03-023.tilana.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Tilana Kapule",
+											"credit": "Viko Menezes"
 										},
 										{
 											"type": "inset",
@@ -4125,7 +4184,9 @@
 												"path": "book/SCC/048-03-024.urzmaktok.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Urzmaktok Grojsh",
+											"credit": "Jesper Ejsing"
 										},
 										{
 											"type": "inset",
@@ -4177,7 +4238,9 @@
 												"path": "book/SCC/049-03-025.zanther.webp"
 											},
 											"width": 850,
-											"height": 1177
+											"height": 1177,
+											"title": "Zanther Bowen",
+											"credit": "Olga Drebas"
 										},
 										{
 											"type": "inset",
@@ -4272,7 +4335,8 @@
 					},
 					"title": "Strixhaven students battle a mage hunter and an Oriq recruiter",
 					"width": 1700,
-					"height": 2264
+					"height": 2264,
+					"credit": "Dmitry Burmak"
 				},
 				{
 					"type": "table",
@@ -4586,7 +4650,8 @@
 										"path": "book/SCC/129-07-013.lorehold-scholars.webp"
 									},
 									"width": 1700,
-									"height": 1310
+									"height": 1310,
+									"credit": "Jason Rainville"
 								},
 								{
 									"type": "list",
@@ -4614,7 +4679,8 @@
 										"path": "book/SCC/137-07-021.prismari-scholars.webp"
 									},
 									"width": 1700,
-									"height": 1133
+									"height": 1133,
+									"credit": "Johannes Voss"
 								},
 								{
 									"type": "list",
@@ -4642,7 +4708,8 @@
 										"path": "book/SCC/140-07-024.webp"
 									},
 									"width": 1700,
-									"height": 1107
+									"height": 1107,
+									"credit": "Viktor Titov"
 								},
 								{
 									"type": "list",
@@ -4670,7 +4737,8 @@
 										"path": "book/SCC/145-07-029.silverquill-scholars.webp"
 									},
 									"width": 1700,
-									"height": 1110
+									"height": 1110,
+									"credit": "Bryan Sola"
 								},
 								{
 									"type": "list",
@@ -4698,7 +4766,8 @@
 										"path": "book/SCC/152-07-036.witherbloom-scholars.webp"
 									},
 									"width": 1700,
-									"height": 1133
+									"height": 1133,
+									"credit": "Dmitry Burmak"
 								},
 								{
 									"type": "list",
@@ -4734,9 +4803,324 @@
 					"grid": {
 						"type": "none"
 					},
-					"imageType": "map"
+					"imageType": "map",
+					"title": "Campus Map",
+					"credit": "Francesca Baerald",
+					"id": "085"
 				}
 			]
+		},
+		{
+			"type": "section",
+			"name": "Credits",
+			"entries": [
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"columns": 2,
+							"items": [
+								{
+									"type": "list",
+									"style": "list-hang-notitle",
+									"items": [
+										{
+											"type": "item",
+											"name": "Lead Designer",
+											"entries": [
+												"Amanda Hamon"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Assistant Lead Designers",
+											"entries": [
+												"Jeremy Crawford, James Wyatt"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Art Director",
+											"entries": [
+												"Emi Tanji"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Designers",
+											"entries": [
+												"Bill Benham, Makenzie De Armas, Dan Dillon, Steve Kenson, T. Alexander Stangroom"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Assistant Designers",
+											"entries": [
+												"Sydney Adams, Taymoor Rehman"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Rules Developers",
+											"entries": [
+												"Jeremy Crawford, Ben Petrisor"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Editors",
+											"entries": [
+												"Judy Bauer, Michele Carter, Scott Fitzgerald Gray, Ianara Natividad, Christopher Perkins, F. Wesley Schneider"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Cultural & Sensitivity Consultant",
+											"entries": [
+												"Tanya DePass"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Graphic Designers",
+											"entries": [
+												"Trystan Falcone, Emi Tanji, Trish Yochum"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Cover Illustrators",
+											"entries": [
+												"Hydro74, Magali Villeneuve"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Cartographers",
+											"entries": [
+												"Francesca Baerald, Sean Macdonald, Mike Schley"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Additional Art Directors",
+											"entries": [
+												"Ovidio Cartagena, Taylor Ingvarsson, Kate Irwin, Thomas Jenkot, Zack Stella, Sarah Wassell"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Interior Illustrators",
+											"entries": [
+												"Steve Argyle, Jinho Bae, Cristi Balanescu, Mike Bierek, Zoltan Boros, Alex Brock, Filip Burburan, Dmitry Burmak, Ekaterina Burmak, Paul Scott Canavan, Manuel Castañón, Jehan Choo, Billy Christian, Chris Cold, Justine Cruz, Alayna Danner, Jonas De Ro, Olga Drebas, Piotr Dura, Jesper Ejsing, Anna Fehr, Tony Foti, Caroline Gariba, Ilse Gort, Johan Grenier, Yeong-Hao Han, Josh Hass, Hydro74, Izzy, Tomasz Jedruszek, Jihun, Jason Kang, Igor Kieryluk, Mathias Kollros, Yigit Koroglu, Kekai Kotaki, Andrey Kuzinskiy, Luiza Laffitte, Lius Lasahido, Ryan Alexander Lee, Lie Setiawan, Daniel Ljunggren, Lindsey Look, Titus Lunter, Howard Lyon, Slawomir Maniak, Antonio José Manzanedo, Joseph Meehan, Viko Menezes, Robson Michel, Francisco Miyara, Scott Murphy, Marta Nael, Hector Ortiz, Adam Paquette, Alessandra Pisano, Steve Prescott, Chris Rahn, Jason Rainville, Andreas Rocha, Denman Rooke, Sean Sevestre, Liiga Smilshkalne, Bryan Sola, Craig J Spearing, Raymond Swanland, YW Tang, Viktor Titov, Jokubas Uogintas, Randy Vargas, Svetlin Velinov, Raoul Vitale, Johannes Voss, Sara Winters, Bayard Wu, Kieran Yanner, Andreas Zafiratos"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Strixhaven World Designers",
+											"entries": [
+												"Doug Beyer (creative lead), Taylor Ingvarsson (art director), Jess Lanzillo (creative director), Meris Mullaley (creative producer), Fox Allison, Annie Sardelis, Emily Teng, Andrew Vallas, James Wyatt, Ari Zirulnik"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Project Engineer",
+											"entries": [
+												"Cynda Callaway"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Imaging Technicians",
+											"entries": [
+												"Kevin Yee"
+											]
+										},
+										{
+											"type": "item",
+											"name": "Prepress Specialist",
+											"entries": [
+												"Jefferson Dunlap"
+											]
+										}
+									]
+								},
+								{
+									"type": "entries",
+									"name": "D&D Studio",
+									"entries": [
+										{
+											"type": "list",
+											"style": "list-hang-notitle",
+											"items": [
+												{
+													"type": "item",
+													"name": "Executive Producer",
+													"entries": [
+														"Ray Winninger"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Game Design Architects",
+													"entries": [
+														"Jeremy Crawford, Christopher Perkins"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Design Manager",
+													"entries": [
+														"Steve Scott"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Design Department",
+													"entries": [
+														"Sydney Adams, Judy Bauer, Makenzie De Armas, Dan Dillon, Amanda Hamon, Ari Levitch, Ben Petrisor, Taymoor Rehman, F. Wesley Schneider, James Wyatt"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Art Department Manager",
+													"entries": [
+														"Richard Whitters"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Principal Art Director",
+													"entries": [
+														"Kate Irwin"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Art Department",
+													"entries": [
+														"Trystan Falcone, Emi Tanji, Shawn Wood, Trish Yochum"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Senior Producer",
+													"entries": [
+														"Dan Tovar"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Producers",
+													"entries": [
+														"Bill Benham, Robert Hawkey, Lea Heleotis"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Director of Product Management",
+													"entries": [
+														"Liz Schuh"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Product Managers",
+													"entries": [
+														"Natalie Egan, Chris Lindsay, Hilary Ross, Chris Tulach"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Marketing Executive Producer",
+													"entries": [
+														"Ray Winninger"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Director of Global Brand Marketing",
+													"entries": [
+														"Brian Perry"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Global Brand Manager",
+													"entries": [
+														"Shelly Mazzanoble"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Senior Marketing Communications Manager",
+													"entries": [
+														"Greg Tito"
+													]
+												},
+												{
+													"type": "item",
+													"name": "Community Manager",
+													"entries": [
+														"Brandy Camel"
+													]
+												}
+											]
+										}
+									],
+									"id": "07e"
+								}
+							]
+						}
+					],
+					"id": "07a"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "book/SCC/credits.webp"
+					},
+					"maxWidth": 300,
+					"width": 850,
+					"height": 880
+				},
+				{
+					"type": "gallery",
+					"images": [
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/SCC/credits2.webp"
+							},
+							"title": "On the Cover: Three Strixhaven students find distractions from their studies in Magali Villeneuve's cover illustration. On the back, a harried Biblioplex assistant tries to tidy the mess.",
+							"width": 1200,
+							"height": 750
+						},
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/SCC/credits3.webp"
+							},
+							"title": "On the Alt-Cover: Hydro74 shows off the Strixhaven star, a symbol of unity and magical fellowship. The sigils of each of Strixhaven's five colleges adorn the back cover.",
+							"width": 1200,
+							"height": 750
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						"{@note Disclaimer: A degree from Strixhaven University does not provide protection from magic missiles, fireballs, freezing spheres, or any other deleterious effects spellcasters might generate. If you create deleterious effects, Strixhaven kindly requests you refrain from invoking any names, symbols, or other references to the university should you find yourself in a confrontation. Strixhaven University does not take responsibility for any injury of any nature sustained in the course of anything, magical or otherwise.}"
+					],
+					"id": "086"
+				}
+			],
+			"id": "001"
 		}
 	]
 }

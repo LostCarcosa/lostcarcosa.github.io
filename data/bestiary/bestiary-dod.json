@@ -5,6 +5,11 @@
 			"isNamedCreature": true,
 			"source": "DoD",
 			"page": 22,
+			"otherSources": [
+				{
+					"source": "WBtW"
+				}
+			],
 			"size": [
 				"H"
 			],
@@ -66,6 +71,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Yarnspinner casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save {@dc 17}):"
 					],
@@ -77,11 +83,11 @@
 						"2e": [
 							"{@spell animal friendship}",
 							"{@spell create food and water}",
-							"{@spell revivify}"
+							"{@spell revivify|MOD}"
 						],
 						"1e": [
-							"{@spell awaken} (as an action)",
-							"{@spell pass without trace}"
+							"{@spell awaken|MOD} (as an action)",
+							"{@spell pass without trace|MOD}"
 						]
 					},
 					"ability": "wis",
@@ -181,6 +187,13 @@
 			],
 			"conditionInflictSpell": [
 				"charmed"
+			],
+			"savingThrowForced": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,

@@ -1,6 +1,6 @@
 "use strict";
 
-class PageFilterVehicles extends PageFilter {
+class PageFilterVehicles extends PageFilterBase {
 	constructor () {
 		super();
 
@@ -16,58 +16,67 @@ class PageFilterVehicles extends PageFilter {
 			displayFn: Parser.vehicleTypeToFull,
 			isSortByDisplayItems: true,
 		});
+		this._typeFilter = new MultiFilter({
+			header: "Type",
+			filters: [this._vehicleTypeFilter, this._upgradeTypeFilter],
+		});
 		this._terrainFilter = new Filter({header: "Terrain", items: ["land", "sea", "air"], displayFn: StrUtil.uppercaseFirst});
 		this._speedFilter = new RangeFilter({header: "Speed"});
 		this._acFilter = new RangeFilter({header: "Armor Class"});
 		this._hpFilter = new RangeFilter({header: "Hit Points"});
 		this._hpFilter = new RangeFilter({header: "Hit Points"});
 		this._creatureCapacityFilter = new RangeFilter({header: "Creature Capacity"});
-		this._miscFilter = new Filter({header: "Miscellaneous", items: ["SRD", "Has Images", "Has Info", "Has Token"], isMiscFilter: true});
+		this._miscFilter = new Filter({
+			header: "Miscellaneous",
+			items: ["Legacy", "Has Images", "Has Info", "Has Token"],
+			isMiscFilter: true,
+			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
+		});
 	}
 
-	static mutateForFilters (it) {
-		it._fSpeed = 0;
-		if (typeof it.speed === "number" && it.speed > 0) {
-			it._fSpeed = it.speed;
-		} else if (it.speed) {
-			const maxSpeed = Math.max(...Object.values(it.speed));
-			if (maxSpeed > 0) it._fSpeed = maxSpeed;
-		} else if (it.pace && typeof it.pace === "number") {
-			it._fSpeed = it.pace * 10; // Based on "Special Travel Pace," DMG p242
+	static mutateForFilters (ent) {
+		this._mutateForFilters_commonSources(ent);
+
+		ent._fSpeed = 0;
+		if (typeof ent.speed === "number" && ent.speed > 0) {
+			ent._fSpeed = ent.speed;
+		} else if (ent.speed) {
+			const maxSpeed = Math.max(...Object.values(ent.speed));
+			if (maxSpeed > 0) ent._fSpeed = maxSpeed;
+		} else if (ent.pace && typeof ent.pace === "number") {
+			ent._fSpeed = ent.pace * 10; // Based on "Special Travel Pace," DMG p242 and/or "Travel Pace" XDMG p39
 		}
 
-		it._fHp = 0;
-		if (it.hp && it.hp.hp != null) {
-			it._fHp = it.hp.hp;
-		} else if (it.hull && it.hull.hp != null) {
-			it._fHp = it.hull.hp;
-		} else if (it.hp && it.hp.average != null) {
-			it._fHp = it.hp.average;
+		ent._fHp = 0;
+		if (ent.hp && ent.hp.hp != null) {
+			ent._fHp = ent.hp.hp;
+		} else if (ent.hull && ent.hull.hp != null) {
+			ent._fHp = ent.hull.hp;
+		} else if (ent.hp && ent.hp.average != null) {
+			ent._fHp = ent.hp.average;
 		}
 
-		it._fAc = 0;
-		if (it.hull && it.hull.ac != null) {
-			it._fAc = it.hull.ac;
-		} else if (it.vehicleType === "INFWAR") {
-			it._fAc = 19 + Parser.getAbilityModNumber(it.dex == null ? 10 : it.dex);
-		} else if (it.ac instanceof Array) {
-			it._fAc = it.ac.map(it => it.special ? null : (it.ac || it)).filter(it => it !== null);
-		} else if (it.ac) {
-			it._fAc = it.ac;
+		ent._fAc = 0;
+		if (ent.hull && ent.hull.ac != null) {
+			ent._fAc = ent.hull.ac;
+		} else if (ent.vehicleType === "INFWAR") {
+			ent._fAc = 19 + Parser.getAbilityModNumber(ent.dex == null ? 10 : ent.dex);
+		} else if (ent.ac instanceof Array) {
+			ent._fAc = ent.ac.map(it => it.special ? null : (it.ac || it)).filter(it => it !== null);
+		} else if (ent.ac) {
+			ent._fAc = ent.ac;
 		}
 
-		it._fCreatureCapacity = (it.capCrew || 0) + (it.capPassenger || 0) + (it.capCreature || 0);
+		ent._fCreatureCapacity = (ent.capCrew || 0) + (ent.capPassenger || 0) + (ent.capCreature || 0);
 
-		it._fMisc = it.srd ? ["SRD"] : [];
-		if (it.tokenUrl || it.hasToken) it._fMisc.push("Has Token");
-		if (it.hasFluff || it.fluff?.entries) it._fMisc.push("Has Info");
-		if (it.hasFluffImages || it.fluff?.images) it._fMisc.push("Has Images");
+		this._mutateForFilters_commonMisc(ent);
+		if (Renderer.vehicle.hasToken(ent)) ent._fMisc.push("Has Token");
 	}
 
 	addToFilters (it, isExcluded) {
 		if (isExcluded) return;
 
-		this._sourceFilter.addItem(it.source);
+		this._sourceFilter.addItem(it._fSources);
 		this._vehicleTypeFilter.addItem(it.vehicleType);
 		this._upgradeTypeFilter.addItem(it.upgradeType);
 		this._speedFilter.addItem(it._fSpeed);
@@ -75,13 +84,13 @@ class PageFilterVehicles extends PageFilter {
 		this._acFilter.addItem(it._fAc);
 		this._hpFilter.addItem(it._fHp);
 		this._creatureCapacityFilter.addItem(it._fCreatureCapacity);
+		this._miscFilter.addItem(it._fMisc);
 	}
 
 	async _pPopulateBoxOptions (opts) {
 		opts.filters = [
 			this._sourceFilter,
-			this._vehicleTypeFilter,
-			this._upgradeTypeFilter,
+			this._typeFilter,
 			this._terrainFilter,
 			this._speedFilter,
 			this._acFilter,
@@ -94,9 +103,11 @@ class PageFilterVehicles extends PageFilter {
 	toDisplay (values, it) {
 		return this._filterBox.toDisplay(
 			values,
-			it.source,
-			it.vehicleType,
-			it.upgradeType,
+			it._fSources,
+			[
+				it.vehicleType,
+				it.upgradeType,
+			],
 			it.terrain,
 			it._fSpeed,
 			it._fAc,
@@ -110,7 +121,7 @@ class PageFilterVehicles extends PageFilter {
 globalThis.PageFilterVehicles = PageFilterVehicles;
 
 class ListSyntaxVehicles extends ListUiUtil.ListSyntax {
-	static _INDEXABLE_PROPS = [
+	static _INDEXABLE_PROPS_ENTRIES = [
 		"control",
 		"movement",
 		"weapon",
@@ -123,13 +134,6 @@ class ListSyntaxVehicles extends ListUiUtil.ListSyntax {
 		"trait",
 		"reaction",
 	];
-
-	_getSearchCacheStats (entity) {
-		if (this.constructor._INDEXABLE_PROPS.every(it => !entity[it])) return "";
-		const ptrOut = {_: ""};
-		this.constructor._INDEXABLE_PROPS.forEach(it => this._getSearchCache_handleEntryProp(entity, it, ptrOut));
-		return ptrOut._;
-	}
 }
 
 globalThis.ListSyntaxVehicles = ListSyntaxVehicles;

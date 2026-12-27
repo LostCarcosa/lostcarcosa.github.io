@@ -5,15 +5,15 @@
 				"MM"
 			]
 		},
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"MM": "EGW",
 				"TftYP": "EGW"
 			}
-		},
-		"internalCopies": [
-			"monster"
-		]
+		}
 	},
 	"monster": [
 		{
@@ -144,6 +144,10 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"dexterity",
+				"strength"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -204,13 +208,14 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The nullifier's innate spellcasting ability is Charisma (spell save {@dc 16}). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell counterspell} (see \"Reactions\" below)",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
+						"{@spell counterspell|MOD} (see \"Reactions\" below)",
+						"{@spell detect magic|MOD}",
+						"{@spell dispel magic|MOD}",
 						"{@spell see invisibility}"
 					],
 					"daily": {
@@ -226,9 +231,27 @@
 					"name": "Horrid Gnashing",
 					"entries": [
 						"The nullifier's mouths gnash incoherently while it can see any enemies. Each creature that starts its turn within 20 feet of the nullifier and can hear it must make a {@dc 16} Wisdom saving throw. Unless the save succeeds, the creature rolls a {@dice d8} to determine what it does during the current turn:",
-						"1-4: The creature is {@condition stunned} until the end of the turn.",
-						"5-6: The creature is {@condition frightened} until the end of the turn and uses its movement to get as far as possible from the nullifier.",
-						"7-8: The creature doesn't move, and it uses its action to make one melee attack against a random creature (other than itself) if one is within reach. It otherwise does nothing."
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "1-4:",
+									"entry": "The creature is {@condition stunned} until the end of the turn."
+								},
+								{
+									"type": "item",
+									"name": "5-6:",
+									"entry": "The creature is {@condition frightened} until the end of the turn and uses its movement to get as far as possible from the nullifier."
+								},
+								{
+									"type": "item",
+									"name": "7-8:",
+									"entry": "The creature doesn't move, and it uses its action to make one melee attack against a random creature (other than itself) if one is within reach. It otherwise does nothing"
+								}
+							]
+						}
 					]
 				},
 				{
@@ -295,6 +318,9 @@
 				"frightened",
 				"grappled",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -593,6 +619,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting (1/Day)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The blood hunter can innately cast {@spell hex}. Its innate spellcasting ability is Intelligence."
 					],
@@ -645,6 +672,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greatsword|phb",
+				"heavy crossbow|phb"
+			],
 			"traitTags": [
 				"Magic Resistance"
 			],
@@ -670,9 +701,14 @@
 				"I"
 			],
 			"miscTags": [
+				"CUR",
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -681,6 +717,7 @@
 		{
 			"name": "Bol'bara",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 261,
 			"size": [
@@ -739,18 +776,19 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Bol'bara's innate spellcasting ability is Charisma (spell save {@dc 12}, {@hit 4} to hit with spell attacks). She can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell eldritch blast}",
+						"{@spell eldritch blast|MOD}",
 						"{@spell false life}",
 						"{@spell mage armor}",
 						"{@spell mage hand}"
 					],
 					"daily": {
 						"1e": [
-							"{@spell charm person}",
+							"{@spell charm person|MOD}",
 							"{@spell hex}",
 							"{@spell hold person}",
 							"{@spell invisibility}"
@@ -769,7 +807,7 @@
 				{
 					"name": "Nimble Escape",
 					"entries": [
-						"Bol'bara can take the Disengage or Hide action as a bonus action on each of her turns."
+						"Bol'bara can take the {@action Disengage} or {@action Hide} action as a bonus action on each of her turns."
 					]
 				}
 			],
@@ -804,9 +842,13 @@
 				{
 					"name": "Zone of Calamity (Costs 2 Actions)",
 					"entries": [
-						"A 15-foot-radius sphere of magical confusion extends from a point Bol'bara can see within 60 feet of her and spreads around corners. Each creature that starts its turn in that area is treated as if targeted by the {@spell confusion} spell (save {@dc 12}). The sphere lasts as long as Bol'bara maintains concentration, up to 1 minute (as if concentrating on a spell)."
+						"A 15-foot-radius sphere of magical confusion extends from a point Bol'bara can see within 60 feet of her and spreads around corners. Each creature that starts its turn in that area is treated as if targeted by the {@spell confusion} spell (save {@dc 12}). The sphere lasts as long as Bol'bara maintains {@status concentration}, up to 1 minute (as if {@status concentration||concentrating} on a spell)."
 					]
 				}
+			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"dagger|phb"
 			],
 			"senseTags": [
 				"D"
@@ -831,9 +873,13 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true
 		},
@@ -1035,6 +1081,9 @@
 			"conditionInflict": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1161,6 +1210,9 @@
 			"conditionInflict": [
 				"charmed",
 				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1296,6 +1348,9 @@
 			"conditionInflict": [
 				"prone"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1397,13 +1452,14 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 13} to hit, reach 10 ft., one target. {@h}30 ({@damage 5d8 + 8}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 18} Dexterity saving throw or be swallowed by the worm. A swallowed creature is {@condition blinded} and {@condition restrained}, has total cover against attacks and other effects outside the worm, and takes 21 ({@damage 6d6}) fire damage at the start of each of the worm's turns.",
+						"{@atk mw} {@hit 13} to hit, reach 10 ft., one target. {@h}30 ({@damage 5d8 + 8}) piercing damage. If the target is a Large or smaller creature, it must succeed on a {@dc 18} Dexterity saving throw or be swallowed by the worm. A swallowed creature is {@condition blinded} and {@condition restrained}, has {@quickref Cover||3||total cover} against attacks and other effects outside the worm, and takes 21 ({@damage 6d6}) fire damage at the start of each of the worm's turns.",
 						"If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a {@dc 21} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the worm. If the worm dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 20 feet of movement, exiting {@condition prone}."
 					]
 				}
 			],
 			"traitTags": [
-				"Illumination"
+				"Illumination",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -1430,6 +1486,10 @@
 				"blinded",
 				"grappled",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1460,6 +1520,7 @@
 		{
 			"name": "Ferol Sal",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 249,
 			"_copy": {
@@ -1568,6 +1629,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"greataxe|phb"
+			],
 			"traitTags": [
 				"Undead Fortitude"
 			],
@@ -1587,12 +1651,16 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RCH",
 				"RW"
 			],
 			"conditionInflict": [
 				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1677,7 +1745,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit 15} to hit, reach 10 ft., one target. {@h}22 ({@damage 3d8 + 9}) piercing damage plus 10 ({@damage 3d6}) cold damage. If the target is a Large or smaller creature, it must succeed on a {@dc 20} Dexterity saving throw or be swallowed by the worm. A swallowed creature is {@condition blinded} and {@condition restrained}, has total cover against attacks and other effects outside the worm, and takes 10 ({@damage 3d6}) acid damage and 10 ({@damage 3d6}) cold damage at the start of each of the worm's turns.",
+						"{@atk mw} {@hit 15} to hit, reach 10 ft., one target. {@h}22 ({@damage 3d8 + 9}) piercing damage plus 10 ({@damage 3d6}) cold damage. If the target is a Large or smaller creature, it must succeed on a {@dc 20} Dexterity saving throw or be swallowed by the worm. A swallowed creature is {@condition blinded} and {@condition restrained}, has {@quickref Cover||3||total cover} against attacks and other effects outside the worm, and takes 10 ({@damage 3d6}) acid damage and 10 ({@damage 3d6}) cold damage at the start of each of the worm's turns.",
 						"If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a {@dc 20} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the worm."
 					]
 				},
@@ -1689,7 +1757,8 @@
 				}
 			],
 			"traitTags": [
-				"Death Burst"
+				"Death Burst",
+				"Tunneler"
 			],
 			"senseTags": [
 				"B",
@@ -1705,6 +1774,7 @@
 				"P"
 			],
 			"miscTags": [
+				"AOE",
 				"MW",
 				"RCH"
 			],
@@ -1712,6 +1782,11 @@
 				"blinded",
 				"restrained",
 				"stunned"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1845,12 +1920,16 @@
 			],
 			"miscTags": [
 				"AOE",
+				"MLW",
 				"MW",
 				"RW",
 				"THW"
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -1927,7 +2006,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the gloomstalker has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the gloomstalker has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -1989,6 +2068,9 @@
 				"paralyzed",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2039,7 +2121,7 @@
 				{
 					"name": "Keen Hearing and Smell",
 					"entries": [
-						"The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+						"The wolf has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or smell."
 					]
 				},
 				{
@@ -2069,6 +2151,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Keen Senses",
 				"Pack Tactics"
@@ -2088,6 +2171,9 @@
 			],
 			"conditionInflict": [
 				"prone"
+			],
+			"savingThrowForced": [
+				"strength"
 			],
 			"hasToken": true
 		},
@@ -2208,15 +2294,18 @@
 		{
 			"name": "Hulil Lutan",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 240,
 			"_copy": {
 				"name": "Cult Fanatic",
 				"source": "MM",
-				"_trait": {
-					"name": "Mountain Dwarf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Mountain Dwarf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2233,6 +2322,7 @@
 			"speed": {
 				"walk": 15
 			},
+			"tokenCustom": true,
 			"hasToken": true
 		},
 		{
@@ -2319,7 +2409,7 @@
 							"type": "entries",
 							"name": "Burst",
 							"entries": [
-								"The zombie explodes and is destroyed. Each creature within 5 feet of it must make a DC 12 Constitution saving throw, taking 14 ({@damage 4d6}) poison damage on a failed save, or half as much damage on a successful one. A humanoid creature killed by this damage rises as a {@creature husk zombie|EGW} after 1 minute."
+								"The zombie explodes and is destroyed. Each creature within 5 feet of it must make a {@dc 12} Constitution saving throw, taking 14 ({@damage 4d6}) poison damage on a failed save, or half as much damage on a successful one. A humanoid creature killed by this damage rises as a {@creature husk zombie|EGW} after 1 minute."
 							]
 						}
 					],
@@ -2349,6 +2439,9 @@
 			"miscTags": [
 				"MW"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2356,6 +2449,7 @@
 		{
 			"name": "Ishel",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 231,
 			"_copy": {
@@ -2375,6 +2469,7 @@
 				"formula": "3d8"
 			},
 			"cr": "1/2",
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -2387,11 +2482,14 @@
 			"_copy": {
 				"name": "Ancient Silver Dragon",
 				"source": "MM",
-				"_trait": {
-					"name": "Legendary Shadow Dragon",
-					"source": "MM"
-				}
+				"_templates": [
+					{
+						"name": "Legendary Shadow Dragon",
+						"source": "MM"
+					}
+				]
 			},
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Sunlight Sensitivity"
@@ -2463,7 +2561,7 @@
 				{
 					"name": "Sunlight Sensitivity",
 					"entries": [
-						"While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+						"While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
 					]
 				}
 			],
@@ -2481,6 +2579,10 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Pack Tactics",
 				"Sunlight Sensitivity"
@@ -2497,9 +2599,14 @@
 				"P"
 			],
 			"miscTags": [
+				"AOE",
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
+			],
+			"savingThrowForced": [
+				"dexterity"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -2550,6 +2657,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The merrow is a 6th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). The merrow has the following druid spells prepared:"
 					],
@@ -2566,7 +2674,7 @@
 							"spells": [
 								"{@spell cure wounds}",
 								"{@spell fog cloud}",
-								"{@spell thunderwave}"
+								"{@spell thunderwave|MOD}"
 							]
 						},
 						"2": {
@@ -2580,9 +2688,9 @@
 						"3": {
 							"slots": 3,
 							"spells": [
-								"{@spell dispel magic}",
+								"{@spell dispel magic|MOD}",
 								"{@spell lightning bolt} (see \"Actions\" below)",
-								"{@spell sleet storm}"
+								"{@spell sleet storm|MOD}"
 							]
 						}
 					},
@@ -2635,6 +2743,14 @@
 			"miscTags": [
 				"MW",
 				"RW"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2715,6 +2831,7 @@
 		{
 			"name": "Mossback Steward",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 256,
 			"_copy": {
@@ -2745,6 +2862,7 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Mossback Steward's innate spellcasting ability is Wisdom (spell save {@dc 15}). It can innately cast the following spells, requiring no material components."
 					],
@@ -2753,8 +2871,8 @@
 					],
 					"rest": {
 						"1": [
-							"{@spell suggestion}",
-							"{@spell divination}"
+							"{@spell suggestion|MOD}",
+							"{@spell divination|MOD}"
 						]
 					}
 				}
@@ -2767,6 +2885,9 @@
 			],
 			"spellcastingTags": [
 				"I"
+			],
+			"savingThrowForcedSpell": [
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -2847,7 +2968,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the nergaliid can take the Hide action as a bonus action."
+						"While in dim light or darkness, the nergaliid can take the {@action Hide} action as a bonus action."
 					]
 				},
 				{
@@ -2896,6 +3017,10 @@
 			"conditionInflict": [
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -2903,6 +3028,7 @@
 		{
 			"name": "Ogre Lord Buhfal II",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 251,
 			"_copy": {
@@ -2922,12 +3048,14 @@
 				"E"
 			],
 			"int": 10,
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
 		{
 			"name": "Old Croaker",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 240,
 			"_copy": {
@@ -2956,10 +3084,12 @@
 			"_copy": {
 				"name": "Ancient Black Dragon",
 				"source": "MM",
-				"_trait": {
-					"name": "Dracolich",
-					"source": "MM"
-				},
+				"_templates": [
+					{
+						"name": "Dracolich",
+						"source": "MM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -2973,6 +3103,7 @@
 				"C",
 				"E"
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Legendary Resistances",
 				"Magic Resistance"
@@ -2983,6 +3114,7 @@
 		{
 			"name": "Parson Pellinost",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 261,
 			"_copy": {
@@ -3000,6 +3132,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Pellinost is a 5th-level spellcaster. His spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). Pellinost has the following cleric spells prepared:"
 					],
@@ -3007,8 +3140,8 @@
 						"0": {
 							"spells": [
 								"{@spell light}",
-								"{@spell sacred flame}",
-								"{@spell spare the dying}"
+								"{@spell sacred flame|MOD}",
+								"{@spell spare the dying|MOD}"
 							]
 						},
 						"1": {
@@ -3029,17 +3162,22 @@
 						"3": {
 							"slots": 2,
 							"spells": [
-								"{@spell dispel magic}",
-								"{@spell revivify}"
+								"{@spell dispel magic|MOD}",
+								"{@spell revivify|MOD}"
 							]
 						}
 					},
 					"ability": "wis"
 				}
 			],
+			"tokenCustom": true,
 			"damageTagsSpell": [
 				"O",
 				"R"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true
@@ -3047,15 +3185,18 @@
 		{
 			"name": "Raegrin Mau",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 240,
 			"_copy": {
 				"name": "Cultist",
 				"source": "MM",
-				"_trait": {
-					"name": "Wood Elf",
-					"source": "PHB"
-				},
+				"_templates": [
+					{
+						"name": "Wood Elf",
+						"source": "PHB"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3065,6 +3206,7 @@
 					}
 				}
 			},
+			"tokenCustom": true,
 			"traitTags": [
 				"Fey Ancestry"
 			],
@@ -3125,18 +3267,19 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The warlock's innate spellcasting ability is Charisma (spell save {@dc 13}, {@hit 5} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell eldritch blast} (see \"Actions\" below)",
+						"{@spell eldritch blast|MOD} (see \"Actions\" below)",
 						"{@spell minor illusion}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell armor of Agathys}",
-							"{@spell arms of Hadar}",
-							"{@spell counterspell}",
+							"{@spell arms of Hadar|MOD}",
+							"{@spell counterspell|MOD}",
 							"{@spell crown of madness}",
 							"{@spell invisibility}",
 							"{@spell hunger of Hadar}"
@@ -3243,6 +3386,15 @@
 				"blinded",
 				"charmed",
 				"invisible"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"dexterity"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity",
+				"strength",
+				"wisdom"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -3353,17 +3505,18 @@
 			"spellcasting": [
 				{
 					"name": "Innate Spellcasting",
+					"type": "spellcasting",
 					"headerEntries": [
 						"The sea fury's innate spellcasting ability is Charisma (spell save {@dc 16}, {@hit 8} to hit with spell attacks). It can innately cast the following spells, requiring no material components:"
 					],
 					"will": [
-						"{@spell witch bolt}"
+						"{@spell witch bolt|MOD}"
 					],
 					"daily": {
 						"1e": [
 							"{@spell bestow curse}",
 							"{@spell fear}",
-							"{@spell thunderwave}"
+							"{@spell thunderwave|MOD}"
 						]
 					},
 					"ability": "cha"
@@ -3469,6 +3622,16 @@
 			"conditionInflictSpell": [
 				"frightened"
 			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"savingThrowForcedLegendary": [
+				"strength"
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"wisdom"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3531,7 +3694,7 @@
 				{
 					"name": "Shadow Stealth",
 					"entries": [
-						"While in dim light or darkness, the shadowghast can take the Hide action as a bonus action."
+						"While in dim light or darkness, the shadowghast can take the {@action Hide} action as a bonus action."
 					]
 				}
 			],
@@ -3572,6 +3735,9 @@
 				"paralyzed",
 				"poisoned"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3611,6 +3777,7 @@
 		{
 			"name": "Sken Zabriss",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 221,
 			"size": [
@@ -3665,7 +3832,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"Sken wears a ring of obscuring. With it, she can cast the {@spell fog cloud} spell centered on herself three times per day. The cloud lasts for 1 minute (no concentration required)."
+						"Sken wears a {@item ring of obscuring|EGW}. With it, she can cast the {@spell fog cloud} spell centered on herself three times per day. The cloud lasts for 1 minute (no {@status concentration} required)."
 					]
 				}
 			],
@@ -3685,6 +3852,9 @@
 					]
 				}
 			],
+			"attachedItems": [
+				"longsword|phb"
+			],
 			"languageTags": [
 				"C",
 				"DR",
@@ -3694,6 +3864,7 @@
 				"S"
 			],
 			"miscTags": [
+				"MLW",
 				"MW"
 			],
 			"hasToken": true
@@ -3701,6 +3872,7 @@
 		{
 			"name": "Skr'a S'orsk",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 254,
 			"_copy": {
@@ -3717,6 +3889,7 @@
 			"spellcasting": [
 				{
 					"name": "Spellcasting (Lizardfolk Form Only)",
+					"type": "spellcasting",
 					"headerEntries": [
 						"Skr'a S'orsk is a 5th-level spellcaster. Its spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). Skr'a S'orsk has the following druid spells prepared:"
 					],
@@ -3724,7 +3897,7 @@
 						"0": {
 							"spells": [
 								"{@spell produce flame}",
-								"{@spell resistance}",
+								"{@spell resistance|MOD}",
 								"{@spell thorn whip}"
 							]
 						},
@@ -3752,6 +3925,10 @@
 					},
 					"ability": "wis"
 				}
+			],
+			"savingThrowForcedSpell": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluffImages": true
@@ -3880,6 +4057,9 @@
 				"petrified",
 				"restrained"
 			],
+			"savingThrowForced": [
+				"constitution"
+			],
 			"hasToken": true,
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -3887,15 +4067,18 @@
 		{
 			"name": "Three Earrings",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 211,
 			"_copy": {
 				"name": "Bandit Captain",
 				"source": "MM",
-				"_trait": {
-					"name": "Tabaxi",
-					"source": "VGM"
-				},
+				"_templates": [
+					{
+						"name": "Tabaxi",
+						"source": "VGM"
+					}
+				],
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
@@ -3908,6 +4091,7 @@
 				"N",
 				"E"
 			],
+			"tokenCustom": true,
 			"hasToken": true,
 			"hasFluff": true
 		},
@@ -4010,7 +4194,7 @@
 				{
 					"name": "Swallow",
 					"entries": [
-						"The udaak makes one bite attack against a Large or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. A swallowed creature is {@condition blinded} and {@condition restrained}, it has total cover against attacks and other effects outside the udaak, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the udaak's turns.",
+						"The udaak makes one bite attack against a Large or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. A swallowed creature is {@condition blinded} and {@condition restrained}, it has {@quickref Cover||3||total cover} against attacks and other effects outside the udaak, and it takes 21 ({@damage 6d6}) acid damage at the start of each of the udaak's turns.",
 						"If the udaak takes 30 damage or more on a single turn from a creature inside it, the udaak must succeed on a {@dc 21} Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall {@condition prone} in a space within 10 feet of the udaak. If the udaak dies, a swallowed creature is no longer {@condition restrained} by it and can escape from the corpse by using 20 feet of movement, exiting {@condition prone}."
 					]
 				}
@@ -4040,6 +4224,10 @@
 				"grappled",
 				"prone",
 				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
 			],
 			"hasToken": true,
 			"hasFluff": true,
@@ -4119,6 +4307,7 @@
 					]
 				}
 			],
+			"tokenCustom": true,
 			"traitTags": [
 				"Spider Climb"
 			],
@@ -4137,6 +4326,7 @@
 		{
 			"name": "Yinra Emberwind",
 			"isNpc": true,
+			"isNamedCreature": true,
 			"source": "EGW",
 			"page": 223,
 			"size": [
@@ -4197,7 +4387,7 @@
 				{
 					"name": "Keen Hearing and Sight",
 					"entries": [
-						"Yinra has advantage on Wisdom (Perception) checks that rely on hearing or sight."
+						"Yinra has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or sight."
 					]
 				}
 			],
@@ -4215,6 +4405,11 @@
 					]
 				}
 			],
+			"tokenCustom": true,
+			"attachedItems": [
+				"longbow|phb",
+				"shortsword|phb"
+			],
 			"traitTags": [
 				"Fey Ancestry",
 				"Keen Senses"
@@ -4230,6 +4425,7 @@
 				"P"
 			],
 			"miscTags": [
+				"MLW",
 				"MW",
 				"RNG",
 				"RW"
