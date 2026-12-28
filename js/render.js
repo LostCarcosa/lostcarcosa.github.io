@@ -13370,6 +13370,7 @@ Renderer.variantrule = class {
 	static getCompactRenderedString (rule) {
 		const cpy = MiscUtil.copyFast(rule);
 		delete cpy.name;
+		delete cpy._displayName;
 		if (cpy.entries && cpy.ruleType) cpy.entries.unshift(`{@i ${Parser.ruleTypeToFull(cpy.ruleType)} Rule}`);
 		return `
 			${Renderer.utils.getExcludedTr({entity: rule, dataProp: "variantrule", page: UrlUtil.PG_VARIANTRULES})}
@@ -13378,6 +13379,33 @@ Renderer.variantrule = class {
 			${Renderer.get().setFirstSection(true).render(cpy)}
 			</td></tr>
 		`;
+	}
+
+	// For links to one part of a house rule, e.g. `{@variantrule Area Templates|MOD|Wall 10}`: if the link's text names a
+	//   section of the rule ("Wall X (Height Y) (Width Z)"), the popup shows only that section.
+	static getHoverSection (rule, linkText) {
+		if (rule?.source !== "MOD" || !linkText) return rule;
+
+		const getKey = str => Renderer.stripTags(str).replace(/\([^)]*\)/g, "").trim().replace(/\s+(?:[XYZ]|\d+)(?:\s.*)?$/, "").toLowerCase();
+
+		const key = getKey(linkText);
+		if (!key || key === rule.name.toLowerCase()) return rule;
+
+		// "Push 2" is found in "Push and Pull", and "Summons" in "Summon"
+		const isMatch = name => [getKey(name), ...name.split(" and ").map(getKey)].some(it => key === it || key === `${it}s`);
+
+		const fnFind = entries => {
+			for (const ent of entries || []) {
+				if (typeof ent !== "object" || !ent.entries) continue;
+				if (ent.name && isMatch(ent.name)) return ent;
+				const found = fnFind(ent.entries);
+				if (found) return found;
+			}
+			return null;
+		};
+
+		const section = fnFind(rule.entries);
+		return section ? {...rule, _displayName: section.name, entries: section.entries} : rule;
 	}
 };
 
@@ -15659,6 +15687,7 @@ Renderer.hover = class {
 		} else {
 			({entity: toRender, page, source, hash} = await this._pHandleLinkMouseOver_pGetWithRedirectFallback({page, source, hash}));
 			this._pHandleLinkMouseOver_doVerifyToRender({toRender, page, source, hash, preloadId, customHashId, isFluff: meta.isFluff});
+			if (page === UrlUtil.PG_VARIANTRULES) toRender = Renderer.variantrule.getHoverSection(toRender, ele?.textContent);
 		}
 
 		meta.isLoading = false;

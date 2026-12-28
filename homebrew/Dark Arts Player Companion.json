@@ -3946,7 +3946,7 @@
 			},
 			"entries": [
 				"Blood streams from you and the fallen around you, gathering into a crimson tide that crashes over your foes.",
-				"{@b Target:} {@variantrule Aura|MOD} 4",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 4",
 				"{@b Effect:} You can spend any number of hit points as you cast this, and can also draw them from corpses in the area. Each corpse that had a hit point maximum of 5 or more gives 5 hit points, and can't be used for this spell again. Constructs, elementals and undead don't count.",
 				{
 					"type": "inset",
@@ -4315,7 +4315,7 @@
 			"entries": [
 				"You rip the shadows from your enemies, twisting them into malicious wraiths that hunt their former owners.",
 				"{@b Target:} Range 12, 4 creatures, Sight",
-				"{@b Effect:} Create one {@variantrule Summon|MOD} ({@creature shadow|MM}) in a free space next to each target. The target becomes that {@b {@style Shadow|small-caps}}'s {@b {@style Host|small-caps}}, and casts no shadow of its own.",
+				"{@b Effect:} Create one {@variantrule Spell Keywords|MOD|Summon} ({@creature shadow|MM}) in a free space next to each target. The target becomes that {@b {@style Shadow|small-caps}}'s {@b {@style Host|small-caps}}, and casts no shadow of its own.",
 				"{@b Shadows:} The {@b {@style Shadows|small-caps}} don't obey you, and only act as described here. Each {@b {@style Shadow|small-caps}} acts immediately before its {@b {@style Host|small-caps}}, and seeks only to attack it. It can only take the Strength Drain and {@action Dash} actions, and always spends its turn moving directly toward its {@b {@style Host|small-caps}} (even through hazardous terrain) and attacking it.",
 				"{@b End:} If a {@b {@style Shadow|small-caps}} is killed, its {@b {@style Host|small-caps}} casts a shadow again after 1 minute. If a {@b {@style Host|small-caps}} dies, its {@b {@style Shadow|small-caps}} disappears."
 			],
@@ -4636,8 +4636,8 @@
 			"entries": [
 				"You hurl your own blood into the sky, where it falls as a crimson rain that saps the life from all it touches.",
 				"{@b Target:} Range 30 Circle 9",
-				"{@b Effect:} Spend any number of hit points as you cast this. The area is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Effect:} Spend any number of hit points as you cast this. The area is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 4d6} + half the hit points spent as necrotic damage, and its speed is reduced by 1 space until the spell ends. This reduction stacks, but can't bring its speed below half.",
 				"{@b Pass:} Half damage"
 			],
@@ -4746,7 +4746,7 @@
 			"entries": [
 				"You unleash the death lingering inside a corpse, making it explode in a burst of necrotic energy.",
 				"{@b Target:} Range 6, a corpse",
-				"{@b Effect:} The corpse and everything it wears and carries, except magic items, turn to black dust. Creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+				"{@b Effect:} The corpse and everything it wears and carries, except magic items, turn to black dust. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 1 around it make the save.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 3d8} necrotic damage",
 				"{@b Extra:} The dead creature can only be brought back by {@spell reincarnate|MOD}, {@spell true resurrection|MOD} or {@spell wish|MOD}."
@@ -4861,7 +4861,7 @@
 				"{@b Target:} Range 18 Sphere 6",
 				"{@b Restrictions:} Only affects humanoids",
 				"{@b Effect:} Spend any number of hit points as you cast this. Roll {@dice 14d8}, and add twice the hit points spent. This is the total number of hit points of creatures that the spell can affect. Start with the humanoid in the area that has the lowest current hit points, ignoring {@condition unconscious} ones. If its hit points are no higher than the total, it is under your control. Subtract its hit points from the total, then move on to the next lowest.",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
 				"{@b Control:} On each of your turns, you can tell the creatures you control where to move and what to attack. Without orders, they attack the closest creature.",
 				"{@b End:} The spell ends for a creature that hasn't made an attack by the end of its turn. If you maintain concentration for the whole duration, each creature that is still affected when the spell ends dies."
 			],
@@ -5392,7 +5392,7 @@
 				"Your weapon drinks deep of your own blood, repaying the pain with a vicious, necrotic blow.",
 				"{@b Target:} Self",
 				"{@b Effect:} Spend any number of hit points as you cast this.",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 2d4} + the hit points spent as necrotic damage."
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 2d4} + the hit points spent as necrotic damage."
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -5489,7 +5489,7 @@
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@damage 6d8} necrotic damage, and {@b {@style Plagued|small-caps}}: it is {@condition poisoned}, can't regain hit points, and takes an extra {@damage 2d8} necrotic damage whenever it takes bludgeoning, piercing or slashing damage",
 				"{@b Pass:} Half damage, and {@b {@style Plagued|small-caps}} until the end of its next turn",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -5618,11 +5618,11 @@
 			"entries": [
 				"A severed hand waits beneath the earth, ready to drag the unwary down into the grave.",
 				"{@b Target:} Range 2, a patch of loose earth at least 1 space wide",
-				"{@b Effect:} Bury a humanoid hand in the earth, which becomes a {@variantrule Trap|MOD}. When it is triggered, the creature that triggered it makes the save.",
+				"{@b Effect:} Bury a humanoid hand in the earth, which becomes a {@variantrule Spell Keywords|MOD|Trap}. When it is triggered, the creature that triggered it makes the save.",
 				"{@b Trigger:} A Medium or smaller creature moves over it. You can narrow this by circumstance, physical characteristics (such as height or weight), creature type or alignment, and can set conditions for creatures that don't trigger it, such as a password.",
 				"{@b Save:} Strength",
 				"{@b Fail:} {@damage 2d6} bludgeoning damage and {@condition restrained}. If the creature dies while restrained, the hand pulls it underground and buries it.",
-				"{@b End:} {@variantrule Escape|MOD} (Strength). The spell ends 1 minute after the hand is triggered."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength). The spell ends 1 minute after the hand is triggered."
 			],
 			"source": "DAPC",
 			"components": {
@@ -6314,7 +6314,7 @@
 						"{@b Fail:} {@condition Restrained}, and pulled into the area"
 					]
 				},
-				"{@b End:} {@variantrule Escape|MOD} (Strength)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength)"
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -6919,7 +6919,7 @@
 			"entries": [
 				"A nearby flame turns pitch-black and lashes out hungrily at everyone around it.",
 				"{@b Target:} Range 12, Sight, a flame no larger than 1 space",
-				"{@b Effect:} The flame lashes out. Creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+				"{@b Effect:} The flame lashes out. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 1 around it make the save.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 1d6} necrotic damage and {@damage 2d6} fire damage",
 				"{@b Pass:} Half damage"
@@ -7117,8 +7117,8 @@
 			},
 			"entries": [
 				"Dark necromantic energy radiates from you, bolstering you and your summoned minions with unnatural vitality.",
-				"{@b Target:} {@variantrule Aura|MOD} 6",
-				"{@b Effect:} While in the Aura, you and your allied {@variantrule Summon|MOD|Summons} each gain {@dice 2d4} temporary hit points at the start of your own turns. These last until the creature leaves the Aura."
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
+				"{@b Effect:} While in the Aura, you and your allied {@variantrule Spell Keywords|MOD|Summons} each gain {@dice 2d4} temporary hit points at the start of your own turns. These last until the creature leaves the Aura."
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -7197,7 +7197,7 @@
 			},
 			"entries": [
 				"You unleash a mournful, soul-rending wail that shatters the minds of all who hear it.",
-				"{@b Target:} {@variantrule Aura|MOD} 4",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 4",
 				"{@b Restrictions:} Creatures that are {@condition deafened} or immune to psychic damage pass the save automatically",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@damage 4d8} psychic damage, {@condition unconscious} for 1 hour, and {@condition deafened} for 1 minute",
@@ -7413,7 +7413,7 @@
 			},
 			"entries": [
 				"Globules of your own blood spring to life, creeping toward your foes before they violently burst.",
-				"{@b Target:} Range 2, 1 {@variantrule Nexus|MOD} per 3 hit points spent",
+				"{@b Target:} Range 2, 1 {@variantrule Spell Keywords|MOD|Nexus} per 3 hit points spent",
 				"{@b Effect:} Create the Nexuses ({@b {@style Blood Droplets|small-caps}}), then move each one up to 6 spaces. A {@b {@style Droplet|small-caps}} more than Range 24 from you is inert, and can't be controlled until you are back within range.",
 				{
 					"type": "inset",
@@ -7426,7 +7426,7 @@
 					"type": "inset",
 					"name": "Action: Burst",
 					"entries": [
-						"One {@b {@style Droplet|small-caps}} explodes. Creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+						"One {@b {@style Droplet|small-caps}} explodes. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 1 around it make the save.",
 						"{@b Save:} Dexterity",
 						"{@b Fail:} {@damage 6d4} necrotic damage",
 						"{@b Pass:} Half damage"

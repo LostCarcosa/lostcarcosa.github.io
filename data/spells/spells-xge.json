@@ -155,7 +155,7 @@
 				"{@b Effect:} Pillars of stone burst from the ground, each 1 space wide and up to 6 spaces high. There must be room for a pillar, and one can appear under a Medium or smaller creature. That creature makes the save.",
 				"{@b Save:} Dexterity. A creature can choose to fail.",
 				"{@b Fail:} It is lifted by the pillar",
-				"{@b Pinched:} If a ceiling or other obstacle stops a pillar from reaching its full height, a creature on top of it takes {@damage 6d6} bludgeoning damage, and is {@condition restrained} between the two. It can {@variantrule Escape|MOD} (Strength or Dexterity), and must then move off the pillar or fall.",
+				"{@b Pinched:} If a ceiling or other obstacle stops a pillar from reaching its full height, a creature on top of it takes {@damage 6d6} bludgeoning damage, and is {@condition restrained} between the two. It can {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity), and must then move off the pillar or fall.",
 				"{@b Pillars:} AC 5, 30 hit points each. At 0 hit points, a pillar crumbles, and the ground in a {@variantrule Area Templates|MOD|Circle 2} centered on it becomes {@quickref difficult terrain||3}. Each space takes at least 1 minute to clear by hand."
 			],
 			"damageInflict": [
@@ -638,8 +638,8 @@
 					"type": "entries",
 					"name": "Downdraft",
 					"entries": [
-						"A strong wind blows downward. Ranged weapon attacks that pass through the area, or target something in it, have disadvantage. For flying creatures, the area is a {@variantrule Hazard|MOD}.",
-						"{@b Save:} Strength ({@variantrule Hazard|MOD}, if flying)",
+						"A strong wind blows downward. Ranged weapon attacks that pass through the area, or target something in it, have disadvantage. For flying creatures, the area is a {@variantrule Spell Keywords|MOD|Hazard}.",
+						"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard}, if flying)",
 						"{@b Fail:} {@condition Prone}"
 					]
 				},
@@ -706,8 +706,8 @@
 			"entries": [
 				"A brightly burning bonfire roars to life, scorching anyone who steps into it.",
 				"{@b Target:} Range 12 Cube 1, Sight, on the ground",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}, and ignites flammable objects in it that aren't worn or carried.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}, and ignites flammable objects in it that aren't worn or carried.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 1d8} fire damage"
 			],
 			"scalingLevelDice": {
@@ -1074,10 +1074,10 @@
 			],
 			"entries": [
 				"A furious whirlwind of dust spins to life, battering nearby creatures and flinging them away.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD} ({@variantrule Size|MOD} 1, {@variantrule Aura|MOD} 1), Sight",
-				"{@b Effect:} Create a Nexus ({@b {@style Dust Devil|small-caps}}). Its Aura has {@variantrule Linger|MOD}.",
-				"{@b Save:} Strength ({@variantrule Linger|MOD})",
-				"{@b Fail:} {@damage 1d8} bludgeoning damage, and {@variantrule Push and Pull|MOD|Push 2} away from the {@b {@style Dust Devil|small-caps}}",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus} ({@variantrule Spell Keywords|MOD|Size} 1, {@variantrule Spell Keywords|MOD|Aura} 1), Sight",
+				"{@b Effect:} Create a Nexus ({@b {@style Dust Devil|small-caps}}). Its Aura has {@variantrule Spell Keywords|MOD|Linger}.",
+				"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Linger})",
+				"{@b Fail:} {@damage 1d8} bludgeoning damage, and {@variantrule Spell Keywords|MOD|Push 2} away from the {@b {@style Dust Devil|small-caps}}",
 				"{@b Pass:} Half damage",
 				{
 					"type": "inset",
@@ -1218,8 +1218,8 @@
 				"{@b Target:} Range 12, Sight",
 				"{@b Save:} Intelligence",
 				"{@b Fail:} It can't tell friend from foe, and all other creatures count as hostile to it. When it chooses a creature as a target, it must choose at random from all valid targets it can see in range. When a creature provokes an opportunity attack from it, it must make the attack if it can.",
-				"{@b Immunity:} {@variantrule Fear Effect|MOD}",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Fear Effect}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"savingThrow": [
 				"intelligence"
@@ -1520,7 +1520,7 @@
 					"type": "list",
 					"items": [
 						"{@b Primal Beast:} Your walking speed increases by 2 spaces, and you have darkvision for 24 spaces. You have advantage on Strength-based attacks, and your melee weapon attacks deal an extra {@damage 1d6} force damage.",
-						"{@b Great Tree:} You gain 10 temporary hit points. You have advantage on Constitution saves, and on Dexterity-based and Wisdom-based attacks. While you are on the ground, the ground in an {@variantrule Aura|MOD} 3 around you is {@quickref difficult terrain||3} for your enemies."
+						"{@b Great Tree:} You gain 10 temporary hit points. You have advantage on Constitution saves, and on Dexterity-based and Wisdom-based attacks. While you are on the ground, the ground in an {@variantrule Spell Keywords|MOD|Aura} 3 around you is {@quickref difficult terrain||3} for your enemies."
 					]
 				}
 			],
@@ -1590,7 +1590,7 @@
 					]
 				},
 				"{@b Save:} Strength (Shove)",
-				"{@b Fail:} {@variantrule Push and Pull|MOD|Push 1} away from you"
+				"{@b Fail:} {@variantrule Spell Keywords|MOD|Push 1} away from you"
 			],
 			"savingThrow": [
 				"strength"
@@ -1638,7 +1638,7 @@
 			],
 			"entries": [
 				"A gentle spirit of nature answers your call, soothing the wounds of all who pass through it.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD}, Sight",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus}, Sight",
 				"{@b Effect:} An intangible Nexus ({@b {@style Spirit|small-caps}}) appears in a space, looking like a transparent beast or fey (your choice). When you or a creature you can see enters its space or starts its turn there, the {@b {@style Spirit|small-caps}} can restore {@dice 1d6} hit points to that creature (your choice, no action required), at most once per round.",
 				"{@b Restrictions:} Undead and constructs are unaffected",
 				{
@@ -1722,11 +1722,11 @@
 					"type": "inset",
 					"name": "Bonus Action: Release the Light",
 					"entries": [
-						"End the spell. The weapon releases a burst of radiance, and creatures of your choice that you can see in an {@variantrule Aura|MOD} 6 around it make the save.",
+						"End the spell. The weapon releases a burst of radiance, and creatures of your choice that you can see in an {@variantrule Spell Keywords|MOD|Aura} 6 around it make the save.",
 						"{@b Save:} Constitution",
 						"{@b Fail:} {@damage 4d8} radiant damage, and {@condition blinded} for 1 minute",
 						"{@b Pass:} Half damage",
-						"{@b End:} {@variantrule Save Ends|MOD}"
+						"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 					]
 				}
 			],
@@ -1782,7 +1782,7 @@
 			],
 			"entries": [
 				"You weave threads of shadow into a colossal phantom dragon, terrible to behold and deadly even as an illusion.",
-				"{@b Target:} Range 20 {@variantrule Nexus|MOD} ({@variantrule Size|MOD} 3), Sight",
+				"{@b Target:} Range 20 {@variantrule Spell Keywords|MOD|Nexus} ({@variantrule Spell Keywords|MOD|Size} 3), Sight",
 				"{@b Effect:} Create a shadowy Nexus ({@b {@style Dragon|small-caps}}) and choose its damage type: acid, cold, fire, lightning, necrotic or poison. On cast, hostile creatures that can see it make the save.",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Frightened} of the {@b {@style Dragon|small-caps}}",
@@ -1977,8 +1977,8 @@
 			"entries": [
 				"A living darkness swallows the battlefield, its mad shrieks and laughter tearing at every mind within.",
 				"{@b Target:} Range 30 Sphere 12 (spreads around corners)",
-				"{@b Effect:} The area is filled with magical darkness, and is a {@variantrule Hazard|MOD}. Darkvision can't see through it. Nonmagical light can't illuminate it, and neither can light created by spells of 8th level or lower.",
-				"{@b Save:} Wisdom ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is filled with magical darkness, and is a {@variantrule Spell Keywords|MOD|Hazard}. Darkvision can't see through it. Nonmagical light can't illuminate it, and neither can light created by spells of 8th level or lower.",
+				"{@b Save:} Wisdom ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 8d8} psychic damage",
 				"{@b Pass:} Half damage",
 				"{@b Extra:} Shrieks, gibbering and mad laughter can be heard inside."
@@ -2036,9 +2036,9 @@
 			"entries": [
 				"A raging whirlpool erupts from the ground, dragging everyone toward its crushing depths.",
 				"{@b Target:} Range 24 Circle 6, Sight, on the ground or in water",
-				"{@b Effect:} The area is filled with swirling water, 1 space deep. It is a {@variantrule Hazard|MOD} and {@quickref difficult terrain||3}.",
-				"{@b Save:} Strength ({@variantrule Hazard|MOD})",
-				"{@b Fail:} {@damage 6d6} bludgeoning damage, and {@variantrule Push and Pull|MOD|Pull 2} toward the center"
+				"{@b Effect:} The area is filled with swirling water, 1 space deep. It is a {@variantrule Spell Keywords|MOD|Hazard} and {@quickref difficult terrain||3}.",
+				"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard})",
+				"{@b Fail:} {@damage 6d6} bludgeoning damage, and {@variantrule Spell Keywords|MOD|Pull 2} toward the center"
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -2359,8 +2359,8 @@
 				"{@b Target:} Range 12, Sight",
 				"{@b Restrictions:} Only affects a creature with 100 hit points or fewer",
 				"{@b Effect:} The target is crippled by pain. Its speeds can't be higher than 2 spaces, and it has disadvantage on attacks, ability checks and all saves except Constitution saves. When it tries to cast a spell, it must first pass a Constitution save, or the casting fails and the spell is wasted.",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
-				"{@b End:} {@variantrule Save Ends|MOD} (Constitution)"
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (Constitution)"
 			],
 			"savingThrow": [
 				"constitution"
@@ -2643,8 +2643,8 @@
 			"entries": [
 				"A sickly green light seeps through the area, rotting living flesh from the inside out.",
 				"{@b Target:} Range 24 Sphere 6 (spreads around corners)",
-				"{@b Effect:} The area is filled with dim, greenish light, and is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is filled with dim, greenish light, and is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 4d10} radiant damage and one level of exhaustion. It also sheds dim light for 1 space, and can't benefit from being {@condition invisible}.",
 				"{@b End:} When the spell ends, so do this light and any exhaustion the spell caused."
 			],
@@ -2752,8 +2752,8 @@
 			"entries": [
 				"A howling sphere of whirling air batters everything inside it, crackling with lightning.",
 				"{@b Target:} Range 30 Sphere 4",
-				"{@b Effect:} On cast, creatures in the area ({@b {@style Storm|small-caps}}) make the save. The {@b {@style Storm|small-caps}} is {@quickref difficult terrain||3} and has {@variantrule Linger|MOD}.",
-				"{@b Save:} Strength (on cast, {@variantrule Linger|MOD})",
+				"{@b Effect:} On cast, creatures in the area ({@b {@style Storm|small-caps}}) make the save. The {@b {@style Storm|small-caps}} is {@quickref difficult terrain||3} and has {@variantrule Spell Keywords|MOD|Linger}.",
+				"{@b Save:} Strength (on cast, {@variantrule Spell Keywords|MOD|Linger})",
 				"{@b Fail:} {@damage 2d6} bludgeoning damage",
 				{
 					"type": "inset",
@@ -2829,7 +2829,7 @@
 				"{@b Save:} Intelligence",
 				"{@b Fail:} {@damage 8d6} psychic damage. For 1 minute, it rolls {@dice 1d6} and subtracts it from all its attacks and ability checks, and from its Constitution saves to maintain Concentration",
 				"{@b Pass:} Half damage",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"damageInflict": [
 				"psychic"
@@ -3000,8 +3000,8 @@
 					"type": "entries",
 					"name": "Rock to Mud",
 					"entries": [
-						"Nonmagical rock in the area becomes an equal volume of thick, flowing mud. Each space of movement through it costs 4. On cast, creatures on the ground there make the Strength save. The area has {@variantrule Linger|MOD}, and also affects creatures when they enter it.",
-						"{@b Save:} Strength (on cast, on entering, {@variantrule Linger|MOD})",
+						"Nonmagical rock in the area becomes an equal volume of thick, flowing mud. Each space of movement through it costs 4. On cast, creatures on the ground there make the Strength save. The area has {@variantrule Spell Keywords|MOD|Linger}, and also affects creatures when they enter it.",
+						"{@b Save:} Strength (on cast, on entering, {@variantrule Spell Keywords|MOD|Linger})",
 						"{@b Fail:} The creature sinks into the mud and is {@condition restrained}. It can use its action to pull itself free.",
 						"If you cast this on a ceiling, the mud falls, and creatures under it make the Dexterity save.",
 						"{@b Save:} Dexterity (falling mud)",
@@ -3017,7 +3017,7 @@
 						"{@b Save:} Dexterity",
 						"{@b Fail:} {@condition Restrained} by the rock",
 						"{@b Pass:} It is pushed safely to an empty space on the surface",
-						"{@b End:} {@variantrule Escape|MOD} (Strength, {@dc 20}). Another creature within reach can also use its action to make this save. The rock can also be broken: it has AC 15, 25 hit points, and is immune to poison and psychic damage."
+						"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength, {@dc 20}). Another creature within reach can also use its action to make this save. The rock can also be broken: it has AC 15, 25 hit points, and is immune to poison and psychic damage."
 					]
 				}
 			],
@@ -3140,11 +3140,11 @@
 			"entries": [
 				"A dazzling wall of light shimmers into existence, blinding those it touches and searing those you choose.",
 				"{@b Target:} Range 24 Wall 12 Height 2, Sight, in any orientation (it can float freely)",
-				"{@b Effect:} The wall blocks sight, but creatures and objects can pass through it. It sheds bright light for 24 spaces and dim light for another 24. On cast, creatures in it make the save. It also has {@variantrule Linger|MOD}, which deals {@damage 4d8} radiant damage with no save.",
+				"{@b Effect:} The wall blocks sight, but creatures and objects can pass through it. It sheds bright light for 24 spaces and dim light for another 24. On cast, creatures in it make the save. It also has {@variantrule Spell Keywords|MOD|Linger}, which deals {@damage 4d8} radiant damage with no save.",
 				"{@b Save:} Constitution (on cast)",
 				"{@b Fail:} {@damage 4d8} radiant damage, and {@condition blinded} for 1 minute",
 				"{@b Pass:} Half damage",
-				"{@b End:} {@variantrule Save Ends|MOD}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}",
 				{
 					"type": "inset",
 					"name": "Action: Launch a Beam",
@@ -3226,12 +3226,12 @@
 			],
 			"entries": [
 				"A hovering ball of water rolls across the battlefield, swallowing your enemies whole.",
-				"{@b Target:} Range 18 {@variantrule Nexus|MOD}, Sight",
+				"{@b Target:} Range 18 {@variantrule Spell Keywords|MOD|Nexus}, Sight",
 				"{@b Effect:} Create a Nexus ({@b {@style Orb|small-caps}}), a ball of water with a radius of 1 space, which can hover up to 2 spaces above the ground. Creatures in its space make the save.",
 				"{@b Save:} Strength. Huge or larger creatures pass automatically. Large or smaller creatures can choose to fail.",
 				"{@b Fail:} Engulfed and {@condition restrained} by the {@b {@style Orb|small-caps}}",
 				"{@b Pass:} It is ejected to the nearest empty space of its choice outside the {@b {@style Orb|small-caps}}",
-				"{@b End:} {@variantrule Save Ends|MOD}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}",
 				{
 					"type": "inset",
 					"name": "Action: Move the Orb",
@@ -3296,7 +3296,7 @@
 					"type": "entries",
 					"name": "Trees",
 					"entries": [
-						"At the start of each of your turns, enemies in an {@variantrule Aura|MOD} 2 around any tree in the area make the save.",
+						"At the start of each of your turns, enemies in an {@variantrule Spell Keywords|MOD|Aura} 2 around any tree in the area make the save.",
 						"{@b Save:} Dexterity",
 						"{@b Fail:} {@damage 4d6} slashing damage"
 					]
@@ -3308,7 +3308,7 @@
 						"At the end of each of your turns, one creature of your choice on the ground in the area makes the save.",
 						"{@b Save:} Strength",
 						"{@b Fail:} {@condition Restrained}",
-						"{@b End:} {@variantrule Escape|MOD} (Strength)"
+						"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength)"
 					]
 				},
 				{

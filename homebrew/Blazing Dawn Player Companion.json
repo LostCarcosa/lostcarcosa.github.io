@@ -5140,11 +5140,11 @@
 			"entries": [
 				"A legion of flaming, spectral weapons blazes into existence, relentlessly hunting down your enemies.",
 				"{@b Target:} Range 12, Sight, 6 creatures",
-				"{@b Effect:} Create a {@variantrule Nexus|MOD} ({@b {@style Flaming Weapon|small-caps}}) adjacent to each target. Each one immediately attacks its target.",
+				"{@b Effect:} Create a {@variantrule Spell Keywords|MOD|Nexus} ({@b {@style Flaming Weapon|small-caps}}) adjacent to each target. Each one immediately attacks its target.",
 				"{@b Attack:} Melee, using your spell attack modifier",
 				"{@b Hit:} {@damage 5d6} fire damage",
 				"{@b Later turns:} At the start of your turns, each {@b {@style Flaming Weapon|small-caps}} moves up to 6 spaces directly toward its target and attacks it. It has a reach of 1 space, and can make one opportunity attack per round when its target moves out of reach. If its target dies, it burns to ash.",
-				"{@b End:} {@variantrule Fragile|MOD}. Failing that save doesn't end the spell. Instead, one {@b {@style Flaming Weapon|small-caps}} of your choice burns to ash."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}. Failing that save doesn't end the spell. Instead, one {@b {@style Flaming Weapon|small-caps}} of your choice burns to ash."
 			],
 			"damageInflict": [
 				"fire"
@@ -5317,8 +5317,8 @@
 			"entries": [
 				"The air itself begins to boil, scalding everyone caught in the sweltering heat.",
 				"{@b Target:} Range 18 Cube 8",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 3d6} fire damage",
 				"{@b Pass:} Half damage",
 				"{@b Underwater:} Being underwater gives no resistance to this spell's damage. Water in the area bubbles furiously, and is {@quickref difficult terrain||3} and {@quickref Vision and Light|PHB|2||heavily obscured}.",
@@ -5455,7 +5455,7 @@
 						"Drag a target {@condition restrained} by the {@b {@style Cord|small-caps}} within Range 12 up to 6 spaces in any valid horizontal direction. If it hits an obstruction, it stops and takes {@damage 2d6} bludgeoning and {@damage 1d6} radiant damage. If it hits a creature, that creature makes a Dexterity save or takes the same damage."
 					]
 				},
-				"{@b End:} {@variantrule Escape|MOD} (Strength). The {@b {@style Cord|small-caps}} then falls to the ground in the target's space.",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength). The {@b {@style Cord|small-caps}} then falls to the ground in the target's space.",
 				"{@b Extra:} The {@b {@style Cord|small-caps}} sheds bright light for 2 spaces."
 			],
 			"damageInflict": [
@@ -5911,7 +5911,7 @@
 				"{@b Save:} Constitution (on cast, and at the end of each of the target's turns)",
 				"{@b Fail:} It takes {@damage 3d12} fire damage. On later turns, roll as many d12s as the last time this spell dealt damage.",
 				"{@b Pass:} It takes {@damage 2d12} fire damage. On later turns, roll one d12 less than the last time. When none are left, the spell ends.",
-				"{@b Flashfire:} If the target dies before the spell ends, it turns to ash, and the flames lash out. Creatures of your choice in an {@variantrule Aura|MOD} 4 around it make the Dexterity save. The spell then ends.",
+				"{@b Flashfire:} If the target dies before the spell ends, it turns to ash, and the flames lash out. Creatures of your choice in an {@variantrule Spell Keywords|MOD|Aura} 4 around it make the Dexterity save. The spell then ends.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 6d12} fire damage",
 				"{@b Pass:} Half damage"
@@ -6226,7 +6226,7 @@
 					"items": [
 						"{@b Axes:} Two battleaxes, one in each hand. Each one deals {@damage 2d6} radiant damage, and has the light and thrown (Range 4/12) properties. If you hit one creature with both on the same turn, its speed is 0 until the start of your next turn.",
 						"{@b Bow:} A longbow that makes its own ammunition. It deals {@damage 2d10} radiant damage, and has the ammunition (Range 30/120) and two-handed properties. Effects that normally only apply to melee weapon attacks also work with it.",
-						"{@b Hammer:} A maul that deals {@damage 3d8} radiant damage, and has the two-handed property. When you hit a creature with it, you can {@variantrule Push and Pull|MOD|Push 2}.",
+						"{@b Hammer:} A maul that deals {@damage 3d8} radiant damage, and has the two-handed property. When you hit a creature with it, you can {@variantrule Spell Keywords|MOD|Push 2}.",
 						"{@b Spear:} A long spear that deals {@damage 3d8} radiant damage, and has the two-handed property. It adds 2 spaces to your reach.",
 						"{@b Sword and Shield:} A sword that deals {@damage 2d8} radiant damage and has the finesse property, and a shield. The shield works like a normal shield, and also gives ranged attacks against you disadvantage.",
 						"{@b Whip:} A whip that deals {@damage 3d6} radiant damage, and has the finesse and reach properties. When you hit a creature with it, you can Pull 1."
@@ -6390,13 +6390,13 @@
 					"type": "inset",
 					"name": "Bonus Action: Elemental Burst",
 					"entries": [
-						"Choose an element. Creatures in an {@variantrule Aura|MOD} 3 around you make the save.",
+						"Choose an element. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 3 around you make the save.",
 						"{@b Save:} Dexterity",
 						"{@b Fail:} The effect depends on the element:",
 						{
 							"type": "list",
 							"items": [
-								"{@b Air:} {@variantrule Push and Pull|MOD|Push 6}, and {@condition prone}.",
+								"{@b Air:} {@variantrule Spell Keywords|MOD|Push 6}, and {@condition prone}.",
 								"{@b Earth:} {@condition Restrained} until the start of your next turn.",
 								"{@b Fire:} {@damage 4d8} fire damage.",
 								"{@b Water:} {@damage 2d8} bludgeoning damage, and Pull 2 toward you."
@@ -6517,8 +6517,8 @@
 			"entries": [
 				"Molten lava erupts from the ground, spreading hungrily in every direction.",
 				"{@b Target:} Range 20 Circle 2, Sight, on the ground",
-				"{@b Effect:} Lava covers the ground, spreading around corners and cover. It is {@quickref difficult terrain||3} and a {@variantrule Hazard|MOD}. At the start of each of your turns, its radius grows by 2 spaces.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Effect:} Lava covers the ground, spreading around corners and cover. It is {@quickref difficult terrain||3} and a {@variantrule Spell Keywords|MOD|Hazard}. At the start of each of your turns, its radius grows by 2 spaces.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 10d6} fire damage, and {@b {@style Ignited|small-caps}}: it takes {@damage 2d6} fire damage whenever it starts its turn outside the lava",
 				"{@b Pass:} Half damage",
 				"{@b End:} The burning creature, or one adjacent to it, can use an action to douse the flames, ending {@b {@style Ignited|small-caps}}. When the spell ends, the lava stays until the end of your next turn."
@@ -6715,7 +6715,7 @@
 					"type": "inset",
 					"name": "Bonus Action: Detonate",
 					"entries": [
-						"One of the {@b {@style Orbs|small-caps}} explodes. Creatures in an {@variantrule Aura|MOD} 2 around it make the save. A creature the {@b {@style Orb|small-caps}} is stuck to fails automatically.",
+						"One of the {@b {@style Orbs|small-caps}} explodes. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 2 around it make the save. A creature the {@b {@style Orb|small-caps}} is stuck to fails automatically.",
 						"{@b Save:} Dexterity",
 						"{@b Fail:} {@damage 2d4} fire damage",
 						"{@b Pass:} Half damage"
@@ -6828,8 +6828,8 @@
 				"{@b Save:} Dexterity (on cast, start of each of your turns)",
 				"{@b Fail:} {@damage 7d10} fire damage",
 				"{@b Pass:} Half damage",
-				"{@b Smoke:} Each {@b {@style Rocket|small-caps}} then becomes a column of dark, noxious smoke that blocks vision and is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Smoke:} Each {@b {@style Rocket|small-caps}} then becomes a column of dark, noxious smoke that blocks vision and is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@condition Poisoned} until the end of its next turn",
 				"{@b Extra:} A {@b {@style Rocket|small-caps}} that reaches its full length without hitting an obstruction explodes in scintillating colors, which can be seen and heard from many miles away."
 			],
@@ -7136,8 +7136,8 @@
 			"entries": [
 				"A great ring of radiance blazes above the battlefield, imprisoning your foes and sheltering your allies.",
 				"{@b Target:} Range 0 Cylinder 4 Height 2",
-				"{@b Effect:} Bright light fills the area. For hostile creatures, it is a {@variantrule Hazard|MOD} and a cage: they can't physically pass through its boundary.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} Bright light fills the area. For hostile creatures, it is a {@variantrule Spell Keywords|MOD|Hazard} and a cage: they can't physically pass through its boundary.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 3d10} radiant damage",
 				"{@b Pass:} Half damage",
 				"{@b End:} A hostile creature at the boundary can use its action to make a Strength save, moving out of the area on a success.",
@@ -7387,8 +7387,8 @@
 			"entries": [
 				"A gentle rain of holy water falls from above, soothing the living and searing undead and fiends.",
 				"{@b Target:} Range 12 Cylinder 6 Height 12",
-				"{@b Effect:} The area is dim light, exposed flames in it are doused, and corpses in it can't become undead. It is a {@variantrule Hazard|MOD} for undead and fiends.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is dim light, exposed flames in it are doused, and corpses in it can't become undead. It is a {@variantrule Spell Keywords|MOD|Hazard} for undead and fiends.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 3d6} radiant damage",
 				"{@b Pass:} Half damage",
 				"{@b Extra:} A nonhostile living creature that starts its turn in the area on Death's Door heals {@dice 1d8} hit points, to a maximum of 1. Outside combat, creatures gain {@dice 1d4} hit points for every 10 minutes they spend in the rain."
@@ -7509,7 +7509,7 @@
 						"{@b Pass:} Half damage"
 					]
 				},
-				"{@b Drag:} At the start of your next turn, just before the {@b {@style Chain|small-caps}} lets go, a {@b {@style Bound|small-caps}} creature makes a Strength save. On a failure, {@variantrule Push and Pull|MOD|Pull 3} toward the anchor."
+				"{@b Drag:} At the start of your next turn, just before the {@b {@style Chain|small-caps}} lets go, a {@b {@style Bound|small-caps}} creature makes a Strength save. On a failure, {@variantrule Spell Keywords|MOD|Pull 3} toward the anchor."
 			],
 			"damageInflict": [
 				"radiant"
@@ -7726,8 +7726,8 @@
 				"{@b Effect:} Each target takes {@damage 5d6} fire damage and makes the save.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@condition Restrained} until the start of your next turn. When this ends, it takes another {@damage 5d6} fire damage.",
-				"{@b Lava Pool:} If a creature dies while {@condition restrained} by this spell, or from its damage, the lava absorbs it along with everything it wears and carries, except magic items. Only {@spell true resurrection|MOD} or {@spell wish|MOD} can bring it back. The lava then fills the space where it stood for 1 minute. This pool is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD}, in the pool)",
+				"{@b Lava Pool:} If a creature dies while {@condition restrained} by this spell, or from its damage, the lava absorbs it along with everything it wears and carries, except magic items. Only {@spell true resurrection|MOD} or {@spell wish|MOD} can bring it back. The lava then fills the space where it stood for 1 minute. This pool is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard}, in the pool)",
 				"{@b Fail:} {@damage 5d6} fire damage",
 				"{@b Pass:} Half damage"
 			],
@@ -8141,7 +8141,7 @@
 				"A mass of molten magma explodes outward, engulfing everyone nearby.",
 				"{@b Target:} Range 12 Sphere 2, Sight",
 				"{@b Save:} Dexterity",
-				"{@b Fail:} {@damage 5d10} fire damage, and {@b {@style Enveloped|small-caps}} in magma for the duration: {@variantrule Afflicted|MOD} ({@damage 2d10} fire)",
+				"{@b Fail:} {@damage 5d10} fire damage, and {@b {@style Enveloped|small-caps}} in magma for the duration: {@variantrule Spell Keywords|MOD|Afflicted} ({@damage 2d10} fire)",
 				"{@b Pass:} Half damage",
 				{
 					"type": "inset",
@@ -8150,7 +8150,7 @@
 						"Harden the magma around one {@b {@style Enveloped|small-caps}} creature. It stops taking fire damage from the spell, but is {@condition restrained} while {@b {@style Enveloped|small-caps}}."
 					]
 				},
-				"{@b End:} {@variantrule Escape|MOD} (Strength), which ends {@b {@style Enveloped|small-caps}}."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength), which ends {@b {@style Enveloped|small-caps}}."
 			],
 			"damageInflict": [
 				"fire"
@@ -8944,7 +8944,7 @@
 						"{@b 50 or fewer:} It makes the save, or is {@condition petrified} until the effect is removed.",
 						"{@b 75 or fewer:} It makes the save, or is {@condition petrified} for 30 days.",
 						"{@b 100 or fewer:} It makes the save, or is {@condition petrified} for 24 hours.",
-						"{@b More than 100:} It makes the save, or is {@condition petrified} for 1 minute. {@variantrule Save Ends|MOD}."
+						"{@b More than 100:} It makes the save, or is {@condition petrified} for 1 minute. {@variantrule Spell Keywords|MOD|Save Ends}."
 					]
 				},
 				"{@b Save:} Constitution",
@@ -9297,7 +9297,7 @@
 				{
 					"type": "list",
 					"items": [
-						"{@b 1st, Red:} Hit or miss, it explodes. The creature you attacked and those in an {@variantrule Aura|MOD} 2 around it make a Dexterity save. You deal an extra {@damage 2d6} fire damage on a failure, or half on a success.",
+						"{@b 1st, Red:} Hit or miss, it explodes. The creature you attacked and those in an {@variantrule Spell Keywords|MOD|Aura} 2 around it make a Dexterity save. You deal an extra {@damage 2d6} fire damage on a failure, or half on a success.",
 						"{@b 2nd, Orange:} On a hit, you deal an extra {@damage 2d6} acid damage, and another {@damage 1d6} acid damage at the end of the creature's next turn.",
 						"{@b 3rd, Yellow:} On a hit, you deal an extra {@damage 2d6} radiant damage. The creature makes a Constitution save, or is {@condition blinded} until the start of your next turn.",
 						"{@b 4th, Green:} On a hit, you deal an extra {@damage 2d8} poison damage. The creature makes a Constitution save, or is {@condition poisoned} until the start of your next turn.",
@@ -9954,10 +9954,10 @@
 			"entries": [
 				"Your weapon pierces your enemy's very psyche, tearing the voice from its throat.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 1d6} psychic damage, and the creature you hit makes the save.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 1d6} psychic damage, and the creature you hit makes the save.",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Silenced|MOD}",
-				"{@b End:} {@variantrule Escape|MOD} (Wisdom), which ends the spell"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Wisdom), which ends the spell"
 			],
 			"damageInflict": [
 				"psychic"
@@ -10058,7 +10058,7 @@
 					"type": "inset",
 					"name": "Action: Silver Burst",
 					"entries": [
-						"While you hold the torch, release a burst of radiance. Creatures of your choice in an {@variantrule Aura|MOD} 2 around you make the save. This ends the spell. You can also do this as part of casting it.",
+						"While you hold the torch, release a burst of radiance. Creatures of your choice in an {@variantrule Spell Keywords|MOD|Aura} 2 around you make the save. This ends the spell. You can also do this as part of casting it.",
 						"{@b Save:} Dexterity",
 						"{@b Fail:} {@damage 2d6} radiant damage"
 					]
@@ -10365,9 +10365,9 @@
 			],
 			"entries": [
 				"An ominous black orb rises into the sky, burning all those you judge guilty.",
-				"{@b Target:} Range 100 {@variantrule Nexus|MOD} ({@variantrule Aura|MOD} 50), Sight",
-				"{@b Effect:} Create a black Nexus ({@b {@style Orb|small-caps}}) with a radius of 2 spaces in an empty location. It sheds bright light in its Aura, and dim light for another 50 spaces. On cast, decide which creatures it judges. This can be as broad or as specific as you like, such as an alignment, a creature type, the followers of a deity or leader, or those who committed a certain crime. The {@b {@style Orb's|small-caps}} Aura is a {@variantrule Hazard|MOD} for these creatures.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Target:} Range 100 {@variantrule Spell Keywords|MOD|Nexus} ({@variantrule Spell Keywords|MOD|Aura} 50), Sight",
+				"{@b Effect:} Create a black Nexus ({@b {@style Orb|small-caps}}) with a radius of 2 spaces in an empty location. It sheds bright light in its Aura, and dim light for another 50 spaces. On cast, decide which creatures it judges. This can be as broad or as specific as you like, such as an alignment, a creature type, the followers of a deity or leader, or those who committed a certain crime. The {@b {@style Orb's|small-caps}} Aura is a {@variantrule Spell Keywords|MOD|Hazard} for these creatures.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 8d8} radiant damage",
 				"{@b Pass:} Half damage",
 				{
@@ -10536,7 +10536,7 @@
 				}
 			],
 			"entries": [
-				"{@b Target:} {@variantrule Aura|MOD} 2",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 2",
 				"Divination magic radiates from you in a 10-foot radius centered on you, moving with you. When you cast this spell, you can choose to search for specific creature types, or search for tracks made by any creature. Until the spell ends, the tracks of creatures that walked on the ground within the spell's area during the last 24 hours are highlighted. The highlighted tracks have the same appearance as the footprints of the creatures that walked there, and they are colored based on the age of the tracks. The most recent tracks are colored white, which slowly transitions to yellow and then red as the tracks get older. The coloring is distinct enough to tell the age of the tracks down to the hour."
 			],
 			"classes": {
@@ -10716,7 +10716,7 @@
 						"Expend 1 {@b {@style Mote|small-caps}} to imbue a creature within Range 12 with it. If the creature is friendly, the next attack against it has disadvantage. If it is hostile, the next attack against it has advantage. The {@b {@style Mote|small-caps}} then expires."
 					]
 				},
-				"{@b Extra:} The {@b {@style Motes|small-caps}} shed dim light in an {@variantrule Aura|MOD} 1 around you and around any creature imbued with one."
+				"{@b Extra:} The {@b {@style Motes|small-caps}} shed dim light in an {@variantrule Spell Keywords|MOD|Aura} 1 around you and around any creature imbued with one."
 			],
 			"classes": {
 				"fromClassList": [
@@ -10847,9 +10847,9 @@
 			],
 			"entries": [
 				"A scorching blast of hot air bursts from you, throwing back everyone around you.",
-				"{@b Target:} {@variantrule Aura|MOD} 1",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 1",
 				"{@b Save:} Strength",
-				"{@b Fail:} {@variantrule Push and Pull|MOD|Push 1}, and 1 fire damage"
+				"{@b Fail:} {@variantrule Spell Keywords|MOD|Push 1}, and 1 fire damage"
 			],
 			"damageInflict": [
 				"fire"
@@ -11129,7 +11129,7 @@
 			"entries": [
 				"Your weapon ignites with zealous fury, steeling your spirit against your foe and guiding you to its heart.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 6d4} fire damage. Until the spell ends, you can't be {@condition charmed}, {@condition frightened} or possessed by the creature you hit, and your melee weapon attacks against it score a critical hit on a 19 or 20."
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 6d4} fire damage. Until the spell ends, you can't be {@condition charmed}, {@condition frightened} or possessed by the creature you hit, and your melee weapon attacks against it score a critical hit on a 19 or 20."
 			],
 			"damageInflict": [
 				"fire"

@@ -437,7 +437,7 @@
 			],
 			"entries": [
 				"A shimmering barrier surrounds you, holding every living creature at bay.",
-				"{@b Target:} {@variantrule Aura|MOD} 2",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 2",
 				"{@b Restrictions:} Undead and constructs are unaffected",
 				"{@b Effect:} Creatures can't pass or reach through the edge of the area. They can still cast spells, or attack with ranged or reach weapons, through it.",
 				"{@b End:} The spell ends if you move so that an affected creature is forced through the barrier."
@@ -498,7 +498,7 @@
 			],
 			"entries": [
 				"All magic dies around you, leaving even the mightiest spells and enchantments powerless.",
-				"{@b Target:} {@variantrule Aura|MOD} 2",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 2",
 				"{@b Effect:} In the area, spells can't be cast, summoned creatures disappear, and magic items become mundane. Spells and other magical effects are suppressed there and can't reach into it, unless they come from an artifact or a deity. Casting a suppressed spell still uses the slot, and time spent suppressed still counts against an effect's duration.",
 				{
 					"type": "list",
@@ -830,7 +830,7 @@
 			"entries": [
 				"Your weapon crackles with raw force, striking hard enough to knock a foe out of this world.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Weapon):} +{@damage 5d10} force damage. If this leaves the creature you hit with 50 hit points or fewer, you banish it.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Weapon):} +{@damage 5d10} force damage. If this leaves the creature you hit with 50 hit points or fewer, you banish it.",
 				"{@b Banished:} If the creature is native to a different plane, it returns to its home plane. If it is native to this one, it vanishes into a harmless demiplane, where it is {@condition incapacitated}. In either case, when the spell ends, it reappears in the space it left, or in the nearest empty space."
 			],
 			"damageInflict": [
@@ -879,7 +879,7 @@
 				"{@b Target:} Touch, Sight, 1 creature",
 				"{@b Save:} Charisma",
 				"{@b Fail:} It is sent to its home plane, or to a harmless demiplane if it is already on its home plane. When the spell ends, it reappears in the space it left, or in the nearest empty one.",
-				"{@b End:} {@variantrule Fragile|MOD}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}",
 				"{@b Extra:} If you banish a creature to its home plane and maintain the spell for its full duration, it stays there. If you use this on a creature summoned by a spell of the same level or lower (such as {@spell summon aberration|TCE}), that spell ends immediately."
 			],
 			"conditionInflict": [
@@ -1037,7 +1037,7 @@
 						"{@b Torment:} Your attacks and spells deal an extra {@damage 1d8} necrotic damage to the target."
 					]
 				},
-				"{@b End:} {@variantrule Fragile|MOD}. {@spell Remove curse} also ends the spell."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}. {@spell Remove curse} also ends the spell."
 			],
 			"damageInflict": [
 				"necrotic"
@@ -1262,10 +1262,10 @@
 			"entries": [
 				"Your weapon flares with brilliant light, searing the sight from your enemy's eyes.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 3d8} radiant damage, and the creature you hit makes the save.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 3d8} radiant damage, and the creature you hit makes the save.",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@condition Blinded}",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"damageInflict": [
 				"radiant"
@@ -1314,7 +1314,7 @@
 				"{@b Target:} Range 6, Sight",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@condition Blinded} or {@condition deafened} (your choice)",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"conditionInflict": [
 				"blinded",
@@ -1463,7 +1463,7 @@
 			"entries": [
 				"Your weapon gleams with astral radiance, branding your enemy with a light it can't escape.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Weapon):} +{@damage 2d6} radiant damage. If the creature you hit is {@condition invisible}, it becomes visible. Until the spell ends, it sheds dim light for 1 space, and can't become invisible."
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Weapon):} +{@damage 2d6} radiant damage. If the creature you hit is {@condition invisible}, it becomes visible. Until the spell ends, it sheds dim light for 1 space, and can't become invisible."
 			],
 			"damageInflict": [
 				"radiant"
@@ -1766,7 +1766,7 @@
 			],
 			"entries": [
 				"Divine power radiates from you, forming a bulwark against hostile magic.",
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				"{@b Effect:} You and allied creatures in the Aura have advantage on saves against magical effects. When one of you passes a save against a spell that deals half damage on a success, it takes no damage instead.",
 				{
 					"type": "inset",
@@ -1818,7 +1818,7 @@
 			"entries": [
 				"A whirling cloud of spectral daggers fills the air, slicing anyone inside to ribbons.",
 				"{@b Target:} Range 12 Cube 1",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}. Creatures affected by it take {@damage 4d4} slashing damage, with no save."
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}. Creatures affected by it take {@damage 4d4} slashing damage, with no save."
 			],
 			"damageInflict": [
 				"slashing"
@@ -1873,8 +1873,8 @@
 			"entries": [
 				"A deadly, yellow-green fog creeps across the battlefield, choking the life from everything in its path.",
 				"{@b Target:} Range 24 Sphere 4 (spreads around corners)",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD} and {@quickref Vision and Light|PHB|2||heavily obscured}. At the start of each of your turns, it moves 2 spaces away from you along the ground, sinking into low places and openings.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD}). Holding your breath, or not needing to breathe, doesn't help.",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard} and {@quickref Vision and Light|PHB|2||heavily obscured}. At the start of each of your turns, it moves 2 spaces away from you along the ground, sinking into low places and openings.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard}). Holding your breath, or not needing to breathe, doesn't help.",
 				"{@b Fail:} {@damage 5d8} poison damage",
 				"{@b Pass:} Half damage",
 				"{@b End:} A strong wind disperses the fog, ending the spell."
@@ -2285,7 +2285,7 @@
 						]
 					]
 				},
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"savingThrow": [
 				"wisdom"
@@ -2423,11 +2423,11 @@
 					"type": "entries",
 					"name": "Whirlpool",
 					"entries": [
-						"This needs water at least 10 by 10 spaces wide and 5 spaces deep. A {@b {@style Vortex|small-caps}} forms in the center of the area, 1 space wide at the bottom, up to 10 at the top, and 5 spaces high. Creatures and objects in the water within 5 spaces of it are pulled 2 spaces toward it. The {@b {@style Vortex|small-caps}} is a {@variantrule Hazard|MOD}.",
-						"{@b Save:} Strength ({@variantrule Hazard|MOD})",
+						"This needs water at least 10 by 10 spaces wide and 5 spaces deep. A {@b {@style Vortex|small-caps}} forms in the center of the area, 1 space wide at the bottom, up to 10 at the top, and 5 spaces high. Creatures and objects in the water within 5 spaces of it are pulled 2 spaces toward it. The {@b {@style Vortex|small-caps}} is a {@variantrule Spell Keywords|MOD|Hazard}.",
+						"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard})",
 						"{@b Fail:} {@damage 2d8} bludgeoning damage, and caught in the {@b {@style Vortex|small-caps}}",
 						"{@b Pass:} Half damage",
-						"{@b End:} {@variantrule Escape|MOD} (Strength), with disadvantage if caught in the {@b {@style Vortex|small-caps}}. This lets a creature swim away from it.",
+						"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength), with disadvantage if caught in the {@b {@style Vortex|small-caps}}. This lets a creature swim away from it.",
 						"{@b Extra:} An object in the {@b {@style Vortex|small-caps}} takes {@damage 2d8} bludgeoning damage each round."
 					]
 				}
@@ -2809,7 +2809,7 @@
 				"{@b Target:} Range 24, Sight, 1 humanoid",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Charmed} by you. A twisted iron crown appears on its head, and madness glows in its eyes. On each of its turns, before moving, it must use its action to make a melee attack against a creature other than itself that you mentally choose. If you choose none, or none are in its reach, it acts normally.",
-				"{@b End:} {@variantrule Save Ends|MOD}. On each of your turns after the first, you must also use your action to keep control, or the spell ends."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}. On each of your turns after the first, you must also use your action to keep control, or the spell ends."
 			],
 			"conditionInflict": [
 				"charmed"
@@ -2861,7 +2861,7 @@
 			],
 			"entries": [
 				"Holy power radiates from you, filling your allies with righteous fury and their weapons with light.",
-				"{@b Target:} {@variantrule Aura|MOD} 6, nonhostile creatures including you",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6, nonhostile creatures including you",
 				"{@b Effect:} Creatures in the area deal an extra {@damage 1d4} radiant damage when they hit with a weapon attack."
 			],
 			"damageInflict": [
@@ -3162,7 +3162,7 @@
 			],
 			"entries": [
 				"You strike the ground with divine wrath, unleashing a thunderous wave that sends your foes sprawling.",
-				"{@b Target:} {@variantrule Aura|MOD} 6, creatures of your choice",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6, creatures of your choice",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@damage 5d6} thunder damage, {@damage 5d6} radiant or necrotic damage (your choice), and {@condition prone}",
 				"{@b Pass:} Half damage"
@@ -3221,7 +3221,7 @@
 				"ritual": true
 			},
 			"entries": [
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				"For the duration, you can sense the presence and location of poisons, poisonous creatures, and diseases within 30 feet of you. You also identify the kind of poison, poisonous creature, or disease in each case.",
 				"The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt."
 			]
@@ -3702,7 +3702,7 @@
 						"Until the end of your next turn, the target only does what you choose. You can also have it use a reaction, but this costs you your own reaction as well."
 					]
 				},
-				"{@b End:} {@variantrule Save Ends|MOD} (on damage)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (on damage)"
 			],
 			"conditionInflict": [
 				"charmed"
@@ -3889,7 +3889,7 @@
 						"{@b Save:} Dexterity",
 						"{@b Fail:} {@damage 5d6} bludgeoning damage, {@condition prone} and {@b {@style Buried|small-caps}}",
 						"{@b Pass:} Half damage",
-						"{@b {@style Buried|small-caps}:} {@variantrule Escape|MOD} (Strength, {@dc 20}). The DM can adjust the DC."
+						"{@b {@style Buried|small-caps}:} {@variantrule Spell Keywords|MOD|Escape} (Strength, {@dc 20}). The DM can adjust the DC."
 					]
 				},
 				"{@b Extra:} The DM can add other effects to suit the terrain."
@@ -4077,10 +4077,10 @@
 			"entries": [
 				"Thorny vines erupt from the wound you strike, coiling tightly around your victim.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Weapon):} +{@damage 1d6} piercing damage, and the creature you hit makes the save.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Weapon):} +{@damage 1d6} piercing damage, and the creature you hit makes the save.",
 				"{@b Save:} Strength, with advantage if Large or larger",
-				"{@b Fail:} {@condition Restrained} and {@variantrule Afflicted|MOD} ({@damage 1d6} piercing) until the spell ends",
-				"{@b End:} {@variantrule Escape|MOD} (Strength). A creature that can reach the {@condition restrained} creature can also use its action to make this save for it."
+				"{@b Fail:} {@condition Restrained} and {@variantrule Spell Keywords|MOD|Afflicted} ({@damage 1d6} piercing) until the spell ends",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength). A creature that can reach the {@condition restrained} creature can also use its action to make this save for it."
 			],
 			"damageInflict": [
 				"piercing"
@@ -4141,7 +4141,7 @@
 				"{@b Effect:} The area is {@quickref difficult terrain||3}. On cast, creatures in it make the save. When the spell ends, the plants wilt away.",
 				"{@b Save:} Strength",
 				"{@b Fail:} {@condition Restrained}",
-				"{@b End:} {@variantrule Escape|MOD} (Strength)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength)"
 			],
 			"conditionInflict": [
 				"restrained"
@@ -4303,7 +4303,7 @@
 					"items": [
 						"{@b Asleep:} It falls {@condition unconscious}. It wakes up if it takes any damage, or if another creature uses its action to shake it awake.",
 						"{@b Panicked:} It is {@condition frightened} of you. On each of its turns, it must take the {@action Dash} action and move away from you by the safest and shortest available route, unless there is nowhere to go. This ends if it is at least 12 spaces away from you and can no longer see you.",
-						"{@b Sickened:} It has disadvantage on attacks and ability checks. {@variantrule Save Ends|MOD}."
+						"{@b Sickened:} It has disadvantage on attacks and ability checks. {@variantrule Spell Keywords|MOD|Save Ends}."
 					]
 				},
 				{
@@ -5013,9 +5013,9 @@
 			],
 			"entries": [
 				"A roaring ball of fire rolls across the battlefield at your command.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD} ({@variantrule Size|MOD} 1, {@variantrule Aura|MOD} 1)",
-				"{@b Effect:} A blazing Nexus ({@b {@style Flame|small-caps}}) appears in an empty space. Its Aura has {@variantrule Linger|MOD}.",
-				"{@b Save:} Dexterity ({@variantrule Linger|MOD})",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus} ({@variantrule Spell Keywords|MOD|Size} 1, {@variantrule Spell Keywords|MOD|Aura} 1)",
+				"{@b Effect:} A blazing Nexus ({@b {@style Flame|small-caps}}) appears in an empty space. Its Aura has {@variantrule Spell Keywords|MOD|Linger}.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Linger})",
 				"{@b Fail:} {@damage 2d6} fire damage",
 				"{@b Pass:} Half damage",
 				{
@@ -5519,8 +5519,8 @@
 			"entries": [
 				"Slick, foul-smelling grease coats the ground, sending creatures tumbling off their feet.",
 				"{@b Target:} Range 12 Square 2, on the ground",
-				"{@b Effect:} The area is {@quickref difficult terrain||3}. On cast, creatures standing in it make the save. It has {@variantrule Linger|MOD}, and also affects creatures when they enter it.",
-				"{@b Save:} Dexterity (on cast, on entering, {@variantrule Linger|MOD})",
+				"{@b Effect:} The area is {@quickref difficult terrain||3}. On cast, creatures standing in it make the save. It has {@variantrule Spell Keywords|MOD|Linger}, and also affects creatures when they enter it.",
+				"{@b Save:} Dexterity (on cast, on entering, {@variantrule Spell Keywords|MOD|Linger})",
 				"{@b Fail:} {@condition Prone}"
 			],
 			"conditionInflict": [
@@ -5571,7 +5571,7 @@
 				"You erase a creature from sight entirely, letting it strike again and again without ever being seen.",
 				"{@b Target:} Touch",
 				"{@b Effect:} The target is {@condition invisible}, along with anything it wears or carries.",
-				"{@b End:} {@variantrule Fragile|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}"
 			],
 			"conditionInflict": [
 				"invisible"
@@ -5615,7 +5615,7 @@
 			],
 			"entries": [
 				"A towering spectral guardian stands eternal watch, smiting any enemy who dares to come near.",
-				"{@b Target:} Range 6 {@variantrule Nexus|MOD} ({@variantrule Size|MOD} 2, {@variantrule Aura|MOD} 2), Sight",
+				"{@b Target:} Range 6 {@variantrule Spell Keywords|MOD|Nexus} ({@variantrule Spell Keywords|MOD|Size} 2, {@variantrule Spell Keywords|MOD|Aura} 2), Sight",
 				"{@b Effect:} A spectral Nexus ({@b {@style Guardian|small-caps}}) appears in an empty space and hovers there. The first time on a turn that a creature hostile to you moves to a space in its Aura, that creature makes the save.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} 20 radiant damage",
@@ -5730,9 +5730,9 @@
 			"entries": [
 				"A howling blast of wind bursts from your hands, driving back everything in its path.",
 				"{@b Target:} Line 12 Width 2",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}. Moving closer to you in it costs 2 extra spaces of movement for every space.",
-				"{@b Save:} Strength ({@variantrule Hazard|MOD})",
-				"{@b Fail:} {@variantrule Push and Pull|MOD|Push 3} along the Line",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}. Moving closer to you in it costs 2 extra spaces of movement for every space.",
+				"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard})",
+				"{@b Fail:} {@variantrule Spell Keywords|MOD|Push 3} along the Line",
 				{
 					"type": "inset",
 					"name": "Bonus Action: Turn the Wind",
@@ -6329,7 +6329,7 @@
 				"{@b Restrictions:} Undead are unaffected",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Paralyzed}",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"conditionInflict": [
 				"paralyzed"
@@ -6410,7 +6410,7 @@
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Paralyzed} until the spell ends",
 				"{@b Pass:} {@condition Slowed|MOD} until the end of its next turn",
-				"{@b End:} {@variantrule Save Ends|MOD}. {@variantrule Tolerance|MOD} (1 minute)."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}. {@variantrule Spell Keywords|MOD|Tolerance} (1 minute)."
 			],
 			"conditionInflict": [
 				"paralyzed"
@@ -6599,7 +6599,7 @@
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Charmed}. While charmed this way, it is also {@condition incapacitated} and has a speed of 0.",
 				"{@b End:} The spell ends on a creature that takes any damage, or if someone else uses an action to shake it out of its stupor.",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}. {@variantrule Tolerance|MOD} (1 minute)."
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}. {@variantrule Spell Keywords|MOD|Tolerance} (1 minute)."
 			],
 			"conditionInflict": [
 				"charmed",
@@ -6708,8 +6708,8 @@
 			"entries": [
 				"A swirling cloud of smoke and white-hot embers engulfs the battlefield, turning the very air to fire.",
 				"{@b Target:} Range 30 Sphere 4 (spreads around corners)",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD} and {@quickref Vision and Light|PHB|2||heavily obscured}. At the start of each of your turns, it moves 2 spaces away from you in a direction you choose.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard} and {@quickref Vision and Light|PHB|2||heavily obscured}. At the start of each of your turns, it moves 2 spaces away from you in a direction you choose.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 10d8} fire damage",
 				"{@b Pass:} Half damage",
 				"{@b End:} A moderate or stronger wind (at least 10 miles per hour) disperses the cloud, ending the spell."
@@ -6816,8 +6816,8 @@
 			"entries": [
 				"A roaring swarm of locusts descends on the battlefield, devouring everything in its path.",
 				"{@b Target:} Range 60 Sphere 4 (spreads around corners)",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}, {@quickref Vision and Light|PHB|2||lightly obscured} and {@quickref difficult terrain||3}.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}, {@quickref Vision and Light|PHB|2||lightly obscured} and {@quickref difficult terrain||3}.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 4d10} piercing damage",
 				"{@b Pass:} Half damage"
 			],
@@ -8492,7 +8492,7 @@
 				"{@b Target:} Range 12, Sight",
 				"{@b Restrictions:} Only affects a creature with 150 hit points or fewer",
 				"{@b Effect:} The target is {@condition stunned}.",
-				"{@b End:} {@variantrule Save Ends|MOD} (Constitution)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (Constitution)"
 			],
 			"conditionInflict": [
 				"stunned"
@@ -9063,7 +9063,7 @@
 				"{@b Target:} Range 12",
 				"{@b Attack:} Ranged",
 				"{@b Hit:} The target deals only half damage with weapon attacks that use Strength",
-				"{@b End:} {@variantrule Save Ends|MOD} (Constitution)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (Constitution)"
 			],
 			"spellAttack": [
 				"R"
@@ -9477,7 +9477,7 @@
 			"entries": [
 				"Your weapon flares white-hot, setting your enemy ablaze.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 1d6} fire damage, and the creature you hit is set on fire.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 1d6} fire damage, and the creature you hit is set on fire.",
 				"{@b Save:} Constitution (at the end of each of the burning creature's turns)",
 				"{@b Fail:} {@damage 1d6} fire damage",
 				"{@b Pass:} The spell ends",
@@ -9982,7 +9982,7 @@
 				"{@b Target:} Range 18 Sphere 4",
 				"{@b Restrictions:} Undead are unaffected",
 				"{@b Effect:} Roll {@dice 5d8}. This is the total number of hit points of creatures that the spell can affect. Start with the creature in the area that has the lowest current hit points, ignoring {@condition unconscious} ones. If its hit points are no higher than the total, it falls unconscious. Subtract its hit points from the total, then move on to the next lowest.",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
 				"{@b End:} A sleeper wakes up if it takes damage, or if someone uses an action to shake or slap it awake."
 			],
 			"conditionInflict": [
@@ -10150,7 +10150,7 @@
 				}
 			],
 			"entries": [
-				"{@b Target:} {@variantrule Aura|MOD} 6, plants",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6, plants",
 				"You imbue plants within 30 feet of you with limited sentience and animation, giving them the ability to communicate with you and follow your simple commands. You can question plants about events in the spell's area within the past day, gaining information about creatures that have passed, weather, and other circumstances.",
 				"You can also turn {@quickref difficult terrain||3} caused by plant growth (such as thickets and undergrowth) into ordinary terrain that lasts for the duration. Or you can turn ordinary terrain where plants are present into {@quickref difficult terrain||3} that lasts for the duration, causing vines and branches to hinder pursuers, for example.",
 				"Plants might be able to perform other tasks on your behalf, at the DM's discretion. The spell doesn't enable plants to uproot themselves and move about, but they can freely move branches, tendrils, and stalks.",
@@ -10247,13 +10247,13 @@
 			],
 			"entries": [
 				"Spectral guardians swirl around you in a furious storm, tearing into any enemy who dares to approach.",
-				"{@b Target:} {@variantrule Aura|MOD} 3",
-				"{@b Effect:} The Aura is {@quickref difficult terrain||3} and a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Wisdom ({@variantrule Hazard|MOD})",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 3",
+				"{@b Effect:} The Aura is {@quickref difficult terrain||3} and a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Wisdom ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 3d8} damage, which is radiant if you are good or neutral, or necrotic if you are evil",
 				"{@b Pass:} Half damage",
 				"{@b Immunity:} On cast, choose any number of creatures you can see. The spell doesn't affect them.",
-				"{@b End:} {@variantrule Fragile|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}"
 			],
 			"damageInflict": [
 				"necrotic",
@@ -10314,7 +10314,7 @@
 			],
 			"entries": [
 				"A spectral weapon shimmers into being, striking at your enemies as your will commands.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD}",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus}",
 				"{@b Effect:} Create a floating Nexus ({@b {@style Weapon|small-caps}}) in any form you like. On cast, you can make the attack with it.",
 				"{@b Attack:} Melee, against a creature within 1 space of the {@b {@style Weapon|small-caps}}",
 				"{@b Hit:} {@damage 1d8} + your spellcasting ability modifier force damage",
@@ -10384,7 +10384,7 @@
 			"entries": [
 				"Your weapon pierces both body and mind, leaving your enemy reeling and defenseless.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 4d6} psychic damage, and the creature you hit makes the save.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 4d6} psychic damage, and the creature you hit makes the save.",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} Until the end of its next turn, it has disadvantage on attacks and ability checks, and can't take reactions"
 			],
@@ -10582,7 +10582,7 @@
 				"{@b Save:} Constitution. Undead and oozes have disadvantage.",
 				"{@b Fail:} {@damage 12d6} radiant damage, and {@condition blinded} for 1 minute",
 				"{@b Pass:} Half damage",
-				"{@b End:} {@variantrule Save Ends|MOD}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}",
 				"{@b Extra:} Dispels any darkness in the area that was created by a spell."
 			],
 			"damageInflict": [
@@ -10643,7 +10643,7 @@
 				"{@b Restrictions:} Creatures with an Intelligence score of 4 or lower are unaffected",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} It falls {@condition prone} laughing, is {@condition incapacitated}, and can't stand up",
-				"{@b End:} {@variantrule Save Ends|MOD}. It also repeats the save each time it takes damage, with advantage."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}. It also repeats the save each time it takes damage, with advantage."
 			],
 			"conditionInflict": [
 				"incapacitated",
@@ -11002,7 +11002,7 @@
 				"A long whip of thorny vines lashes out, tearing into your enemy and dragging it closer.",
 				"{@b Target:} Range 6",
 				"{@b Attack:} Melee",
-				"{@b Hit:} {@damage 1d6} piercing damage, and {@variantrule Push and Pull|MOD|Pull 2} toward you if it is Large or smaller"
+				"{@b Hit:} {@damage 1d6} piercing damage, and {@variantrule Spell Keywords|MOD|Pull 2} toward you if it is Large or smaller"
 			],
 			"scalingLevelDice": {
 				"label": "piercing damage",
@@ -11070,9 +11070,9 @@
 			"entries": [
 				"Your weapon rings with thunder, striking with enough force to send your enemy flying.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 2d6} thunder damage, and the creature you hit makes the save. The thunder can be heard up to 60 spaces away.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 2d6} thunder damage, and the creature you hit makes the save. The thunder can be heard up to 60 spaces away.",
 				"{@b Save:} Strength",
-				"{@b Fail:} {@variantrule Push and Pull|MOD|Push 2} away from you, and {@condition prone}"
+				"{@b Fail:} {@variantrule Spell Keywords|MOD|Push 2} away from you, and {@condition prone}"
 			],
 			"damageInflict": [
 				"thunder"
@@ -11506,8 +11506,8 @@
 			"entries": [
 				"A towering wall of flame roars up from the ground, scorching anyone who dares to approach.",
 				"{@b Target:} Range 24 Wall 12 Width 2 Height 4",
-				"{@b Effect:} The wall is opaque and is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The wall is opaque and is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 5d8} fire damage",
 				"{@b Pass:} Half damage"
 			],
@@ -11625,8 +11625,8 @@
 			"entries": [
 				"A dense wall of vicious, needle-sharp thorns erupts from the ground, shredding anyone who pushes through.",
 				"{@b Target:} Range 20 Wall 12 Height 2",
-				"{@b Effect:} The wall is greater {@quickref difficult terrain||3} and a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The wall is greater {@quickref difficult terrain||3} and a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 7d8} piercing damage",
 				"{@b Pass:} Half damage"
 			],
@@ -11922,10 +11922,10 @@
 			"entries": [
 				"Your weapon strikes terror into your enemy's very soul, breaking its will to fight.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 1d6} psychic damage, and the creature you hit makes the save.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Melee):} +{@damage 1d6} psychic damage, and the creature you hit makes the save.",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Frightened} of you",
-				"{@b End:} {@variantrule Escape|MOD} (Wisdom), which ends the spell"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Wisdom), which ends the spell"
 			],
 			"damageInflict": [
 				"psychic"

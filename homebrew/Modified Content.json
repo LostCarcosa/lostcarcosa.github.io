@@ -5616,7 +5616,7 @@
 							"name": "(Range Y) Circle X",
 							"type": "entries",
 							"entries": [
-								"A (Range Y) Sphere X template is centered on a single tile within Range Y, and includes all tiles on the same vertical level and within distance X of that origin tile.",
+								"A (Range Y) Circle X template is centered on a single tile within Range Y, and includes all tiles on the same vertical level and within distance X of that origin tile.",
 								"By default, Circles have no height and must be placed on a valid surface.",
 								"Line of Effect and Cover are traced from the origin.",
 								"If Range Y is not included, then it defaults to Range 0 (originating in the caster's own space)."
@@ -5633,7 +5633,7 @@
 							"name": "(Range Y) Square X",
 							"type": "entries",
 							"entries": [
-								"The origin point of a (Range Y) Cube X is a single tile within Range Y; that tile serves as one corner of an X by X square.",
+								"The origin point of a (Range Y) Square X is a single tile within Range Y; that tile serves as one corner of an X by X square.",
 								"By default, Squares have no height and must be placed on a valid surface."
 							]
 						},
@@ -5684,14 +5684,14 @@
 							"name": "Aura X",
 							"type": "entries",
 							"entries": [
-								"See {@variantrule Aura|MOD}."
+								"See {@variantrule Spell Keywords|MOD|Aura}."
 							]
 						},
 						{
 							"name": "Nexus",
 							"type": "entries",
 							"entries": [
-								"See {@variantrule Nexus|MOD}."
+								"See {@variantrule Spell Keywords|MOD|Nexus}."
 							]
 						},
 						{
@@ -5706,7 +5706,7 @@
 							"name": "Summon",
 							"type": "entries",
 							"entries": [
-								"See {@variantrule Summon|MOD}."
+								"See {@variantrule Spell Keywords|MOD|Summon}."
 							]
 						}
 					]
@@ -5729,10 +5729,39 @@
 								"{@b Effect} covers anything that happens without a roll. If it mentions a save, the save is described right below it.",
 								"{@b Save} names the ability. {@b Fail} and {@b Pass} say what happens on each result. If there is no Pass line, nothing happens on a success.",
 								"{@b Attack} is a spell attack, and {@b Hit} says what happens if it lands.",
-								"{@b Action}, {@b Bonus Action} and {@b Reaction} boxes are things you can keep doing while the spell lasts. See {@variantrule Action Box|MOD}.",
-								"{@b Trigger} says what sets off a reaction or a {@variantrule Trap|MOD}.",
+								"{@b Action}, {@b Bonus Action} and {@b Reaction} boxes are things you can keep doing while the spell lasts. See {@variantrule Spell Keywords|MOD|Action Box}.",
+								"{@b Trigger} says what sets off a reaction or a {@variantrule Spell Keywords|MOD|Trap}.",
 								"{@b Upcast} is what each spell slot level above the spell's own adds, unless it lists specific levels.",
 								"Names in {@b {@style Small Caps|small-caps}} refer to something the spell creates, and only have a meaning within that spell."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Action Box",
+							"entries": [
+								"When a spell has a box titled Action, Bonus Action or Reaction, you can take that action while the spell lasts, starting on the turn you cast it. If someone else gets the action, the spell's Effect says so."
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Range and Shapes",
+					"entries": [
+						{
+							"type": "list",
+							"items": [
+								"{@variantrule Area Templates|MOD|Range}",
+								"{@variantrule Area Templates|MOD|Sight}",
+								"{@variantrule Area Templates|MOD|Sphere}",
+								"{@variantrule Area Templates|MOD|Circle}",
+								"{@variantrule Area Templates|MOD|Cylinder}",
+								"{@variantrule Area Templates|MOD|Cube}",
+								"{@variantrule Area Templates|MOD|Square}",
+								"{@variantrule Area Templates|MOD|Cone}",
+								"{@variantrule Area Templates|MOD|Line}",
+								"{@variantrule Area Templates|MOD|Wall}",
+								"{@variantrule Area Templates|MOD|Totem}"
 							]
 						}
 					]
@@ -5742,14 +5771,87 @@
 					"name": "Areas",
 					"entries": [
 						{
-							"type": "list",
-							"items": [
-								"{@variantrule Hazard|MOD}",
-								"{@variantrule Linger|MOD}",
-								"{@variantrule Aura|MOD}",
-								"{@variantrule Nexus|MOD}",
-								"{@variantrule Size|MOD}",
-								"{@variantrule Trap|MOD}"
+							"type": "entries",
+							"name": "Hazard",
+							"entries": [
+								"A Hazard affects a creature when it enters the area or starts its turn there.",
+								"Moving the area onto a creature doesn't count as the creature entering it, unless the spell says so.",
+								"An area affects each creature at most once per round, counted from the start of its source's turn. A hit when the spell is cast, or from an {@variantrule Spell Keywords|MOD|action box}, is separate and doesn't count toward this."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Linger",
+							"entries": [
+								"An area with Linger affects a creature when it ends its turn there.",
+								"An area affects each creature at most once per round, counted from the start of its source's turn. A hit when the spell is cast, or from an {@variantrule Spell Keywords|MOD|action box}, is separate and doesn't count toward this."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Aura",
+							"entries": [
+								"An Aura X effect always originates from a creature or {@variantrule Spell Keywords|MOD|Nexus}, and affects all valid targets within Range X of them. Sustained Aura effects move with their originator by default.",
+								"Harmful Auras exclude the originating character from their effects, but still affect anything else in that character's space."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Nexus",
+							"entries": [
+								"A Nexus is essentially an effect placed on the map. Nexuses have no special mechanics by default; they are neither creatures nor objects, and cannot be attacked or affected by saves unless their originating effect assigns them an AC or Saving Throw Bonus, respectively.",
+								"Nexuses are used when a spell or ability creates an effect that moves around or otherwise needs to have its location actively tracked."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Size X",
+							"entries": [
+								"It takes up as much space as a creature of that size, or the equivalent on a hex grid.",
+								{
+									"type": "table",
+									"colLabels": [
+										"Size",
+										"Creature Size",
+										"Spaces"
+									],
+									"colStyles": [
+										"col-2 text-center",
+										"col-5",
+										"col-5"
+									],
+									"rows": [
+										[
+											"1",
+											"Medium",
+											"1"
+										],
+										[
+											"2",
+											"Large",
+											"2 by 2"
+										],
+										[
+											"3",
+											"Huge",
+											"3 by 3"
+										],
+										[
+											"4",
+											"Gargantuan",
+											"4 by 4"
+										]
+									]
+								}
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Trap",
+							"entries": [
+								"A Trap is placed in an empty space, unless it says otherwise, and has no effect until triggered. When triggered, it inflicts its effect on a specified area or target. A Trap triggers only once.",
+								"By default, a trap triggers when a creature moves into or adjacent to its space. Individual traps may override this with more specific triggers.",
+								"Creatures who do not witness a trap being placed are not automatically aware of its existence, and must succeed on a {@dc 15} Wisdom ({@skill Perception}) check as an action to notice it."
 							]
 						}
 					]
@@ -5759,204 +5861,104 @@
 					"name": "Effects",
 					"entries": [
 						{
-							"type": "list",
-							"items": [
-								"{@variantrule Save Ends|MOD}",
-								"{@variantrule Escape|MOD}",
-								"{@variantrule Afflicted|MOD}",
-								"{@variantrule Imbue|MOD}",
-								"{@variantrule Push and Pull|MOD}",
-								"{@variantrule Charm Effect|MOD}",
-								"{@variantrule Fear Effect|MOD}",
-								"{@variantrule Fragile|MOD}",
-								"{@variantrule Tolerance|MOD}",
-								"{@variantrule Summon|MOD}",
-								"{@condition Immobilized|MOD}"
+							"type": "entries",
+							"name": "Save Ends",
+							"entries": [
+								"At the end of each of its turns, the target repeats the saving throw, ending the effect on itself on a success.",
+								{
+									"type": "list",
+									"items": [
+										"{@b Save Ends (start).} It repeats the save at the start of each of its turns instead.",
+										"{@b Save Ends (on damage).} It repeats the save whenever it takes damage."
+									]
+								}
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Escape (Ability)",
+							"entries": [
+								"The creature can use its action to make a saving throw with that ability against your spell save DC, freeing itself on a success. If a DC is listed, use that instead."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Afflicted (X)",
+							"entries": [
+								"The creature takes X damage at the end of each of its turns. If it also makes a save to end the effect then, it makes the save first."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Imbue (Weapon)",
+							"entries": [
+								"The next time you hit with that kind of weapon attack before the spell ends, the listed effects are added to the hit. \"Weapon\" covers any weapon attack; \"Melee\" and \"Ranged\" cover only those."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Push and Pull",
+							"entries": [
+								"{@b Push X.} The target is moved up to X spaces directly away from the source.",
+								"{@b Pull X.} The target is moved up to X spaces directly toward the source.",
+								"Neither counts as voluntary movement."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Charm Effect",
+							"entries": [
+								"Creatures that are immune to being {@condition charmed} are unaffected."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Fear Effect",
+							"entries": [
+								"Creatures that are immune to being {@condition frightened} are unaffected."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Fragile",
+							"entries": [
+								"Whenever you take damage while concentrating on this spell, you must make a {@variantrule Concentration|MOD} save."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Tolerance (X)",
+							"entries": [
+								"Once the effect ends on a target, that target can't be affected by it again for X. Passing the save doesn't grant Tolerance."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Summon",
+							"entries": [
+								"A Summon is a creature summoned as part of a spell or effect.",
+								{
+									"type": "list",
+									"items": [
+										"{@b Placement:} It appears in an unoccupied space within the spell's range, or next to its summoner if there is no range.",
+										"{@b Side:} It is an ally to its summoner and their companions.",
+										"{@b Turn:} It acts directly after its summoner, starting on the turn it appears.",
+										"{@b Orders:} It obeys its summoner's verbal commands, which take no action. If the summoner can't communicate, its last order stands. If it never had one, it takes the {@action Dodge} action and moves to avoid danger.",
+										"{@b End:} It vanishes when it drops to 0 hit points or when the spell ends.",
+										"{@b Objectives:} It doesn't count as a scoring character for combat objectives."
+									]
+								}
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Immobilized",
+							"entries": [
+								"See {@condition Immobilized|MOD}."
 							]
 						}
 					]
 				}
-			]
-		},
-		{
-			"name": "Action Box",
-			"source": "MOD",
-			"entries": [
-				"When a spell has a box titled Action, Bonus Action or Reaction, you can take that action while the spell lasts, starting on the turn you cast it. If someone else gets the action, the spell's Effect says so."
-			]
-		},
-		{
-			"name": "Afflicted",
-			"source": "MOD",
-			"entries": [
-				"{@b Afflicted (X).} The creature takes X damage at the end of each of its turns. If it also makes a save to end the effect then, it makes the save first."
-			]
-		},
-		{
-			"name": "Aura",
-			"source": "MOD",
-			"entries": [
-				"An Aura X effect always originates from a creature or {@variantrule Nexus|MOD}, and affects all valid targets within Range X of them. Sustained Aura effects move with their originator by default.",
-				"Harmful Auras exclude the originating character from their effects, but still affect anything else in that character's space."
-			]
-		},
-		{
-			"name": "Charm Effect",
-			"source": "MOD",
-			"entries": [
-				"Creatures that are immune to being {@condition charmed} are unaffected."
-			]
-		},
-		{
-			"name": "Escape",
-			"source": "MOD",
-			"entries": [
-				"{@b Escape (Ability).} The creature can use its action to make a saving throw with that ability against your spell save DC, freeing itself on a success. If a DC is listed, use that instead."
-			]
-		},
-		{
-			"name": "Fear Effect",
-			"source": "MOD",
-			"entries": [
-				"Creatures that are immune to being {@condition frightened} are unaffected."
-			]
-		},
-		{
-			"name": "Fragile",
-			"source": "MOD",
-			"entries": [
-				"Whenever you take damage while concentrating on this spell, you must make a {@variantrule Concentration|MOD} save."
-			]
-		},
-		{
-			"name": "Hazard",
-			"source": "MOD",
-			"entries": [
-				"A Hazard affects a creature when it enters the area or starts its turn there.",
-				"Moving the area onto a creature doesn't count as the creature entering it, unless the spell says so.",
-				"An area affects each creature at most once per round, counted from the start of its source's turn. A hit when the spell is cast, or from an {@variantrule Action Box|MOD|action box}, is separate and doesn't count toward this."
-			]
-		},
-		{
-			"name": "Imbue",
-			"source": "MOD",
-			"entries": [
-				"{@b Imbue (Weapon).} The next time you hit with that kind of weapon attack before the spell ends, the listed effects are added to the hit. \"Weapon\" covers any weapon attack; \"Melee\" and \"Ranged\" cover only those."
-			]
-		},
-		{
-			"name": "Linger",
-			"source": "MOD",
-			"entries": [
-				"An area with Linger affects a creature when it ends its turn there.",
-				"An area affects each creature at most once per round, counted from the start of its source's turn. A hit when the spell is cast, or from an {@variantrule Action Box|MOD|action box}, is separate and doesn't count toward this."
-			]
-		},
-		{
-			"name": "Nexus",
-			"source": "MOD",
-			"entries": [
-				"A Nexus is essentially an effect placed on the map. Nexuses have no special mechanics by default; they are neither creatures nor objects, and cannot be attacked or affected by saves unless their originating effect assigns them an AC or Saving Throw Bonus, respectively.",
-				"Nexuses are used when a spell or ability creates an effect that moves around or otherwise needs to have its location actively tracked."
-			]
-		},
-		{
-			"name": "Push and Pull",
-			"source": "MOD",
-			"entries": [
-				"{@b Push X.} The target is moved up to X spaces directly away from the source.",
-				"{@b Pull X.} The target is moved up to X spaces directly toward the source.",
-				"Neither counts as voluntary movement."
-			]
-		},
-		{
-			"name": "Save Ends",
-			"source": "MOD",
-			"entries": [
-				"At the end of each of its turns, the target repeats the saving throw, ending the effect on itself on a success.",
-				{
-					"type": "list",
-					"items": [
-						"{@b Save Ends (start).} It repeats the save at the start of each of its turns instead.",
-						"{@b Save Ends (on damage).} It repeats the save whenever it takes damage."
-					]
-				}
-			]
-		},
-		{
-			"name": "Size",
-			"source": "MOD",
-			"entries": [
-				"{@b Size X.} It takes up as much space as a creature of that size, or the equivalent on a hex grid.",
-				{
-					"type": "table",
-					"colLabels": [
-						"Size",
-						"Creature Size",
-						"Spaces"
-					],
-					"colStyles": [
-						"col-2 text-center",
-						"col-5",
-						"col-5"
-					],
-					"rows": [
-						[
-							"1",
-							"Medium",
-							"1"
-						],
-						[
-							"2",
-							"Large",
-							"2 by 2"
-						],
-						[
-							"3",
-							"Huge",
-							"3 by 3"
-						],
-						[
-							"4",
-							"Gargantuan",
-							"4 by 4"
-						]
-					]
-				}
-			]
-		},
-		{
-			"name": "Summon",
-			"source": "MOD",
-			"entries": [
-				"A Summon is a creature summoned as part of a spell or effect.",
-				{
-					"type": "list",
-					"items": [
-						"{@b Placement:} It appears in an unoccupied space within the spell's range, or next to its summoner if there is no range.",
-						"{@b Side:} It is an ally to its summoner and their companions.",
-						"{@b Turn:} It acts directly after its summoner, starting on the turn it appears.",
-						"{@b Orders:} It obeys its summoner's verbal commands, which take no action. If the summoner can't communicate, its last order stands. If it never had one, it takes the {@action Dodge} action and moves to avoid danger.",
-						"{@b End:} It vanishes when it drops to 0 hit points or when the spell ends.",
-						"{@b Objectives:} It doesn't count as a scoring character for combat objectives."
-					]
-				}
-			]
-		},
-		{
-			"name": "Tolerance",
-			"source": "MOD",
-			"entries": [
-				"{@b Tolerance (X).} Once the effect ends on a target, that target can't be affected by it again for X. Passing the save doesn't grant Tolerance."
-			]
-		},
-		{
-			"name": "Trap",
-			"source": "MOD",
-			"entries": [
-				"A Trap is placed in an empty space, unless it says otherwise, and has no effect until triggered. When triggered, it inflicts its effect on a specified area or target. A Trap triggers only once.",
-				"By default, a trap triggers when a creature moves into or adjacent to its space. Individual traps may override this with more specific triggers.",
-				"Creatures who do not witness a trap being placed are not automatically aware of its existence, and must succeed on a {@dc 15} Wisdom ({@skill Perception}) check as an action to notice it."
 			]
 		},
 		{
@@ -8230,7 +8232,7 @@
 			],
 			"entries": [
 				"Writhing tendrils of dark energy erupt from your body, battering everyone around you.",
-				"{@b Target:} {@variantrule Aura|MOD} 2",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 2",
 				"{@b Save:} Strength",
 				"{@b Fail:} {@damage 2d6} necrotic damage, and it can't take reactions until its next turn",
 				"{@b Pass:} Half damage"
@@ -8346,7 +8348,7 @@
 			],
 			"entries": [
 				"A colossal hand of shimmering force mirrors your every gesture, crushing, shoving or shielding at your whim.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD} ({@variantrule Size|MOD} 2), Sight",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus} ({@variantrule Spell Keywords|MOD|Size} 2), Sight",
 				"{@b Effect:} Create a Nexus ({@b {@style Hand|small-caps}}) made of force in an empty space. On cast, use one of the effects below.",
 				{
 					"type": "inset",
@@ -8783,7 +8785,7 @@
 				"{@b Target:} Range 24 Cube 8, up to 6 creatures of your choice",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Slowed|MOD}",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"savingThrow": [
 				"wisdom"
@@ -9202,7 +9204,7 @@
 			],
 			"entries": [
 				"You utter a divine word, and burning radiance erupts from your body.",
-				"{@b Target:} {@variantrule Aura|MOD} 1, Sight, creatures of your choice",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 1, Sight, creatures of your choice",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@damage 1d8} radiant damage"
 			],
@@ -9604,8 +9606,8 @@
 			"entries": [
 				"A monstrous sphere of darkness blots out the light, crushing everything inside with the gravity of a dying star.",
 				"{@b Target:} Range 30 Sphere 8 (or smaller, if you choose)",
-				"{@b Effect:} The area is {@quickref difficult terrain||3}, magical darkness and a {@variantrule Hazard|MOD}. It blocks darkvision, and only light conjured by a spell of 9th level can illuminate it. Creatures in it are {@condition deafened}, {@condition silenced|MOD} and immune to thunder damage.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is {@quickref difficult terrain||3}, magical darkness and a {@variantrule Spell Keywords|MOD|Hazard}. It blocks darkvision, and only light conjured by a spell of 9th level can illuminate it. Creatures in it are {@condition deafened}, {@condition silenced|MOD} and immune to thunder damage.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 8d10} force damage. A creature reduced to 0 hit points by this is disintegrated.",
 				"{@b Pass:} Half damage, but it can still be disintegrated"
 			],
@@ -10081,7 +10083,7 @@
 				"{@b Target:} Cone 6",
 				"{@b Effect:} Choose whether the pressure pushes or pulls.",
 				"{@b Save:} Constitution",
-				"{@b Fail:} {@damage 6d6} force damage, and {@variantrule Push and Pull|MOD|Push 3} or Pull 3",
+				"{@b Fail:} {@damage 6d6} force damage, and {@variantrule Spell Keywords|MOD|Push 3} or Pull 3",
 				"{@b Pass:} Half damage",
 				"{@b Extra:} Unsecured objects completely within the area are pushed or pulled the same distance."
 			],
@@ -10187,8 +10189,8 @@
 			],
 			"entries": [
 				"You tear a ravenous hole in reality, its crushing gravity dragging everything around it into oblivion.",
-				"{@b Target:} Range 200 {@variantrule Nexus|MOD} (Sphere 4, {@variantrule Aura|MOD} 20), Sight",
-				"{@b Effect:} The Nexus ({@b {@style Void|small-caps}}) fills a {@variantrule Area Templates|MOD|Sphere 4}, destroys any loose nonmagical item inside it, and is a {@variantrule Hazard|MOD}. A creature that starts its turn in the Aura around it makes the save. Loose objects in the Aura are pulled as far as possible directly toward the {@b {@style Void|small-caps}} at the start of each of your turns.",
+				"{@b Target:} Range 200 {@variantrule Spell Keywords|MOD|Nexus} (Sphere 4, {@variantrule Spell Keywords|MOD|Aura} 20), Sight",
+				"{@b Effect:} The Nexus ({@b {@style Void|small-caps}}) fills a {@variantrule Area Templates|MOD|Sphere 4}, destroys any loose nonmagical item inside it, and is a {@variantrule Spell Keywords|MOD|Hazard}. A creature that starts its turn in the Aura around it makes the save. Loose objects in the Aura are pulled as far as possible directly toward the {@b {@style Void|small-caps}} at the start of each of your turns.",
 				"{@b Save:} Strength (start of turn in the Aura)",
 				"{@b Fail:} Pulled as far as possible directly toward the {@b {@style Void|small-caps}}",
 				"{@b Hazard:} {@damage 5d10} force damage, and {@condition restrained} until it leaves the {@b {@style Void|small-caps}}. A creature reduced to 0 hit points by the {@b {@style Void|small-caps}} is annihilated."
@@ -10290,7 +10292,7 @@
 				"You shatter the barriers between realities, plunging a creature into a maelstrom of colliding worlds.",
 				"{@b Target:} Touch, Sight",
 				"{@b Effect:} The target can't take reactions, and rolls a {@dice d10} on the table below at the start of each of its turns.",
-				"{@b End:} {@variantrule Save Ends|MOD} (Wisdom)",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (Wisdom)",
 				{
 					"type": "table",
 					"caption": "Reality Break Effects",
@@ -10882,7 +10884,7 @@
 				}
 			],
 			"entries": [
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				"For the duration, you know if there is an aberration, celestial, elemental, fey, fiend, or undead within 30 feet of you, as well as where the creature is located. Similarly, you know if there is a place or object within 30 feet of you that has been magically consecrated or desecrated.",
 				"The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt."
 			],
@@ -10951,7 +10953,7 @@
 			"entries": [
 				"Your shot bursts into a hail of wicked thorns, shredding everyone around its target.",
 				"{@b Target:} Self",
-				"{@b {@variantrule Imbue|MOD} (Ranged):} The creature you hit and those in an {@variantrule Aura|MOD} 1 around it make the save.",
+				"{@b {@variantrule Spell Keywords|MOD|Imbue} (Ranged):} The creature you hit and those in an {@variantrule Spell Keywords|MOD|Aura} 1 around it make the save.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 1d10} piercing damage",
 				"{@b Pass:} Half damage"
@@ -11228,8 +11230,8 @@
 			"entries": [
 				"You plant enchanted arrows in the ground, which leap up to strike any intruder who comes near.",
 				"{@b Target:} Range 1, 4 pieces of nonmagical ammunition",
-				"{@b Effect:} Plant the {@item arrow|phb|arrows} or {@item crossbow bolt|phb|bolts} in the ground. An {@variantrule Aura|MOD} 6 around them is a {@variantrule Hazard|MOD}, except for you and any creatures you designate on cast.",
-				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Effect:} Plant the {@item arrow|phb|arrows} or {@item crossbow bolt|phb|bolts} in the ground. An {@variantrule Spell Keywords|MOD|Aura} 6 around them is a {@variantrule Spell Keywords|MOD|Hazard}, except for you and any creatures you designate on cast.",
+				"{@b Save:} Dexterity ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 1d8} piercing damage",
 				"{@b Extra:} Each save uses up one piece of ammunition, which is destroyed. The spell ends when none are left."
 			],
@@ -11743,8 +11745,8 @@
 			"entries": [
 				"A pale, silvery beam of moonlight descends, searing your enemies with ghostly flames.",
 				"{@b Target:} Range 12 Cylinder 1 Height 8",
-				"{@b Effect:} The area ({@b {@style Beam|small-caps}}) is filled with dim light, and is a {@variantrule Hazard|MOD}.",
-				"{@b Save:} Constitution ({@variantrule Hazard|MOD}). A shapechanger, a {@class druid} or a creature affected by {@spell polymorph|MOD} has disadvantage.",
+				"{@b Effect:} The area ({@b {@style Beam|small-caps}}) is filled with dim light, and is a {@variantrule Spell Keywords|MOD|Hazard}.",
+				"{@b Save:} Constitution ({@variantrule Spell Keywords|MOD|Hazard}). A shapechanger, a {@class druid} or a creature affected by {@spell polymorph|MOD} has disadvantage.",
 				"{@b Fail:} {@damage 2d10} radiant damage. A creature that had disadvantage from this spell also instantly returns to its true form, and can't change form until it leaves the {@b {@style Beam|small-caps}}.",
 				"{@b Pass:} Half damage",
 				{
@@ -11890,7 +11892,7 @@
 				}
 			],
 			"entries": [
-				"{@b Target:} {@variantrule Aura|MOD} 6, creatures of your choice",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6, creatures of your choice",
 				"A veil of shadows and silence radiates from you, masking you and your companions from detection. For the duration, each creature you choose within 30 feet of you (including you) has a +5 bonus to Dexterity ({@skill Stealth}) checks and can't be tracked except by magical means. A creature that receives this bonus leaves behind no tracks or other traces of its passage."
 			],
 			"areaTags": [
@@ -12230,7 +12232,7 @@
 			],
 			"entries": [
 				"Healing light radiates from you, mending your allies' wounds at your command.",
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				{
 					"type": "inset",
 					"name": "Bonus Action: Heal",
@@ -12773,7 +12775,7 @@
 			"entries": [
 				"Your shot transforms into a bolt of lightning, exploding in a storm of sparks as it strikes.",
 				"{@b Target:} Self",
-				"{@b Effect:} The next time you make a ranged weapon attack, the ammunition (or the weapon, if thrown) becomes a bolt of lightning, then returns to its normal form. Whether you hit or miss, the creature you attacked and those in an {@variantrule Aura|MOD} 2 around it make the save.",
+				"{@b Effect:} The next time you make a ranged weapon attack, the ammunition (or the weapon, if thrown) becomes a bolt of lightning, then returns to its normal form. Whether you hit or miss, the creature you attacked and those in an {@variantrule Spell Keywords|MOD|Aura} 2 around it make the save.",
 				"{@b Attack:} Your weapon attack, rolled as normal",
 				"{@b Hit:} {@damage 4d8} lightning damage, instead of the weapon's normal damage",
 				"{@b Miss:} Half damage",
@@ -12988,7 +12990,7 @@
 			],
 			"entries": [
 				"Life-preserving energy radiates from you, shielding your allies from death itself.",
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				"{@b Effect:} Friendly creatures in the Aura (including you) have resistance to necrotic damage, can't have their hit point maximum reduced, and gain +2 to death saves. One that starts its turn there with negative hit points heals {@dice 2d8} hit points, to a maximum of 1."
 			],
 			"damageResist": [
@@ -13069,7 +13071,7 @@
 			],
 			"entries": [
 				"Purifying light radiates from you, cleansing your allies of corruption and fear.",
-				"{@b Target:} {@variantrule Aura|MOD} 6, nonhostile creatures including you",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6, nonhostile creatures including you",
 				"{@b Effect:} Creatures in the area can't become diseased and have resistance to poison damage. They have advantage on saves against effects that would make them {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition paralyzed}, {@condition poisoned} or {@condition stunned}."
 			],
 			"damageResist": [
@@ -13599,7 +13601,7 @@
 				"{@b Save:} Wisdom. A willing creature can choose to fail.",
 				"{@b Fail:} It becomes any beast with a CR no higher than its own CR or level. Its game statistics are replaced by the beast's, including its hit points and mental scores, but it keeps its alignment and personality. It can't speak, cast spells, or do anything else that needs hands or speech. Its gear melds into the new form and can't be used.",
 				"{@b End:} The spell ends if the new form drops to 0 hit points. When the spell ends, the creature returns to the hit points it had before, and any excess damage carries over. If it ended because of 0 hit points or because you failed a concentration save, the creature also takes {@damage 4d8} necrotic damage.",
-				"{@b Immunity:} {@variantrule Tolerance|MOD} (1 minute)",
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Tolerance} (1 minute)",
 				{
 					"type": "inset",
 					"name": "Creature Blocks",
@@ -14771,8 +14773,8 @@
 				"A wild, irresistible rhythm seizes your victim's body, forcing it to dance like a fool.",
 				"{@b Target:} Range 6, Sight",
 				"{@b Effect:} The target must use all its movement to dance without leaving its space, and has disadvantage on attacks and Dexterity saves. Other creatures have advantage on attacks against it.",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
-				"{@b End:} {@variantrule Escape|MOD} (Wisdom), which ends the spell"
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Wisdom), which ends the spell"
 			],
 			"savingThrow": [
 				"wisdom"
@@ -14960,7 +14962,7 @@
 			],
 			"entries": [
 				"A gleaming sword of pure force hovers in the air, cutting down your enemies at your command.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD}, Sight",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus}, Sight",
 				"{@b Effect:} Create a hovering Nexus ({@b {@style Sword|small-caps}}) made of force. On cast, make the attack with it.",
 				"{@b Attack:} Melee, against a creature within 1 space of the {@b {@style Sword|small-caps}}",
 				"{@b Hit:} {@damage 5d10} force damage",
@@ -15165,10 +15167,10 @@
 					"entries": [
 						"A Huge or smaller creature you can see within Range 6 makes the save. The {@b {@style Great Vine|small-caps}} can only restrain one target at a time.",
 						"{@b Save:} Strength",
-						"{@b Fail:} {@condition Restrained} by the {@b {@style Great Vine|small-caps}}, and {@variantrule Push and Pull|MOD|Pull 6} toward it"
+						"{@b Fail:} {@condition Restrained} by the {@b {@style Great Vine|small-caps}}, and {@variantrule Spell Keywords|MOD|Pull 6} toward it"
 					]
 				},
-				"{@b End:} {@variantrule Save Ends|MOD} (Strength or Dexterity). The {@b {@style Great Vine|small-caps}} also releases its target if it takes any fire damage, or at least 20 damage in a single turn."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (Strength or Dexterity). The {@b {@style Great Vine|small-caps}} also releases its target if it takes any fire damage, or at least 20 damage in a single turn."
 			],
 			"savingThrow": [
 				"strength"
@@ -15285,7 +15287,7 @@
 				"You banish a foe into an endless, twisting labyrinth between worlds.",
 				"{@b Target:} Touch, Sight",
 				"{@b Effect:} The target is banished to a labyrinthine demiplane until the spell ends or it escapes.",
-				"{@b End:} {@variantrule Escape|MOD} (Intelligence). It returns to the space it left, or to the nearest empty one.",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Intelligence). It returns to the space it left, or to the nearest empty one.",
 				"{@b Extra:} Creatures with innate mastery over mazes, such as {@creature minotaur||minotaurs} and {@creature goristro} demons, pass this save automatically."
 			],
 			"miscTags": [
@@ -15789,7 +15791,7 @@
 				"{@b Effect:} Suggest a course of activity in a sentence or two. It must sound reasonable to the target. Asking it to do something directly harmful to itself ends the spell.",
 				"{@b Save:} Charisma",
 				"{@b Fail:} It pursues the suggestion as best it can. You can also name a condition that triggers an activity, such as a knight giving her warhorse to the first beggar she meets. If the condition isn't met before the spell ends, the activity isn't performed.",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
 				"{@b End:} The spell ends when the target completes the activity, or if you or your companions damage it."
 			],
 			"savingThrow": [
@@ -16053,7 +16055,7 @@
 						"Choose a horizontal direction. On its next turn, each {@b {@style Compelled|small-caps}} creature must use as much of its movement as it can to move that way. It can take its action first. Afterward, it repeats the save, ending the effect on itself on a success."
 					]
 				},
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
 				"{@b Extra:} A creature isn't forced into obviously deadly hazards, such as a fire or a pit. This movement provokes opportunity attacks."
 			],
 			"savingThrow": [
@@ -16167,7 +16169,7 @@
 						"Until the end of your next turn, the target takes only the actions you choose, and does nothing you don't allow. You can also make it use a reaction, but this uses your own reaction as well."
 					]
 				},
-				"{@b End:} {@variantrule Save Ends|MOD} (on damage)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (on damage)"
 			],
 			"conditionInflict": [
 				"charmed"
@@ -16291,7 +16293,7 @@
 						"Until the end of your next turn, the target takes only the actions you choose, and does nothing you don't allow. You can also make it use a reaction, but this uses your own reaction as well."
 					]
 				},
-				"{@b End:} {@variantrule Save Ends|MOD} (on damage)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (on damage)"
 			],
 			"conditionInflict": [
 				"charmed"
@@ -16488,7 +16490,7 @@
 				"{@b Target:} Range 12, Sight, creatures of your choice that can hear you",
 				"{@b Save:} Charisma, with advantage if you or your companions are fighting it",
 				"{@b Fail:} It has disadvantage on {@skill Perception} checks made to perceive any creature other than you",
-				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
+				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Charm Effect}",
 				"{@b End:} The effect ends early for a creature that can no longer hear you. The spell ends if you are {@condition incapacitated} or can't speak."
 			],
 			"savingThrow": [
@@ -17071,7 +17073,7 @@
 			],
 			"entries": [
 				"A deafening thunderclap bursts from your hands, shaking everyone around you to the bone.",
-				"{@b Target:} {@variantrule Aura|MOD} 1",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 1",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@damage 1d10} thunder damage",
 				"{@b Extra:} The sound can be heard up to 20 spaces away."
@@ -17205,7 +17207,7 @@
 				"{@b Restrictions:} Constructs and undead are immune",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} {@condition Frightened} of you",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"conditionInflict": [
 				"frightened"
@@ -17315,7 +17317,7 @@
 			"entries": [
 				"You fling a razor-sharp shard of ice, which explodes in a burst of freezing splinters.",
 				"{@b Target:} Range 12",
-				"{@b Effect:} Attack the target. Whether you hit or miss, the shard then explodes. The target and creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+				"{@b Effect:} Attack the target. Whether you hit or miss, the shard then explodes. The target and creatures in an {@variantrule Spell Keywords|MOD|Aura} 1 around it make the save.",
 				"{@b Attack:} Ranged",
 				"{@b Hit:} {@damage 1d10} piercing damage",
 				"{@b Save:} Dexterity",
@@ -17477,9 +17479,9 @@
 			"entries": [
 				"An enchanted rope vanishes into the ground, ready to hoist the unwary into the air by their heels.",
 				"{@b Target:} Touch, Circle 2, on the ground",
-				"{@b Effect:} The circle becomes a {@variantrule Trap|MOD}. The creature that triggers it is instantly hoisted into the air, and hangs upside down 3 feet above the ground, {@condition restrained}.",
+				"{@b Effect:} The circle becomes a {@variantrule Spell Keywords|MOD|Trap}. The creature that triggers it is instantly hoisted into the air, and hangs upside down 3 feet above the ground, {@condition restrained}.",
 				"{@b Trigger:} A Small, Medium or Large creature moves onto the ground in the area",
-				"{@b End:} {@variantrule Save Ends|MOD} (Strength). Once the Trap has been triggered, the spell ends when no creature is {@condition restrained} by it."
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends} (Strength). Once the Trap has been triggered, the spell ends when no creature is {@condition restrained} by it."
 			],
 			"conditionInflict": [
 				"restrained"
@@ -17681,13 +17683,13 @@
 				{
 					"type": "list",
 					"items": [
-						"{@b Fireworks:} The flame explodes in dazzling colors. Creatures in an {@variantrule Aura|MOD} 2 around it make the save.",
+						"{@b Fireworks:} The flame explodes in dazzling colors. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 2 around it make the save.",
 						"{@b Smoke:} Thick black smoke fills a {@variantrule Area Templates|MOD|Sphere 4} centered on the flame, moving around corners. The area is {@quickref Vision and Light|PHB|2||heavily obscured} for 1 minute, or until a strong wind disperses it."
 					]
 				},
 				"{@b Save:} Constitution (Fireworks)",
 				"{@b Fail:} {@condition Blinded}",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"conditionInflict": [
 				"blinded"
@@ -17790,7 +17792,7 @@
 			],
 			"entries": [
 				"A roaring wind swirls around you, turning aside arrows and drowning out every sound.",
-				"{@b Target:} {@variantrule Aura|MOD} 2",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 2",
 				"{@b Effect:} A strong wind (20 miles per hour) surrounds you, with these effects:",
 				{
 					"type": "list",
@@ -18272,7 +18274,7 @@
 			"entries": [
 				"Flames race across your body, turning you into a living inferno.",
 				"{@b Target:} Self",
-				"{@b Effect:} You are immune to fire damage and have resistance to cold damage. You shed bright light for 6 spaces and dim light for another 6. You have an {@variantrule Aura|MOD} 1 that is a {@variantrule Hazard|MOD}, which deals {@damage 1d10} fire damage with no save.",
+				"{@b Effect:} You are immune to fire damage and have resistance to cold damage. You shed bright light for 6 spaces and dim light for another 6. You have an {@variantrule Spell Keywords|MOD|Aura} 1 that is a {@variantrule Spell Keywords|MOD|Hazard}, which deals {@damage 1d10} fire damage with no save.",
 				{
 					"type": "inset",
 					"name": "Action: Line of Fire",
@@ -18400,7 +18402,7 @@
 			"entries": [
 				"Glittering ice rimes your body, spreading a killing frost wherever you tread.",
 				"{@b Target:} Self",
-				"{@b Effect:} You are immune to cold damage and have resistance to fire damage. {@quickref difficult terrain||3||Difficult terrain} made of ice or snow costs you no extra movement. In an {@variantrule Aura|MOD} 2, the ground is icy, and is difficult terrain for creatures other than you.",
+				"{@b Effect:} You are immune to cold damage and have resistance to fire damage. {@quickref difficult terrain||3||Difficult terrain} made of ice or snow costs you no extra movement. In an {@variantrule Spell Keywords|MOD|Aura} 2, the ground is icy, and is difficult terrain for creatures other than you.",
 				{
 					"type": "inset",
 					"name": "Action: Freezing Wind",
@@ -18635,7 +18637,7 @@
 					"entries": [
 						"Create a {@variantrule Area Templates|MOD|Cube 3} of swirling wind within Range 12, Sight. Creatures in it make the save.",
 						"{@b Save:} Constitution",
-						"{@b Fail:} {@damage 2d10} bludgeoning damage, and {@variantrule Push and Pull|MOD|Push 2} away from the center if it is Large or smaller",
+						"{@b Fail:} {@damage 2d10} bludgeoning damage, and {@variantrule Spell Keywords|MOD|Push 2} away from the center if it is Large or smaller",
 						"{@b Pass:} Half damage"
 					]
 				}
@@ -18814,7 +18816,7 @@
 				"{@b Save:} Intelligence",
 				"{@b Fail:} {@damage 14d6} psychic damage and {@condition stunned}",
 				"{@b Pass:} Half damage",
-				"{@b End:} {@variantrule Save Ends|MOD}",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}",
 				"{@b Extra:} If this damage kills a target, its head explodes, assuming it has one."
 			],
 			"damageInflict": [
@@ -19757,8 +19759,8 @@
 			"entries": [
 				"Freezing rain and sleet lash the battlefield, coating the ground in treacherous ice.",
 				"{@b Target:} Range 30 Cylinder 8 Height 4",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}. Concentrating creatures that start their turn there also make the Constitution save. The area is {@quickref Vision and Light|PHB|2||heavily obscured} and {@quickref difficult terrain||3}, and exposed flames in it go out.",
-				"{@b Save:} Strength ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}. Concentrating creatures that start their turn there also make the Constitution save. The area is {@quickref Vision and Light|PHB|2||heavily obscured} and {@quickref difficult terrain||3}, and exposed flames in it go out.",
+				"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@condition Prone}",
 				"{@b Save:} Constitution (start of turn, if concentrating)",
 				"{@b Fail:} Loses concentration"
@@ -19906,7 +19908,7 @@
 				}
 			],
 			"entries": [
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				"For the duration, you sense the presence of magic within 30 feet of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic, if any.",
 				"The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt. When indoors, the DM may limit the range of the spell to the current room for ease-of-use purposes."
 			],
@@ -20110,7 +20112,7 @@
 				"A deafening wave of thunder erupts from you, hurling back everything in its path.",
 				"{@b Target:} Cube 3",
 				"{@b Save:} Strength",
-				"{@b Fail:} {@damage 2d8} thunder damage and {@variantrule Push and Pull|MOD|Push 2}",
+				"{@b Fail:} {@damage 2d8} thunder damage and {@variantrule Spell Keywords|MOD|Push 2}",
 				"{@b Pass:} Half damage",
 				"{@b Extra:} Unsecured objects completely within the area are pushed 2 spaces away from you. The boom can be heard up to 60 spaces away."
 			],
@@ -20276,7 +20278,7 @@
 			],
 			"entries": [
 				"The ground shudders violently around you, knocking your enemies off their feet.",
-				"{@b Target:} {@variantrule Aura|MOD} 2",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 2",
 				"{@b Save:} Strength",
 				"{@b Fail:} {@damage 1d6} bludgeoning damage and {@condition prone}",
 				"{@b Extra:} If the ground in the area is loose earth or stone, it becomes {@quickref difficult terrain||3}. Each space takes at least 1 minute to clear by hand."
@@ -20496,10 +20498,10 @@
 			"entries": [
 				"A mass of thick, sticky webbing bursts into being, snaring everyone caught inside.",
 				"{@b Target:} Range 12 Cube 4",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD}, {@quickref difficult terrain||3} and {@quickref Vision and Light|PHB|2||lightly obscured}.",
-				"{@b Save:} Strength ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard}, {@quickref difficult terrain||3} and {@quickref Vision and Light|PHB|2||lightly obscured}.",
+				"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@condition Restrained} while in the webs",
-				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity)",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity)",
 				"{@b Restrictions:} The webs must be anchored between two solid masses, such as walls or trees, or layered across a floor, wall or ceiling. If they aren't, they collapse, and the spell ends at the start of your next turn. Webs on a flat surface are 1 space deep.",
 				"{@b Extra:} The webs are flammable. Any space of webs exposed to fire burns away in 1 round, dealing {@damage 2d4} fire damage to creatures that start their turn in the fire."
 			],
@@ -20637,10 +20639,10 @@
 			"entries": [
 				"You draw forth tendrils from the abyss to ensnare and crush your foes.",
 				"{@b Target:} Range 18 Square 4, Sight, on the ground",
-				"{@b Effect:} The area is a {@variantrule Hazard|MOD} and {@quickref difficult terrain||3}. When the Hazard affects a creature that is already {@condition restrained} by the tentacles, that creature takes the damage below without making a save.",
-				"{@b Save:} Strength ({@variantrule Hazard|MOD})",
+				"{@b Effect:} The area is a {@variantrule Spell Keywords|MOD|Hazard} and {@quickref difficult terrain||3}. When the Hazard affects a creature that is already {@condition restrained} by the tentacles, that creature takes the damage below without making a save.",
+				"{@b Save:} Strength ({@variantrule Spell Keywords|MOD|Hazard})",
 				"{@b Fail:} {@damage 3d6} bludgeoning damage and {@condition restrained}",
-				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity)"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity)"
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -21940,7 +21942,7 @@
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@damage 10d6} cold damage",
 				"{@b Pass:} Half damage",
-				"{@b Ice:} The surface of any water in the area freezes 6 inches deep for 1 minute. Creatures swimming on the surface are trapped, until they {@variantrule Escape|MOD} (Strength).",
+				"{@b Ice:} The surface of any water in the area freezes 6 inches deep for 1 minute. Creatures swimming on the surface are trapped, until they {@variantrule Spell Keywords|MOD|Escape} (Strength).",
 				"{@b Hold the Globe:} Instead of firing it, you can keep the globe, which is the size of a sling stone. You, or a creature you give it to, can throw it (Range 8) or hurl it with a sling. It shatters on impact, with the same effect. You can also set it down safely. If it hasn't shattered after 1 minute, it explodes."
 			],
 			"damageInflict": [
@@ -22851,7 +22853,7 @@
 			"entries": [
 				"You inscribe a hidden glyph brimming with destructive magic, ready to punish anyone who disturbs it.",
 				"{@b Target:} Touch, a surface or an object that can be closed",
-				"{@b Effect:} Inscribe a magical {@variantrule Trap|MOD} ({@b {@style Glyph|small-caps}}) on a surface, such as a table or a section of floor or wall (up to 2 spaces across), or inside an object, such as a book or a chest. If the surface or object is moved more than 2 spaces from where you cast this, the spell ends without being triggered. Choose what triggers the {@b {@style Glyph|small-caps}}, and one of the effects below.",
+				"{@b Effect:} Inscribe a magical {@variantrule Spell Keywords|MOD|Trap} ({@b {@style Glyph|small-caps}}) on a surface, such as a table or a section of floor or wall (up to 2 spaces across), or inside an object, such as a book or a chest. If the surface or object is moved more than 2 spaces from where you cast this, the spell ends without being triggered. Choose what triggers the {@b {@style Glyph|small-caps}}, and one of the effects below.",
 				"{@b Trigger:} Your choice. Typical triggers are touching or standing on the {@b {@style Glyph|small-caps}}, coming within a certain distance of it, moving something that covers it, or opening the object that holds it. You can narrow this by circumstance, physical characteristics (such as height or weight), kind of creature or alignment, and can name creatures that don't trigger it, such as those who say a password.",
 				{
 					"type": "entries",
@@ -23279,7 +23281,7 @@
 			],
 			"entries": [
 				"A blazing halo of divine light surrounds you, warding your allies and rebuking the unholy.",
-				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6",
 				"{@b Effect:} Creatures of your choice in the Aura (including you) have advantage on all saves, and attacks against them have disadvantage. When an undead or fiend hits one of them with a melee attack, the Aura flashes and the attacker makes the save.",
 				"{@b Save:} Constitution (undead or fiend that hits)",
 				"{@b Fail:} {@condition Blinded} until the end of its next turn"
@@ -24610,9 +24612,9 @@
 			"entries": [
 				"You inscribe a glyph of terrible power, lying in wait to unleash death, madness or despair.",
 				"{@b Target:} Touch, a surface or an object that can be closed",
-				"{@b Effect:} Inscribe a harmful {@variantrule Trap|MOD} ({@b {@style Glyph|small-caps}}) on a surface, such as a floor or a wall (up to 2 spaces across), or inside an object, such as a book or a chest. If that object is moved more than 2 spaces from where you cast this, the spell ends without being triggered. Choose what triggers the {@b {@style Glyph|small-caps}}, and one of the effects below.",
+				"{@b Effect:} Inscribe a harmful {@variantrule Spell Keywords|MOD|Trap} ({@b {@style Glyph|small-caps}}) on a surface, such as a floor or a wall (up to 2 spaces across), or inside an object, such as a book or a chest. If that object is moved more than 2 spaces from where you cast this, the spell ends without being triggered. Choose what triggers the {@b {@style Glyph|small-caps}}, and one of the effects below.",
 				"{@b Trigger:} Your choice. Typical triggers are touching or stepping on the {@b {@style Glyph|small-caps}}, coming within a certain distance of it, moving something that covers it, or opening the object that holds it. You can narrow this by circumstance, physical characteristics (such as height or weight) or kind of creature, and can name creatures that don't trigger it, such as those who say a password.",
-				"{@b Once Triggered:} The {@b {@style Glyph|small-caps}} glows, and fills a {@variantrule Area Templates|MOD|Sphere 12} with dim light for 10 minutes. The spell then ends. When it is triggered, creatures in the area make the save for your chosen effect. The area also has {@variantrule Linger|MOD}.",
+				"{@b Once Triggered:} The {@b {@style Glyph|small-caps}} glows, and fills a {@variantrule Area Templates|MOD|Sphere 12} with dim light for 10 minutes. The spell then ends. When it is triggered, creatures in the area make the save for your chosen effect. The area also has {@variantrule Spell Keywords|MOD|Linger}.",
 				{
 					"type": "list",
 					"items": [
@@ -25213,7 +25215,7 @@
 				"A stream of sizzling acid gushes from your hand, clinging to everything it touches.",
 				"{@b Target:} Line 6",
 				"{@b Save:} Dexterity",
-				"{@b Fail:} {@damage 2d4} acid damage, and covered in acid. While covered, the creature is {@variantrule Afflicted|MOD} ({@damage 2d4} acid).",
+				"{@b Fail:} {@damage 2d4} acid damage, and covered in acid. While covered, the creature is {@variantrule Spell Keywords|MOD|Afflicted} ({@damage 2d4} acid).",
 				"{@b End:} A creature can use its action to scrape or wash the acid off itself or another creature."
 			],
 			"damageInflict": [
@@ -25392,7 +25394,7 @@
 			"entries": [
 				"Flame-like shadows wreathe your body, swallowing the light and lashing out at those who strike you.",
 				"{@b Target:} Self",
-				"{@b Effect:} You are {@quickref Vision and Light|PHB|2||heavily obscured} to others, and have resistance to radiant damage. In an {@variantrule Aura|MOD} 2 around you, bright light becomes dim light, and dim light becomes darkness. Whenever a creature in the Aura hits you with an attack, the shadows deal {@damage 2d8} necrotic damage to it."
+				"{@b Effect:} You are {@quickref Vision and Light|PHB|2||heavily obscured} to others, and have resistance to radiant damage. In an {@variantrule Spell Keywords|MOD|Aura} 2 around you, bright light becomes dim light, and dim light becomes darkness. Whenever a creature in the Aura hits you with an attack, the shadows deal {@damage 2d8} necrotic damage to it."
 			],
 			"damageResist": [
 				"radiant"
@@ -25503,8 +25505,8 @@
 			"entries": [
 				"The blazing light of dawn breaks over the battlefield, searing everyone it touches.",
 				"{@b Target:} Range 12 Cylinder 6 Height 8",
-				"{@b Effect:} The area ({@b {@style Dawnlight|small-caps}}) is filled with bright light, which counts as sunlight. On cast, creatures in it make the save. It has {@variantrule Linger|MOD}.",
-				"{@b Save:} Constitution (on cast, {@variantrule Linger|MOD})",
+				"{@b Effect:} The area ({@b {@style Dawnlight|small-caps}}) is filled with bright light, which counts as sunlight. On cast, creatures in it make the save. It has {@variantrule Spell Keywords|MOD|Linger}.",
+				"{@b Save:} Constitution (on cast, {@variantrule Spell Keywords|MOD|Linger})",
 				"{@b Fail:} {@damage 4d10} radiant damage",
 				"{@b Pass:} Half damage",
 				{
@@ -25677,7 +25679,7 @@
 			"entries": [
 				"A twisted spirit from beyond the stars claws its way into the world at your bidding.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Beholderkin, Slaad or Star Spawn, then create a {@variantrule Summon|MOD} ({@creature Aberrant Spirit|TCE}). It resembles an aberration of that kind, which also sets some of its traits."
+				"{@b Effect:} Choose Beholderkin, Slaad or Star Spawn, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Aberrant Spirit|TCE}). It resembles an aberration of that kind, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -25789,7 +25791,7 @@
 			"entries": [
 				"A spirit of the wild answers your call, taking the shape of a ferocious beast.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Air, Land or Water, then create a {@variantrule Summon|MOD} ({@creature Bestial Spirit|TCE}). It looks like an animal of your choice from that environment, which also sets some of its traits."
+				"{@b Effect:} Choose Air, Land or Water, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Bestial Spirit|TCE}). It looks like an animal of your choice from that environment, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -25888,7 +25890,7 @@
 			"entries": [
 				"A radiant spirit descends from the heavens in angelic splendor, ready to smite or to protect.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Avenger or Defender, then create a {@variantrule Summon|MOD} ({@creature Celestial Spirit|TCE}). It takes an angelic form, and your choice sets its attack."
+				"{@b Effect:} Choose Avenger or Defender, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Celestial Spirit|TCE}). It takes an angelic form, and your choice sets its attack."
 			],
 			"miscTags": [
 				"SGT",
@@ -25985,7 +25987,7 @@
 			"entries": [
 				"A tireless spirit of clay, metal or stone assembles itself before you, awaiting your orders.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Clay, Metal or Stone, then create a {@variantrule Summon|MOD} ({@creature Construct Spirit|TCE}). It resembles a golem or a modron (your choice) made of that material, which also sets some of its traits."
+				"{@b Effect:} Choose Clay, Metal or Stone, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Construct Spirit|TCE}). It resembles a golem or a modron (your choice) made of that material, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -26093,7 +26095,7 @@
 			"entries": [
 				"The raw fury of the elements takes shape before you, striding into battle at your command.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Air, Earth, Fire or Water, then create a {@variantrule Summon|MOD} ({@creature Elemental Spirit|TCE}). It is a two-legged form wreathed in that element, which also sets some of its traits."
+				"{@b Effect:} Choose Air, Earth, Fire or Water, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Elemental Spirit|TCE}). It is a two-legged form wreathed in that element, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -26212,7 +26214,7 @@
 			"entries": [
 				"A capricious spirit of the fey dances into the world, its mood as sharp as its blade.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Fuming, Mirthful or Tricksy, then create a {@variantrule Summon|MOD} ({@creature Fey Spirit|TCE}). It looks like a fey creature of your choice in that mood, which also sets one of its traits."
+				"{@b Effect:} Choose Fuming, Mirthful or Tricksy, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Fey Spirit|TCE}). It looks like a fey creature of your choice in that mood, which also sets one of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -26320,7 +26322,7 @@
 			"entries": [
 				"You tear open a path to the lower planes, dragging forth a fiend to do your bidding.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Demon, Devil or Yugoloth, then create a {@variantrule Summon|MOD} ({@creature Fiendish Spirit|TCE}). It resembles a fiend of that type, which also sets some of its traits."
+				"{@b Effect:} Choose Demon, Devil or Yugoloth, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Fiendish Spirit|TCE}). It resembles a fiend of that type, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -26421,7 +26423,7 @@
 			"entries": [
 				"A misshapen spirit of shadow and raw emotion slinks out of the darkness at your call.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Fury, Despair or Fear, then create a {@variantrule Summon|MOD} ({@creature Shadow Spirit|TCE}). It is a misshapen, two-legged thing marked by that emotion, which also sets some of its traits."
+				"{@b Effect:} Choose Fury, Despair or Fear, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Shadow Spirit|TCE}). It is a misshapen, two-legged thing marked by that emotion, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",
@@ -26522,7 +26524,7 @@
 			"entries": [
 				"A restless spirit of the dead rises at your call, clad in a ghostly, rotting or skeletal form.",
 				"{@b Target:} Range 18, Sight",
-				"{@b Effect:} Choose Ghostly, Putrid or Skeletal, then create a {@variantrule Summon|MOD} ({@creature Undead Spirit|TCE}). It resembles an undead creature of that form, which also sets some of its traits."
+				"{@b Effect:} Choose Ghostly, Putrid or Skeletal, then create a {@variantrule Spell Keywords|MOD|Summon} ({@creature Undead Spirit|TCE}). It resembles an undead creature of that form, which also sets some of its traits."
 			],
 			"miscTags": [
 				"SGT",

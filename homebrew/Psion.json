@@ -932,14 +932,14 @@
 			},
 			"entries": [
 				"You drag everyone around you into a world of your own imagination, where reality itself obeys your will.",
-				"{@b Target:} {@variantrule Aura|MOD} 24",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 24",
 				"{@b Effect:} You create an imaginary world, centered on you and reaching 24 spaces in all directions. You and all other creatures in the area are pulled into it. You control its light and its weather, and can shape it on cast as described below.",
 				{
 					"type": "entries",
 					"name": "Shaping the World",
 					"entries": [
 						"You can create walls, pillars and other obstacles that fill up to 20 spaces, together or spread out, in any style you like. Every creature must have a path it can fit through, both to you and to the edge of the world.",
-						"You can also create up to five hazardous spaces on the ground, such as fire, spikes or biting mouths, each at least 4 spaces from the others. Each one is a {@variantrule Hazard|MOD}. Creatures affected by it take {@damage 4d4 + 4} psychic damage, with no save."
+						"You can also create up to five hazardous spaces on the ground, such as fire, spikes or biting mouths, each at least 4 spaces from the others. Each one is a {@variantrule Spell Keywords|MOD|Hazard}. Creatures affected by it take {@damage 4d4 + 4} psychic damage, with no save."
 					]
 				},
 				{
@@ -1536,8 +1536,8 @@
 			},
 			"entries": [
 				"A burst of telekinetic force erupts from you in every direction, smashing your foes off their feet.",
-				"{@b Target:} {@variantrule Aura|MOD} 6, creatures of your choice",
-				"{@b Effect:} {@variantrule Push and Pull|MOD|Push 1}, and the creature makes the save.",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 6, creatures of your choice",
+				"{@b Effect:} {@variantrule Spell Keywords|MOD|Push 1}, and the creature makes the save.",
 				"{@b Save:} Strength",
 				"{@b Fail:} {@damage 8d6} bludgeoning damage and {@condition prone}",
 				"{@b Pass:} Half damage"

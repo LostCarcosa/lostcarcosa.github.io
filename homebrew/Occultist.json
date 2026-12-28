@@ -2784,7 +2784,7 @@
 				"A creature's own shadow tears itself loose, rising up to turn against its owner.",
 				"{@b Target:} Range 6, Sight",
 				"{@b Restrictions:} The target must cast a shadow (so it must be in dim or bright light), be Gargantuan or smaller, and have a CR of 9 or lower",
-				"{@b Effect:} Create a {@variantrule Summon|MOD} ({@b {@style Shadow|small-caps}}), an ephemeral copy of the target with these changes:",
+				"{@b Effect:} Create a {@variantrule Spell Keywords|MOD|Summon} ({@b {@style Shadow|small-caps}}), an ephemeral copy of the target with these changes:",
 				{
 					"type": "list",
 					"items": [
@@ -3014,7 +3014,7 @@
 			"entries": [
 				"Glowing chains of light shackle a creature to the ground beneath it.",
 				"{@b Target:} Touch",
-				"{@b Effect:} Create a {@variantrule Nexus|MOD} ({@b {@style Anchor|small-caps}}) at the target's current position. Whenever the target tries to move away from the {@b {@style Anchor|small-caps}}, it makes the save.",
+				"{@b Effect:} Create a {@variantrule Spell Keywords|MOD|Nexus} ({@b {@style Anchor|small-caps}}) at the target's current position. Whenever the target tries to move away from the {@b {@style Anchor|small-caps}}, it makes the save.",
 				"{@b Save:} Strength (moving away)",
 				"{@b Fail:} This turn, it can't increase its distance from the {@b {@style Anchor|small-caps}} by more than 1 space",
 				"{@b Pulled back:} When the target starts its turn more than 2 spaces from the {@b {@style Anchor|small-caps}}, it must pass a Strength save or be pulled 2 spaces toward it."
@@ -3300,7 +3300,7 @@
 				"{@b Effect:} The target is cursed. Whenever it attempts an action that deals damage, it makes the save.",
 				"{@b Save:} Wisdom (before a damaging action)",
 				"{@b Fail:} It completes the action, but the action deals no damage to any target",
-				"{@b End:} {@variantrule Fragile|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}"
 			],
 			"page": 16,
 			"savingThrow": [
@@ -3381,7 +3381,7 @@
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@b {@style Agony|small-caps}} until the spell ends: it takes {@damage 1d6} necrotic damage whenever it takes any action or uses more than half of its movement",
 				"{@b Pass:} {@b {@style Agony|small-caps}} until the end of its next turn",
-				"{@b End:} {@variantrule Save Ends|MOD}"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"page": 17,
 			"damageInflict": [
@@ -4231,8 +4231,8 @@
 				"Unholy strength floods your hand, locking your victim in an iron grasp that drains its life away.",
 				"{@b Target:} Touch",
 				"{@b Save:} Strength",
-				"{@b Fail:} {@damage 1d8} necrotic damage, and {@condition restrained} by your grip. While restrained, it is {@variantrule Afflicted|MOD} ({@damage 1d8} necrotic).",
-				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity)",
+				"{@b Fail:} {@damage 1d8} necrotic damage, and {@condition restrained} by your grip. While restrained, it is {@variantrule Spell Keywords|MOD|Afflicted} ({@damage 1d8} necrotic).",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity)",
 				"{@b Extra:} You regain hit points equal to half the damage dealt by this spell."
 			],
 			"page": 18,
@@ -4778,7 +4778,7 @@
 				"{@b Target:} Range 12 Cylinder 4 Height 8",
 				"{@b Effect:} On cast, a {@creature Swarm of Spiders} drops onto each creature in the area.",
 				"{@b Swarms:} A swarm climbs on its target and moves with it, even out of the area, and takes its turn directly after it. It attacks that creature if it can, or chases it if it was knocked off. All spiders vanish when the spell ends.",
-				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity), which knocks the swarm off"
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity), which knocks the swarm off"
 			],
 			"page": 19,
 			"miscTags": [
@@ -5045,11 +5045,11 @@
 			"entries": [
 				"A writhing mass of roots and shadowy tendrils erupts from the ground, draining the life from all it ensnares.",
 				"{@b Target:} Range 24 Circle 12 (ground only)",
-				"{@b Effect:} On cast, creatures in the area make the save. The area has {@variantrule Linger|MOD}.",
-				"{@b Save:} Strength (on cast, {@variantrule Linger|MOD})",
+				"{@b Effect:} On cast, creatures in the area make the save. The area has {@variantrule Spell Keywords|MOD|Linger}.",
+				"{@b Save:} Strength (on cast, {@variantrule Spell Keywords|MOD|Linger})",
 				"{@b Fail:} Create a {@variantrule Area Templates|MOD|Totem} ({@b {@style Tendril|small-caps}}) that restrains the creature. A creature can only be {@condition restrained} by one {@b {@style Tendril|small-caps}} at a time.",
 				"{@b Drain:} A creature that starts its turn {@condition restrained} by a {@b {@style Tendril|small-caps}} takes {@damage 2d10} bludgeoning damage and {@damage 2d10} necrotic damage, and you regain {@dice 1d4} hit points.",
-				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity), or kill the {@b {@style Tendril|small-caps}}. When a creature gets free, its {@b {@style Tendril|small-caps}} sinks back into the vines and disappears.",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity), or kill the {@b {@style Tendril|small-caps}}. When a creature gets free, its {@b {@style Tendril|small-caps}} sinks back into the vines and disappears.",
 				"{@b Extra:} Each {@b {@style Tendril|small-caps}} has AC 10, 20 hit points, and immunity to all damage except radiant and fire."
 			],
 			"page": 20,

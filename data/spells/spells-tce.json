@@ -41,7 +41,7 @@
 			],
 			"entries": [
 				"You tear a blade-shaped rift between the planes, a weapon so sharp that it cuts through reality itself.",
-				"{@b Target:} Range 12 {@variantrule Nexus|MOD}, Sight",
+				"{@b Target:} Range 12 {@variantrule Spell Keywords|MOD|Nexus}, Sight",
 				"{@b Effect:} Create a blade-shaped Nexus ({@b {@style Blade|small-caps}}) in an empty space. On cast, make up to two attacks with it.",
 				{
 					"type": "inset",
@@ -325,7 +325,7 @@
 				"A crackling whip of lightning snares your target and drags it toward you.",
 				"{@b Target:} Range 3, Sight",
 				"{@b Save:} Strength",
-				"{@b Fail:} {@variantrule Push and Pull|MOD|Pull 2} toward you. If this brings it within 1 space of you, it takes {@damage 1d8} lightning damage."
+				"{@b Fail:} {@variantrule Spell Keywords|MOD|Pull 2} toward you. If this brings it within 1 space of you, it takes {@damage 1d8} lightning damage."
 			],
 			"scalingLevelDice": {
 				"label": "lightning damage",
@@ -395,7 +395,7 @@
 			"entries": [
 				"The spirits of the dead swirl around you, clawing at the wounds of your enemies.",
 				"{@b Target:} Self",
-				"{@b Effect:} Choose radiant, necrotic or cold. When you hit a creature in an {@variantrule Aura|MOD} 2 around you with an attack, it takes an extra {@damage 1d8} damage of that type, and can't regain hit points until the start of your next turn.",
+				"{@b Effect:} Choose radiant, necrotic or cold. When you hit a creature in an {@variantrule Spell Keywords|MOD|Aura} 2 around you with an attack, it takes an extra {@damage 1d8} damage of that type, and can't regain hit points until the start of your next turn.",
 				"{@b Extra:} When a creature of your choice that you can see starts its turn in the Aura, its speed is reduced by 2 spaces until the start of your next turn."
 			],
 			"damageInflict": [
@@ -451,7 +451,7 @@
 			],
 			"entries": [
 				"A ring of spectral blades sweeps around you, slashing at everyone within reach.",
-				"{@b Target:} {@variantrule Aura|MOD} 1",
+				"{@b Target:} {@variantrule Spell Keywords|MOD|Aura} 1",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 1d6} force damage"
 			],
