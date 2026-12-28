@@ -568,7 +568,11 @@
 			},
 			"source": "PSN",
 			"entries": [
-				"You focus your telepathic powers on a creature and ask it a simple question. It must make an Intelligence saving throw, or it conjures a short mental thought or image that answers your question to the best of its ability that you can perceive telepathically. A creature gains a +5 to the saving throw against this spell for each time it has been used on them in the past 24 hours."
+				"You press a question into a creature's mind, and its own thoughts betray the answer.",
+				"{@b Target:} Range 12",
+				"{@b Effect:} Ask the target a simple question.",
+				"{@b Save:} Intelligence, with +5 for each time this spell was used on it in the past 24 hours",
+				"{@b Fail:} It pictures a short thought or image that answers your question to the best of its ability, which you perceive telepathically"
 			],
 			"page": 14,
 			"savingThrow": [
@@ -581,6 +585,26 @@
 				{
 					"name": "Telepathy Discipline",
 					"source": "PSN"
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
 				}
 			]
 		},
@@ -624,16 +648,10 @@
 			},
 			"source": "PSN",
 			"entries": [
-				"You delve into a creature's mind, forcing it to make an Intelligence saving throw. On a failure, for the duration or until you end the spell you gain access to its memories from the past 12 hours, and are able to recall things it remembers as if they are your own memories, but these memories contain only things the target creature remembers."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, you can delve an additional 12 hours further back in the creature's memories for each slot level above 3rd."
-					]
-				}
+				"You plunge into a creature's mind, rifling through its memories as if they were your own.",
+				"{@b Target:} Range 12",
+				"{@b Save:} Intelligence",
+				"{@b Fail:} You gain access to its memories from the past 12 hours, and can recall them as if they were your own. They contain only what the target itself remembers."
 			],
 			"page": 14,
 			"savingThrow": [
@@ -646,6 +664,35 @@
 				{
 					"name": "Telepathy Discipline",
 					"source": "PSN"
+				}
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+12 hours of memories per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
 				}
 			]
 		},
@@ -688,7 +735,9 @@
 			},
 			"source": "PSN",
 			"entries": [
-				"You flicker between the material and ethereal plane. Until the start of your next turn, each time you would take damage, including the triggering attack, roll a {@dice 1d4|d4}. On a 2, you gain resistance to that instance of damage. On a 4, you don't take any damage."
+				"You flicker between worlds for a heartbeat, letting deadly blows pass straight through you.",
+				"{@b Target:} Self",
+				"{@b Effect:} Until the start of your next turn, each time you would take damage (including from the attack that triggered this), roll {@dice 1d4}. On a 2, you have resistance to that damage. On a 4, you take no damage."
 			],
 			"page": 29,
 			"areaTags": [
@@ -735,7 +784,9 @@
 				]
 			},
 			"entries": [
-				"Your roll {@dice 3d4} or {@dice 1d12} (your choice) and record the results. During the duration, you can expend one of these dice to add or subtract them from any attack roll, saving throw, or ability check made by a creature within 60 feet of you until the dice are exhausted or the spell ends. You must expend the die after the roll is made, but before you know the outcome of the roll."
+				"Glimpses of what is to come flash through your mind, letting you bend fate as you please.",
+				"{@b Target:} Self",
+				"{@b Effect:} Roll {@dice 3d4} or {@dice 1d12} (your choice) and note the results. When a creature within Range 12 makes an attack, a save or an ability check, you can expend one of these dice to add it to the roll or subtract it. You must do this after the roll, but before you know the outcome. The spell ends once all the dice are used."
 			],
 			"source": "PSN",
 			"page": 30,
@@ -784,6 +835,7 @@
 				]
 			},
 			"entries": [
+				"{@b Target:} Range 12, 1 creature",
 				"You give a creature within range a glimpse of their future. Roll a {@dice d4} to determine the outcome:",
 				{
 					"type": "table",
@@ -827,6 +879,12 @@
 			"components": {
 				"s": true
 			},
+			"optionalfeatures": [
+				{
+					"name": "Precognition Discipline",
+					"source": "PSN"
+				}
+			],
 			"entriesHigherLevel": [
 				{
 					"type": "entries",
@@ -834,12 +892,6 @@
 					"entries": [
 						"When cast using 3 or more psi points, you can select the effect instead of rolling a {@dice d4}"
 					]
-				}
-			],
-			"optionalfeatures": [
-				{
-					"name": "Precognition Discipline",
-					"source": "PSN"
 				}
 			]
 		},
@@ -879,16 +931,42 @@
 				]
 			},
 			"entries": [
-				"As an action, you create and enter an imaginary world. All other creatures within 120 feet are pulled this world with you. This world is centered on you, and extends in 120 feet in all directions.",
-				"A creature that reaches the edge of this world can make a Charisma saving throw to attempt to exit, spending 5 feet of movement to return where they were before being pulled into the world on success, and being unable to move out the world until the start of their next turn on failure. A creature outside the world can attempt to enter it by moving to where you cast the spell (which is marked by a glowing psionic rift) and making a Charisma saving throw to enter the world. You can allow a creature to automatically pass their save to enter or exit the world.",
-				"When you create this world, you can create obstacles and terrain of your choice, creating walls, pillars, and other obstacles that take up to twenty 5 by 5 square foot areas (stylistically, these can appear however you choose). These can be placed consecutively or spread out in any method of your choosing, but any area with a creature must contain a path that creature can fit through to both you and the edge of the of the world.",
-				"You can additionally create up to five hazardous spaces on the ground that are 5 foot squares. These can be fires, spikes, biting mouthes, or whatever you choose, but regardless of its form if a creature takes {@damage 4d4 + 4} psychic damage when it enters the effect's area for the first time on a turn or starts its turn there. Each of these hazards must be at least 20 feet from another hazard.",
-				"While in this inner world, if you fail saving throw, you choose to succeed instead. You can do up to 3 times during the duration of the spell. All spells and powers have their psi point cost reduced by one.",
-				"During the spell, as an action, you can attempt to destroy a creature within the world. The target must make an Intelligence saving throw. On failure, it takes {@damage 8d8 + 8} psychic damage and is removed from the imaginary world, returning to where they were before being pulled into it. ",
-				"The world can be brightly or dimly lit, and you control the weather within it.",
-				"When the spell ends, you and any creature that remains in the world exit the world returning to space you entered the world from.",
-				"Quickly Constructed Worlds",
-				"The casting time of this spell is 1 action, which is 6 seconds in game. It is recommended that that you come up with a general layout and any resources needed for this spell in collaboration with your GM when you select the spell, and make at most minor changes to the world when casting it."
+				"You drag everyone around you into a world of your own imagination, where reality itself obeys your will.",
+				"{@b Target:} {@variantrule Aura|MOD} 24",
+				"{@b Effect:} You create an imaginary world, centered on you and reaching 24 spaces in all directions. You and all other creatures in the area are pulled into it. You control its light and its weather, and can shape it on cast as described below.",
+				{
+					"type": "entries",
+					"name": "Shaping the World",
+					"entries": [
+						"You can create walls, pillars and other obstacles that fill up to 20 spaces, together or spread out, in any style you like. Every creature must have a path it can fit through, both to you and to the edge of the world.",
+						"You can also create up to five hazardous spaces on the ground, such as fire, spikes or biting mouths, each at least 4 spaces from the others. Each one is a {@variantrule Hazard|MOD}. Creatures affected by it take {@damage 4d4 + 4} psychic damage, with no save."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Leaving and Entering",
+					"entries": [
+						"A creature at the edge of the world can make a Charisma save to leave. On a success, it spends 1 space of movement and returns to where it was before. On a failure, it can't leave until the start of its next turn. A glowing psionic rift marks where you cast the spell. A creature outside can move there and make a Charisma save to enter. You can let any creature pass these saves automatically."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Your Power",
+					"entries": [
+						"While you are in the world, all your spells and powers cost 1 psi point less. Up to three times, when you fail a save, you can choose to succeed instead."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Action: Cast Out",
+					"entries": [
+						"Try to destroy a creature in the world.",
+						"{@b Save:} Intelligence",
+						"{@b Fail:} {@damage 8d8 + 8} psychic damage. It is removed from the world, and returns to where it was before."
+					]
+				},
+				"{@b End:} When the spell ends, you and all remaining creatures return to where you were before.",
+				"{@b Preparing:} It helps to plan the layout of your world with your GM when you choose this spell, and to only make small changes when you cast it."
 			],
 			"source": "PSN",
 			"page": 31,
@@ -900,6 +978,43 @@
 			],
 			"areaTags": [
 				"S"
+			],
+			"savingThrow": [
+				"intelligence"
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 120,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								],
+								"bonus": "8"
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -937,6 +1052,7 @@
 				]
 			},
 			"entries": [
+				"{@b Target:} Touch, 1 willing creature",
 				"You touch a willing creature imbuing psionic competency into them. Until the spell ends, they gain expertise in on skill of your choice, adding double their proficiency bonus to that skill."
 			],
 			"source": "PSN",
@@ -981,22 +1097,15 @@
 				]
 			},
 			"entries": [
-				"You sacrifice some of your health to mend another creature's injuries. You take {@damage 4d8} necrotic damage, which can't be reduced in any way, and one creature of your choice that you can see within range regains a number of hit points equal to twice the necrotic damage you take."
+				"You pour your own life force into another, taking on terrible wounds to mend theirs.",
+				"{@b Target:} Touch, Sight",
+				"{@b Effect:} You take {@damage 4d8} necrotic damage, which can't be reduced in any way. The target regains twice that many hit points."
 			],
 			"source": "PSN",
 			"page": 31,
 			"components": {
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d8} for each slot level above 3rd."
-					]
-				}
-			],
 			"optionalfeatures": [
 				{
 					"name": "Life Wielder",
@@ -1007,7 +1116,17 @@
 				"necrotic"
 			],
 			"miscTags": [
-				"HL"
+				"HL",
+				"SGT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 4d8|3-9|1d8} damage per level."
+					]
+				}
 			]
 		},
 		{
@@ -1041,22 +1160,19 @@
 				]
 			},
 			"entries": [
-				"Choose one object weighing 1 to 5 pounds within range that isn't being worn or carried. The object flies in a straight line up to 90 feet in a direction you choose before falling to the ground, stopping early if it impacts against a solid surface. If the object would strike a creature, that creature must make a Dexterity saving throw. On a failed save, the object strikes the target and stops moving. When the object strikes something, the object and what it strikes each take {@damage 3d8} bludgeoning damage."
+				"With a surge of telekinetic force, you hurl an object at bone-shattering speed.",
+				"{@b Target:} Range 12, an unattended object weighing 1 to 5 pounds",
+				"{@b Effect:} The object flies up to 18 spaces in a straight line in a direction you choose, then falls. It stops early if it hits a solid surface. If it would hit a creature, that creature makes the save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} The object hits the creature and stops",
+				"{@b Pass:} It misses, and the object flies on",
+				"{@b Impact:} When the object hits something, both take {@damage 3d8} bludgeoning damage."
 			],
 			"source": "PSN",
 			"page": 32,
 			"components": {
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the maximum weight of objects that you can target with this spell increases by 5 pounds, and the damage increases by {@dice 1d8}, for each slot level above 1st."
-					]
-				}
-			],
 			"optionalfeatures": [
 				{
 					"name": "Telekinesis Discipline",
@@ -1074,6 +1190,47 @@
 			],
 			"miscTags": [
 				"OBJ"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+5 pounds of maximum weight and +{@scaledamage 3d8|1-9|1d8} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1111,7 +1268,11 @@
 			},
 			"source": "PSN",
 			"entries": [
-				"You emit a blast of psychic energy. Each creature in a 60-foot cone must make an Intelligence saving throw. A creature takes {@damage 6d8} psychic damage and is {@condition stunned} until the end of their next turn on a failed save. A creature takes half as much damage and is not {@condition stunned} on a successful save."
+				"A devastating wave of psychic energy erupts from you, overwhelming every mind in its path.",
+				"{@b Target:} Cone 12",
+				"{@b Save:} Intelligence",
+				"{@b Fail:} {@damage 6d8} psychic damage, and {@condition stunned} until the end of its next turn",
+				"{@b Pass:} Half damage"
 			],
 			"page": 32,
 			"damageInflict": [
@@ -1125,6 +1286,53 @@
 			],
 			"areaTags": [
 				"N"
+			],
+			"foundrySystem": {
+				"target.template.type": "cone",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "stunned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "stunned",
+					"name": "Stunned",
+					"statuses": [
+						"stunned"
+					]
+				}
 			]
 		},
 		{
@@ -1162,22 +1370,15 @@
 				]
 			},
 			"entries": [
-				"You gain advantage on Intelligence, Wisdom, and Charisma saving throws (Including the triggering save) until the start of your next turn. You also gain resistance to Psychic and Force damage until the start of your next turn."
+				"You fortify your mind in an instant, turning aside the forces that assail it.",
+				"{@b Target:} Self",
+				"{@b Effect:} Until the start of your next turn, you have advantage on Intelligence, Wisdom and Charisma saves (including the one that triggered this), and resistance to psychic and force damage."
 			],
 			"source": "PSN",
 			"page": 33,
 			"components": {
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, you can roll an additional {@dice d20} as part of your advantage roll. If you cast this at the 5th level or higher, it grants immunity to Psychic and Force damage for the duration."
-					]
-				}
-			],
 			"optionalfeatures": [
 				{
 					"name": "Nullification Discipline",
@@ -1189,6 +1390,15 @@
 			],
 			"miscTags": [
 				"ADV"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"When cast at 4th level or higher, you can roll an additional {@dice d20} for this advantage. At 5th level or higher, you are also immune to psychic and force damage instead of resistant."
+					]
+				}
 			]
 		},
 		{
@@ -1226,16 +1436,10 @@
 			},
 			"source": "PSN",
 			"entries": [
-				"You draw on the psychic energy of another creature you can see to sustain yourself. The target must make a Charisma saving throw. On failure it takes {@damage 3d8} psychic damage and you gain temporary hit points equal to half the amount of psychic damage dealt and regain one expended psi point."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the spell deals an extra {@damage 1d8} psychic damage."
-					]
-				}
+				"You siphon the energy from a creature's mind, feeding on its thoughts to restore your own.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Save:} Charisma",
+				"{@b Fail:} {@damage 3d8} psychic damage. You gain temporary hit points equal to half the damage dealt, and regain one expended psi point."
 			],
 			"page": 33,
 			"savingThrow": [
@@ -1246,6 +1450,7 @@
 			],
 			"miscTags": [
 				"HL",
+				"SGT",
 				"THP"
 			],
 			"optionalfeatures": [
@@ -1256,6 +1461,47 @@
 			],
 			"damageInflict": [
 				"psychic"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d8|2-9|1d8} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1289,7 +1535,12 @@
 				]
 			},
 			"entries": [
-				"You unleash a burst of telekinetic force in all directions. Each creature of your choice within 30 feet of you is knocked 5 feet back and must succeed on a Strength saving throw or take {@damage 8d6} damage bludgeoning damage and be knocked {@condition prone}. A creature that succeeds on its saving throw takes half as much damage and isn't knocked {@condition prone}."
+				"A burst of telekinetic force erupts from you in every direction, smashing your foes off their feet.",
+				"{@b Target:} {@variantrule Aura|MOD} 6, creatures of your choice",
+				"{@b Effect:} {@variantrule Push and Pull|MOD|Push 1}, and the creature makes the save.",
+				"{@b Save:} Strength",
+				"{@b Fail:} {@damage 8d6} bludgeoning damage and {@condition prone}",
+				"{@b Pass:} Half damage"
 			],
 			"source": "PSN",
 			"page": 33,
@@ -1316,6 +1567,53 @@
 			],
 			"miscTags": [
 				"FMV"
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 6,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
 			]
 		},
 		{
@@ -1349,22 +1647,17 @@
 				]
 			},
 			"entries": [
-				"You instill a vision of terrifying hallucinations into the mind of a target you can see. The target must make a Wisdom saving throw. On failure, it takes {@damage 3d6} psychic damage and must immediately use its reaction to move to move it's movement speed directly away from you. This movement does not force the creature to move into any hazard or take movements that cause it to take damage (such as jumping off a cliff or moving into a spell effect). On a successful save, the target takes half as much damage and isn't forced to move."
+				"Horrifying hallucinations flood your victim's mind, sending it fleeing in blind panic.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Save:} Wisdom",
+				"{@b Fail:} {@damage 3d6} psychic damage. It must immediately use its reaction to move its full speed directly away from you, though not into a hazard or anywhere it would take damage, such as off a cliff or into a spell's area.",
+				"{@b Pass:} Half damage"
 			],
 			"source": "PSN",
 			"page": 34,
 			"components": {
 				"v": true
 			},
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d6} for each slot level above 1st."
-					]
-				}
-			],
 			"savingThrow": [
 				"wisdom"
 			],
@@ -1375,7 +1668,49 @@
 				"ST"
 			],
 			"miscTags": [
-				"FMV"
+				"FMV",
+				"SGT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d6|1-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1409,23 +1744,19 @@
 				]
 			},
 			"entries": [
-				"You teleport yourself to an unoccupied space you can see within range, leaving behind a spatial distortion. Each creature within 10 feet of the space you left must make a Charisma saving throw. On a failure, they take {@damage 5d4} force damage and are teleported to an empty space of your choice within 5 feet of where they were. On success they take half as much damage and are not teleported.",
-				"You can also teleport one willing creature of your size or smaller who is carrying gear up to its carrying capacity. The creature must be within 5 feet of you when you cast this spell, and there must be an unoccupied space within 5 feet of your destination space for the creature to appear in; otherwise, the creature is left behind."
+				"You tear through space in a violent ripple, flinging aside everyone you leave behind.",
+				"{@b Target:} Self, Range 18, Sight",
+				"{@b Effect:} Teleport to an empty space within range, leaving a distortion behind. Creatures in a {@variantrule Area Templates|MOD|Sphere 2} centered on the space you left make the save.",
+				"{@b Save:} Charisma",
+				"{@b Fail:} {@damage 5d4} force damage, and you teleport the creature to an empty space of your choice within 1 space of where it was",
+				"{@b Pass:} Half damage",
+				"{@b Passengers:} You can bring one willing creature of your size or smaller within 1 space of you, along with the gear it carries. It appears in an empty space within 1 space of you, or is left behind if there is none."
 			],
 			"source": "PSN",
 			"page": 34,
 			"components": {
 				"v": true
 			},
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 2d4} for each slot level above 3rd."
-					]
-				}
-			],
 			"optionalfeatures": [
 				{
 					"name": "Transposition Discipline",
@@ -1433,8 +1764,9 @@
 				}
 			],
 			"miscTags": [
-				"TP",
-				"FMV"
+				"FMV",
+				"SGT",
+				"TP"
 			],
 			"savingThrow": [
 				"charisma"
@@ -1444,6 +1776,52 @@
 			],
 			"areaTags": [
 				"S"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 5d4|3-9|2d4} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 4,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1486,7 +1864,9 @@
 			},
 			"source": "PSN",
 			"entries": [
-				"You unlock the potential of a creature's mind, allowing it to fully reach its limits. For the duration, once per turn the creature can add {@dice 1d4} to any attack roll, damage roll, or saving throw it makes. Each time it adds the extra {@dice 1d4}, it takes 1 psychic damage as it pushes beyond its natural limitations."
+				"You unleash the full potential of a creature's mind, pushing it far beyond its natural limits.",
+				"{@b Target:} Range 12",
+				"{@b Effect:} Once per turn, the target can add {@dice 1d4} to an attack, a damage roll or a save it makes. Each time it does, it takes 1 psychic damage."
 			],
 			"page": 34,
 			"areaTags": [

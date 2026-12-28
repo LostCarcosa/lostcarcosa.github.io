@@ -480,6 +480,7 @@ globalThis.Renderer = function () {
 				case "spellPanel": this._renderSpellPanel(entry, textStack, meta, options); break;
 				case "spellAction": this._renderSpellAction(entry, textStack, meta, options); break;
 				case "spellSection": this._renderSpellSection(entry, textStack, meta, options); break;
+				case "spellUpcast": this._renderSpellUpcast(entry, textStack, meta, options); break;
 
 				// block
 				case "abilityDc": this._renderAbilityDc(entry, textStack, meta, options); break;
@@ -1253,6 +1254,12 @@ globalThis.Renderer = function () {
 
 	this._renderSpellSection = function (entry, textStack, meta, options) {
 		textStack[0] += `<div class="rd-spell__section"><div class="rd-spell__section-title">${this._renderSpellLayout_getRendered(entry.name, meta)}</div>`;
+		this._renderSpellLayout_entries(entry.entries, textStack, meta);
+		textStack[0] += `</div>`;
+	};
+
+	this._renderSpellUpcast = function (entry, textStack, meta, options) {
+		textStack[0] += `<div class="rd-spell__upcast">`;
 		this._renderSpellLayout_entries(entry.entries, textStack, meta);
 		textStack[0] += `</div>`;
 	};
@@ -7577,12 +7584,12 @@ Renderer.spell = class {
 	}
 
 	static getHtmlHeaderGrid ({htmlPtCastingTime, htmlPtRange, htmlPtComponents, htmlPtDuration, htmlPtTarget}) {
-		return `<div class="rd-spell__header">
+		return `<div>
 			<div>${htmlPtCastingTime}</div>
 			<div>${htmlPtRange}</div>
+			${htmlPtTarget ? `<div>${htmlPtTarget}</div>` : ""}
 			<div>${htmlPtComponents}</div>
 			<div>${htmlPtDuration}</div>
-			${htmlPtTarget ? `<div class="rd-spell__header-target">${htmlPtTarget}</div>` : ""}
 		</div>`;
 	}
 
@@ -7601,6 +7608,7 @@ Renderer.spell = class {
 	static _LAYOUT_LABELS_PANEL_START = new Set(["Save", "Attack"]);
 	static _LAYOUT_LABELS_PANEL = new Set(["Fail", "Pass", "Success", "Hit", "Miss"]);
 	static _LAYOUT_LABEL_ALIASES = {"Success": "Pass"};
+	static _LAYOUT_NAMES_UPCAST = new Set(["Upcast", "Cantrip Upgrade"]);
 
 	/**
 	 * @param ent
@@ -7686,10 +7694,10 @@ Renderer.spell = class {
 	}
 
 	static _getLayoutEntriesHigherLevel (entriesHigherLevel) {
-		if (entriesHigherLevel?.length !== 1 || entriesHigherLevel[0].name !== "Upcast") return entriesHigherLevel;
+		if (entriesHigherLevel?.length !== 1 || !this._LAYOUT_NAMES_UPCAST.has(entriesHigherLevel[0].name)) return entriesHigherLevel;
 		const [first, ...rest] = entriesHigherLevel[0].entries;
 		if (typeof first !== "string") return entriesHigherLevel;
-		return [`{@b Upcast:} ${first}`, ...rest];
+		return [{type: "spellUpcast", entries: [`{@b ${entriesHigherLevel[0].name}:} ${first}`, ...rest]}];
 	}
 	// endregion
 

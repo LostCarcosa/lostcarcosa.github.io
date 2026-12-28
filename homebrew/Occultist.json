@@ -2713,8 +2713,10 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"Until the spell ends, your speed is doubled, you gain a +2 bonus to AC, you have advantage on Dexterity saving throws, and you gain an additional action. That action can be used only to take the {@action Attack} (one weapon attack only), {@action Dash}, {@action Disengage}, {@action Hide}, or {@action Use an Object} action.",
-				"If you are under the effect of {@spell haste}, you gain no benefit from this spell."
+				"Lightning quickness surges through your body, turning you into a blur of motion.",
+				"{@b Target:} Self",
+				"{@b Effect:} Your speed is doubled, you gain +2 to AC, and you have advantage on Dexterity saves. You also gain an additional action, which you can only use to Attack (one weapon attack only), {@action Dash}, {@action Disengage}, Hide or Use an Object.",
+				"{@b Restrictions:} This spell has no effect while you are under the effect of {@spell haste}."
 			],
 			"page": 15,
 			"areaTags": [
@@ -2779,31 +2781,29 @@
 			},
 			"source": "OCC",
 			"entries": [
+				"A creature's own shadow tears itself loose, rising up to turn against its owner.",
 				"{@b Target:} Range 6, Sight",
-				"{@b Restrictions:} Target must cast a shadow (and therefore must be in either dim or bright light); target must be Gargantuan or smaller, and target's CR must be at most 9.",
-				"{@b Effect:} Create a Summon (Shadow). The Shadow is a shadowy, ephemeral copy of the target creature with the following modifications:",
+				"{@b Restrictions:} The target must cast a shadow (so it must be in dim or bright light), be Gargantuan or smaller, and have a CR of 9 or lower",
+				"{@b Effect:} Create a {@variantrule Summon|MOD} ({@b {@style Shadow|small-caps}}), an ephemeral copy of the target with these changes:",
 				{
 					"type": "list",
 					"items": [
-						"HP equal to half of the target's current HP",
-						"No legendary or mythic traits",
-						"Cannot access any ability with limited uses or recharge",
-						"Cannot gain hit points or temporary hit points",
-						"Has none of the target's resistances or immunities, and cannot gain any.",
-						"Vulnerable to radiant, fire, and lightning damage. Vulnerable to all damage while in bright light."
+						"It has half of the target's current hit points, and can't gain hit points or temporary hit points.",
+						"It has no legendary or mythic traits, and can't use any ability with limited uses or a recharge.",
+						"It has none of the target's resistances or immunities, and can't gain any.",
+						"It is vulnerable to radiant, fire and lightning damage, and to all damage while in bright light."
 					]
 				},
-				"The Shadow acts immediately after the target's turn, and attempts to follow and take the Attack action against the target. As a reaction to the shadow starting its turn, the caster can exert control over it, directing its movement and actions.",
-				"The Shadow disappears if its origin is killed. If the Shadow is killed, its origin doesn't cast a shadow for the next 8 hours."
-			],
-			"entriesHigherLevel": [
+				"{@b Turn:} The {@b {@style Shadow|small-caps}} acts immediately after the target's turn. Unless you take control of it, it tries to follow the target and take the Attack action against it.",
 				{
-					"type": "entries",
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Reaction: Take Control",
 					"entries": [
-						"When you cast this spell using a higher level spell slot, the maximum CR you can effect is equal to 3 times the spell's level."
+						"{@b Trigger:} The {@b {@style Shadow|small-caps}} starts its turn",
+						"Take control of the {@b {@style Shadow|small-caps}} for this turn, directing its movement and actions."
 					]
-				}
+				},
+				"{@b End:} The {@b {@style Shadow|small-caps}} disappears if the target dies. If the {@b {@style Shadow|small-caps}} is killed, the target casts no shadow for the next 8 hours."
 			],
 			"page": 15,
 			"miscTags": [
@@ -2813,6 +2813,15 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"The maximum CR is 3 times the spell's level."
+					]
+				}
 			]
 		},
 		{
@@ -2857,6 +2866,7 @@
 			},
 			"source": "OCC",
 			"entries": [
+				"{@b Target:} Touch, a building no larger than 3 by 3 spaces and 2 high",
 				"You touch a hut, cabin, or other building no more than 15 feet by 15 feet by 10 feet. On completion of the spell, the building grows legs large enough to support it, as well as the structural integrity needed stand and move, and becomes a gargantuan creature. It has 250 hit points, an AC of 12, and a walking speed of 20 feet. If it drops to 0 hit points, the spell ends.",
 				"On your turn, you can direct it to move (no action required) and it will continue to move as directed until you direct it to stop or reaches its destination. It can take no actions, but if it walks over a large or smaller creature, you can direct it to attempt to step on that creature, and that creature must succeed a Dexterity saving throw, or take {@damage 2d10} bludgeoning damage and be knocked prone.",
 				"If you cast this spell on the same building every day for a year, the spell lasts until dispelled."
@@ -2922,8 +2932,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You befuddle a creature's mind, swapping the position of two things it can see that are of the same size and category (for example, two medium creatures or two gargantuan buildings). The target creature must make a Wisdom saving throw. On failure, it is unaware the two things have been swapped.",
-				"Each time the creature interacts with, attacks, or is attacked by a swapped targets, it can repeat its saving throw against the effect."
+				"You tangle a creature's perception, making two things it sees trade places without it ever noticing.",
+				"{@b Target:} Range 12",
+				"{@b Effect:} Choose two things the target can see that are of the same size and category, such as two Medium creatures or two Gargantuan buildings.",
+				"{@b Save:} Wisdom",
+				"{@b Fail:} It perceives each of them as the other, and is unaware of the swap",
+				"{@b End:} Whenever the target interacts with, attacks, or is attacked by one of the two, it repeats the save, ending the spell on a success."
 			],
 			"page": 16,
 			"savingThrow": [
@@ -2931,6 +2945,26 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -2978,17 +3012,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You bind a creature to a point within 5 feet of it, causing a glowing chains of light to connect it to that point. ",
+				"Glowing chains of light shackle a creature to the ground beneath it.",
 				"{@b Target:} Touch",
-				"{@b Effect:} On cast, create a Nexus on the creature's current position. Whenever the creature attempts to move away from the Nexus, they must make a Strength save; on a failure, they cannot move more than 1 space away from the Nexus this turn.",
-				"Whenever the target starts its turn more than 2 spaces away from the Nexus, they must succeed a Strength save or be pulled 2 spaces toward the Nexus.",
-				{
-					"type": "inset",
-					"name": "Wording Clarification",
-					"entries": [
-						"\"Cannot move more than 1 space away from the Nexus\" means they cannot {@i increase} their distance from the Nexus by more than 1; it does not mean they are bound to only move next to the Nexus."
-					]
-				}
+				"{@b Effect:} Create a {@variantrule Nexus|MOD} ({@b {@style Anchor|small-caps}}) at the target's current position. Whenever the target tries to move away from the {@b {@style Anchor|small-caps}}, it makes the save.",
+				"{@b Save:} Strength (moving away)",
+				"{@b Fail:} This turn, it can't increase its distance from the {@b {@style Anchor|small-caps}} by more than 1 space",
+				"{@b Pulled back:} When the target starts its turn more than 2 spaces from the {@b {@style Anchor|small-caps}}, it must pass a Strength save or be pulled 2 spaces toward it."
 			],
 			"page": 16,
 			"savingThrow": [
@@ -2996,6 +3025,26 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3040,17 +3089,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"Targeting a creature that has taken slashing or piercing damage in the last minute, make it's blood heat and boil. The target creature must make a Constitution saving throw. On failure, it's blood begins to heat. At the start of it's turn while effected, it takes {@damage 3d4} fire damage and is crippled with agony, all terrain is difficult terrain for it.",
-				"At the end of each of its turns, the target can make another Constitution saving throw. On a success, the spell ends on the target."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 2d4 for each slot level above 2nd."
-					]
-				}
+				"Your victim's blood begins to boil in its veins, crippling it with searing agony.",
+				"{@b Target:} Range 12, a creature that took slashing or piercing damage in the last minute",
+				"{@b Save:} Constitution (on cast, and at the end of each of the target's turns)",
+				"{@b Fail:} {@damage 3d4} fire damage. Until the spell ends, the target is crippled with agony, and all terrain is {@quickref difficult terrain||3} for it.",
+				"{@b Pass:} The spell ends"
 			],
 			"page": 16,
 			"damageInflict": [
@@ -3064,6 +3107,47 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d4|2-9|2d4} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 4,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3109,8 +3193,10 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You ignite a brilliant flame around your hand that sears anything you touch. Make a melee spell attack against the target. You have advantage if the target creature type is plant, or if it has a vulnerability to fire damage. On hit, the target takes 1d12 fire damage.",
-				"The spell's damage increases by 1d12 when you reach 5th level (2d12), 11th level (3d12), and 17th level (4d12)."
+				"A brilliant flame wreathes your hand, searing anything you touch.",
+				"{@b Target:} Touch",
+				"{@b Attack:} Melee, with advantage if the target is a plant or is vulnerable to fire damage",
+				"{@b Hit:} {@damage 1d12} fire damage"
 			],
 			"page": 16,
 			"damageInflict": [
@@ -3121,6 +3207,45 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d12} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 12,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3169,11 +3294,13 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You curse a target creature, causing an overwhelming sense of powerlessness to wash over it.",
+				"A crushing sense of powerlessness descends on your victim, robbing its every blow of strength.",
 				"{@b Target:} Range 6, Sight",
-				"{@b Restrictions:} The material component of this spell cannot be substituted by a focus or pouch.",
-				"{@b Effect:} You place a curse on the target. While cursed, any time the target creature attempts an action that deals damage, it must make a Wisdom saving throw. On failure, they complete their action, but their action does no damage to any target.",
-				"{@b Concentration:} Whenever you take damage while maintaining concentration on this spell, you must make a Concentration save."
+				"{@b Restrictions:} The material component can't be replaced by a focus or pouch",
+				"{@b Effect:} The target is cursed. Whenever it attempts an action that deals damage, it makes the save.",
+				"{@b Save:} Wisdom (before a damaging action)",
+				"{@b Fail:} It completes the action, but the action deals no damage to any target",
+				"{@b End:} {@variantrule Fragile|MOD}"
 			],
 			"page": 16,
 			"savingThrow": [
@@ -3181,6 +3308,29 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"miscTags": [
+				"SGT"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3226,21 +3376,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You inflict crippling agony on a foe, causing it to take damage whenever it exerts itself.",
+				"Crippling agony wracks your foe, punishing every movement with a fresh wave of pain.",
 				"{@b Target:} Range 12, Sight",
 				"{@b Save:} Constitution",
-				"{@b Fail:} Until the spell ends, whenever the target uses more than half of its standard movement or takes any action, it takes 1d6 necrotic damage.",
-				"{@b Pass:} Target suffers the above effects until the end of their next turn.",
-				"{@b End:} Target repeats the save at end of its turns, ending the spell on a success."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When upcast, increase the cold damage by {@scaledamage 1d6|3,5,7,9|1d6} for every two levels above 1st."
-					]
-				}
+				"{@b Fail:} {@b {@style Agony|small-caps}} until the spell ends: it takes {@damage 1d6} necrotic damage whenever it takes any action or uses more than half of its movement",
+				"{@b Pass:} {@b {@style Agony|small-caps}} until the end of its next turn",
+				"{@b End:} {@variantrule Save Ends|MOD}"
 			],
 			"page": 17,
 			"damageInflict": [
@@ -3255,6 +3396,47 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 1d6|1-9|1d6} damage for every two levels."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3305,29 +3487,29 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"The material components required by this spell cannot be substituted with a focus or pouch.",
-				"You attempt to bind a creatures soul to a doll, linking the creature to the doll in a sympathetic link. The target must make a Charisma saving throw. On failure, the creature becomes bound to the doll. On a successful save, the creature is not bound and the spell ends.",
-				"As part of casting the spell when the creature fails the save, and on subsequent turns using your action until the spell ends, you can perform one of the following actions:",
+				"You bind a creature's very soul to a doll, whose every torment becomes its own.",
+				"{@b Target:} Range 24",
+				"{@b Restrictions:} You can't use a focus or component pouch in place of the doll",
+				"{@b Effect:} The target is linked to the doll. On cast, use one of the effects below.",
 				{
-					"type": "list",
-					"items": [
-						"Hold the doll still, causing the creature to be {@condition Restrained} until start of your next turn.",
-						"Force the doll to move, causing the creature to move 15 feet in a direction of your choice that it can move.",
-						"Smash the doll, causing it take {@damage 4d6} bludgeoning damage.",
-						"Rip the doll in half, ending the spell, destroying the doll, and dealing {@damage 4d12} necrotic damage."
+					"type": "inset",
+					"name": "Action: Manipulate the Doll",
+					"entries": [
+						"Choose an effect. Afterward, the target makes the save.",
+						{
+							"type": "list",
+							"items": [
+								"{@b Hold it still:} The target is {@condition restrained} until the start of your next turn.",
+								"{@b Make it move:} The target moves 3 spaces in a direction of your choice that it can move in.",
+								"{@b Smash it:} The target takes {@damage 4d6} bludgeoning damage.",
+								"{@b Rip it in half:} The target takes {@damage 4d12} necrotic damage. The doll is destroyed, and the spell ends."
+							]
+						},
+						"{@b Save:} Charisma",
+						"{@b Pass:} The spell ends"
 					]
 				},
-				"Each time after the first you use an action to manipulate the doll, after the effect takes place, the creature can repeat the Charisma with disadvantage, ending the effect on a successful save.",
-				"Once a creature has been targeted by this spell, they cannot be targeted again for 24 hours."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When cast with a 5th level spell slot or above, the range of the spell becomes unlimited, as long as the target is on the same plane as the caster."
-					]
-				}
+				"{@b Extra:} Once a creature has been targeted by this spell, it can't be targeted again for 24 hours."
 			],
 			"page": 17,
 			"conditionInflict": [
@@ -3342,6 +3524,35 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"When cast at 5th level or higher, the range is unlimited, as long as the target is on the same plane as you."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3388,8 +3599,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You wreath your hand in necrotic decay that causes anything you touch to wither and die. Make a melee spell attack against the target. On hit, the targets takes 1d6 necrotic damage is starts to flake and decay. The first time they take damage from another source before the start of your next turn, they take an additional 1d6 necrotic damage. Targets immune to diseases are immune to this effect.",
-				"The both the initial and secondary damage of the spell increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
+				"Your withering touch makes flesh flake and rot away.",
+				"{@b Target:} Touch",
+				"{@b Restrictions:} Creatures immune to disease are unaffected",
+				"{@b Attack:} Melee",
+				"{@b Hit:} {@damage 1d6} necrotic damage. The first time the target takes damage from another source before the start of your next turn, it takes an extra {@damage 1d6} necrotic damage"
 			],
 			"page": 17,
 			"damageInflict": [
@@ -3400,6 +3614,45 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d6} to both damage rolls at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3439,8 +3692,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You point at a creature within range, and attempt to make it's skeleton rip free of it's body. The creature must make a Constitution saving throw. The target takes {@damage 7d10 + 7} necrotic damage on a failed save, or half as much damage on a successful one.",
-				"If this damage kills the target creature, it's flesh sloughs of it's skeleton, collapsing a pile, and the skeleton becomes a {@creature Skeleton} (Basic Rules, pg. 152), hostile to all living creatures that attacks the closest target."
+				"With a gruesome gesture, you tear the skeleton from a creature's living flesh.",
+				"{@b Target:} Range 12",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 7d10 + 7} necrotic damage",
+				"{@b Pass:} Half damage",
+				"{@b Extra:} If this kills the target, its flesh sloughs off into a heap, and its bones rise as a {@creature Skeleton}, which is hostile to all living creatures and attacks the closest one."
 			],
 			"page": 17,
 			"damageInflict": [
@@ -3454,6 +3711,35 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								],
+								"bonus": "7"
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3506,8 +3792,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You channel lightning into your hands. After casting this spell, if you make a successful melee spell attack, unarmed strike or a melee weapon attack with a weapon made of a conductive material (such as metal), the target takes {@damage 1d10} lightning damage and must make a Constitution saving throw. On a failed save, the target becomes {@condition stunned} until the start of their next turn. The spell ends after dealing damage, or at the start of your next turn, whichever occurs first.",
-				"For the duration of the spell, you can cast the spell {@spell shocking grasp}."
+				"Crackling lightning builds in your hands, ready to surge through the next enemy you strike.",
+				"{@b Target:} Self",
+				"{@b Effect:} The first time you hit with a melee spell attack, an unarmed strike or a melee weapon made of a conductive material (such as metal), the creature you hit takes {@damage 1d10} lightning damage and makes the save. The spell then ends. Until then, you can cast {@spell shocking grasp}.",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@condition Stunned} until the start of its next turn"
 			],
 			"page": 17,
 			"damageInflict": [
@@ -3521,6 +3810,48 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"lightning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus action"
+					},
+					"effects": [
+						{
+							"foundryId": "stunned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "stunned",
+					"name": "Stunned",
+					"statuses": [
+						"stunned"
+					]
+				}
 			]
 		},
 		{
@@ -3571,13 +3902,16 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You cause the earth to deform and ripple, a target creature must make a Dexterity saving throw or suffer one of the following effects (your choice):",
+				"The earth itself bends to your will, swallowing, slamming or impaling your foe.",
+				"{@b Target:} Range 12",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} Choose one effect:",
 				{
 					"type": "list",
 					"items": [
-						"The target is pulled into the earth, taking {@damage 1d8} damage and reducing its movement speed to zero until a creature spends an action to dig it free.",
-						"It is slammed in a direction, taking {@damage 2d8} bludgeoning damage, is moved 5 feet in a direction of your choosing, and knocked {@condition prone}.",
-						"It is impaled by a spike of earth, taking {@damage 4d8} piercing damage."
+						"{@b Swallow:} It is pulled into the earth, taking {@damage 1d8} bludgeoning damage. Its speed is 0 until a creature uses an action to dig it free.",
+						"{@b Slam:} It takes {@damage 2d8} bludgeoning damage, moves 1 space in a direction you choose, and falls {@condition prone}.",
+						"{@b Spike:} A spike of earth impales it for {@damage 4d8} piercing damage."
 					]
 				}
 			],
@@ -3591,6 +3925,34 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3641,6 +4003,7 @@
 			},
 			"source": "OCC",
 			"entries": [
+				"{@b Target:} Self",
 				"You assume the form of the familiar that provided the material component to the spell. The transformation lasts for the duration, or until you drop to 0 hit points or die. Your game Statistics are replaced by the Statistics of the chosen creature, though you retain your Alignment and Intelligence, Wisdom, and Charisma scores.",
 				"You assume the Hit Points and Hit Dice of the new form. When you revert to your normal, you return to the number of Hit Points you had before you transformed. If you revert as a result of Dropping to 0 Hit Points, any excess damage carries over to your normal form. As long as the excess damage doesn't reduce your normal form to 0 Hit Points, you aren't knocked Unconscious. You can use an action to revert to your normal form at any time.",
 				"You are limited in the actions you can perform by the nature of your new form, and you can't speak, cast spells, or take any other action that requires hands or speech. Your gear melds into the new form. You cannot activate, use, wield, or otherwise benefit from any of your equipment."
@@ -3697,13 +4060,33 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You cause your fists to erupt in flames. For the duration, your fists become a set of simple natural weapons that deal {@damage 1d6} fire damage. You are proficient in these weapons, and they have the Light property.",
-				"For the duration, any flammable object you attempt to hold catches fire. If you end your turn grappling another creature with your hands, it takes {@damage 1d4} fire damage.",
-				"You can end the spell early (no action required)."
+				"Your fists erupt in flames, scorching anything you strike or seize.",
+				"{@b Target:} Self",
+				"{@b Effect:} Your fists become simple natural weapons with the Light property that deal {@damage 1d6} fire damage. You are proficient with them. Any flammable object you try to hold catches fire. If you end your turn grappling a creature with your hands, it takes {@damage 1d4} fire damage.",
+				"{@b End:} You can end the spell early (no action required)."
 			],
 			"page": 18,
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "damage",
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus action"
+					}
+				}
 			]
 		},
 		{
@@ -3749,8 +4132,10 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You instill a deadly chill into your hand. Make a melee spell attack against the target. On hit, the target takes 1d8 cold damage, and the target's movement speed is reduced by 10 feet until the end of their turn.",
-				"The spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8)."
+				"A deadly chill fills your hand, freezing flesh and stiffening limbs at the slightest touch.",
+				"{@b Target:} Touch",
+				"{@b Attack:} Melee",
+				"{@b Hit:} {@damage 1d8} cold damage, and its speed is reduced by 2 spaces until the end of its next turn"
 			],
 			"page": 18,
 			"damageInflict": [
@@ -3761,6 +4146,45 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d8} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3804,17 +4228,12 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You channel unholy strength into you hand, and reach out to grab a creature. The creature must make a Strength saving throw or become {@condition restrained} by your deathly iron grasp. As an action on its turn, the creature can attempt to escape using a Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check against your Spell Save DC.",
-				"At the start of the creatures turn while you maintain the grip and the spell, it takes {@damage 1d8} necrotic damage as you drain the life from it, and regain hit points equal to half the damage dealt."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st."
-					]
-				}
+				"Unholy strength floods your hand, locking your victim in an iron grasp that drains its life away.",
+				"{@b Target:} Touch",
+				"{@b Save:} Strength",
+				"{@b Fail:} {@damage 1d8} necrotic damage, and {@condition restrained} by your grip. While restrained, it is {@variantrule Afflicted|MOD} ({@damage 1d8} necrotic).",
+				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity)",
+				"{@b Extra:} You regain hit points equal to half the damage dealt by this spell."
 			],
 			"page": 18,
 			"conditionInflict": [
@@ -3832,6 +4251,61 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 1d8|1-9|1d8} to both damage rolls per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
 			]
 		},
 		{
@@ -3878,7 +4352,9 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You conjure a weapon formed from magical ice from the air. You have proficiency with this weapon. When you form it and as a bonus action while wielding it, you can morph the weapon into different forms that take on the following properties. If you lose or discard the weapon, you can reform it in your hand as a bonus action.",
+				"Glittering ice freezes in your grip, taking the shape of whatever weapon you desire.",
+				"{@b Target:} Self",
+				"{@b Effect:} You create an icy weapon in one of the forms below, which deals cold damage. You are proficient with it.",
 				{
 					"type": "table",
 					"colLabels": [
@@ -3918,7 +4394,15 @@
 						]
 					]
 				},
-				"Regardless of it's form, the weapon deals cold damage. You can end the spell early, letting the weapon melt to a harmless splash of water (no action required). You can have up to three ice weapons formed from this spell at a time. After forming a fourth, the first created one melts away."
+				{
+					"type": "inset",
+					"name": "Bonus Action: Reshape",
+					"entries": [
+						"Change the form of a weapon you are wielding, or bring back one that you lost or discarded."
+					]
+				},
+				"{@b Extra:} You can have up to three of these weapons at a time. Making a fourth melts the oldest one.",
+				"{@b End:} You can end the spell early (no action required)."
 			],
 			"page": 19,
 			"areaTags": [
@@ -3976,9 +4460,10 @@
 			},
 			"source": "OCC",
 			"entries": [
+				"A splitting headache torments your target, wracking its mind and ruining its focus.",
 				"{@b Target:} Range 12",
-				"{@b Restrictions:} Must have at least 6 Intelligence",
-				"{@b Effect:} The target takes {@damage 1} psychic damage at the start of its turns; this damage provokes concentration saves. Additionally, the target has disadvantage on all Intelligence checks and saves."
+				"{@b Restrictions:} The target must have an Intelligence of at least 6",
+				"{@b Effect:} At the start of each of its turns, the target takes {@damage 1} psychic damage, which forces a Concentration save. It also has disadvantage on all Intelligence checks and saves."
 			],
 			"page": 19,
 			"damageInflict": [
@@ -3986,6 +4471,27 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "damage",
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "1"
+								},
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4050,16 +4556,51 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You curse a target to die.",
+				"You speak a curse of death upon a creature, and its life begins to wither away with every breath.",
 				"{@b Target:} Range 6, Sight",
-				"{@b Restrictions:} The material component of this spell cannot be substituted by a focus or pouch.",
-				"{@b Effect:} You curse your target for the duration of this spell. The targets current and maximum hit points is reduced by {@damage 3d10 + 10}. If this causes a creatures to have zero or negative hit points, the creature dies.",
-				"While cursed, the target cannot regain hit points unless from a magical effect cast by a spell slot of higher level than this spell slot this curse was cast with, and any death save they roll is automatically considered a 1.",
-				"At the start of a creatures turn while cursed, they make a Charsima saving throw. On failure, their current and maximum hit points is reduced by {@damage 1d10 + 10}. On a successful save, the spell ends. A creature's maximum hit points are restored when it takes a long rest."
+				"{@b Restrictions:} The material component can't be replaced by a focus or pouch",
+				"{@b Effect:} The target's current and maximum hit points are reduced by {@damage 3d10 + 10}. If this leaves it with 0 or fewer hit points, it dies. While cursed, it can only regain hit points from a magical effect cast with a higher-level slot than this spell, and any death save it rolls counts as a 1.",
+				"{@b Save:} Charisma (at the end of each of the target's turns)",
+				"{@b Fail:} Its current and maximum hit points are reduced by {@damage 1d10 + 10}",
+				"{@b Pass:} The spell ends",
+				"{@b Extra:} A creature's hit point maximum is restored when it finishes a long rest."
 			],
 			"page": 19,
 			"areaTags": [
 				"ST"
+			],
+			"miscTags": [
+				"SGT"
+			],
+			"savingThrow": [
+				"charisma"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [],
+								"bonus": "10"
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4112,8 +4653,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You shroud your hand, a weapon you are holding, or a natural weapon in dark ichorous miasma. After casting this spell, if you make a successful melee spell attack, unarmed strike or a melee weapon attack, the target takes an additional {@damage 1d8} poison damage and must make a Constitution saving throw. On a failed save, the target becomes {@condition poisoned} until the end of your next turn.",
-				"The spell ends after dealing damage, or at the start of your next turn, whichever occurs first."
+				"A dark, ichorous miasma shrouds your hands, sickening the next creature you strike.",
+				"{@b Target:} Self",
+				"{@b Effect:} The first time you hit with a melee spell attack, an unarmed strike or a melee weapon attack, the attack deals an extra {@damage 1d8} poison damage, and the creature you hit makes the save. The spell then ends.",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@condition Poisoned} until the end of your next turn"
 			],
 			"page": 19,
 			"damageInflict": [
@@ -4127,6 +4671,48 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"poison"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus action"
+					},
+					"effects": [
+						{
+							"foundryId": "poisoned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "poisoned",
+					"name": "Poisoned",
+					"statuses": [
+						"poisoned"
+					]
+				}
 			]
 		},
 		{
@@ -4188,9 +4774,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"A vertical column of spiders begins to rain down in 20 foot radius, 40 foot high cylinder, centered on a location you specify. A {@creature Swarm of Spiders} (Monster Manual, pg 334) descends onto each creature within the cylinder when the spell is cast.",
-				"This swarm is considered to be climbing on the target creature and moves with it, even if they leave the affected area, and takes its turn immediately after that creature's turn. A creature can make use its action to attempt to get it off, making a Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check against the spell save DC of the caster.",
-				"A swarm will attack the creature it fell on if it can, or move to chase it if it has been knocked off of it. Any spiders that remain when the spell ends disappear."
+				"A skittering torrent of spiders rains from above, swarming over everyone below.",
+				"{@b Target:} Range 12 Cylinder 4 Height 8",
+				"{@b Effect:} On cast, a {@creature Swarm of Spiders} drops onto each creature in the area.",
+				"{@b Swarms:} A swarm climbs on its target and moves with it, even out of the area, and takes its turn directly after it. It attacks that creature if it can, or chases it if it was knocked off. All spiders vanish when the spell ends.",
+				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity), which knocks the swarm off"
 			],
 			"page": 19,
 			"miscTags": [
@@ -4198,7 +4786,13 @@
 			],
 			"areaTags": [
 				"Y"
-			]
+			],
+			"foundrySystem": {
+				"target.template.type": "cylinder",
+				"target.template.size": 20,
+				"target.template.height": 40,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Rotting Curse",
@@ -4246,8 +4840,9 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You inflicting a rotting decay on a creature, causing it to to begin to rot. For the duration of the spell, every time the creature takes damage, it takes an additional {@damage 1d4} necrotic damage, and the effect of all healing on the creature is reduced by half.",
-				"The target creature has disadvantage on any Charisma checks for social interaction during the effect of the spell."
+				"You curse a creature to rot alive, its wounds festering and refusing to heal.",
+				"{@b Target:} Range 12",
+				"{@b Effect:} Whenever the target takes damage, it takes an extra {@damage 1d4} necrotic damage. All healing on it is reduced by half, and it has disadvantage on Charisma checks for social interaction."
 			],
 			"page": 19,
 			"damageInflict": [
@@ -4300,6 +4895,7 @@
 			},
 			"source": "OCC",
 			"entries": [
+				"{@b Target:} Self",
 				"You call forth a spirit that is proficient in a skill from {@skill Arcana}, {@skill Animal Handling}, {@skill History}, {@skill Investigation}, {@skill Medicine}, {@skill Nature}, {@skill Perception}, {@skill Religion}, or {@skill Survival}. The spirit is ethereal and ephemeral and cannot interact with physical objects, but can provide guidance on matters relating to the skill selected when you summon it.",
 				"You can treat any check you make in the skill as if you have proficiency with it so long as the spirit can communicate with you. Alternatively, if the ability check is an Intelligence or Wisdom check you can have the spirit make the check, and it has a +8 modifier for the skill was summoned for.",
 				"The spirit will follow you and cannot stray more than 5 feet from you. You can choose to release it early, dismissing it back from whence it came."
@@ -4355,13 +4951,15 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"{@b Target:} Range 12, two creatures",
-				"{@b Restrictions:} The material component of this spell cannot be substituted by a focus or pouch.",
-				"{@b Save:} Intelligence; targets may choose to fail",
-				"{@b Effect:} You curse both targets, swapping their minds. If both targets fail their saving throws, while cursed their souls are swapped. A soul controls the body it inhabits. It gains any ability score or action the body had (except for legendary/mythic traits) and has disadvantage on all attack rolls and Strength, Dexterity, and Constitution saving throws for 1d4 turns after swapping bodies. While swapped in this manner, a creature cannot take actions that are directly harmful to itself (stabbing itself, etc).",
-				"If a creature dies (or makes a Mortality Roll) while while it's soul is swapped, the souls return to their original bodies. If a soul was in a dying creature that returns to a living body, that creature takes {@damage 5d10} necrotic damage.",
-				"{@b End:} At the end of a swapped creatures turn, it can choose to repeat the saving throw, ending the curse on a successful save. If its CR (or character level if it has no CR) is higher than the body of the creature it is, it has advantage on the save. Legendary and Mythic creatures automatically pass end-of-turn saves.",
-				"{@b Special:} You may instead cast this spell as a 1-hour ritual, with a range of 10 feet. Both targets must remain within the range for the entire ritual. If a target is incapacitated or at 0 hit points for the entire casting time, they automatically fail the initial save. When ritual cast in this manner, this spell's duration increases to 8 hours (concentration), and the targets no longer repeat the saving throw at the end of their turns. The curse ends if the targets are more than 1 mile apart. Legendary and Mythic creatures cannot be targeted in this manner."
+				"You wrench two souls from their bodies, trapping each one in the flesh of the other.",
+				"{@b Target:} Range 12, 2 creatures",
+				"{@b Restrictions:} The material component can't be replaced by a focus or pouch",
+				"{@b Save:} Intelligence. A creature can choose to fail.",
+				"{@b Fail:} If both targets fail, their souls are {@b {@style Swapped|small-caps}}",
+				"{@b Swapped:} A {@b {@style Swapped|small-caps}} soul controls the body it inhabits, and gains the ability scores and actions of that body (except legendary and mythic traits). For {@dice 1d4} turns after swapping, it has disadvantage on attacks and on Strength, Dexterity and Constitution saves. It can't take actions that directly harm itself, such as stabbing itself.",
+				"{@b End:} At the end of each of its turns, a {@b {@style Swapped|small-caps}} creature can choose to repeat the save, ending the curse on a success. It has advantage if its own CR or level is higher than that of the body it inhabits. Legendary and mythic creatures pass this save automatically.",
+				"{@b Death:} If a creature dies (or makes a Mortality Roll) while {@b {@style Swapped|small-caps}}, both souls return to their own bodies. A soul that returns to a living body from a dying one takes {@damage 5d10} necrotic damage.",
+				"{@b Ritual:} You can instead cast this spell as a 1-hour ritual with Range 2. Both targets must stay in range the whole time, and can't be legendary or mythic. A target that is {@condition incapacitated} or at 0 hit points for the entire casting fails the first save automatically. The spell then lasts up to 8 hours with concentration, and the targets don't repeat the save. It ends if they are more than 1 mile apart."
 			],
 			"page": 20,
 			"damageInflict": [
@@ -4372,6 +4970,34 @@
 			],
 			"areaTags": [
 				"MT"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4417,12 +5043,14 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You conjure a massive region of tendrils, twisted vines, and gnarled roots of dark energy, which restrain and drain the life from all those within.",
-				"{@b Target:} Range 24 Circle 12 (Affects ground only)",
-				"{@b Save:} Strength; Creatures make this save on cast and whenever they end their turn in the area.",
-				"{@b Fail:} Create a Totem (Tendril) which {@condition restrained||restrains} the target. The Totem has AC 10, HP 20, immunity to all damage except radiant/fire. A creature can only be {@condition restrained} by one Tendril at a time.",
-				"{@b Effect:} Whenever a creature starts their turn {@condition restrained} by a Tendril, they take {@damage 2d10} bludgeoning damage, and {@damage 2d10} necrotic damage, and the caster regains 1d4 hit points.",
-				"{@b End:} A creature can escape a Tendril by making a Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check against your spell save DC, or by killing the Tendril. If a creature escapes its Tendril, the Tendril is reabsorbed into the mass of vines and is removed."
+				"A writhing mass of roots and shadowy tendrils erupts from the ground, draining the life from all it ensnares.",
+				"{@b Target:} Range 24 Circle 12 (ground only)",
+				"{@b Effect:} On cast, creatures in the area make the save. The area has {@variantrule Linger|MOD}.",
+				"{@b Save:} Strength (on cast, {@variantrule Linger|MOD})",
+				"{@b Fail:} Create a {@variantrule Area Templates|MOD|Totem} ({@b {@style Tendril|small-caps}}) that restrains the creature. A creature can only be {@condition restrained} by one {@b {@style Tendril|small-caps}} at a time.",
+				"{@b Drain:} A creature that starts its turn {@condition restrained} by a {@b {@style Tendril|small-caps}} takes {@damage 2d10} bludgeoning damage and {@damage 2d10} necrotic damage, and you regain {@dice 1d4} hit points.",
+				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity), or kill the {@b {@style Tendril|small-caps}}. When a creature gets free, its {@b {@style Tendril|small-caps}} sinks back into the vines and disappears.",
+				"{@b Extra:} Each {@b {@style Tendril|small-caps}} has AC 10, 20 hit points, and immunity to all damage except radiant and fire."
 			],
 			"page": 20,
 			"conditionInflict": [
@@ -4440,6 +5068,60 @@
 			],
 			"areaTags": [
 				"R"
+			],
+			"foundrySystem": {
+				"target.template.type": "circle",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"bludgeoning"
+								]
+							},
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
 			]
 		},
 		{
@@ -4483,16 +5165,11 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"Dark energy tears the moisture from a body, sapping of life and vitality. The target must make a Constituion saving throw. The target takes {@damage 4d10} necrotic damage on a failed save and becomes withered until the start of your next turn, or half as much on a successful one and does not become withered. A withered creature gains vulnerability to fire damage if they are not resistance to fire damage, or loses their resistance to fire if they were resistant to fire."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d10 for each slot level above 5th."
-					]
-				}
+				"Dark energy tears the moisture from your victim's body, leaving it as dry as tinder.",
+				"{@b Target:} Range 12",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 4d10} necrotic damage. Until the start of your next turn, the target loses its resistance to fire damage. If it had none, it is vulnerable to fire damage instead.",
+				"{@b Pass:} Half damage"
 			],
 			"page": 20,
 			"damageInflict": [
@@ -4506,6 +5183,47 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 4d10|3-9|1d10} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4556,8 +5274,16 @@
 			},
 			"source": "OCC",
 			"entries": [
-				"You reach out and grasp the imperceptible threads of fate, subtly manipulating them. Whenever a creature within 60 feet of you makes an attack roll, saving throw, or ability check, you can use your reaction to tweak their fate, altering the value of the roll. You can choose to manipulate fate after the die is rolled, but before the outcome is determined.",
-				"You can alter the roll of the die to an adjacent number to the number rolled (outcomes listed on the table below).",
+				"You grasp the very threads of fate, tugging the future into a shape of your choosing.",
+				"{@b Target:} Self",
+				{
+					"type": "inset",
+					"name": "Reaction: Nudge",
+					"entries": [
+						"{@b Trigger:} A creature within 12 spaces of you makes an attack, a save or an ability check",
+						"Change the creature's d20 to one of the numbers listed next to the number rolled. You can do this after the roll, but before the outcome is determined."
+					]
+				},
 				{
 					"type": "table",
 					"colLabels": [
@@ -4651,12 +5377,12 @@
 						]
 					]
 				},
-				"When you alter a roll, you can choose to cast aside subtlty and yank the thread of fate, and select any value of the d20 as the outcome of the result, but the backlash causes you to take a number d6 equal to the difference in the value selected from the value rolled in necrotic damage. The spell immediately ends after the result is changed in this more drastic way.",
+				"{@b Yank:} When you alter a roll, you can choose any number on the d20 instead. You then take a number of d6s of necrotic damage equal to the difference between the two numbers, and the spell ends.",
 				{
 					"type": "inset",
 					"name": "Editor's Note",
 					"entries": [
-						"The numbers you can pick are the adjacent sides of a d20 to the number rolled. This represents literally nudging the die of fate."
+						"The numbers you can pick are on the sides of a d20 next to the number rolled. This represents literally nudging the die of fate."
 					]
 				}
 			],

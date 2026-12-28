@@ -1136,16 +1136,14 @@
 				}
 			],
 			"entries": [
-				"You conjure an explosive seed and then throw it a creature within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 4d4} fire damage. On both a hit or a miss, the seed drops to the ground and sizzles violently. At the start of your next turn, the seed explodes. Each creature in a 10-foot radius centered on the seed must make a Dexterity saving throw. A creature takes {@damage 3d4} fire damage on a failed save, or half as much damage on a successful one."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the initial damage and the explosion damage each increase by {@dice 1d4} for each slot level above 2nd."
-					]
-				}
+				"You hurl a sizzling seed at your foe, which swells with fire until it violently explodes.",
+				"{@b Target:} Range 12",
+				"{@b Effect:} The seed falls to the ground, whether it hits or misses. At the start of your next turn, it explodes, and creatures in a {@variantrule Area Templates|MOD|Sphere 2} centered on it make the save.",
+				"{@b Attack:} Ranged",
+				"{@b Hit:} {@damage 4d4} fire damage",
+				"{@b Save:} Dexterity (when the seed explodes)",
+				"{@b Fail:} {@damage 3d4} fire damage",
+				"{@b Pass:} Half damage"
 			],
 			"damageInflict": [
 				"fire"
@@ -1179,7 +1177,100 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 4d4;3d4|2-9|1d4} to both damage rolls per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"name": "Cast",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 4,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 4,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"name": "Save",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true,
+						"template": {
+							"type": "sphere",
+							"size": "10",
+							"units": "ft"
+						}
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			]
 		},
 		{
 			"name": "Arm of the Wild",
@@ -1218,9 +1309,25 @@
 				}
 			],
 			"entries": [
-				"You transform one of your arms into an extendable vine whose end sticks to any surface that it touches. The arm cannot be used to wield any objects or weapons. On every turn within the duration, including the turn that you cast the spell, you can make either of the following actions:",
-				" {@bold Grab Creature.} As a bonus action, you extend your vine arm forward, attempting to pull one creature you choose within 20 feet of you. The target must succeed on a Dexterity saving throw or be pulled 10 feet directly towards you.",
-				"{@bold Grab Surface.} As a bonus action, you extend your vine arm forward, pulling yourself to a hard surface such as a wall or ceiling within 20 feet of you. If this movement would cause you to be suspended off the ground, you remain so until you take an action or the concentration ends."
+				"Your arm twists into a long, clinging vine, snatching at distant creatures and surfaces.",
+				"{@b Target:} Self",
+				"{@b Effect:} One of your arms becomes a long vine that sticks to any surface it touches. It can't hold objects or weapons.",
+				{
+					"type": "inset",
+					"name": "Bonus Action: Grab Creature",
+					"entries": [
+						"Pull at a creature of your choice within Range 4.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@variantrule Push and Pull|MOD|Pull 2} toward you"
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Bonus Action: Grab Surface",
+					"entries": [
+						"Pull yourself to a hard surface within Range 4, such as a wall or ceiling. If this leaves you hanging above the ground, you stay there until you take an action or the spell ends."
+					]
+				}
 			],
 			"spellAttack": [
 				"R"
@@ -1245,6 +1352,26 @@
 			},
 			"miscTags": [
 				"FMV"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1284,14 +1411,19 @@
 				}
 			],
 			"entries": [
-				"Choose one creature you can see within range. That creature must succeed on a Dexterity Saving throw or become connected to you with a magical vine. A Huge or smaller creature that you are connected with must make a Strength saving throw whenever they attempt to move to a point more than 20 feet away from you. A Huge creature makes this save with advantage. On a failed save, their speed is reduced to zero until the start of their next turn. On a successful save, the vine snaps, and they are freed."
+				"A magical vine snakes out from your hand, tethering a creature to you.",
+				"{@b Target:} Range 4, Sight",
+				"{@b Restrictions:} A creature no more than 2 size categories larger than you",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} The target is connected to you by a magical vine",
+				"{@b Extra:} Whenever the connected creature tries to move more than 4 spaces away from you, it makes a Strength save (with advantage if Huge or larger). On a failure, its speed is 0 until the start of its next turn. On a success, the vine snaps and it is freed."
 			],
 			"spellAttack": [
 				"R"
 			],
 			"savingThrow": [
-				"strength",
-				"dexterity"
+				"dexterity",
+				"strength"
 			],
 			"areaTags": [
 				"ST"
@@ -1326,6 +1458,26 @@
 			},
 			"miscTags": [
 				"SGT"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1368,7 +1520,10 @@
 				"ritual": true
 			},
 			"entries": [
-				"You cause large branches to sprout from a surface, creating a makeshift bridge up to 20 feet in length. The bridge can hold up to 600 pounds at once. The bridge has AC 10 and 50 hit points. If the bridge is reduced to zero hit points, the entire bridge collapses and immediately withers away."
+				"Sturdy branches twist out of a surface, weaving themselves into a living bridge.",
+				"{@b Target:} Range 2, a surface",
+				"{@b Effect:} Branches grow from the surface into a makeshift bridge up to 4 spaces long, which can hold up to 600 pounds at once.",
+				"{@b Bridge:} AC 10, 50 hit points. At 0 hit points, the whole bridge collapses and withers away."
 			],
 			"spellAttack": [
 				"O"
@@ -1425,22 +1580,13 @@
 				}
 			],
 			"entries": [
-				"You conjure a cloud of hallucination spores.",
-				"{@b Target:} Range 12 Sphere 2, Sight, spreads around corners",
-				"{@b Effect:} The area is lightly obscured, and forces Saves (below)",
-				"{@b Save:} Constitution; 1/round when a creature enters or starts its turn in the Sphere. Creatures who do not breathe automatically pass the save and take no damage.",
-				"{@b Fail:} The creature takes {@damage 2d8} poison damage and is {@condition poisoned} until the start of their next turn; while {@condition poisoned}, the creature is also {@condition incapacitated} and their speed is reduced to 0 as they hallucinate.",
-				"{@b Pass:} Half damage, no other effects",
-				"{@b Immunity:} After a creature passes a save against this effect, they cannot be {@condition incapacitated} or have their speed reduced again by this spell for 1 minute."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the damage increases by {@dice 1d8} for each slot level above 4th."
-					]
-				}
+				"A haze of hallucinogenic spores billows outward, drowning its victims in feverish visions.",
+				"{@b Target:} Range 12 Sphere 2, Sight (spreads around corners)",
+				"{@b Effect:} The area is {@quickref Vision and Light|PHB|2||lightly obscured} and a {@variantrule Hazard|MOD}. Creatures that don't breathe are unaffected.",
+				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 2d8} poison damage, and {@condition poisoned} until the start of its next turn. While poisoned this way, it hallucinates: it is {@condition incapacitated} and has a speed of 0.",
+				"{@b Pass:} Half damage",
+				"{@b Immunity:} Once a creature passes this save, the spell can't incapacitate it or reduce its speed for 1 minute."
 			],
 			"damageInflict": [
 				"poison"
@@ -1472,6 +1618,76 @@
 			},
 			"miscTags": [
 				"SGT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 2d8|4-9|1d8} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "poisoned"
+						},
+						{
+							"foundryId": "incapacitated"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "poisoned",
+					"name": "Poisoned",
+					"statuses": [
+						"poisoned"
+					]
+				},
+				{
+					"foundryId": "incapacitated",
+					"name": "Incapacitated",
+					"statuses": [
+						"incapacitated"
+					]
+				}
 			]
 		},
 		{
@@ -1512,16 +1728,9 @@
 				}
 			],
 			"entries": [
-				"You choose up to 10 Large or larger inanimate plants that you can see within range. For the duration, you and up to 10 other creatures of your choice within range can step into one of these plants and exit from any of the other plants targeted by this spell by using 5 feet of movement. Each creature may only use this ability once per round."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 7th level or higher, the range increases by 200 feet and the maximum number of plants and creatures chosen increases by 2 for each slot level above 6th."
-					]
-				}
+				"You weave distant plants into a web of living doorways, letting your allies leap from one to the next.",
+				"{@b Target:} Range 80, Sight, up to 10 Large or larger inanimate plants, and up to 10 other creatures",
+				"{@b Effect:} Once per round, you and each chosen creature can spend 1 space of movement to step into one of the plants and out of any other."
 			],
 			"classes": {
 				"fromClassList": [
@@ -1533,6 +1742,15 @@
 			},
 			"miscTags": [
 				"SGT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+40 spaces of range, +2 plants and +2 creatures per level."
+					]
+				}
 			]
 		},
 		{
@@ -1574,12 +1792,12 @@
 				}
 			],
 			"entries": [
-				"You conjure a line of rapidly growing thorns that engulf what they touch.",
+				"A line of ravenous thorns surges forward, growing ever longer and engulfing whatever it touches.",
 				"{@b Target:} Line 2",
-				"{@b Effect:} At the start of your turns, the Line's length increases by 2.",
-				"{@b Save:} Strength, 1/round upon entering or starting turn in area. Creatures already {@condition restrained} by the vines automatically fail, and are pulled 2 spaces in the direction the vines are growing.",
-				"{@b Fail:} {@damage 2d6} piercing and are {@condition restrained} by the vines.",
-				"{@b End:} A creature {@condition restrained} by the vines can use an action to make a Strength or Dexterity save to escape."
+				"{@b Effect:} The area is a {@variantrule Hazard|MOD}. At the start of each of your turns, its length increases by 2 spaces.",
+				"{@b Save:} Strength ({@variantrule Hazard|MOD}). Creatures already {@condition restrained} by the vines fail automatically, and are pulled 2 spaces in the direction the vines are growing.",
+				"{@b Fail:} {@damage 2d6} piercing damage, and {@condition restrained} by the vines",
+				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity)"
 			],
 			"damageInflict": [
 				"piercing"
@@ -1620,7 +1838,55 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 10,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"piercing"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		},
 		{
 			"name": "Fell",
@@ -1655,7 +1921,12 @@
 				}
 			],
 			"entries": [
-				"You cause a non-magical tree to fall, damaging all creatures in its path. You choose the direction that the tree falls, and the area that it affects changes depending on the height of the tree. You cannot target a tree with a diameter greater than 5 feet. Each creature within the line of the trunk must succeed on a Dexterity saving throw or take {@damage 7d8} bludgeoning damage. The tree then remains on the ground, providing partial cover for those behind it."
+				"With a thunderous crack, a mighty tree topples, crushing everything beneath its trunk.",
+				"{@b Target:} Range 6, a nonmagical tree no more than 1 space thick",
+				"{@b Effect:} The tree falls in a direction you choose. The area is the Line of its trunk, so it depends on how tall the tree is.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 7d8} bludgeoning damage",
+				"{@b Extra:} The tree stays on the ground, giving partial cover to creatures behind it."
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -1688,7 +1959,35 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Gaea's Hand",
@@ -1728,10 +2027,18 @@
 				}
 			],
 			"entries": [
-				"You conjure a makeshift arm made of weeds and branches that sprouts out of the earth.",
-				"{@b Target:} Range 6 Nexus, Sight",
-				"{@b Nexus:} Arm (Size 1). When adjacent to the Arm, you may give it a 1-handed melee weapon (no action required)",
-				"{@b Bonus:} You command the Arm to strike a foe within 5 feet. Make a melee spell attack; on hit, it deals {@damage 1d4}+MOD bludgeoning damage. If the Arm is wielding a weapon, use the weapon's damage die/type instead."
+				"A gnarled arm of weeds and branches sprouts from the earth, lashing out at your foes.",
+				"{@b Target:} Range 6 {@variantrule Nexus|MOD} ({@variantrule Size|MOD} 1), Sight",
+				"{@b Effect:} Create a Nexus ({@b {@style Arm|small-caps}}). While adjacent to it, you can hand it a one-handed melee weapon (no action required).",
+				{
+					"type": "inset",
+					"name": "Bonus Action: Strike",
+					"entries": [
+						"The {@b {@style Arm|small-caps}} strikes a creature within 1 space of it.",
+						"{@b Attack:} Melee",
+						"{@b Hit:} {@damage 1d4} + your spellcasting modifier bludgeoning damage. If the {@b {@style Arm|small-caps}} holds a weapon, use the weapon's damage die and type instead."
+					]
+				}
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -1761,6 +2068,33 @@
 			},
 			"miscTags": [
 				"SGT"
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"bludgeoning"
+								],
+								"bonus": "@mod"
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -1800,8 +2134,20 @@
 				}
 			],
 			"entries": [
-				"You conjure a small vine with a reach of 5 feet. Whenever a creature enters its reach, you may use your reaction to have the sprout attempt to grasp at its heels, stopping its movement. The target must succeed on a Dexterity saving throw or have their speed reduced to zero until the start of their next turn.",
-				"You can have no more than 3 sprouts active; if you cast this spell with 3 sprouts already active, the oldest one withers and dies."
+				"A stubborn little vine sprouts from the ground, snatching at the heels of passersby.",
+				"{@b Target:} Range 6",
+				"{@b Effect:} Conjure a small vine ({@b {@style Sprout|small-caps}}) with a reach of 1 space.",
+				{
+					"type": "inset",
+					"name": "Reaction: Grasp",
+					"entries": [
+						"{@b Trigger:} A creature enters the reach of a {@b {@style Sprout|small-caps}}",
+						"The {@b {@style Sprout|small-caps}} grabs at the creature's heels.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} Its speed is 0 until the start of its next turn"
+					]
+				},
+				"{@b Extra:} You can have up to three {@b {@style Sprouts|small-caps}} at a time. If you cast this again, the oldest one withers."
 			],
 			"savingThrow": [
 				"dexterity"
@@ -1824,7 +2170,27 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Mind Spore",
@@ -1861,12 +2227,21 @@
 				}
 			],
 			"entries": [
-				"You place a magical spore in someone's brain. The creature must succeed on a Constitution saving throw or become affected by a Mind Spore. On a successful save, the creature knows that it has been targeted by a spell. On a failed save, it is completely oblivious as the spore enters its brain. ",
-				"Another creature can attempt to discover the spore by looking into the affected creature's eyes.They must make an  Intelligence (Investigation) check against your spell save DC. On a successful check, they discover the spore, which causes yellowish green specks to appear in the creature's eyes. Once discovered, it can be removed with anything that removes a disease.",
-				"At first, the spore has no effect on the target. However, it slowly grows over time, infecting the target's brain and eventually giving you control over them. The effects are listed below in the order they are given: ",
-				"{@bold After 10 days.} You always know the general location of the infected creature as long as you are on the same plane of existence, though you do not know any specific information about that location. ",
-				"{@bold After 30 days.} As a bonus action, you can read the infected creature's surface thoughts (those foremost in its mind, reflecting its current emotions and what it is actively thinking about) as long as you are on the same plane of existence. If you perform a 1 hour ritual, you instead gain access to any of that creature's thoughts since your initial casting of the spell. If the spell is dispelled at this point, the creature takes {@damage 5d10} psychic damage, as the spore has partially melded with their brain.",
-				"{@bold After 1 year.} You gain the ability to cast suggestion on the infected creature, without expending a spell slot or material components, as long as you are on the same plane of existence. The creature automatically fails the saving throw. If the spell is dispelled at this point, the creature takes {@damage 10d10} psychic damage, as the spore has near completely melded with their brain."
+				"An insidious spore takes root in a creature's brain, slowly devouring its will until it is yours.",
+				"{@b Target:} Range 6",
+				"{@b Save:} Constitution",
+				"{@b Fail:} A magical {@b {@style Spore|small-caps}} enters its brain, and it notices nothing",
+				"{@b Pass:} It knows that it was targeted by a spell",
+				"{@b Growth:} At first, the {@b {@style Spore|small-caps}} does nothing. Over time, it gives you more and more control, as long as you and the target are on the same plane.",
+				{
+					"type": "list",
+					"items": [
+						"{@b After 10 days:} You always know the target's general location, but nothing else about that place.",
+						"{@b After 30 days:} As a bonus action, you can read its surface thoughts: what it is feeling and actively thinking about. With a 1-hour ritual, you can instead read any thought it has had since you cast the spell. If the spell is dispelled from now on, the target takes {@damage 5d10} psychic damage.",
+						"{@b After 1 year:} You can cast {@spell suggestion|MOD} on it without a spell slot or material components, and it automatically fails the save. If the spell is dispelled from now on, the target takes {@damage 10d10} psychic damage instead."
+					]
+				},
+				"{@b Extra:} Another creature can look into the target's eyes and make an {@skill Investigation} check against your spell save DC. On a success, it notices yellow-green specks and discovers the {@b {@style Spore|small-caps}}. Anything that removes a disease can then remove it."
 			],
 			"damageInflict": [
 				"psychic"
@@ -1909,7 +2284,27 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Mold Plant",
@@ -1946,11 +2341,18 @@
 				}
 			],
 			"entries": [
-				"You choose a non-magical plant that you can see within range and that fits within a 10-foot cube. You manipulate it in one of the following ways:",
-				"• Change the color of the plant for 1 hour",
-				"• Cause the plant to shape itself into a form you designate. The plant's branches and leaves may twist into words, create images, or shape into patterns. The changes last for 1 hour.",
-				"• If the plant you target is on the ground, you cause it to become difficult terrain. Alternatively, you can cause the plant to Become normal terrain if it is already difficult terrain. This change lasts for 1 hour. ",
-				"If you cast this spell multiple times, you can have no more than two of its effects active at a time, and you can dismiss such an effect as an action."
+				"A plant bends to your will, twisting into whatever shape or color you imagine.",
+				"{@b Target:} Range 6 Cube 2, Sight, a nonmagical plant",
+				"{@b Effect:} Choose one effect, which lasts for 1 hour:",
+				{
+					"type": "list",
+					"items": [
+						"{@b Color:} Change the plant's color.",
+						"{@b Shape:} Its branches and leaves twist into a form you choose, such as words, images or patterns.",
+						"{@b Ground:} If the plant is on the ground, it becomes {@quickref difficult terrain||3}, or becomes normal terrain if it already was difficult."
+					]
+				},
+				"{@b Extra:} You can have up to two effects from this spell active at once, and can dismiss one as an action."
 			],
 			"spellAttack": [
 				"O"
@@ -1973,7 +2375,12 @@
 			},
 			"miscTags": [
 				"SGT"
-			]
+			],
+			"foundrySystem": {
+				"target.template.type": "cube",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Overgrowth",
@@ -2013,19 +2420,12 @@
 				}
 			],
 			"entries": [
-				"You conjure an area of thick, dense overgrowth.",
-				"{@b Target:} Range 12 Sphere 2; spreads around corners.",
-				"{@b Effect:} The Sphere is heavily obscured and difficult terrain.",
-				"{@b Special:} If the overgrowth is lit on fire, it burns away immediately; all creatures in the area must make a Dexterity save, taking {@damage 2d6} fire damage on fail or half on success."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the radius of the overgrowth increases by 10 feet for each slot level above 1st."
-					]
-				}
+				"Dense, tangled undergrowth bursts from the ground, swallowing the area in leaves and vines.",
+				"{@b Target:} Range 12 Sphere 2 (spreads around corners)",
+				"{@b Effect:} The area is {@quickref Vision and Light|PHB|2||heavily obscured} and {@quickref difficult terrain||3}. If it is set on fire, it burns away at once, and creatures in it make the save.",
+				"{@b Save:} Dexterity (when it burns)",
+				"{@b Fail:} {@damage 2d6} fire damage",
+				"{@b Pass:} Half damage"
 			],
 			"damageInflict": [
 				"fire"
@@ -2054,7 +2454,49 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+2 spaces of radius per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Piercing Thorn",
@@ -2095,17 +2537,13 @@
 				}
 			],
 			"entries": [
-				"You hurl a magical piercing thorn at a creature within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 2d4} piercing damage, and the thorn lodges itself into the creature for the duration or until the thorn explodes. ",
-				"If the creature is hit by a spell of 1st level or higher, the thorn absorbs some of the spell's magical power and explodes into a rain of thorns, dealing {@damage 1d4} piercing damage to the creature. All creatures within a 5 ft radius of the creature must succeed on a Dexterity saving throw or take {@damage 1d4} piercing damage as well."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"This spell's initial damage and explosion damage increases by {@dice 1d4} when you reach 5th level ({@dice 3d4 / 2d4}), 11th level ({@dice 5d4 / 3d4}), and 17th level ({@dice 6d4 / 5d4})."
-					]
-				}
+				"You hurl a magically charged thorn that lodges in your target, waiting for a spark of magic to violently explode.",
+				"{@b Target:} Range 6",
+				"{@b Attack:} Ranged",
+				"{@b Hit:} {@damage 2d4} piercing damage, and the {@b {@style Thorn|small-caps}} lodges in the target",
+				"{@b Thorn Burst:} If the target takes direct damage from a spell of 1st level or higher, the {@b {@style Thorn|small-caps}} explodes. The target takes {@damage 1d4} piercing damage, and creatures in an {@variantrule Aura|MOD} 1 around it make the save. The spell then ends.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 1d4} piercing damage"
 			],
 			"damageInflict": [
 				"piercing"
@@ -2139,7 +2577,95 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d4} to all damage rolls at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"name": "Cast",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 4,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"name": "Save",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			]
 		},
 		{
 			"name": "Rapport Spores",
@@ -2178,7 +2704,10 @@
 				}
 			],
 			"entries": [
-				"You conjure a 30-foot radius of spores extending from your position. These spores can go around corners and affect only creatures with an Intelligence of 2 or higher that aren't undead, constructs, or elementals. For the duration, affected creatures can communicate telepathically with one another while they are within 60 feet of each other."
+				"A cloud of glowing spores drifts through the air, weaving everyone's thoughts together.",
+				"{@b Target:} {@variantrule Aura|MOD} 6 (spreads around corners)",
+				"{@b Restrictions:} Undead, constructs, elementals and creatures with an Intelligence of 1 or lower are unaffected",
+				"{@b Effect:} On cast, creatures in the area can communicate telepathically with each other while they are within 12 spaces of one another."
 			],
 			"spellAttack": [
 				"O"
@@ -2202,6 +2731,11 @@
 						"source": "PHB"
 					}
 				]
+			},
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -2242,11 +2776,11 @@
 				}
 			],
 			"entries": [
-				"You cause a thick branch to shoot out of the ground, impaling anyone in its way.",
+				"A thick branch bursts from the ground, impaling anyone unlucky enough to stand in its way.",
 				"{@b Target:} Line 6",
 				"{@b Save:} Strength",
-				"{@b Fail:} Target is pushed to end of the Line. If the branch impacts a hard surface, the Line stops early and skewers all creatures who were pushed into the wall; such creatures take {@damage 3d4} piercing damage and are {@condition restrained}.",
-				"{@b End:} A {@condition restrained} creature can use an action to makea  Strength or Dexterity save to escape. On a failure, they instead take {@damage 2d4} piercing damage."
+				"{@b Fail:} Pushed to the end of the Line. If the branch hits a hard surface, the Line stops there, and creatures pushed into that surface take {@damage 3d4} piercing damage and are {@condition restrained}.",
+				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity). On a failure, the creature takes {@damage 2d4} piercing damage."
 			],
 			"damageInflict": [
 				"piercing"
@@ -2255,13 +2789,7 @@
 				"restrained"
 			],
 			"savingThrow": [
-				"strength",
-				"dexterity"
-			],
-			"abilityCheck": [
-				"intelligence",
-				"wisdom",
-				"charisma"
+				"strength"
 			],
 			"areaTags": [
 				"ST",
@@ -2282,7 +2810,55 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 30,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 4,
+								"types": [
+									"piercing"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		},
 		{
 			"name": "Slicing Leaves",
@@ -2321,16 +2897,11 @@
 				}
 			],
 			"entries": [
-				"You touch up to 6 leaves and imbue them with magic, hardening them and making their edges razor sharp. You or someone else can make a ranged spell attack with one of the leaves by throwing it with a range of 60 feet. If someone else attacks with a leaf, that attacker adds your spellcasting ability modifier, not the attacker's, to the attack roll. On a hit, the target takes slashing damage damage equal to {@dice 2d4} + your spellcasting ability modifier. Hit or miss, the spell then ends on the leaf."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the number of leaves you can affect with this spell increases by 2 and their damage increases by {@dice 1d4} for each slot level above 1st."
-					]
-				}
+				"You harden a handful of leaves into razor-sharp blades, ready to be thrown.",
+				"{@b Target:} Touch, up to 6 leaves",
+				"{@b Effect:} You or someone else can throw one of the leaves (Range 12), making the attack below. The attack always uses your spellcasting ability modifier. Whether it hits or misses, the spell then ends on that leaf.",
+				"{@b Attack:} Ranged",
+				"{@b Hit:} {@damage 2d4} + your spellcasting ability modifier slashing damage"
 			],
 			"damageInflict": [
 				"slashing"
@@ -2352,7 +2923,47 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+2 leaves and +{@scaledamage 2d4|1-9|1d4} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 4,
+								"types": [
+									"slashing"
+								],
+								"bonus": "@mod",
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Sporecaller's Smite",
@@ -2390,12 +3001,12 @@
 				}
 			],
 			"entries": [
-				"You bless your weapon with pacifying spores.",
+				"You bless your weapon with pacifying spores, which burst into a stupefying cloud as it strikes.",
 				"{@b Target:} Self",
-				"{@b Effect:} The next time you hit a target with a melee weapon attack, the attack deals an extra {@damage 2d6} poison and provokes a Save (below).",
+				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 2d6} poison damage, and the creature you hit makes the save.",
 				"{@b Save:} Constitution",
-				"{@b Fail:} The target is {@condition stunned} until the end of your next turn.",
-				"{@b Immunity:} After a target has been stunned by this ability, they are immune to being {@condition stunned} by it again for 1 minute."
+				"{@b Fail:} {@condition Stunned} until the end of your next turn",
+				"{@b Immunity:} {@variantrule Tolerance|MOD} (1 minute)"
 			],
 			"damageInflict": [
 				"poison"
@@ -2419,7 +3030,49 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"poison"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"effects": [
+						{
+							"foundryId": "stunned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "stunned",
+					"name": "Stunned",
+					"statuses": [
+						"stunned"
+					]
+				}
+			]
 		},
 		{
 			"name": "Spray of Thorns",
@@ -2459,20 +3112,12 @@
 				}
 			],
 			"entries": [
-				"You shoot forth a burst of thorns from your hands which pierce through your enemy's defenses, making them vulnerable to attacks.",
+				"A vicious burst of thorns shoots from your hands, piercing armor and leaving your enemies exposed.",
 				"{@b Target:} Cone 4",
 				"{@b Save:} Constitution",
-				"{@b Fail:} {@damage 6d6 piercing damage} and until the end of your next turn, they take an additional {@damage 1d6} piercing damage when hit by a weapon attack. If the target is wearing physical armor (which can include natural armors such as tough scales/hides), the target takes only half the initial damage but all further attacks against them gain Armor Piercing 10 until the end of your next turn.",
-				"{@b Pass:} Half damage, no further effect. Physically armored targets take one-fourth damage instead."
-			],
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the initial damage increases by {@dice 1d6} for each slot level above 3rd."
-					]
-				}
+				"{@b Fail:} {@damage 6d6} piercing damage. Until the end of your next turn, it takes an extra {@damage 1d6} piercing damage whenever a weapon attack hits it.",
+				"{@b Pass:} Half damage",
+				"{@b Extra:} A target wearing physical armor (which can include natural armor, such as tough scales or hide) takes half as much of the initial damage, whether it passes or fails. If it fails, attacks against it also gain Armor Piercing 10 until the end of your next turn."
 			],
 			"damageInflict": [
 				"piercing"
@@ -2481,7 +3126,7 @@
 				"R"
 			],
 			"savingThrow": [
-				"dexterity"
+				"constitution"
 			],
 			"miscTags": [
 				"SCL"
@@ -2505,7 +3150,53 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 6d6|3-9|1d6} initial damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "cone",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Thorn Shield",
@@ -2542,7 +3233,10 @@
 				}
 			],
 			"entries": [
-				"You conjure a wooden shield covered in thorns and bind it to one of your hands. This shield provides the same bonuses as a normal shield. Whenever you successfully {@action shove} a creature with your thorn shield, that creature takes {@damage 1d8} piercing damage. If you doff the shield (requiring an action), it wilts away to nothingness."
+				"A wooden shield bristling with wicked thorns grows around your hand.",
+				"{@b Target:} Self",
+				"{@b Effect:} A thorn-covered wooden shield is bound to one of your hands, with the same bonuses as a normal shield. Whenever you successfully shove a creature with it, that creature takes {@damage 1d8} piercing damage.",
+				"{@b End:} If you doff the shield (which takes an action), it wilts away to nothing."
 			],
 			"damageInflict": [
 				"piercing"
@@ -2552,9 +3246,6 @@
 			],
 			"spellAttack": [
 				"M"
-			],
-			"savingThrow": [
-				"strength"
 			],
 			"areaTags": [
 				"ST"
@@ -2611,7 +3302,12 @@
 				}
 			],
 			"entries": [
-				"You cause a tree to grasp at a creature within 10 feet of it with its branches, pulling and constricting that creature. The target must succeed on a Dexterity saving throw or take {@damage 6d8} bludgeoning damage, be pulled to the tree, and become {@condition restrained}. At the start of each of its turns, the restrained creature takes {@damage 2d8} bludgeoning damage. A {@condition restrained} creature can use an action to make a Strength or Dexterity check (the creature's choice) against the spell's saving throw DC. On a success, the creature is no longer {@condition restrained}."
+				"A mighty tree lurches to life, its branches seizing a creature and crushing it against the trunk.",
+				"{@b Target:} Range 6, a tree",
+				"{@b Effect:} The tree grasps at a creature within 2 spaces of it.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 6d8} bludgeoning damage, and the creature is pulled to the tree and {@condition restrained}. While restrained, it is {@variantrule Afflicted|MOD} ({@damage 2d8} bludgeoning).",
+				"{@b End:} {@variantrule Escape|MOD} (Strength or Dexterity)"
 			],
 			"damageInflict": [
 				"bludgeoning"
@@ -2623,11 +3319,6 @@
 				"M"
 			],
 			"savingThrow": [
-				"strength",
-				"dexterity"
-			],
-			"abilityCheck": [
-				"strength",
 				"dexterity"
 			],
 			"areaTags": [
@@ -2648,7 +3339,49 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		}
 	],
 	"monster": [

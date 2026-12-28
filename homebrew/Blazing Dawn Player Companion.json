@@ -4923,15 +4923,9 @@
 				}
 			],
 			"entries": [
-				"You touch a nonmagical suit of armor. Until the spell ends, that suit of armor becomes a magical suit of armor that grants a +1 bonus to its wearer's AC. Also, for the duration the wearer has resistance to damage from spells."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the AC bonus increases to +2. When you use a spell slot of 8th level or higher, the AC bonus increases to +3."
-					]
-				}
+				"Protective magic surges through a suit of armor, hardening it against blade and spell alike.",
+				"{@b Target:} Touch, a nonmagical suit of armor",
+				"{@b Effect:} The armor becomes magical, and gives its wearer +1 to AC and resistance to damage from spells."
 			],
 			"miscTags": [
 				"MAC"
@@ -4951,7 +4945,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"The AC bonus becomes +2 (6th level) or +3 (8th)."
+					]
+				}
+			]
 		},
 		{
 			"name": "Ambrosia",
@@ -4990,17 +4993,17 @@
 				}
 			],
 			"entries": [
-				"You spend the casting time speaking a prayer, and then touch the two glass bottles used as this spell's material components. Each bottle becomes filled with a sweet, aromatic liquid that glows with divine magic. When the spell ends, this liquid instantly evaporates if it was not consumed.",
-				"As an action, a creature can drink a bottle of ambrosia or administer it to another creature. The creature is cured of any disease or poison afflicting it, and for the next hour it is rendered immune to disease, poison damage, and the {@condition poisoned} condition, For the same duration, it has advantage on Constitution saving throws. Also, the ambrosia provides enough nourishment (both food and drink) to sustain a creature for 1 day.",
-				"Consistently drinking ambrosia can confer longevity upon those that consume it. A creature that drinks ambrosia every day for 30 days begins to reap this benefit. As long as the creature continues to drink ambrosia every day, it ages at half the normal rate. If the creature ever misses a day, it must drink for another 30 days before its aging begins to slow down again."
-			],
-			"entriesHigherLevel": [
+				"Your prayer fills empty bottles with glowing ambrosia, the sweet nectar of the gods.",
+				"{@b Target:} Touch, 2 glass bottles",
+				"{@b Effect:} You fill the bottles with ambrosia. When the spell ends, any that wasn't drunk evaporates.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Action: Drink",
 					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, 1 additional bottles-worth of ambrosia is conjured for each slot level above 5th. Additional glass bottles must be provided for each additional bottles-worth of ambrosia."
+						"Any creature can drink a bottle, or give it to another creature. The drinker is cured of any disease or poison. For 1 hour, it is immune to disease, poison damage and being {@condition poisoned}, and has advantage on Constitution saves. The ambrosia also counts as food and drink for 1 day."
 					]
-				}
+				},
+				"{@b Extra:} A creature that drinks ambrosia every day for 30 days starts to age at half the normal rate, for as long as it keeps drinking it every day. If it misses a day, it must start the 30 days again."
 			],
 			"classes": {
 				"fromClassList": [
@@ -5013,7 +5016,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+1 bottle per level (you must provide the extra bottles)."
+					]
+				}
+			]
 		},
 		{
 			"name": "Angel Wings",
@@ -5045,18 +5057,13 @@
 				}
 			],
 			"entries": [
-				"You point your finger, and the creature that would've been reduced to 0 hit points instead drops to 1 hit point, and then regains additional hit points equal to your spellcasting ability modifier (minimum 1). The creature is also bestowed with large, angelic wings that allow it to immediately use its reaction to fly up to 30 feet without provoking opportunity attacks. The wings disappear at the end of the turn, causing the creature to fall if it ended the turn in the air."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the healing increases by {@dice 1d8} for each slot level above 5th."
-					]
-				}
+				"You snatch a creature from the jaws of death, lifting it to safety on radiant angelic wings.",
+				"{@b Target:} Range 18, Sight, the creature that triggered this",
+				"{@b Effect:} The target drops to 1 hit point instead, then regains hit points equal to your spellcasting ability modifier (minimum 1). Great white wings unfold from its back. It can immediately use its reaction to fly up to 6 spaces without provoking opportunity attacks. The wings vanish at the end of the turn, and the target falls if it is in the air."
 			],
 			"miscTags": [
-				"HL"
+				"HL",
+				"SGT"
 			],
 			"areaTags": [
 				"ST"
@@ -5084,6 +5091,15 @@
 				{
 					"name": "Master of Myriad Forms",
 					"source": "PHB"
+				}
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@dice 1d8} healing per level."
+					]
 				}
 			]
 		},
@@ -5122,21 +5138,13 @@
 				}
 			],
 			"entries": [
-				"You cause an array of flaming, spectral weaponry to spark into existence, and begin to assault your foes.",
+				"A legion of flaming, spectral weapons blazes into existence, relentlessly hunting down your enemies.",
 				"{@b Target:} Range 12, Sight, 6 creatures",
-				"{@b Effect:} Create a Nexus (Flaming Weapon) adjacent to each target. Each Weapon immediately makes a melee spell attack against its target using your spell attack modifier, dealing {@damage 5d6} fire damage on hit.",
-				"At the start of your turns, each weapon moves up to 30 feet directly toward its target. Each Weapon has a reach of 5 feet.",
-				"If a target moves out of the range of its Weapon, the Weapon can make an opportunity attack. Each Weapon may only make one opportunity attack per round.",
-				"If a Weapon's target dies, that Weapon dissipates into ash.",
-				"{@b Concentration:} Whenever you take damage, you must make a Concentration save. If you fail a Concentration save, the spell doesn't end, but one Weapon of your choice dissipates into ash."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 8th level or higher, you can target two additional creatures for each slot level above 7th."
-					]
-				}
+				"{@b Effect:} Create a {@variantrule Nexus|MOD} ({@b {@style Flaming Weapon|small-caps}}) adjacent to each target. Each one immediately attacks its target.",
+				"{@b Attack:} Melee, using your spell attack modifier",
+				"{@b Hit:} {@damage 5d6} fire damage",
+				"{@b Later turns:} At the start of your turns, each {@b {@style Flaming Weapon|small-caps}} moves up to 6 spaces directly toward its target and attacks it. It has a reach of 1 space, and can make one opportunity attack per round when its target moves out of reach. If its target dies, it burns to ash.",
+				"{@b End:} {@variantrule Fragile|MOD}. Failing that save doesn't end the spell. Instead, one {@b {@style Flaming Weapon|small-caps}} of your choice burns to ash."
 			],
 			"damageInflict": [
 				"fire"
@@ -5182,6 +5190,41 @@
 					"name": "Master of Myriad Forms",
 					"source": "PHB"
 				}
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+2 creatures per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -5223,6 +5266,7 @@
 				}
 			],
 			"entries": [
+				"{@b Target:} Touch, a creature that died within the last hour",
 				"You touch the piece of jewelry that serves as the material component for this spell to a creature that has died within the last hour. If the creature's soul is willing, it becomes bound to that piece of jewelry for the duration.",
 				"While the soul is bound in this way, it can telepathically communicate with any creature that wears the jewelry it is bound to, and that creature can telepathically communicate to it as well.",
 				"The spell ends if the jewelry is destroyed, if the bound creature is returned to life, or if this spell is cast again on the same creature and the creature chooses to leave to the new jewelry."
@@ -5271,17 +5315,14 @@
 				}
 			],
 			"entries": [
-				"You cause the area of a 40-foot cube within range to instantly increase in temperature. This temperature increase lasts for the duration. When the area appears, each creature in it must make a Constitution saving throw. A creature takes {@damage 3d6} fire damage on a failed save, or half as much damage on a successful one. A creature must also make this saving throw when it enters the spell's area for the first time on a turn or ends its turn there.",
-				"This spell has additional effects when overlapping with areas of water. Being underwater does not confer resistance against the fire damage dealt by this spell. Also, any underwater areas within the spell's area start bubbling furiously, turning those areas into difficult terrain and causing them to be heavily obscured.",
-				"Above water, however, this spell can be difficult to see. A creature that starts its turn within 60 feet of the area and can see the area must make a Wisdom (Perception) check to notice the heat haze caused by this spell, and therefore notice the spell's effect. The DC for this check equals your spell save DC."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d6} for each slot level above 3rd."
-					]
-				}
+				"The air itself begins to boil, scalding everyone caught in the sweltering heat.",
+				"{@b Target:} Range 18 Cube 8",
+				"{@b Effect:} The area is a {@variantrule Hazard|MOD}.",
+				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 3d6} fire damage",
+				"{@b Pass:} Half damage",
+				"{@b Underwater:} Being underwater gives no resistance to this spell's damage. Water in the area bubbles furiously, and is {@quickref difficult terrain||3} and {@quickref Vision and Light|PHB|2||heavily obscured}.",
+				"{@b Heat Haze:} Above water, the spell is hard to see. A creature that starts its turn within 12 spaces of the area and can see it makes a {@skill Perception} check against your spell save DC to notice the haze."
 			],
 			"damageInflict": [
 				"fire"
@@ -5310,7 +5351,53 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d6|3-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "cube",
+				"target.template.size": 40,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Bonds of Light",
@@ -5347,14 +5434,29 @@
 				}
 			],
 			"entries": [
-				"You conjure a cord of light and throw it to restrain a foe.",
+				"You hurl a blazing cord of light at your foe, binding it and dragging it across the battlefield.",
 				"{@b Target:} Range 12, Sight",
-				"{@b Restrictions:} Target must be Huge or smaller.",
-				"{@b Effect:} Create a Cord of light. When you cast this spell, or on subsequent turns as an action, you may throw the Cord at a target within Range 12, Sight. The Cord also shines bright light in a 2-space radius.",
+				"{@b Restrictions:} Huge or smaller creature",
+				"{@b Effect:} Create a {@b {@style Cord|small-caps}} of light and throw it at the target.",
 				"{@b Save:} Strength",
-				"{@b Fail:} Target is {@condition restrained} by the cord and takes {@damage 2d6} radiant damage. If you are within Range 12 of a target {@condition restrained} by the cord, you can use your {@b action} to pull them 30 feet in any valid horizontal direction. If this would cause the target to collide with an obstruction, they stop moving and take {@damage 2d6} bludgeoning and {@damage 1d6} radiant damage. If the target collides with a creature, that creature must make a Dexterity save or take the same amount of damage.",
-				"{@b Pass:} The cord falls to the ground in the target's space. The cord can be picked up as a free action while adjacent to its space; while carrying the cord, you may use an action to throw the cord again.",
-				"{@b End:} The target may make a Strength ({@skill Athletics}) check to escape the Cord; on a success, the Cord falls to the ground in their space."
+				"{@b Fail:} {@damage 2d6} radiant damage, and {@condition restrained} by the {@b {@style Cord|small-caps}}",
+				"{@b Pass:} The {@b {@style Cord|small-caps}} falls to the ground in the target's space. While adjacent to it, you can pick it up as a free action.",
+				{
+					"type": "inset",
+					"name": "Action: Throw the Cord",
+					"entries": [
+						"While you hold the {@b {@style Cord|small-caps}}, throw it again at a target within Range 12, Sight."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Action: Drag",
+					"entries": [
+						"Drag a target {@condition restrained} by the {@b {@style Cord|small-caps}} within Range 12 up to 6 spaces in any valid horizontal direction. If it hits an obstruction, it stops and takes {@damage 2d6} bludgeoning and {@damage 1d6} radiant damage. If it hits a creature, that creature makes a Dexterity save or takes the same damage."
+					]
+				},
+				"{@b End:} {@variantrule Escape|MOD} (Strength). The {@b {@style Cord|small-caps}} then falls to the ground in the target's space.",
+				"{@b Extra:} The {@b {@style Cord|small-caps}} sheds bright light for 2 spaces."
 			],
 			"damageInflict": [
 				"bludgeoning",
@@ -5364,9 +5466,6 @@
 				"restrained"
 			],
 			"savingThrow": [
-				"strength"
-			],
-			"abilityCheck": [
 				"strength"
 			],
 			"miscTags": [
@@ -5396,7 +5495,49 @@
 					"name": "Bonds of Light",
 					"source": "BDPC"
 				}
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		},
 		{
 			"name": "Cauterize",
@@ -5430,16 +5571,11 @@
 				}
 			],
 			"entries": [
-				"You touch a creature's wound, causing the creature to regain a number of hit points equal to {@dice 2d8} + your spellcasting ability modifier, while inflicting an excruciating burning sensation. During its next turn, the creature's speed is halved and it is {@condition incapacitated} with pain. This spell does not incapacitate nor restore hit points to constructs or undead. ",
-				"If you attempt to target an unwilling creature, that creature must succeed on a Dexterity saving throw to avoid the spell."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the healing increases by {@dice 1d8} for each slot level above 2nd."
-					]
-				}
+				"Searing heat courses through your touch, closing a wound with agonizing, burning pain.",
+				"{@b Target:} Touch",
+				"{@b Restrictions:} Doesn't work on constructs or undead",
+				"{@b Save:} Dexterity. A willing creature can choose to fail.",
+				"{@b Fail:} The target regains {@dice 2d8} + your spellcasting ability modifier hit points. During its next turn, its speed is halved and it is {@condition incapacitated} with pain."
 			],
 			"savingThrow": [
 				"dexterity"
@@ -5457,7 +5593,36 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledice 2d8|2-9|1d8} healing per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "heal",
+					"healing": {
+						"number": 2,
+						"denomination": 8,
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						},
+						"bonus": "@mod"
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Charm of Protection",
@@ -5495,18 +5660,11 @@
 				}
 			],
 			"entries": [
+				"{@b Target:} Touch, a piece of jewelry",
 				"You touch the piece of jewelry that serves as the material component for this spell, bestowing magical energy into it. This magic activates when certain conditions are met. By default, it activates when an aberration, celestial, elemental, fey, fiend, or undead moves within 30 feet of the jewelry. This trigger can be refined to only activate for a subset of those creature types, and you can choose to exclude specific creatures of your choice from triggering the activation. ",
 				"When the magic activates, the jewelry begins to glow, emitting bright light in a 10-foot radius and dim light 10 feet beyond that. The color of this light depends on the creature type of the creature that activated this magic: purple for aberrations, white for celestials, blue for elementals, yellow for fey, red for fiends, and green for undead. Also, the jewelry creates a magical ward. Roll {@dice 4d4}. The ward has hit points equal to the number rolled. ",
 				"Whenever the jewelry's wearer would take damage from an aberration, celestial, elemental, fey, fiend, or undead, the ward takes the damage instead. If this damage reduces the ward to 0 hit points, the wearer takes any remaining damage.",
 				"The magic remains activated for 10 minutes, or until the ward is reduced to 0 hit points. Then the spell ends."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the ward's hit points increase by {@dice 2d4} for each slot level above 2nd."
-					]
-				}
 			],
 			"areaTags": [
 				"ST"
@@ -5526,7 +5684,15 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 3rd level or higher, the ward's hit points increase by {@dice 2d4} for each slot level above 2nd."
+					]
+				}
+			]
 		},
 		{
 			"name": "Cindervines",
@@ -5557,10 +5723,12 @@
 				}
 			],
 			"entries": [
-				"You conjure two cords of fire and ash, and cause them to lash at one or two creatures within range. If you choose two creatures, those creatures must be within 15 feet of each other, and you make one melee spell attack against each of them. If you choose one creature, you make two melee spell attacks against that creature. On each hit, a target takes {@damage 1d4} fire damage. If an effect would allow you to add bonus damage to these attacks, you only add the bonus damage to the first attack that hits.",
-				"If you attacked two separate targets and both of your attacks hit, then each target is pulled up to 5 feet closer to the other. ",
-				"If you attacked a single target and both of your attacks hit, that target is pulled up to 5 feet closer to you.",
-				"This spell's damage increases by {@dice 1d4} when you reach 5th level ({@dice 2d4}), 11th level ({@dice 3d4}), and 17th level ({@dice 4d4})"
+				"Twin cords of fire and ash lash out from your hands, scorching your foes and yanking them off balance.",
+				"{@b Target:} Range 3, 1 or 2 creatures (within 3 spaces of each other)",
+				"{@b Effect:} Make two attacks against one target, or one against each of two. Bonus damage from other effects is only added to the first attack that hits.",
+				"{@b Attack:} Melee",
+				"{@b Hit:} {@damage 1d4} fire damage",
+				"{@b Extra:} If both attacks hit one target, it is pulled up to 1 space closer to you. If you hit two targets, each is pulled up to 1 space closer to the other."
 			],
 			"damageInflict": [
 				"fire"
@@ -5594,7 +5762,46 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d4} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Circle of Smothering",
@@ -5631,10 +5838,10 @@
 				}
 			],
 			"entries": [
-				"You drain most of the air out of a region, extinguishing flames and suffocating creatures within the area.",
+				"You tear the air out of an area, snuffing out flames and suffocating everyone inside.",
 				"{@b Target:} Range 8 Sphere 6, Sight",
-				"{@b Restrictions:} Targeted area must have an atmosphere (doesn't work underwater)",
-				"{@b Effect:} All fires in the area go out, and creatures in the area have resistance to fire and thunder damage. Creatures within the area are {@condition suffocating|MOD}; however, if they would be reduced to 0 hit points from {@condition drowning|MOD}, they are instead rendered {@condition unconscious} until removed from the area and woken as an action or through damage."
+				"{@b Restrictions:} The area must have an atmosphere (it doesn't work underwater)",
+				"{@b Effect:} All fires in the area go out. Creatures in it have resistance to fire and thunder damage, and are {@condition suffocating|MOD}. A creature that would drop to 0 hit points from this falls {@condition unconscious} instead, until it is out of the area and is woken by an action or by damage."
 			],
 			"areaTags": [
 				"R"
@@ -5654,6 +5861,14 @@
 						"source": "PHB"
 					}
 				]
+			},
+			"miscTags": [
+				"SGT"
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 30,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -5690,23 +5905,23 @@
 				}
 			],
 			"entries": [
-				"You cause one creature you can see within range to become enveloped in fire. The target must make a Constitution saving throw. It takes {@damage 3d12} fire damage on a failed saving throw, or {@damage 2d12} fire damage on a successful one. Either way, the target continues burning for the duration. At the end of each of its turns, the target repeats the saving throw. On a failed save, roll the same number of {@dice d12}s as the last time you dealt damage with this spell. On a successful save, roll one less {@dice d12}. When no {@dice d12}s remain, the spell ends early. The target takes damage equal to the number rolled. For example, a creature that succeeds on its saving throw each turn would take {@damage 2d12} damage from the initial save, {@dice 1d12} from the next save, and the spell would end after the third save is made. ",
-				"If the target dies before the spell ends, its body is reduced to ash and the flames that enveloped it lash out to strike at nearby foes. Each creature of your choice within a 20-foot radius centered on the target must make a Dexterity saving throw, taking {@damage 6d12} fire damage on a failed saving throw or half as much damage on a successful one. Then, the spell ends."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 7th level or higher, the area damage dealt when the target dies increases by {@dice 1d12} for each slot level above 6th."
-					]
-				}
+				"Ravenous flames engulf a creature, bursting outward to claim new victims should it perish.",
+				"{@b Target:} Range 30, Sight",
+				"{@b Effect:} The target burns, and makes the Constitution save.",
+				"{@b Save:} Constitution (on cast, and at the end of each of the target's turns)",
+				"{@b Fail:} It takes {@damage 3d12} fire damage. On later turns, roll as many d12s as the last time this spell dealt damage.",
+				"{@b Pass:} It takes {@damage 2d12} fire damage. On later turns, roll one d12 less than the last time. When none are left, the spell ends.",
+				"{@b Flashfire:} If the target dies before the spell ends, it turns to ash, and the flames lash out. Creatures of your choice in an {@variantrule Aura|MOD} 4 around it make the Dexterity save. The spell then ends.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 6d12} fire damage",
+				"{@b Pass:} Half damage"
 			],
 			"damageInflict": [
 				"fire"
 			],
 			"savingThrow": [
-				"dexterity",
-				"constitution"
+				"constitution",
+				"dexterity"
 			],
 			"miscTags": [
 				"SGT"
@@ -5726,7 +5941,45 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 6d12|6-9|1d12} Flashfire damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con",
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 12,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Crystalline Eye",
@@ -5764,16 +6017,9 @@
 				}
 			],
 			"entries": [
+				"{@b Target:} Touch",
 				"You touch the eye used as this spell's material component, and imbue it with magical power. As long as you are within 100 feet of the eye, you can use your action to see out of it, becoming {@condition blinded} to your own senses. You can see from it in any direction. ",
 				"The eye can be manipulated as normal. It can be thrown, rolled across the floor, or subjected to similar effects without damaging it or ending the spell. The eye has 5 hit points and an AC of 13. If the eye is reduced to 0 hit points, the spell ends and the material component is rendered unusable for future castings."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the distance threshold for seeing from the eye increases by 100 feet for each slot level above 1st."
-					]
-				}
 			],
 			"classes": {
 				"fromClassList": [
@@ -5794,7 +6040,15 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 2nd level or higher, the distance threshold for seeing from the eye increases by 100 feet for each slot level above 1st."
+					]
+				}
+			]
 		},
 		{
 			"name": "Destructive Impact",
@@ -5829,16 +6083,14 @@
 				}
 			],
 			"entries": [
-				"You cause an orb of fire and molten rock to come crashing down from the sky, targeting a point on the ground you can see within range. You must be outdoors to cast this spell. When you cast this spell, the fiery orb materializes as an easily visible point in the sky that casts a 5-foot radius shadow centered on the point you targeted. At the start of your next turn, the orb lands at that point and explodes. Each creature in a 40-foot radius sphere centered on that point must make a Dexterity saving throw. The sphere spreads around corners. A creature within a 10-foot radius of the point of impact takes {@damage 7d8} fire damage and {@damage 3d8} bludgeoning damage on a failed save, or half as much damage on a successful one. Creatures within the remaining area only take the fire damage component of the blast, rather than taking both fire and bludgeoning damage.",
-				"This spell deals twice that amount of damage to objects and structures within the area, and ignites flammable objects that aren't being worn or carried."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the fire damage increases by {@dice 1d8} for each slot level above 5th."
-					]
-				}
+				"A colossal orb of fire and molten rock plummets from the sky toward a devastating impact.",
+				"{@b Target:} Range 60 Sphere 8, Sight, on the ground (spreads around corners)",
+				"{@b Restrictions:} You must be outdoors",
+				"{@b Effect:} A burning orb appears in the sky, easily visible, and casts a shadow 1 space around the point you chose. At the start of your next turn, it lands there and explodes. Creatures in the area then make the save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 7d8} fire damage. Creatures in the central {@variantrule Area Templates|MOD|Sphere 2} also take {@damage 3d8} bludgeoning damage.",
+				"{@b Pass:} Half damage",
+				"{@b Extra:} Objects and structures in the area take twice the damage, and flammable objects that aren't worn or carried ignite."
 			],
 			"damageInflict": [
 				"bludgeoning",
@@ -5879,7 +6131,53 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 7d8|5-9|1d8} fire damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 40,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Divine Armament",
@@ -5920,51 +6218,28 @@
 				]
 			},
 			"entries": [
-				"You draw energy from the positive plane, and shape it into solidified light that forms one of the following sets of equipment:",
+				"You forge a weapon of pure, solid light, worthy of a champion of the heavens.",
+				"{@b Target:} Self",
+				"{@b Effect:} Choose one set of equipment made of solid light. You are proficient with it. It sheds bright light for 2 spaces and dim light for another 2.",
 				{
-					"type": "entries",
-					"name": "Axes",
-					"entries": [
-						"You form two battleaxes, one in each of your hands. Each axe deals {@damage 2d6} radiant damage on a hit, and has the light and thrown properties (range 20/60). If you hit a single target with both axes on the same turn, that target's speed is reduced to 0 until the start of your next turn."
+					"type": "list",
+					"items": [
+						"{@b Axes:} Two battleaxes, one in each hand. Each one deals {@damage 2d6} radiant damage, and has the light and thrown (Range 4/12) properties. If you hit one creature with both on the same turn, its speed is 0 until the start of your next turn.",
+						"{@b Bow:} A longbow that makes its own ammunition. It deals {@damage 2d10} radiant damage, and has the ammunition (Range 30/120) and two-handed properties. Effects that normally only apply to melee weapon attacks also work with it.",
+						"{@b Hammer:} A maul that deals {@damage 3d8} radiant damage, and has the two-handed property. When you hit a creature with it, you can {@variantrule Push and Pull|MOD|Push 2}.",
+						"{@b Spear:} A long spear that deals {@damage 3d8} radiant damage, and has the two-handed property. It adds 2 spaces to your reach.",
+						"{@b Sword and Shield:} A sword that deals {@damage 2d8} radiant damage and has the finesse property, and a shield. The shield works like a normal shield, and also gives ranged attacks against you disadvantage.",
+						"{@b Whip:} A whip that deals {@damage 3d6} radiant damage, and has the finesse and reach properties. When you hit a creature with it, you can Pull 1."
 					]
 				},
 				{
-					"type": "entries",
-					"name": "Bow",
+					"type": "inset",
+					"name": "Bonus Action: Recall",
 					"entries": [
-						"You form a longbow in your hands. The bow magically forms ammunition when you pull back the string, and it deals {@damage 2d10} radiant damage on a hit. It has the ammunition (range 150/600) and two-handed properties. Any effect that normally only applies to melee weapon attacks can also apply to ranged attacks made with this weapon."
+						"Equipment that you drop or throw fades at the end of the turn. Bring any of it back to your hands."
 					]
 				},
-				{
-					"type": "entries",
-					"name": "Hammer",
-					"entries": [
-						"You form a maul in your hands. The maul deals {@damage 3d8} radiant damage on a hit, and has the two-handed property. When you hit a creature with the maul, you can push that creature up to 10 feet away from you."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "Spear",
-					"entries": [
-						"You form a long spear in your hands. The spear deals {@damage 3d8} radiant damage on a hit, and has the two-handed property. It also adds 10 feet to your reach when you attack with it."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "Sword and Shield",
-					"entries": [
-						"You form a long spear in your hands. The spear deals {@damage 3d8} radiant damage on a hit, and has the two-handed property. It also adds 10 feet to your reach when you attack with it."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "Whip",
-					"entries": [
-						"You form a whip in one of your hands. The whip deals {@damage 3d6} radiant damage on a hit, and has the finesse and reach properties. Whenever you hit a creature with the whip, you can pull the target up to 5 feet closer to you."
-					]
-				},
-				"Anything conjured by this spell lasts for the duration, and you are considered proficient in wielding any conjured equipment. Also, the equipment sheds bright light in a 10-foot radius and dim light 10 feet beyond that. If you were holding any objects in your hands when you cast this spell, you can choose to shunt some or all of those objects to a temporary demiplane for the duration. When the spell ends, those objects return to your hands.",
-				"If you drop a piece of equipment or throw it, it dissipates at the end of the turn. Thereafter, while the spell persists, you can use a bonus action to cause any of the dissipated equipment to reappear in your hands."
+				"{@b Extra:} If you were holding any objects when you cast this, you can send some or all of them to a temporary demiplane. They return to your hands when the spell ends."
 			],
 			"source": "BDPC",
 			"page": 43,
@@ -5981,6 +6256,14 @@
 			],
 			"miscTags": [
 				"FMV"
+			],
+			"foundryActivities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					}
+				}
 			]
 		},
 		{
@@ -6017,6 +6300,7 @@
 				]
 			},
 			"entries": [
+				"{@b Target:} Self",
 				"You contact your deity or a divine proxy, and ask for a reminder, advice, or an omen. These three options are described below:",
 				{
 					"type": "entries",
@@ -6074,7 +6358,7 @@
 				{
 					"type": "timed",
 					"duration": {
-						"type": "turn",
+						"type": "minute",
 						"amount": 1
 					}
 				}
@@ -6088,56 +6372,39 @@
 				]
 			},
 			"entries": [
-				"You call upon powerful magic of the Old Faith, and transform yourself into an avatar of nature. For the duration, you gain the following benefits as you sprout treant-esque limbs and attune yourself to the elements.",
+				"You become a towering avatar of nature, wielding the fury of the elements in your ancient, gnarled limbs.",
+				"{@b Target:} Self",
+				"{@b Restrictions:} The spell fails if there isn't enough space for your new form",
+				"{@b Effect:} You transform into an avatar of nature, and gain these benefits:",
 				{
 					"type": "list",
 					"items": [
-						"Your size becomes Huge, and your weight is multiplied by 30. If there isn't enough space for your new form, the spell fails.",
-						"You gain 50 temporary hit points. If any of these remain when the spell ends, they are lost.",
-						"You gain a +1 bonus to your AC.",
-						"You have advantage on Strength saving throws, Constitution saving throws, and Strength checks.",
-						"Your limbs become natural weapons with a 2d8 damage die and a 10-foot reach. You are proficient in attacking with them, and you use your spellcasting ability modifier for their attack and damage rolls.",
-						"You can attack twice, instead of once, when you take the Attack action on your turn. You ignore this benefit if you already have a feature that gives you extra attacks.",
+						"You are Huge, and weigh 30 times as much.",
+						"You gain 50 temporary hit points, which you lose when the spell ends.",
+						"You have +1 to AC, and advantage on Strength checks, Strength saves and Constitution saves.",
+						"Your limbs are natural weapons that deal {@damage 2d8} damage, with a reach of 2 spaces. You are proficient with them, and use your spellcasting ability modifier for attacks and damage.",
+						"You can attack twice, instead of once, when you take the Attack action on your turn. This doesn't add to other features that give extra attacks."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Bonus Action: Elemental Burst",
+					"entries": [
+						"Choose an element. Creatures in an {@variantrule Aura|MOD} 3 around you make the save.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} The effect depends on the element:",
 						{
-							"entries": [
-								"As a bonus action, you can release a burst of elemental energy. Choose earth, air, fire, or water. Each creature within 15 feet of you, other than you, must make a Dexterity saving throw. The effect of this action depends on the element chosen:",
-								{
-									"type": "entries",
-									"name": "Air",
-									"page": 44,
-									"entries": [
-										"The air around you bursts outwards, forcing other creatures away from you. Each creature that fails its save is pushed 30 feet away from you and knocked {@condition prone}."
-									]
-								},
-								{
-									"type": "entries",
-									"name": "Earth",
-									"page": 44,
-									"entries": [
-										"The earth trembles beneath your feet before it animates and ensnares the creatures around you. Each creature that fails its save is {@condition restrained} until the start of your next turn."
-									]
-								},
-								{
-									"type": "entries",
-									"name": "Fire",
-									"page": 44,
-									"entries": [
-										"Flames course around you. Each creature that fails its save takes {@dice 4d8} fire damage."
-									]
-								},
-								{
-									"type": "entries",
-									"name": "Water",
-									"page": 44,
-									"entries": [
-										"Tendrils of water grasp at the creatures around you. Each creature that fails its save takes {@dice 2d8} bludgeoning damage and is pulled up to 10 feet closer to you."
-									]
-								}
+							"type": "list",
+							"items": [
+								"{@b Air:} {@variantrule Push and Pull|MOD|Push 6}, and {@condition prone}.",
+								"{@b Earth:} {@condition Restrained} until the start of your next turn.",
+								"{@b Fire:} {@damage 4d8} fire damage.",
+								"{@b Water:} {@damage 2d8} bludgeoning damage, and Pull 2 toward you."
 							]
 						}
 					]
 				},
-				"While the spell lasts, your form cannot be changed, whether through Wild Shape, polymorph, enlarge/reduce, or other such magic. When the spell ends, you gain a level of exhaustion."
+				"{@b Extra:} Your form can't be changed, whether by Wild Shape, {@spell polymorph|MOD}, {@spell enlarge/reduce} or similar magic. When the spell ends, you gain a level of exhaustion."
 			],
 			"source": "BDPC",
 			"page": 44,
@@ -6160,14 +6427,6 @@
 				"FMV",
 				"MAC"
 			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell with a 9th level spell slot, you gain 75 temporary hit points, rather than 50."
-					]
-				}
-			],
 			"fluff": {
 				"images": [
 					{
@@ -6178,7 +6437,49 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"At 9th level, you gain 75 temporary hit points instead of 50."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Encroaching Lava",
@@ -6196,7 +6497,7 @@
 				"type": "point",
 				"distance": {
 					"type": "feet",
-					"amount": 150
+					"amount": 100
 				}
 			},
 			"components": {
@@ -6214,22 +6515,13 @@
 				}
 			],
 			"entries": [
-				"Molten lava begins to erupt out of the ground",
+				"Molten lava erupts from the ground, spreading hungrily in every direction.",
 				"{@b Target:} Range 20 Circle 2, Sight, on the ground",
-				"{@b Effect:} Lava covers the ground. The lava spreads around corners and cover, and is difficult terrain.",
-				"1/round when a creature enters or starts its turn in the lava, they must make a Dexterity save. On failure, they take {@damage 10d6} fire damage and catch on fire; on success, they take half damage and are not ignited.",
-				"Whenever an ignited creature starts its turn outside of the lava, they take {@damage 2d6} fire damage. The flames can be doused as an action by the target or an adjacent creature.",
-				"{@b Circle:} At the start of your turns, the radius of the Circle increases by 2 spaces.",
-				"{@b End:} When the spell ends, the lava persists until the end of your next turn."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"type": "entries",
-					"entries": [
-						"When you cast this spell using a spell slot of 8th level or higher, the damage increases by {@dice 1d6} for each slot level above 7th."
-					]
-				}
+				"{@b Effect:} Lava covers the ground, spreading around corners and cover. It is {@quickref difficult terrain||3} and a {@variantrule Hazard|MOD}. At the start of each of your turns, its radius grows by 2 spaces.",
+				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 10d6} fire damage, and {@b {@style Ignited|small-caps}}: it takes {@damage 2d6} fire damage whenever it starts its turn outside the lava",
+				"{@b Pass:} Half damage",
+				"{@b End:} The burning creature, or one adjacent to it, can use an action to douse the flames, ending {@b {@style Ignited|small-caps}}. When the spell ends, the lava stays until the end of your next turn."
 			],
 			"damageInflict": [
 				"fire"
@@ -6238,7 +6530,8 @@
 				"dexterity"
 			],
 			"miscTags": [
-				"SCL"
+				"SCL",
+				"SGT"
 			],
 			"classes": {
 				"fromClassList": [
@@ -6259,7 +6552,53 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 10d6|7-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "circle",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Endurance",
@@ -6298,15 +6637,9 @@
 				}
 			],
 			"entries": [
-				"You touch a creature, granting it supernatural endurance. For the duration, the creature ignores the effects of extreme heat, extreme cold, frigid water, and high altitude. Also, it can hold its breath for twice as long as normal. Lastly, the creature has advantage on any saving throws made to avoid or recover from {@condition exhaustion}."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, you can touch an additional creature during the cast time for each slot level above 1st. Each creature you touch is granted this spell's effect."
-					]
-				}
+				"Supernatural endurance fills a creature, hardening its body against the cruelest of climates.",
+				"{@b Target:} Touch",
+				"{@b Effect:} The target ignores the effects of extreme heat, extreme cold, frigid water and high altitude. It can hold its breath for twice as long as normal, and has advantage on saves made to avoid or recover from exhaustion."
 			],
 			"classes": {
 				"fromClassList": [
@@ -6327,7 +6660,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+1 target per level, each of which you must touch during the casting."
+					]
+				}
+			]
 		},
 		{
 			"name": "Fire Bombs",
@@ -6363,16 +6705,23 @@
 				}
 			],
 			"entries": [
-				"You conjure three fist-sized fiery orbs and hurl them at targets within range. You can hurl them at one target or several. For each orb hurled at a creature, that creature can make a Dexterity saving throw to avoid the orb. On a failed save, the orb sticks to that creature for the duration. On a successful save, the orb falls, sticking to the ground in that creature's space for the duration. As an action, a creature can remove an orb from itself and let it fall to the ground. Each orb sheds dim light in a 5-foot radius.",
-				"As a bonus action during the duration, you can cause one of the unexploded orbs to explode. Each creature within 10 feet of the orb must make a Dexterity saving throw, taking {@damage 2d4} fire damage on a failed save or half as much damage on a successful one. A creature stuck by the orb automatically fails this saving throw"
-			],
-			"entriesHigherLevel": [
+				"You hurl a handful of sticky, fiery orbs, each one waiting for your signal to explode.",
+				"{@b Target:} Range 12, 3 orbs",
+				"{@b Effect:} Throw the {@b {@style Orbs|small-caps}} at one target or at several. A creature makes the save for each {@b {@style Orb|small-caps}} thrown at it.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} The {@b {@style Orb|small-caps}} sticks to the creature. It can use its action to pull an {@b {@style Orb|small-caps}} off and let it fall to the ground.",
+				"{@b Pass:} The {@b {@style Orb|small-caps}} falls, and sticks to the ground in the creature's space",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Bonus Action: Detonate",
 					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, you conjure and throw an additional orb for each slot level above 2nd. If you use a spell of 4th level or higher, you can explode 2 orbs with a single bonus action. This increases to 3 with a 6th level slot, and 4 with an 8th level slot."
+						"One of the {@b {@style Orbs|small-caps}} explodes. Creatures in an {@variantrule Aura|MOD} 2 around it make the save. A creature the {@b {@style Orb|small-caps}} is stuck to fails automatically.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@damage 2d4} fire damage",
+						"{@b Pass:} Half damage"
 					]
-				}
+				},
+				"{@b Extra:} Each {@b {@style Orb|small-caps}} sheds dim light for 1 space."
 			],
 			"damageInflict": [
 				"fire"
@@ -6395,7 +6744,49 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+1 {@b {@style Orb|small-caps}} per level. A single bonus action can detonate 2 {@b {@style Orbs|small-caps}} (4th level), 3 (6th) or 4 (8th)."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 4,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Fireworks",
@@ -6412,7 +6803,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "touch"
+					"type": "self"
 				}
 			},
 			"components": {
@@ -6431,11 +6822,16 @@
 				}
 			],
 			"entries": [
+				"The battlefield erupts in a spectacular barrage of fireworks, each blast leaving a column of noxious smoke behind.",
 				"{@b Target:} Square 30, centered on Self",
-				"{@b Effect:} The area becomes difficult terrain, which lasts even after the spell ends. Each space of difficult terrain requires 1 minute to clear by hand.",
-				"When you cast this spell and at the start of your turns, you can choose 4 spaces in the area and cause explosive sparks to erupt upward, projecting a Line 60 vertically. Any creature within at least one Line must make a Dexterity save; on a failure they take {@damage 7d10} fire damage (half on success). A creature can only be damaged once even if they are in multiple lines.",
-				"Each Line then becomes a column of dark, noxious smoke which blocks vision. A creature who enters or starts their turn in the smoke must make a Constitution save or be {@condition poisoned} until the end of their next turn.",
-				"{@b Extra:} Any Line that reaches the full length without hitting an obstruction explodes in a blast of scintillating colors, which can be seen and heard from many miles away."
+				"{@b Effect:} The area becomes {@quickref difficult terrain||3}, even after the spell ends. Clearing a space by hand takes 1 minute. On cast and at the start of each of your turns, choose 4 spaces in the area. From each one, sparks erupt upward in a vertical {@variantrule Area Templates|MOD|Line 60} ({@b {@style Rocket|small-caps}}). Creatures in at least one {@b {@style Rocket|small-caps}} make the Dexterity save, once.",
+				"{@b Save:} Dexterity (on cast, start of each of your turns)",
+				"{@b Fail:} {@damage 7d10} fire damage",
+				"{@b Pass:} Half damage",
+				"{@b Smoke:} Each {@b {@style Rocket|small-caps}} then becomes a column of dark, noxious smoke that blocks vision and is a {@variantrule Hazard|MOD}.",
+				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@condition Poisoned} until the end of its next turn",
+				"{@b Extra:} A {@b {@style Rocket|small-caps}} that reaches its full length without hitting an obstruction explodes in scintillating colors, which can be seen and heard from many miles away."
 			],
 			"damageInflict": [
 				"fire"
@@ -6444,6 +6840,7 @@
 				"poisoned"
 			],
 			"savingThrow": [
+				"dexterity",
 				"constitution"
 			],
 			"miscTags": [
@@ -6475,7 +6872,55 @@
 						}
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "square",
+				"target.template.size": 150,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex",
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 10,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"effects": [
+						{
+							"foundryId": "poisoned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "poisoned",
+					"name": "Poisoned",
+					"statuses": [
+						"poisoned"
+					]
+				}
+			]
 		},
 		{
 			"name": "Flaming Serpent",
@@ -6525,29 +6970,31 @@
 				]
 			},
 			"entries": [
-				"You meld elemental fire into the form of a semi-solid floating serpent that circles around a Large or smaller creature you can see within range, sharing its space. For the duration, the serpent sheds bright light in a 10-foot radius and dim light for an additional 10 feet. When you cast this spell, and as an action on each of your turns until the spell ends, you can choose one of the following actions for the serpent to perform if it is within 60 feet of you:",
+				"A serpent of living flame coils around a creature, ready to crush it or guard it at your command.",
+				"{@b Target:} Range 12, Sight, a Large or smaller creature",
+				"{@b Effect:} A fiery {@b {@style Serpent|small-caps}} circles the target, sharing its space. It sheds bright light for 2 spaces and dim light for another 2. On cast, use one of the effects below.",
 				{
-					"type": "entries",
-					"name": "Constict.",
+					"type": "inset",
+					"name": "Action: Command the Serpent",
 					"entries": [
-						"The serpent attempts to constrict the creature its circling. That creature must make a Strength saving throw. On a failed save, it takes {@damage 3d8} fire damage and has disadvantage on attack rolls until the end of your next turn. On a successful save, it takes half as much damage and suffers no other effect."
+						"If the {@b {@style Serpent|small-caps}} is within 12 spaces of you, choose one:",
+						{
+							"type": "list",
+							"items": [
+								"{@b Constrict:} The creature it is circling makes the Strength save.",
+								"{@b Protect:} Until the end of your next turn, that creature has resistance to fire damage and advantage on Dexterity saves, and attacks against it have disadvantage.",
+								"{@b Reposition:} The {@b {@style Serpent|small-caps}} moves by the shortest route to a different creature you can see within 12 spaces of you, and circles it instead. Creatures of your choice in a Line along its route make the Dexterity save. These can include both the creature it left and its new target."
+							]
+						},
+						"{@b Save:} Strength (Constrict)",
+						"{@b Fail:} {@damage 3d8} fire damage, and disadvantage on attacks until the end of your next turn",
+						"{@b Pass:} Half damage",
+						"{@b Save:} Dexterity (Reposition)",
+						"{@b Fail:} {@damage 3d6} fire damage",
+						"{@b Pass:} Half damage"
 					]
 				},
-				{
-					"type": "entries",
-					"name": "Protect.",
-					"entries": [
-						"The serpent protects the creature its circling. Until the end of your next turn, that creature has resistance to fire damage, attack rolls against it are made with disadvantage, and it makes Dexterity saving throws with advantage."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "Reposition.",
-					"entries": [
-						"The serpent moves to a different creature that you can see within 60 feet of you, and starts circling that creature instead. It moves to its new target by the shortest possible route. Each creature of your choice along a 5-foot wide line following the serpent's route must make a Dexterity saving throw. Both the target creature and the creature the serpent was previously circling are valid choices. A creature takes {@damage 3d6} fire damage on a failed save, or half as much damage on a successful one."
-					]
-				},
-				" If the creature the serpent is circling dies, you must take the reposition action on your next turn. Otherwise, the spell ends."
+				"{@b End:} If the creature the {@b {@style Serpent|small-caps}} is circling dies, you must use Reposition on your next turn, or the spell ends."
 			],
 			"source": "BDPC",
 			"page": 46,
@@ -6576,7 +7023,83 @@
 						}
 					}
 				]
-			}
+			},
+			"miscTags": [
+				"SGT"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"name": "Cast",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"name": "Reposition",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			]
 		},
 		{
 			"name": "Halo",
@@ -6611,25 +7134,20 @@
 				}
 			],
 			"entries": [
-				"A great ring of radiant energy hovers above the battlefield, searing your foes and bolstering your allies.",
+				"A great ring of radiance blazes above the battlefield, imprisoning your foes and sheltering your allies.",
 				"{@b Target:} Range 0 Cylinder 4 Height 2",
-				"{@b Effect:} Bright light fills the Cylinder.",
-				"When a hostile creature starts their turn in the cylinder or enters it for the first time in a turn, they must make a Constitution save; on a fail, they take {@damage 3d10} radiant damage (half on success).",
-				"Additionally, the boundary of the cylinder traps hostile creatures inside. Hostile creatures cannot physically pass through the boundary of the Cylinder. A hostile creature at the boundary can spend an action to make a Strength save against your spell save DC, moving out of the Cylinder on a success.",
-				"When a friendly creature starts their turn in the Cylinder or enters it for the first time ina turn, they gain 8 temporary hit points. These temporary hit points expire if they leave the Cylinder."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d10 and the temporary hit points increase by 3 for each slot level above 5th."
-					]
-				}
+				"{@b Effect:} Bright light fills the area. For hostile creatures, it is a {@variantrule Hazard|MOD} and a cage: they can't physically pass through its boundary.",
+				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 3d10} radiant damage",
+				"{@b Pass:} Half damage",
+				"{@b End:} A hostile creature at the boundary can use its action to make a Strength save, moving out of the area on a success.",
+				"{@b Extra:} When a friendly creature enters the area or starts its turn there, it gains 8 temporary hit points, at most once per round. They expire if it leaves."
 			],
 			"damageInflict": [
 				"radiant"
 			],
 			"savingThrow": [
+				"constitution",
 				"strength"
 			],
 			"areaTags": [
@@ -6655,6 +7173,53 @@
 			],
 			"miscTags": [
 				"FMV"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d10|5-9|1d10} damage and +3 temporary hit points per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "cylinder",
+				"target.template.size": 20,
+				"target.template.height": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 10,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -6686,22 +7251,21 @@
 				}
 			],
 			"entries": [
-				"You form radiant energy into a vaguely hand-shaped form that sweeps forward along a 5-foot-wide line that is up to 20 feet long. The line emanates from you in a direction you choose. Each creature in the line must make a Dexterity saving throw. A creature takes {@damage 2d6} radiant damage on a failed save, or half as much damage on a successful one. One creature within the line must also make a Strength saving throw, as the hand attempts to grasp and throw it rather than merely passing through it. On a failed save, it takes {@damage 1d6} radiant damage and is thrown up to 10 feet in a horizontal direction of your choice."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage dealt on a failed Dexterity saving throw increases by {@dice 1d6} for each slot level above 1st."
-					]
-				}
+				"A giant hand of blazing sunlight sweeps forward, searing your enemies and flinging one of them aside.",
+				"{@b Target:} Line 4",
+				"{@b Effect:} Creatures in the Line make the Dexterity save. One creature in it that you choose also makes the Strength save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 2d6} radiant damage",
+				"{@b Pass:} Half damage",
+				"{@b Save:} Strength",
+				"{@b Fail:} {@damage 1d6} radiant damage, and it is thrown up to 2 spaces in a horizontal direction you choose"
 			],
 			"damageInflict": [
 				"radiant"
 			],
 			"savingThrow": [
-				"strength",
-				"dexterity"
+				"dexterity",
+				"strength"
 			],
 			"areaTags": [
 				"L"
@@ -6740,6 +7304,50 @@
 					"name": "Master of Myriad Forms",
 					"source": "PHB"
 				}
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@dice 1d6} damage on the failed Dexterity save per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 20,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex",
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -6777,12 +7385,13 @@
 				}
 			],
 			"entries": [
-				"You conjure a light rain of holy water to sear undeads and fiends and bolster your allies.",
+				"A gentle rain of holy water falls from above, soothing the living and searing undead and fiends.",
 				"{@b Target:} Range 12 Cylinder 6 Height 12",
-				"{@b Effect:} A light rain of holy water falls in the area. The area is dim light, and exposed flames are doused.",
-				"When an undead or fiend starts their turn in the rain, or enters it for the first time in a round, they must make a Constitution save, taking {@damage 3d6} radiant damage on fail (half on success).",
-				"Any nonhostile living creature within the area that starts its turn on {@condition death's door|MOD} heals by {@dice 1d8} hit points, to a maximum of 1. Corpses in the area cannot become undead.",
-				"Outside of combat, creatures gain {@dice 1d4} hit points for every 10 minutes they spend within the rain."
+				"{@b Effect:} The area is dim light, exposed flames in it are doused, and corpses in it can't become undead. It is a {@variantrule Hazard|MOD} for undead and fiends.",
+				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 3d6} radiant damage",
+				"{@b Pass:} Half damage",
+				"{@b Extra:} A nonhostile living creature that starts its turn in the area on Death's Door heals {@dice 1d8} hit points, to a maximum of 1. Outside combat, creatures gain {@dice 1d4} hit points for every 10 minutes they spend in the rain."
 			],
 			"damageInflict": [
 				"radiant"
@@ -6816,6 +7425,40 @@
 				{
 					"name": "Master of Myriad Forms",
 					"source": "PHB"
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "cylinder",
+				"target.template.size": 30,
+				"target.template.height": 60,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
 				}
 			]
 		},
@@ -6853,24 +7496,27 @@
 				}
 			],
 			"entries": [
-				"You conjure a chain of light connected to a point on a surface that you can see within range. When the chain is conjured, it attempts to bind itself to a creature within 30 feet of it. The target must make a Dexterity saving throw. On a failed save, the target takes {@damage 2d6} radiant damage and is bound by the chain until the start of your next turn. On a successful save, the target takes half as much damage and is not bound. If the spell ends, the bind ends as well.",
-				"A bound target's speed is halved. At the start of your next turn, the chain attempts to pull its target before it unbinds from it. The bound creature must succeed on a Strength saving throw or be pulled up to 15 feet closer to the point the chain is connected to.",
-				"While the spell lasts, you can use your action to cause the chain the attempt to bind itself to a creature in the same manner as when you first cast the spell. You can target the same creature or a different one, as long as the targeted creature is within 30 feet of the point the chain is connected to."
-			],
-			"entriesHigherLevel": [
+				"A searing chain of light lashes out from its anchor, binding your enemies and dragging them in.",
+				"{@b Target:} Range 12, Sight, a point on a surface",
+				"{@b Effect:} A {@b {@style Chain|small-caps}} of light is anchored to the point. On cast, it lashes out as described below.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Action: Bind",
 					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d6} for each slot level above 2nd."
+						"The {@b {@style Chain|small-caps}} tries to bind a creature within 6 spaces of its anchor.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@damage 2d6} radiant damage, and {@b {@style Bound|small-caps}} until the start of your next turn. While {@b {@style Bound|small-caps}}, its speed is halved.",
+						"{@b Pass:} Half damage"
 					]
-				}
+				},
+				"{@b Drag:} At the start of your next turn, just before the {@b {@style Chain|small-caps}} lets go, a {@b {@style Bound|small-caps}} creature makes a Strength save. On a failure, {@variantrule Push and Pull|MOD|Pull 3} toward the anchor."
 			],
 			"damageInflict": [
 				"radiant"
 			],
 			"savingThrow": [
-				"strength",
-				"dexterity"
+				"dexterity",
+				"strength"
 			],
 			"miscTags": [
 				"FMV",
@@ -6894,7 +7540,48 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 2d6|2-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Fiery Portal",
@@ -6929,24 +7616,24 @@
 				}
 			],
 			"entries": [
-				"As you cast this spell, you burn a series of runic marks onto a 10-foot square surface that you can see within range, creating a runic pattern that fills the square and lasts for the duration, unless they are dispelled or the surface they are on is destroyed.",
-				"If you have two or more of these patterns active at once, you can use your action to touch one of the patterns, causing the marks of that pattern as well as another active pattern of your choice on the same plane of existence to slowly burn away. After 1 minute, the patterns fully burn away, and both 10-foot square surfaces become connected portals surrounded by a ring of fire. These portals remain open for 1 minute. Any creature or object that enters a portal instantly appears within 5 feet of the opposite portal or in the nearest unoccupied space if that space is occupied, conserving its momentum as it passes through.",
-				"When the portals open, you can allow any number of creatures you select to safely move between the portals. If any other creature enters a portal, it takes {@damage 4d8} fire damage as it passes through it. The portals can also be seen through.",
-				" If one of the portals is dispelled, both portals close.",
-				" When the portals close, the spell ends for each portal."
-			],
-			"entriesHigherLevel": [
+				"You burn glowing runes into a surface, ready to tear open a flaming gateway between distant places.",
+				"{@b Target:} Range 2 Square 2, Sight, on a surface",
+				"{@b Effect:} You burn a pattern of runes ({@b {@style Pattern|small-caps}}) into the surface, which lasts until it is dispelled or the surface is destroyed.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Action: Open the Portals",
 					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the fire damage increases by {@dice 1d8} and the spell's duration increases by 10 days for each slot level above 5th."
+						"Touch a {@b {@style Pattern|small-caps}} to connect it to another of your {@b {@style Patterns|small-caps}} on the same plane. Both slowly burn away. After 1 minute, they become a pair of linked {@b {@style Portals|small-caps}}, ringed with fire, which stay open for 1 minute."
 					]
-				}
+				},
+				"{@b Portals:} Any creature or object that enters a {@b {@style Portal|small-caps}} instantly appears within 1 space of the other one, or in the nearest empty space, and keeps its momentum. You can see through the {@b {@style Portals|small-caps}}. When they open, choose any number of creatures that can pass safely. Any other creature takes {@damage 4d8} fire damage as it passes through.",
+				"{@b End:} If one {@b {@style Portal|small-caps}} is dispelled, both close. When they close, the spell ends for both."
 			],
 			"damageInflict": [
 				"fire"
 			],
 			"miscTags": [
+				"SGT",
 				"TP"
 			],
 			"areaTags": [
@@ -6978,6 +7665,20 @@
 						}
 					}
 				]
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@dice 1d8} damage and +10 days of duration per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "square",
+				"target.template.size": 10,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -7020,16 +7721,15 @@
 				}
 			],
 			"entries": [
-				"You conjure coiling tendrils of lava around up to two creatures of your choice that you can see within range. Each target takes {@damage 5d6} fire damage, and must succeed on a Dexterity saving throw or become {@condition restrained} until the start of your next turn. When the restrain ends, a target takes another {@damage 5d6} fire damage.",
-				"If a creature dies while {@condition restrained} by the spell or from this spell's damage, its body is burned and absorbed into the lava, along with everything it is wearing and carrying other than magic items. The creature can be restored to life only by means of a true resurrection or a wish spell. The lava then falls to the ground, creating a 1-foot thick layer that fills a square area on the ground with sides of the same length as the sides of the deceased creature's space. The lava pool lasts for 1 minute. A creature that starts its turn within a lava pool or enters it for the first time on a turn must make a Dexterity saving throw, taking {@damage 5d6} fire damage on a failed save or half as much damage on a successful one."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 7th level or higher, you can target an additional creature for each slot level above 6th."
-					]
-				}
+				"Coiling tendrils of lava burst forth, seizing your enemies in a molten embrace.",
+				"{@b Target:} Range 6, Sight, up to 2 creatures",
+				"{@b Effect:} Each target takes {@damage 5d6} fire damage and makes the save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@condition Restrained} until the start of your next turn. When this ends, it takes another {@damage 5d6} fire damage.",
+				"{@b Lava Pool:} If a creature dies while {@condition restrained} by this spell, or from its damage, the lava absorbs it along with everything it wears and carries, except magic items. Only {@spell true resurrection|MOD} or {@spell wish|MOD} can bring it back. The lava then fills the space where it stood for 1 minute. This pool is a {@variantrule Hazard|MOD}.",
+				"{@b Save:} Dexterity ({@variantrule Hazard|MOD}, in the pool)",
+				"{@b Fail:} {@damage 5d6} fire damage",
+				"{@b Pass:} Half damage"
 			],
 			"damageInflict": [
 				"fire"
@@ -7074,7 +7774,58 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+1 target per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		},
 		{
 			"name": "Judgement",
@@ -7108,8 +7859,10 @@
 				}
 			],
 			"entries": [
-				"Your hand momentarily flashes with light as you try to touch a creature. Make a melee spell attack against the target. You have advantage on the attack roll if the target attacked a creature other than you on its last turn. On a hit, the target takes {@damage 1d6} radiant damage, and it begins to shimmer faintly until the start of your next turn. If the target attacks a creature other than you before then, it immediately takes {@damage 1d6} radiant damage and the spell ends.",
-				"Both rolls of this spell's damage increase by {@dice 1d6} when you reach 5th level ({@dice 2d6}), 11th level ({@dice 3d6}), and 17th level ({@dice 4d6})"
+				"Your hand flashes with radiant light, marking your foe for swift punishment should it turn on your allies.",
+				"{@b Target:} Touch",
+				"{@b Attack:} Melee, with advantage if the target attacked a creature other than you on its last turn",
+				"{@b Hit:} {@damage 1d6} radiant damage, and it shimmers faintly until the start of your next turn. If it attacks a creature other than you before then, it takes {@damage 1d6} radiant damage, and the spell ends."
 			],
 			"damageInflict": [
 				"radiant"
@@ -7130,7 +7883,46 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d6} to both damage rolls at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Light Arrows",
@@ -7147,7 +7939,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "touch"
+					"type": "self"
 				}
 			},
 			"components": {
@@ -7166,34 +7958,22 @@
 				}
 			],
 			"entries": [
-				"You call upon radiant magic, and imbue it into your quiver. For the duration, your quiver produces an endless supply of radiant arrows or crossbow bolts that you can use for any weapon you wield that requires those ammunitions.",
+				"Radiant magic floods your quiver, filling it with an endless supply of blazing arrows.",
 				"{@b Target:} Self",
-				"{@b Restrictions:} You must have a quiver.",
-				"{@b Effect:} Your quiver generates an endless supply of radiant ammunition. Your ranged weapon attacks that use this ammunition gain the following effects:",
+				"{@b Restrictions:} You must have a quiver",
+				"{@b Effect:} Your quiver produces an endless supply of radiant ammunition for any weapon you wield that uses it. Your ranged weapon attacks with this ammunition:",
 				{
 					"type": "list",
 					"items": [
-						"They deal radiant damage instead of their normal damage type.",
-						"They deal {@damage 1d8} radiant bonus damage on hit.",
-						"The attack's range is doubled."
+						"deal radiant damage instead of their normal type",
+						"deal an extra {@damage 1d8} radiant damage on a hit",
+						"have double range"
 					]
 				},
-				"{@b End:} If you end your turn without the quiver, this spell ends."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"type": "entries",
-					"entries": [
-						"When you cast this spell using a 5th level spell slot, the bonus radiant damage becomes {@dice 1d12}."
-					]
-				}
+				"{@b End:} The spell ends if you end your turn without the quiver."
 			],
 			"damageInflict": [
 				"radiant"
-			],
-			"savingThrow": [
-				"constitution"
 			],
 			"classes": {
 				"fromClassList": [
@@ -7202,7 +7982,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"With a 5th-level slot, the extra damage becomes {@dice 1d12}."
+					]
+				}
+			]
 		},
 		{
 			"name": "Lightshape",
@@ -7264,17 +8053,21 @@
 				]
 			},
 			"entries": [
-				"You choose an area of bright and/or dim light that you can see within range and that fits within a 20-foot cube. You affect it in one of the following ways:",
+				"You bend light to your will, reshaping its color and brilliance or focusing it into a blinding flash.",
+				"{@b Target:} Range 12 Cube 4, Sight, an area of bright or dim light",
+				"{@b Effect:} Choose one effect:",
 				{
 					"type": "list",
 					"items": [
-						"You change the light's color. This change lasts for 1 hour.",
-						"You change the light from dim light to bright light, or vice versa. The change lasts for 1 hour.",
-						"You focus the light onto a point, causing a flammable object within the area that isn't being worn or carried to ignite.",
-						"You cause the light to flash in a creature's eyes. One creature in the area must succeed on a Constitution saving throw or have disadvantage on the next attack roll it makes before the end of your next turn, and be unable to make opportunity attacks for the same duration. A creature immune to the {@condition blinded} condition automatically succeeds on this saving throw.",
-						"If you cast this spell multiple times, you can have up to three non-instantaneous effects created by it active at a time, and you can dismiss such an effect as an action."
+						"{@b Color:} Change the light's color for 1 hour.",
+						"{@b Brightness:} Change dim light to bright light, or the reverse, for 1 hour.",
+						"{@b Focus:} Focus the light on a point, igniting a flammable object in the area that isn't worn or carried.",
+						"{@b Flash:} The light flashes in the eyes of one creature in the area, which makes the save."
 					]
-				}
+				},
+				"{@b Save:} Constitution (Flash). Creatures immune to being {@condition blinded} pass automatically.",
+				"{@b Fail:} Until the end of your next turn, it has disadvantage on the next attack it makes, and can't make opportunity attacks",
+				"{@b Extra:} You can have up to three lasting effects from this spell active at once, and can dismiss one as an action."
 			],
 			"areaTags": [
 				"C"
@@ -7284,6 +8077,31 @@
 			],
 			"savingThrow": [
 				"constitution"
+			],
+			"foundrySystem": {
+				"target.template.type": "cube",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -7320,28 +8138,24 @@
 				}
 			],
 			"entries": [
-				"A mass of magma explodes into existence at a point you can see within range.",
+				"A mass of molten magma explodes outward, engulfing everyone nearby.",
 				"{@b Target:} Range 12 Sphere 2, Sight",
 				"{@b Save:} Dexterity",
-				"{@b Fail:} Target takes {@damage 5d10} fire damage, and is enveloped in magma for the duration. While enveloped, they take {@damage 2d10} fire damage at the end of their turns.",
-				"{@b Pass:} half damage, no other effects.",
-				"{@b Bonus:} You can use a bonus action to cause the magma around one evenloped creature to harden. They become {@condition restrained} while enveloped, but stop taking fire damage from the spell.",
-				"{@b End:} An enveloped target can use an action to make a Strength save; on success, they are no longer enveloped."
-			],
-			"entriesHigherLevel": [
+				"{@b Fail:} {@damage 5d10} fire damage, and {@b {@style Enveloped|small-caps}} in magma for the duration: {@variantrule Afflicted|MOD} ({@damage 2d10} fire)",
+				"{@b Pass:} Half damage",
 				{
-					"name": "At Higher Levels",
-					"type": "entries",
+					"type": "inset",
+					"name": "Bonus Action: Harden",
 					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the initial damage increases by {@dice 1d10} for each slot level above 5th."
+						"Harden the magma around one {@b {@style Enveloped|small-caps}} creature. It stops taking fire damage from the spell, but is {@condition restrained} while {@b {@style Enveloped|small-caps}}."
 					]
-				}
+				},
+				"{@b End:} {@variantrule Escape|MOD} (Strength), which ends {@b {@style Enveloped|small-caps}}."
 			],
 			"damageInflict": [
 				"fire"
 			],
 			"savingThrow": [
-				"strength",
 				"dexterity"
 			],
 			"miscTags": [
@@ -7365,7 +8179,53 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 5d10|5-9|1d10} initial damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Mend Wounds",
@@ -7404,18 +8264,11 @@
 				}
 			],
 			"entries": [
-				"You imbue a creature that you can see within range with regenerative energy. That creature regains hit points equal to {@dice 1d4} + your spellcasting ability modifier, and the number of hit points it has after this healing becomes this spell's healing threshold for the duration of the spell. ",
-				"At the start of each of the creature's turns, it regains {@dice 1d4} hit points. This healing cannot bring the creature above this spell's healing threshold, meaning this healing is only effective against damage dealt after the spell was cast.",
-				"If the creature is reduced to 0 hit points during the duration, you must roll a {@dice d20}. On a roll of 10 or lower, the spell ends.",
-				"This spell has no effect on undead or constructs."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the initial healing increases by {@dice 2d4} for each slot level above 2nd."
-					]
-				}
+				"Regenerative energy courses through a creature, closing its wounds almost as fast as they open.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Restrictions:} Undead and constructs are unaffected",
+				"{@b Effect:} The target regains {@dice 1d4} + your spellcasting ability modifier hit points. At the start of each of its turns, it regains {@dice 1d4} hit points, but can't go above the hit points it had right after the first healing.",
+				"{@b End:} If the target is reduced to 0 hit points, roll a {@dice d20}. On a 10 or lower, the spell ends."
 			],
 			"miscTags": [
 				"HL",
@@ -7444,7 +8297,36 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledice 1d4|2-9|2d4} initial healing per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "heal",
+					"healing": {
+						"number": 1,
+						"denomination": 4,
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"mode": "whole",
+							"number": 2
+						},
+						"bonus": "@mod"
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Mindfire",
@@ -7462,7 +8344,7 @@
 				"type": "point",
 				"distance": {
 					"type": "feet",
-					"amount": 120
+					"amount": 100
 				}
 			},
 			"components": {
@@ -7480,20 +8362,15 @@
 				}
 			],
 			"entries": [
+				"An inferno erupts inside a creature's mind, searing its every thought.",
 				"{@b Target:} Range 20, Sight",
-				"{@b Save:} Wisdom",
-				"{@b Fail:} {@damage 8d4} fire damage, and their mind begins burning. While burning, they take {@damage 2d4} fire damage at the start of their turns, and whenever it casts a spell it takes {@damage 1d4} fire damage per level of the spell (minimum 2d4). Whenever a target takes damage from Mindfire, they must make a Concentration save.",
-				"{@b Pass:} Half damage, no further effects.",
-				"{@b End:} The target may repeat the save at the end of their turns, ending the effect on a success."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"type": "entries",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the initial damage increases by {@dice 2d4} for each slot level above 4th."
-					]
-				}
+				"{@b Save:} Wisdom (on cast)",
+				"{@b Fail:} {@damage 10d4} fire damage. Whenever the target casts a spell, it takes {@damage 1d4} fire damage per level of the spell (minimum 2d4).",
+				"{@b Pass:} Half damage, and the spell ends",
+				"{@b Save:} Wisdom (at the end of each of the target's turns)",
+				"{@b Fail:} {@damage 2d4} fire damage",
+				"{@b Pass:} The spell ends",
+				"{@b Extra:} Whenever a creature takes damage from this spell, it must make a Concentration save."
 			],
 			"damageInflict": [
 				"fire"
@@ -7526,7 +8403,48 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 10d4|4-9|2d4} initial damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 4,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Mirror Shield",
@@ -7543,7 +8461,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "touch"
+					"type": "self"
 				}
 			},
 			"components": {
@@ -7561,20 +8479,21 @@
 				}
 			],
 			"entries": [
-				"You transmute your shield, strengthening it and causing its face to take on a mirror-like luster.",
+				"Your shield takes on a brilliant, mirror-like sheen, casting your enemies' power back at them.",
 				"{@b Target:} Self",
-				"{@b Restrictions:} Must be wielding a shield",
-				"{@b Effect:} If your shield doesn't already have a static bonus, it gains a +1 bonus to AC, and you gain access to the following reaction:",
-				"{@b Reaction:} When you take cold, fire, force, lightning, thunder, or radiant damage from a creature, you can use your reaction to gain reaction to the damage and cause the shield to reflect a bolt of radiant energy back at the creature who damaged you (as long as they are within Range 24). That creature must succeed on a Dexterity saving throw or take radiant damage equal to the damage you took (after resistances/reductions), up to a maximum of three times your level.",
-				"{@b End:} If you end the turn without holding the shield, the spell ends."
-			],
-			"entriesHigherLevel": [
+				"{@b Restrictions:} You must be wielding a shield",
+				"{@b Effect:} If your shield doesn't already have a static bonus, it gains +1 to AC.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Reaction: Reflect",
 					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d8} for each slot level above 3rd."
+						"{@b Trigger:} A creature deals cold, fire, force, lightning, thunder or radiant damage to you",
+						"Gain resistance to that damage. If the creature is within Range 24, the shield also reflects a bolt of radiant energy back at it.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} Radiant damage equal to the damage you took, up to three times your level"
 					]
-				}
+				},
+				"{@b End:} The spell ends if you end a turn without holding the shield."
 			],
 			"damageInflict": [
 				"radiant"
@@ -7583,9 +8502,6 @@
 				"M"
 			],
 			"savingThrow": [
-				"wisdom"
-			],
-			"abilityCheck": [
 				"dexterity"
 			],
 			"miscTags": [
@@ -7612,7 +8528,36 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@dice 1d8} reflected damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Moonsilver",
@@ -7666,6 +8611,7 @@
 				]
 			},
 			"entries": [
+				"{@b Target:} Touch, 1 silvered melee weapon",
 				"After spending the casting time inscribing magical runes into the the nonmagical silvered melee weapon, you touch the diamond to its hilt. The diamond is absorbed into the weapon, transforming it into a magic weapon with a +1 bonus to attack rolls and damage rolls for the spell's duration.",
 				"The weapon also becomes especially effective against creatures whose resistance to bludgeoning, piercing, and slashing damage is counteracted by silvered weapons. Against such a creature, the weapon deals an additional {@damage 1d8} radiant damage on a hit.",
 				"Additionally, the weapon has 16 charges, which can be expended in the following ways by the weapon's wielder:",
@@ -7680,14 +8626,6 @@
 				"There is no restriction on combining the above options during a single turn or for a single attack.",
 				"The weapon's charges are automatically depleted after 24 hours, and can be restored by casting this spell upon the weapon again. Any creature that knows the {@spell moonsilver|BDPC} spell can do so. Casting the spell in this way is special: the casting doesn't require material components, has a reduced casting time of 1 minute, and it restores the weapon to 16 charges for the next 24 hours.",
 				"When the spell ends, the diamond used as this spell's material component is magically ejected from the weapon, allowing it to be reused (if the caster so desires)."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 7th level or higher, the weapon's maximum number of charges is increased by 8 for each slot level above 6th. Using a slot of 7th level or higher for the special casting increases the number of charges restored by an equivalent amount. If you use a 7th level slot for the initial casting, the duration is 30 days. If you use an 8th level slot, the duration is 1 year. If you use a 9th level slot, the spell lasts until it is dispelled. The bonus to attack and damage rolls is increased to +2 if the slot is of 8th level or higher."
-					]
-				}
 			],
 			"damageInflict": [
 				"radiant"
@@ -7706,7 +8644,15 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 7th level or higher, the weapon's maximum number of charges is increased by 8 for each slot level above 6th. Using a slot of 7th level or higher for the special casting increases the number of charges restored by an equivalent amount. If you use a 7th level slot for the initial casting, the duration is 30 days. If you use an 8th level slot, the duration is 1 year. If you use a 9th level slot, the spell lasts until it is dispelled. The bonus to attack and damage rolls is increased to +2 if the slot is of 8th level or higher."
+					]
+				}
+			]
 		},
 		{
 			"name": "Navigator's Map",
@@ -7748,6 +8694,7 @@
 				"ritual": true
 			},
 			"entries": [
+				"{@b Target:} Self",
 				"As you cast this spell, you imbue divination magic into the map and golden pin used as this spell's material components. While the spell lasts, the map displays your current location as a golden point of light. If you are outside the map's boundaries when you cast the spell, the spell fails. Similarly, the spell ends if you ever leave the map's boundaries during the duration.",
 				"While the spell lasts, you can stick the golden pin anywhere on the map. As long as the pin is stuck in the map, a golden line marks the most direct route between your current location and the location marked by the pin. This route is conceived using only the information available on the map. When you place the pin, you can mentally choose what information the route should take into account. For example, you could choose to have it prioritize roads, avoid mountains, and avoid water if you are traveling on land. Alternatively, you could have it avoid land if you are traveling by boat. The route suggested by the spell is only as good as the map you're using. If the map is wrong or overly simplistic, the route could end up being wrong as well. You can place the pin as many times as you'd like over the duration"
 			],
@@ -7820,39 +8767,52 @@
 				]
 			},
 			"entries": [
-				"This spell changes how other creatures perceive you. When you interact with a creature during the duration, that creature must first make a Wisdom saving throw. A creature that you have already interacted with for at least 1 minute during the past 24 hours before casting this spell automatically succeeds on the saving throw. When you cast the spell, you choose nobility or peasantry as the spell's effect. The effect of a creature failing this saving throw depends on your choice. A creature that succeeds on the saving throw does not notice your attempted enchantment.",
+				"You cloak yourself in an air of splendor or squalor, fooling all who meet you.",
+				"{@b Target:} Self",
+				"{@b Effect:} Choose nobility or peasantry. When you interact with a creature, it makes the save. A creature that you interacted with for at least 1 minute in the 24 hours before you cast this passes automatically.",
+				"{@b Save:} Wisdom",
+				"{@b Fail:} The creature is taken in by your choice:",
 				{
-					"type": "entries",
-					"name": "Nobility",
-					"entries": [
-						"You give off an aura of esteem and high status for the duration. On a failed save, a creature sees you as an important, high class member of society, such as a member of a noble family or aristocrat, and treats you as such for the duration. Whenever a creature witnesses you acting in a manner contrary to how a high class member of society is expected to act, the creature can repeat this saving throw, ending the effect on it on a success."
+					"type": "list",
+					"items": [
+						"{@b Nobility:} It sees and treats you as an important, high-class member of society, such as a noble or an aristocrat.",
+						"{@b Peasantry:} It sees and treats you as an unimportant, low-class member of society, such as a lowly farmer or beggar."
 					]
 				},
-				{
-					"type": "entries",
-					"name": "Peasantry",
-					"entries": [
-						"You give off an aura of insignificance and low status for the duration. On a failed save, a creature sees you as an unimportant, low class member of society, such as a lowly farmer or beggar, and treats you as such for the duration. Whenever a creature witnesses you acting in a manner contrary to how a low class member of society is expected to act, the creature can repeat this saving throw, ending the effect on it on a success."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "End of the Effect",
-					"entries": [
-						"When this effect ends on a creature, that creature realizes that its perception of you was altered by magic."
-					]
-				}
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the duration of the spell increases by 2 hours for each slot level above 1st."
-					]
-				}
+				"{@b Pass:} It doesn't notice that you tried to enchant it",
+				"{@b End:} Whenever a creature sees you acting in a way that doesn't fit your apparent class, it repeats the save, ending the effect on itself on a success. When the effect ends, it realizes that magic altered how it saw you."
 			],
 			"savingThrow": [
 				"wisdom"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+2 hours of duration per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -7889,19 +8849,10 @@
 				}
 			],
 			"entries": [
-				"During the casting time, you and up to eight willing creatures who link hands in a circle take part in an oath to not harm the other oath-takers. For the duration, a creature affected by this spell is unable to directly harm or damage any other creature affected by this casting of the spell. Such a creature is unable to even attempt to perform such an act\u2014any harmful action it attempts against another oath-taker is stopped before it can be completed, causing the creature to waste its action. This spell does not protect against more indirect forms of harm, such as lying or leading others into a trap.",
-				"If this effect ends early on a creature, such as through the {@spell dispel magic|MOD} spell, all the other oath-takers immediately know that the effect has ended on that creature."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the duration increases by 72 hours for each slot level above 4th. If you use a 9th level spell slot, the spell instead lasts until it is dispelled."
-					]
-				}
-			],
-			"savingThrow": [
-				"wisdom"
+				"You join hands in a solemn oath of peace, its magic staying every hand raised to break it.",
+				"{@b Target:} Range 12, yourself and up to 8 willing creatures",
+				"{@b Effect:} During the casting, the targets link hands in a circle and swear not to harm each other. They can't directly harm or damage one another. Any attempt is stopped before it is completed, and the action is wasted. Indirect harm, such as lying or leading someone into a trap, is still possible.",
+				"{@b Extra:} If the effect ends early on one of them, such as through {@spell dispel magic|MOD}, all the others know it at once."
 			],
 			"classes": {
 				"fromClassList": [
@@ -7922,7 +8873,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+72 hours of duration per level. At 9th level, the spell lasts until it is dispelled."
+					]
+				}
+			]
 		},
 		{
 			"name": "Petrifying Light",
@@ -7974,20 +8934,22 @@
 				]
 			},
 			"entries": [
-				"A pure white light falls upon a location you specify within range, filling a 60-foot-radius, 100-foot-high cylinder. Until the start of your next turn, bright light fills the area. This light is sunlight.",
-				"When the light appears, each creature within suffers an effect based on its current hit points:",
+				"A merciless white light falls from the heavens, turning all who stand beneath it to lifeless stone.",
+				"{@b Target:} Range 200 Cylinder 12 Height 20",
+				"{@b Effect:} The area is filled with bright light, which counts as sunlight. On cast, each creature in the area is affected based on its current hit points. A creature that enters the area later is affected as well, but only once per casting.",
 				{
 					"type": "list",
 					"items": [
-						"25 hit points or fewer: The creature turns to stone, subjecting it to the {@condition petrified} condition until the effect is removed.",
-						"50 hit points or fewer: The creature must succeed on a Constitution saving throw or turn to stone, subjecting it to the {@condition petrified} condition until the effect is removed.",
-						"75 hit points or fewer: The creature must succeed on a Constitution saving throw or temporarily turn to stone, subjecting it to the {@condition petrified} condition for 30 days or until the effect is removed.",
-						"100 hit points or fewer: The creature must succeed on a Constitution saving throw or temporarily turn to stone, subjecting it to the {@condition petrified} condition for 24 hours or until the effect is removed.",
-						"Over 100 hit points: The creature must succeed on a Constitution saving throw or temporarily turn to stone, subjecting it to the {@condition petrified} condition for 1 minute or until the effect is removed. The creature can repeat this saving throw at the end of each of its turns. "
+						"{@b 25 or fewer:} It is {@condition petrified} until the effect is removed, with no save.",
+						"{@b 50 or fewer:} It makes the save, or is {@condition petrified} until the effect is removed.",
+						"{@b 75 or fewer:} It makes the save, or is {@condition petrified} for 30 days.",
+						"{@b 100 or fewer:} It makes the save, or is {@condition petrified} for 24 hours.",
+						"{@b More than 100:} It makes the save, or is {@condition petrified} for 1 minute. {@variantrule Save Ends|MOD}."
 					]
 				},
-				"If a creature enters the light during the duration, it is subjected to the above effect if it hasn't been subjected to it already for this casting of the spell.",
-				"If you lose your concentration on this spell before the start of your next turn, the spell's effects end early. If you concentrate on this spell for its full duration, the spell's effects continue for the durations specified in the above bullet points."
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@condition Petrified}, as above",
+				"{@b Extra:} These effects end early if you lose concentration before the start of your next turn. If you don't, they last for their full duration."
 			],
 			"areaTags": [
 				"Y"
@@ -8005,7 +8967,47 @@
 						}
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "cylinder",
+				"target.template.size": 60,
+				"target.template.height": 100,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "petrified"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "petrified",
+					"name": "Petrified",
+					"statuses": [
+						"petrified"
+					]
+				}
+			]
 		},
 		{
 			"name": "Radiant Blast",
@@ -8036,8 +9038,10 @@
 				}
 			],
 			"entries": [
-				"A line of radiant energy 10 feet long and 5 feet wide emanates from you in a direction you choose. Each creature within the line must succeed on a Constitution saving throw or take {@damage 1d6} radiant damage. If a creature in the first 5 feet of the line fails its save, you do not provoke opportunity attacks from that creature until the end of the turn.",
-				"The spell's damage increases by {@dice 1d6} when you reach 5th level ({@dice 2d6}), 11th level ({@dice 3d6}), and 17th level ({@dice 4d6})."
+				"A blade of radiant light flashes from your palm, dazzling and searing those before you.",
+				"{@b Target:} Line 2",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 1d6} radiant damage. If the creature is within 1 space of you, you also don't provoke opportunity attacks from it until the end of the turn."
 			],
 			"damageInflict": [
 				"radiant"
@@ -8074,7 +9078,54 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d6} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 10,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Radiant Deathflare",
@@ -8105,24 +9156,22 @@
 				}
 			],
 			"entries": [
-				"You envelop a creature of your choice that you can see within range in pure white light. The target must make a Constitution saving throw. The target takes {@damage 7d8} radiant damage on a failed save, or half as much damage on a successful one.",
-				"If the target is reduced to 0 hit points by this damage, up to three bolts of light burst out from its body. Each bolt must target a separate creature within 20 feet of the initial target that has not yet been targeted by this spell. Each target must make a Dexterity saving throw, taking {@damage 7d8} radiant damage on a failed save or half as much damage on a successful one.",
-				"If the target failed its save but was not reduced to 0 hit points, the light continues to envelop it. It sheds dim light in a 10-foot radius until the end of your next turn, and the next attack made against it before the light dissipates is made with advantage"
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the damage increases by {@dice 1d8} for each slot level above 4th."
-					]
-				}
+				"Blazing white light engulfs your enemy, bursting from its corpse to strike down its allies.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 7d8} radiant damage. If the target survives, it sheds dim light for 2 spaces until the end of your next turn, and the next attack made against it before then has advantage.",
+				"{@b Pass:} Half damage",
+				"{@b Deathflare:} If this damage reduces the target to 0 hit points, up to three bolts of light burst from its body. Each one targets a different creature within 4 spaces of it that this spell hasn't targeted yet. Those creatures make the Dexterity save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 7d8} radiant damage",
+				"{@b Pass:} Half damage"
 			],
 			"damageInflict": [
 				"radiant"
 			],
 			"savingThrow": [
-				"dexterity",
-				"constitution"
+				"constitution",
+				"dexterity"
 			],
 			"miscTags": [
 				"SGT"
@@ -8157,7 +9206,49 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 7d8|4-9|1d8} to both damage rolls per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con",
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Rainbow",
@@ -8174,8 +9265,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "feet",
-					"amount": 60
+					"type": "self"
 				}
 			},
 			"components": {
@@ -8201,54 +9291,19 @@
 				]
 			},
 			"entries": [
-				"You imbue your bow or crossbow with magical energy, causing it to shimmer with scintillating colors. During the duration, when you attack with the weapon you can conjure magical ammunition for the attack. You can conjure this ammunition up to seven times, with each arrow/bolt you conjure having its own unique properties. Once you have conjured all seven, the spell ends.",
+				"Your bow shimmers with every color of the rainbow, loosing shots of pure, scintillating magic.",
+				"{@b Target:} Self, a bow or crossbow",
+				"{@b Effect:} When you attack with the weapon, you can conjure the ammunition. Each one has a different effect, in the order below. The spell ends once you have conjured all seven.",
 				{
-					"type": "entries",
-					"name": "1st Attack.",
-					"entries": [
-						"You conjure and attack with a red arrow/bolt. Hit or miss, the arrow/bolt explodes once it reaches its target. The target and each creature within 10 feet of it must make a Dexterity saving throw, taking {@damage 2d6} fire damage on a failed save or half as much damage on a successful one."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "2nd Attack.",
-					"entries": [
-						"You conjure and attack with an orange arrow/bolt. On a hit, the target takes an extra {@damage 2d6} acid damage, and another {@damage 1d6} acid damage at the end of its next turn."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "3rd Attack.",
-					"entries": [
-						"You conjure and attack with a yellow arrow/bolt. On a hit, the target takes an extra {@damage 2d6} radiant damage, and must succeed on a Constitution saving throw or become {@condition blinded} until the start of your next turn."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "4th Attack.",
-					"entries": [
-						"You conjure and attack with a green arrow/bolt. On a hit, the target takes an extra {@damage 2d8} poison damage, and must succeed on a Constitution saving throw or become {@condition poisoned} until the start of your next turn."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "5th Attack.",
-					"entries": [
-						"You conjure and attack with a blue arrow/bolt. On a hit, the target takes {@damage 2d4} cold damage and must make a Strength saving throw as ice envelops it. On a failed save, it is {@condition restrained} until the start of your next turn. On a successful save, it is not {@condition restrained} but its speed is halved until the start of your next turn."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "6th Attack.",
-					"entries": [
-						"You conjure and attack with an indigo arrow/bolt. On a hit, the target takes an extra {@damage 2d6} lightning damage. Also, each creature in a 5-foot wide line between you and the target must make a Dexterity saving throw, taking {@damage 2d6} lightning damage on a failed save or half as much damage on a successful one."
-					]
-				},
-				{
-					"type": "entries",
-					"name": "7th Attack.",
-					"entries": [
-						"You conjure and attack with a violet arrow/bolt. On a hit, the target takes an extra {@damage 2d6} psychic damage, and must succeed on a Wisdom saving throw or become {@condition stunned} until the start of your next turn."
+					"type": "list",
+					"items": [
+						"{@b 1st, Red:} Hit or miss, it explodes. The creature you attacked and those in an {@variantrule Aura|MOD} 2 around it make a Dexterity save. You deal an extra {@damage 2d6} fire damage on a failure, or half on a success.",
+						"{@b 2nd, Orange:} On a hit, you deal an extra {@damage 2d6} acid damage, and another {@damage 1d6} acid damage at the end of the creature's next turn.",
+						"{@b 3rd, Yellow:} On a hit, you deal an extra {@damage 2d6} radiant damage. The creature makes a Constitution save, or is {@condition blinded} until the start of your next turn.",
+						"{@b 4th, Green:} On a hit, you deal an extra {@damage 2d8} poison damage. The creature makes a Constitution save, or is {@condition poisoned} until the start of your next turn.",
+						"{@b 5th, Blue:} On a hit, you deal an extra {@damage 2d4} cold damage. The creature makes a Strength save. Until the start of your next turn, it is {@condition restrained} on a failure, and its speed is halved on a success.",
+						"{@b 6th, Indigo:} On a hit, you deal an extra {@damage 2d6} lightning damage. Creatures in a Line between you and the creature you hit make a Dexterity save. You deal an extra {@damage 2d6} lightning damage to them on a failure, or half on a success.",
+						"{@b 7th, Violet:} On a hit, you deal an extra {@damage 2d6} psychic damage. The creature makes a Wisdom save, or is {@condition stunned} until the start of your next turn."
 					]
 				}
 			],
@@ -8274,6 +9329,41 @@
 			],
 			"areaTags": [
 				"L"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex",
+							"con",
+							"str",
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire",
+									"acid",
+									"radiant",
+									"lightning",
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
 			]
 		},
 		{
@@ -8310,17 +9400,10 @@
 				}
 			],
 			"entries": [
-				"Choose a point in time no more than 30 days ago. You cause the terrain, structures, and any inanimate nonmagical objects within a 300-foot cube in range to return to the condition they were in at the specified point in time. The renewal occurs using only the resources contained within the area\u2014if objects were removed from the area, they remain missing when the spell completes. Similarly, objects that were added to the area remain in it.",
+				"{@b Target:} Range 60 Cube 60",
+				"Choose a point in time no more than 30 days ago. You cause the terrain, structures, and any inanimate nonmagical objects within a 300-foot cube in range to return to the condition they were in at the specified point in time. The renewal occurs using only the resources contained within the area—if objects were removed from the area, they remain missing when the spell completes. Similarly, objects that were added to the area remain in it.",
 				"For example, this spell can be used to rebuild a collapsed or burned down building, restore writing that was scrubbed away from a wall, and/or cause a fallen tree to stand up again. This spell cannot restore life to dead creatures, though it can restore life to non-sentient plant life (like nonmagical trees).",
 				"The renewal occurs slowly enough that it cannot trap or damage creatures within the area. Creatures that would be in the way of the renewal are instead safely pushed out of it."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell with an 8th level spell slot, you can choose a point in time no more than a year ago. With a 9th-level spell slot, you can choose a point in time no more than a century ago."
-					]
-				}
 			],
 			"areaTags": [
 				"C"
@@ -8340,7 +9423,15 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell with an 8th level spell slot, you can choose a point in time no more than a year ago. With a 9th-level spell slot, you can choose a point in time no more than a century ago."
+					]
+				}
+			]
 		},
 		{
 			"name": "Sensory Transfer",
@@ -8375,6 +9466,7 @@
 				}
 			],
 			"entries": [
+				"{@b Target:} Range 24, 1 creature",
 				"You point your finger towards a creature within range. If the creature is willing, you can choose to see through its eyes until the start of your next turn, becoming {@condition blinded} to your own surroundings until then. Alternatively, you can choose to allow that creature to see through your eyes until the start of your next turn, becoming {@condition blinded} to its own surroundings until then.",
 				"You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier. Magical silence, 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood blocks the spell. The spell doesn't have to follow a straight line and can travel around corners or through openings."
 			],
@@ -8429,8 +9521,10 @@
 				}
 			],
 			"entries": [
-				"You hurl a mote of light at a creature within range. Make a ranged spell attack against the target. On a hit, the target becomes outlined in light until the end of your next turn, or until the spell ends. The light can be colored as you like.",
-				"An outlined creature can't benefit from being {@condition invisible}, sheds dim light in a 10-foot radius, and its speed is reduced by 10 feet. On a critical hit, its speed is reduced by 20 feet instead. Also, the first attack made against the target while the spell lasts is made with advantage."
+				"You hurl a mote of brilliant light that clings to your target, laying it bare for all to see.",
+				"{@b Target:} Range 12",
+				"{@b Attack:} Ranged",
+				"{@b Hit:} Until the end of your next turn, the target is outlined in light of a color you choose. It can't benefit from being {@condition invisible}, sheds dim light for 2 spaces, and its speed is reduced by 2 spaces (4 spaces on a critical hit). The first attack against it has advantage."
 			],
 			"spellAttack": [
 				"R"
@@ -8453,7 +9547,25 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Seeking Sunfire",
@@ -8485,16 +9597,11 @@
 				}
 			],
 			"entries": [
-				"A beam of fire and radiance surges towards a creature you can see within range. That creature must succeed on a Dexterity saving throw or take {@damage 3d8} fire damage and {@damage 3d8} radiant damage.",
-				"Then, you can curve the beam towards a new target that you can see within 30 feet of the previous target. The new target must also make a Dexterity saving throw, suffering the same effect on a failed save. The beam continues curving towards new targets until three targets fail the saving throw, there are no more valid targets (creatures that have already been targeted by this casting of the spell cannot be targeted again), or until you choose to stop."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the damage increases by {@dice 1d8} for each slot level above 4th. You choose which damage type is increased."
-					]
-				}
+				"A beam of blazing sunfire surges forward, curving relentlessly from one enemy to the next.",
+				"{@b Target:} Range 12, Sight",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 3d8} fire damage and {@damage 3d8} radiant damage",
+				"{@b Extra:} After each save, you can curve the beam to a new creature you can see within 6 spaces of the last one, which also makes the save. The beam ends once three creatures have failed, when there are no new targets, or when you choose to stop. It can't target the same creature twice."
 			],
 			"damageInflict": [
 				"fire",
@@ -8548,7 +9655,59 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d8|4-9|1d8} to either the fire or the radiant damage (your choice) per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							},
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Sheltering Light",
@@ -8582,17 +9741,10 @@
 				}
 			],
 			"entries": [
-				"A warm light shines down on a location you specify within range. Until the spell ends, a 30-foot-radius, 40-foot-high cylinder of bright light glimmers there. This light is sunlight.",
-				"When a friendly creature within the area starts its turn with 0 hit points, this spell causes it to regain 15 hit points.",
-				"The spell ends once it has restored a total of 60 hit points. It ends early if you fall {@condition unconscious}."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 7th level or higher, the total hit points that this spell can restore before it ends is increased by 15 for each slot level above 6th."
-					]
-				}
+				"A warm, golden light shines down from above, refusing to let your allies fall.",
+				"{@b Target:} Touch, Cylinder 6 Height 8",
+				"{@b Effect:} The area is filled with bright light, which counts as sunlight. When a friendly creature starts its turn there with 0 hit points, it regains 15 hit points.",
+				"{@b End:} The spell ends once it has restored 60 hit points in total, or if you fall {@condition unconscious}."
 			],
 			"miscTags": [
 				"HL"
@@ -8615,6 +9767,21 @@
 						"source": "PHB"
 					}
 				]
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+15 to the total hit points it can restore per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "cylinder",
+				"target.template.size": 30,
+				"target.template.height": 40,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -8646,12 +9813,16 @@
 				}
 			],
 			"entries": [
-				"You evoke a mighty beam of starlight that streaks along a 15-foot-wide line that extends from a point you can see within range. The length of the line is 100 feet at minimum and up to 1000 feet at maximum, and it can extend in any direction as long as the endpoint of the line is lower than the starting point.",
-				"Each creature in the line must make a Dexterity saving throw. The effect of this saving throw depends on the size of the target.",
-				"The beam pierces through creatures of size Huge or larger. On a failed save, such a creature takes {@damage 18d10 + 40} radiant damage, and is knocked {@condition prone}. On a successful save, a creature takes half as much damage and is not knocked {@condition prone}.",
-				"The beam envelops and drags along creatures of size Large or smaller. On a failed save, such a creature takes {@damage 18d10} radiant damage, and is pushed along the line. On a successful save, a creature takes half as much damage and is pushed to the nearest unoccupied space outside of the beam's area.",
-				"A creature that is pushed along the line can make a Dexterity saving throw after every 50 feet it is pushed. On a successful save, it escapes from the beam and is pushed to the nearest unoccupied space outside of the beam's area. When a creature leaves the beam's area or reaches its end, its momentum is conserved, causing it to be pushed an additional 50 feet even after it leaves the beam. It is also knocked {@condition prone}.",
-				"If the beam would push one creature into another creature, the pushed creature moves around the other creature rather than colliding with it and/or pushing it along."
+				"You call down a mighty beam of starlight, piercing the colossal and sweeping away all lesser creatures.",
+				"{@b Target:} Range 1 mile, Sight, a point from which a Line 20 to 200 Width 3 extends",
+				"{@b Effect:} A beam of starlight streaks along the Line, in any direction, as long as it ends lower than it starts. The effect depends on the creature's size.",
+				"{@b Save:} Dexterity (Huge or larger)",
+				"{@b Fail:} {@damage 18d10 + 40} radiant damage and {@condition prone}",
+				"{@b Pass:} Half damage",
+				"{@b Save:} Dexterity (Large or smaller)",
+				"{@b Fail:} {@damage 18d10} radiant damage, and {@b {@style Dragged|small-caps}} along the Line",
+				"{@b Pass:} Half damage, and it is pushed to the nearest empty space outside the Line",
+				"{@b Dragged:} For every 10 spaces it is pushed, the creature makes a Dexterity save. On a success, it escapes to the nearest empty space outside the Line. When it leaves the beam or reaches its end, momentum carries it another 10 spaces, and it falls {@condition prone}. It moves around other creatures instead of hitting them."
 			],
 			"damageInflict": [
 				"radiant"
@@ -8696,7 +9867,57 @@
 				]
 			},
 			"miscTags": [
-				"FMV"
+				"FMV",
+				"SGT"
+			],
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 100,
+				"target.template.width": 15,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 18,
+								"denomination": 10,
+								"types": [
+									"radiant"
+								],
+								"bonus": "40"
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
 			]
 		},
 		{
@@ -8731,24 +9952,17 @@
 				}
 			],
 			"entries": [
-				"The next time you hit a creature with a melee weapon attack during this spell's duration, your weapon pierces your opponent's psyche, and the attack deals an extra {@damage 1d6} psychic damage to the target. Additionally, the target must succeed on a Wisdom saving throw or be unable to speak until the spell ends. While the spell lasts, it is impossible for the target to cast a spell that includes a verbal component.",
-				"As an action, the creature can make a Wisdom check against your spell save DC to reclaim its voice and end this spell."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the extra damage increases by {@dice 1d6} for each slot level above 2nd."
-					]
-				}
+				"Your weapon pierces your enemy's very psyche, tearing the voice from its throat.",
+				"{@b Target:} Self",
+				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 1d6} psychic damage, and the creature you hit makes the save.",
+				"{@b Save:} Wisdom",
+				"{@b Fail:} {@condition Silenced|MOD}",
+				"{@b End:} {@variantrule Escape|MOD} (Wisdom), which ends the spell"
 			],
 			"damageInflict": [
 				"psychic"
 			],
 			"savingThrow": [
-				"wisdom"
-			],
-			"abilityCheck": [
 				"wisdom"
 			],
 			"classes": {
@@ -8758,7 +9972,48 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 1d6|2-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Silverflame Torch",
@@ -8795,15 +10050,17 @@
 				}
 			],
 			"entries": [
-				"You cannot use a spellcasting focus or component pouch to substitute for the material component of this spell.",
-				"You light the torch used as this spell's material component with a silver flame. For the duration, the torch sheds bright light in a 30-foot radius and dim light for an additional 30 feet. The magical light of this torch has a special property: it distorts and blurs its area. The area of bright light is considered lightly obscured to creatures outside of it.",
-				"As you cast the spell, or as an action while you hold the torch, you can release a burst of radiant energy from it. Each creature of your choice within 10 feet of you must succeed on a Dexterity saving throw or take {@damage 2d6} radiant damage. Then, the spell ends."
-			],
-			"entriesHigherLevel": [
+				"A torch ignites with brilliant silver flame, ready to burst in a flash of purifying radiance.",
+				"{@b Target:} Self",
+				"{@b Restrictions:} You can't use a focus or component pouch in place of the torch",
+				"{@b Effect:} The torch sheds bright light for 6 spaces and dim light for another 6. To creatures outside it, the area of bright light is {@quickref Vision and Light|PHB|2||lightly obscured}.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Action: Silver Burst",
 					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d6} for each slot level above 1st."
+						"While you hold the torch, release a burst of radiance. Creatures of your choice in an {@variantrule Aura|MOD} 2 around you make the save. This ends the spell. You can also do this as part of casting it.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@damage 2d6} radiant damage"
 					]
 				}
 			],
@@ -8828,7 +10085,56 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 2d6|1-9|1d6} damage per level."
+					]
+				}
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Soothing Hot Spring",
@@ -8868,19 +10174,12 @@
 				}
 			],
 			"entries": [
+				"{@b Target:} Range 6 Square 3, on the ground",
 				"Choose a 15-foot square area on the ground within range. That area sinks by 3 feet, and then fills in with comfortably hot, 3-foot deep water that lasts for the duration.",
 				"A creature that takes a short rest while bathing within the hot spring can complete the short rest in just 30 minutes, and regains the maximum number of hit points possible from any hit dice it spends during the rest, rather than rolling.",
 				"A creature that takes a long rest while bathing within the hot spring is cured of any diseases or poisons afflicting it, has its {@condition exhaustion} level reduced by 2, rather than 1, and gains 5 temporary hit points.",
 				"You can create a permanent hot spring by casting this spell in the same location every day for one year.",
 				"When the spell ends, the ground rises back to its previous position and the water dissipates."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the number of temporary hit points granted increases by 5 for each slot level above 4th"
-					]
-				}
 			],
 			"miscTags": [
 				"PRM",
@@ -8904,7 +10203,15 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 5th level or higher, the number of temporary hit points granted increases by 5 for each slot level above 4th"
+					]
+				}
+			]
 		},
 		{
 			"name": "Soulstrike",
@@ -8935,15 +10242,12 @@
 				}
 			],
 			"entries": [
-				"You transform yourself into a mass of radiant energy, and then dart along a 5-foot-wide, 30-foot long line extending from your location. You move along the line without provoking opportunity attacks, and each creature within the line must make a Dexterity saving throw. A creature takes {@damage 2d10} radiant damage on a failed save, or half as much damage on a successful one."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d10} for each slot level above 2nd."
-					]
-				}
+				"You become a streak of radiant energy, blazing through your enemies in the blink of an eye.",
+				"{@b Target:} Line 6",
+				"{@b Effect:} You become radiant energy and dart along the Line to its end, without provoking opportunity attacks.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 2d10} radiant damage",
+				"{@b Pass:} Half damage"
 			],
 			"damageInflict": [
 				"radiant"
@@ -8973,7 +10277,54 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 2d10|2-9|1d10} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 30,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Sphere of Judgement",
@@ -9013,13 +10364,24 @@
 				}
 			],
 			"entries": [
-				"You conjure a 10-foot-radius black sphere at an unoccupied location that you can see within range. The sphere sheds bright light in a 250-foot radius and dim light for an additional 250 feet, and it lasts for the duration.",
-				"The sphere is an object that has AC 20, 500 hit points, and immunity to bludgeoning, piercing, and slashing damage from nonmagical attacks. If it drops to 0 hit points, the spell ends.",
-				"When you cast the spell, you decide which creatures will be affected by it. There are no limitations on this decision\u2014it can be as specific or as broad as you'd like. You might have the spell affect creatures that are of a certain alignment or creature type, that follow a certain deity or leader, or that have done a specific crime or deed. These are just examples\u2014there are many more options that you could choose.",
-				"An affected creature that starts its turn within the bright light or enters it for the first time on a turn must make a Constitution saving throw. A creature takes {@damage 8d8} radiant damage on a failed save, or half as much damage on a successful one.",
-				"On each of your turns after you cast this spell, you can use your action to move the sphere up to 120 feet in a straight line in any direction. If you ram the sphere into a creature, that creature must make a Constitution saving throw, and the sphere stops moving this turn. The creature takes {@damage 5d8} bludgeoning damage plus {@damage 5d8} radiant damage on a failed save, or half as much damage on a successful one.",
-				"Whenever an affected creature dies while within the area of bright light, its essence is absorbed into the sphere. While the spell lasts, the creature can be restored to life only through the casting of {@spell wish|MOD}.",
-				"If you maintain your concentration on this spell for its whole duration, the absorbed creatures are relocated into the opal used as this spell's material component. Until the opal is destroyed or {@spell dispel magic|MOD} is cast upon it at 9th level, the creatures can be restored to life only through the casting of {@spell wish|MOD}."
+				"An ominous black orb rises into the sky, burning all those you judge guilty.",
+				"{@b Target:} Range 100 {@variantrule Nexus|MOD} ({@variantrule Aura|MOD} 50), Sight",
+				"{@b Effect:} Create a black Nexus ({@b {@style Orb|small-caps}}) with a radius of 2 spaces in an empty location. It sheds bright light in its Aura, and dim light for another 50 spaces. On cast, decide which creatures it judges. This can be as broad or as specific as you like, such as an alignment, a creature type, the followers of a deity or leader, or those who committed a certain crime. The {@b {@style Orb's|small-caps}} Aura is a {@variantrule Hazard|MOD} for these creatures.",
+				"{@b Save:} Constitution ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 8d8} radiant damage",
+				"{@b Pass:} Half damage",
+				{
+					"type": "inset",
+					"name": "Action: Move the Orb",
+					"entries": [
+						"Move the {@b {@style Orb|small-caps}} up to 24 spaces in a straight line in any direction. If you ram it into a creature, that creature makes the save, and the {@b {@style Orb|small-caps}} stops for the turn.",
+						"{@b Save:} Constitution",
+						"{@b Fail:} {@damage 5d8} bludgeoning damage and {@damage 5d8} radiant damage",
+						"{@b Pass:} Half damage"
+					]
+				},
+				"{@b Orb:} AC 20, 500 hit points, immune to bludgeoning, piercing and slashing damage from nonmagical attacks. At 0 hit points, the spell ends.",
+				"{@b Extra:} When a judged creature dies in the bright light, the {@b {@style Orb|small-caps}} absorbs its essence, and only {@spell wish|MOD} can bring it back while the spell lasts. If you maintain concentration for the whole duration, the absorbed creatures move into the opal used to cast this spell. Only {@spell wish|MOD} can bring them back until the opal is destroyed, or {@spell dispel magic|MOD} is cast on it at 9th level."
 			],
 			"damageInflict": [
 				"bludgeoning",
@@ -9053,7 +10415,92 @@
 						}
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 250,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"name": "Cast",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							},
+							{
+								"number": 5,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"name": "Move the Orb",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			]
 		},
 		{
 			"name": "Spirit Tracks",
@@ -9089,6 +10536,7 @@
 				}
 			],
 			"entries": [
+				"{@b Target:} {@variantrule Aura|MOD} 2",
 				"Divination magic radiates from you in a 10-foot radius centered on you, moving with you. When you cast this spell, you can choose to search for specific creature types, or search for tracks made by any creature. Until the spell ends, the tracks of creatures that walked on the ground within the spell's area during the last 24 hours are highlighted. The highlighted tracks have the same appearance as the footprints of the creatures that walked there, and they are colored based on the age of the tracks. The most recent tracks are colored white, which slowly transitions to yellow and then red as the tracks get older. The coloring is distinct enough to tell the age of the tracks down to the hour."
 			],
 			"classes": {
@@ -9152,10 +10600,20 @@
 				}
 			],
 			"entries": [
-				"You transmute your shield into a disk of solid, radiant energy. If the shield isn't magical already, it grants a +1 bonus to AC while you wield it. This bonus is in addition to the shield's normal bonus to AC.",
-				"When you cast the spell, and as a bonus action on any subsequent turn while you are wielding the shield, you can choose to throw it in a line that's 30 feet long and 5 feet wide extending from you in a direction you choose.",
-				"The shield passes through creatures, and stops moving once it hits a solid surface or reaches the end of the line, where it begins to float in place. Each creature in the line must make a Dexterity saving throw. A creature takes {@damage 4d8} radiant damage on a failed save, or half as much damage on a successful one.",
-				"While you are not wielding the shield, you can use your bonus action to cause it to return to you. The shield returns to you by the shortest possible route, moving around corners if necessary and passing through creatures. Each creature other than you along a 5-foot wide line following the shield's route must make a Dexterity saving throw. A creature takes {@damage 4d8} radiant damage on a failed save, or half as much damage on a successful one."
+				"Your shield becomes a blazing disk of solid sunlight, ready to cut through your enemies and return to your hand.",
+				"{@b Target:} Self",
+				"{@b Restrictions:} You must be wielding a shield",
+				"{@b Effect:} Your shield becomes a disk of radiant energy ({@b {@style Sundisk|small-caps}}). If it isn't already magical, it gives you another +1 to AC while you wield it. On cast, you can throw it as described below.",
+				{
+					"type": "inset",
+					"name": "Bonus Action: Throw or Recall",
+					"entries": [
+						"If you are wielding the {@b {@style Sundisk|small-caps}}, throw it in a {@variantrule Area Templates|MOD|Line 6}. It passes through creatures, and floats in place when it hits a solid surface or reaches the end. If you aren't, it returns to you by the shortest route, going around corners and through creatures. Either way, creatures other than you along its path make the save.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@damage 4d8} radiant damage",
+						"{@b Pass:} Half damage"
+					]
+				}
 			],
 			"damageInflict": [
 				"radiant"
@@ -9180,7 +10638,41 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"foundrySystem": {
+				"target.template.type": "line",
+				"target.template.size": 30,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Sunmotes",
@@ -9214,19 +10706,17 @@
 				}
 			],
 			"entries": [
-				"You conjure motes of sunlight that orbit around you.",
+				"Radiant motes of sunlight orbit around you, ready to shield your allies or expose your foes.",
 				"{@b Target:} Self",
-				"{@b Effect:} Gain 6 Charges (Motes), and the listed bonus action. The spell ends after all Motes are used.",
-				"{@b Bonus:} Expend 1 Mote and choose a creature within Range 12, imbuing them with the mote. If the target is friendly, the next attack against them has disadvantage. If hostile, they next attack made against them has advantage. After taking effect, the mote expires.",
-				"{@b Light:}: The Motes shed dim light in an Aura 1 area around you and any creature currently imbued with a Mote."
-			],
-			"entriesHigherLevel": [
+				"{@b Effect:} Gain 6 Charges ({@b {@style Motes|small-caps}}). The spell ends once they are all used.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Bonus Action: Throw a Mote",
 					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, you conjure four additional motes for each slot level above 1st."
+						"Expend 1 {@b {@style Mote|small-caps}} to imbue a creature within Range 12 with it. If the creature is friendly, the next attack against it has disadvantage. If it is hostile, the next attack against it has advantage. The {@b {@style Mote|small-caps}} then expires."
 					]
-				}
+				},
+				"{@b Extra:} The {@b {@style Motes|small-caps}} shed dim light in an {@variantrule Aura|MOD} 1 around you and around any creature imbued with one."
 			],
 			"classes": {
 				"fromClassList": [
@@ -9243,7 +10733,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+4 {@b {@style Motes|small-caps}} per level."
+					]
+				}
+			]
 		},
 		{
 			"name": "Sunwhip",
@@ -9278,18 +10777,14 @@
 				}
 			],
 			"entries": [
-				"You conjure a whip of solidified light.",
+				"A searing whip of solid sunlight springs into your hand, dazzling those it strikes.",
 				"{@b Target:} Self",
-				"{@b Effect:} Conjure a sunwhip, which is a simple melee weapon with which you are proficient. The sunwhip has Reach 15 and Finesse, and has a base damage of {@damage 3d8} radiant.",
-				"When you hit a creature with this weapon, they have disadvantage on the next attack roll they make before the start of your next turn, and also cannot make reactions before the start of your next turn.",
-				"If you lose possession of the weapon, it dissipates; you may use a bonus action to re-conjure the whip into your hand."
-			],
-			"entriesHigherLevel": [
+				"{@b Effect:} Conjure a {@b {@style Sunwhip|small-caps}} in your hand. It is a simple melee weapon with Finesse and a reach of 3 spaces, deals {@damage 3d8} radiant damage, and you are proficient with it. A creature hit by it can't take reactions until the start of your next turn, and has disadvantage on the next attack it makes before then.",
 				{
-					"name": "At Higher Levels",
-					"type": "entries",
+					"type": "inset",
+					"name": "Bonus Action: Re-conjure",
 					"entries": [
-						"When you cast this spell using a 5th- or 6th-level spell slot, the damage increases to {@dice 4d8}. When you cast it using a 7th- or 8th-level spell slot, the damage increases to {@dice 5d8}. When you cast it using a spell slot of 9th level, the damage increases to {@dice 6d8}."
+						"The {@b {@style Sunwhip|small-caps}} dissipates if you lose hold of it. Conjure it back into your hand."
 					]
 				}
 			],
@@ -9311,7 +10806,16 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"The damage becomes {@dice 4d8} with a 5th- or 6th-level slot, {@dice 5d8} with a 7th or 8th, or {@dice 6d8} with a 9th."
+					]
+				}
+			]
 		},
 		{
 			"name": "Thermal Burst",
@@ -9342,8 +10846,10 @@
 				}
 			],
 			"entries": [
-				"A burst of hot air expands around you. Each creature within range, other than you, must succeed on a Strength saving throw or be pushed 5 feet away from you and dealt 1 fire damage.",
-				"This spell's damage increases by {@dice 1d6} when you reach 5th level ({@dice 1d6 + 1}), 11th level ({@dice 2d6 + 1}), and 17th level ({@dice 3d6 + 1})"
+				"A scorching blast of hot air bursts from you, throwing back everyone around you.",
+				"{@b Target:} {@variantrule Aura|MOD} 1",
+				"{@b Save:} Strength",
+				"{@b Fail:} {@variantrule Push and Pull|MOD|Push 1}, and 1 fire damage"
 			],
 			"damageInflict": [
 				"fire"
@@ -9370,7 +10876,51 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d6} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(floor((@details.level + 1) / 6))d6 + 1"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Touch of Dawn",
@@ -9403,15 +10953,10 @@
 				}
 			],
 			"entries": [
-				"Your fingertips take on a golden hue as you attempt to touch another creature. Make a melee spell attack against the target. On a hit, the target takes {@damage 3d8} radiant damage, and has disadvantage on its next attack roll before the end of its next turn. If that attack still hits its target, the attack's damage is halved."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d8} for each slot level above 1st."
-					]
-				}
+				"Your fingertips blaze with the golden light of dawn, searing your foe and robbing its blows of strength.",
+				"{@b Target:} Touch",
+				"{@b Attack:} Melee",
+				"{@b Hit:} {@damage 3d8} radiant damage. The target has disadvantage on its next attack before the end of its next turn, and if that attack still hits, it deals half damage."
 			],
 			"damageInflict": [
 				"radiant"
@@ -9434,7 +10979,46 @@
 						"source": "PHB"
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d8|1-9|1d8} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Wall of Smoke",
@@ -9471,17 +11055,9 @@
 				}
 			],
 			"entries": [
-				"You conjure forth a wall of magical smoke.",
-				"{@b Target:} Range 12, Wall 6 Height 2",
-				"{@b Effect:} The Wall blocks sight but not movement."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, you can choose 1 creature within range for each slot level above 2nd. A chosen creature can see through the wall as if it only lightly obscured the area beyond it."
-					]
-				}
+				"A billowing wall of magical smoke rises up, hiding everything behind it.",
+				"{@b Target:} Range 12 Wall 6 Height 2",
+				"{@b Effect:} The wall blocks sight but not movement."
 			],
 			"areaTags": [
 				"W"
@@ -9501,6 +11077,22 @@
 						"source": "PHB"
 					}
 				]
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"Choose 1 creature within range per level. It can see through the wall as if it only {@quickref Vision and Light|PHB|2||lightly obscured} the area beyond."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "wall",
+				"target.template.size": 30,
+				"target.template.width": 5,
+				"target.template.height": 10,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -9535,15 +11127,9 @@
 				}
 			],
 			"entries": [
-				"The next time you hit a creature with a melee weapon attack during the duration, your weapon ignites with zealous fury, and the attack deals an additional {@damage 6d4} fire damage on a hit. Until the spell ends, you can't be {@condition charmed}, {@condition frightened}, or possessed by the target. Also, your melee weapon attacks against the target score a critical hit on a roll of 19 or 20."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 2d4} for each slot level above 3rd."
-					]
-				}
+				"Your weapon ignites with zealous fury, steeling your spirit against your foe and guiding you to its heart.",
+				"{@b Target:} Self",
+				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 6d4} fire damage. Until the spell ends, you can't be {@condition charmed}, {@condition frightened} or possessed by the creature you hit, and your melee weapon attacks against it score a critical hit on a 19 or 20."
 			],
 			"damageInflict": [
 				"fire"
@@ -9566,7 +11152,39 @@
 						}
 					}
 				]
-			}
+			},
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 6d4|4-9|2d4} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 4,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					}
+				}
+			]
 		}
 	]
 }

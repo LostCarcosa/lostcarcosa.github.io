@@ -1,22 +1,14 @@
-@use "../vars/vars";
-@use "../vars/vars-night";
-
 /* Lost Carcosa: spell layout; see `Renderer.spell.getLayoutMeta` */
 @layer vetools {
 	.rd-spell {
-		&__header {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-			gap: 2px 14px;
-			padding-bottom: 5px;
-		}
+		&__upcast {
+			margin-top: 9px;
+			padding-top: 7px;
+			border-top: 1px solid rgb(128 128 128 / 55%);
 
-		&__header-target {
-			grid-column: 1 / -1;
-			margin-top: 3px;
-			padding: 2px 7px;
-			border-left: 3px solid vars.$rgb-name-red;
-			background-color: rgb(130 32 0 / 9%);
+			> *:last-child {
+				margin-bottom: 0;
+			}
 		}
 
 		&__panel {
@@ -77,13 +69,6 @@
 
 		&__section-title {
 			font-size: 1.1em;
-		}
-	}
-
-	.ve-night-mode .rd-spell {
-		&__header-target {
-			border-left-color: vars-night.$rgb-name-red--night;
-			background-color: rgb(210 154 56 / 14%);
 		}
 	}
 }

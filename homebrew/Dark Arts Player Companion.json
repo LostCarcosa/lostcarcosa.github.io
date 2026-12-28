@@ -3508,9 +3508,13 @@
 				]
 			},
 			"entries": [
-				"You conjure a wall made of writhing bones and skeletons, which form a barrier that can grab and hold nearby foes.",
-				"{@b Target:} Wall 6 Height 2; Each tile is an Object (AC 10, HP 20, immune to poison/psychic) that can be destroyed.",
-				"{@b Effect:} Upon creation, any creature in the wall's space is shunted to one side of the wall (your choice). Whenever a creature starts its turn next to the wall, it must make a Strength saving throw or take {@damage 1d8} bludgeoning damage and become {@condition restrained}. At the start of subsequent turns, they may repeat the Strength save, taking another {@damage 1d8} bludgeoning on a failure or freeing itself on a success."
+				"A writhing wall of skeletons claws its way out of the ground, seizing anyone within reach.",
+				"{@b Target:} Range 18 Wall 6 Height 2",
+				"{@b Effect:} When the wall appears, creatures in its space are moved to one side of it (your choice). A creature that starts its turn next to the wall makes the save.",
+				"{@b Save:} Strength (at the start of a creature's turn next to the wall)",
+				"{@b Fail:} {@damage 1d8} bludgeoning damage and {@condition restrained}",
+				"{@b Pass:} No damage, and it is freed if it was {@condition restrained} by the wall",
+				"{@b Extra:} Each tile of the wall is an object with AC 10, 20 hit points, and immunity to poison and psychic damage."
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3531,6 +3535,55 @@
 			"areaTags": [
 				"MT",
 				"W"
+			],
+			"foundrySystem": {
+				"target.template.type": "wall",
+				"target.template.size": 30,
+				"target.template.width": 5,
+				"target.template.height": 10,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
 			]
 		},
 		{
@@ -3567,7 +3620,12 @@
 				]
 			},
 			"entries": [
-				"You draw out a portion of your own blood as you kiss another humanoid. As you cast the spell, you must spend a number of hit points. The target must make a Wisdom saving throw, and does so with advantage if you or your companions are fighting it. If it fails the saving throw, it is {@condition charmed} by you for 10 minutes for every hit point spent on the casting of the spell, ending early if you or your companions do anything harmful to it. The {@condition charmed} creature falls hopelessly in love with you. When the spell ends, the creature knows it was {@condition charmed} by you."
+				"Your blood-stained kiss enslaves a humanoid's heart, drowning it in hopeless love.",
+				"{@b Target:} Touch, 1 humanoid",
+				"{@b Effect:} Spend any number of hit points as you cast this.",
+				"{@b Save:} Wisdom, with advantage if you or your companions are fighting it",
+				"{@b Fail:} {@condition Charmed} by you for 10 minutes per hit point spent. It falls hopelessly in love with you.",
+				"{@b End:} The effect ends early if you or your companions do anything harmful to the target. When the spell ends, it knows that you {@condition charmed} it."
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3585,6 +3643,40 @@
 			],
 			"miscTags": [
 				"SCL"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "charmed"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "charmed",
+					"name": "Charmed",
+					"statuses": [
+						"charmed"
+					]
+				}
 			]
 		},
 		{
@@ -3639,6 +3731,7 @@
 				]
 			},
 			"entries": [
+				"{@b Target:} Range 3",
 				"You compel shadows to create one of the following effects at a point you can see within range:",
 				{
 					"type": "list",
@@ -3655,7 +3748,10 @@
 			"components": {
 				"v": true,
 				"s": true
-			}
+			},
+			"miscTags": [
+				"SGT"
+			]
 		},
 		{
 			"name": "Umbral Form",
@@ -3697,14 +3793,21 @@
 				]
 			},
 			"entries": [
-				"You transform a willing creature into an animated shadow, allowing them to move silently, blend into darkness, and slip through impossible cracks.",
+				"You transform a creature into a living shadow, silent, elusive and able to slip through the smallest crack.",
 				"{@b Target:} Touch",
-				"{@b Restrictions:} Must target a willing creature",
-				"{@b Effect:} The target, as well as everything its wearing/carrying, transforms into an animated shadow for the duration.",
-				"While in this form, the target has an AC of 18, its only method of movement is a walking and climbing speed of 20 feet, and it cannot jump or otherwise remove itself from the surface it moves on. This movement is completely noiseless, and allows the target to move up, down, and across vertical surfaces and upside down on ceilings. The target can enter and occupy the space of another creature.",
-				"It has advantage on Dexterity saving throws, Dexterity ({@skill Stealth}) checks, and is always hidden in darkness. The target can pass through small holes, narrow openings, and even mere cracks, though it treats liquids as though they were solid surfaces. The target can't fall and remains on the surface it was on even when {@condition stunned} or otherwise {@condition incapacitated}.",
-				"While in the shadowy form, the target can't talk or manipulate objects, and any objects it was carrying or holding can't be dropped, used, or otherwise interacted with. The target can't attack or cast spells.",
-				"{@b End:} The spell ends if the target is reduced to 0 hit points."
+				"{@b Restrictions:} Willing creature",
+				"{@b Effect:} The target and everything it wears or carries become an animated shadow:",
+				{
+					"type": "list",
+					"items": [
+						"It has AC 18, and its only movement is a walking and climbing speed of 4 spaces. It can't jump or leave the surface it moves on, but it can cross walls and ceilings, and is completely silent.",
+						"It can enter other creatures' spaces, and can pass through small holes, narrow openings and mere cracks. It treats liquids as solid surfaces.",
+						"It has advantage on Dexterity saves and Dexterity ({@skill Stealth}) checks, and is always hidden in darkness.",
+						"It can't fall, even while {@condition stunned} or otherwise {@condition incapacitated}.",
+						"It can't talk, attack, cast spells or manipulate objects. Objects it carries can't be dropped, used or otherwise interacted with."
+					]
+				},
+				"{@b End:} The spell ends if the target drops to 0 hit points."
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3753,7 +3856,11 @@
 				]
 			},
 			"entries": [
-				"You target a creature within range. The shadows of creatures within 5 feet of the target then turn against the first creature, attacking them from all sides. The target must make a Dexterity saving throw. The creature takes {@damage 3d6} necrotic damage for every creature within 5 feet of it of size Small or larger, up to a maximum of {@dice 24d6} on a failed save, or half damage on a successful one."
+				"The shadows of your foe's own companions rise against it, tearing at it from every side.",
+				"{@b Target:} Range 6",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 3d6} necrotic damage for each Small or larger creature within 1 space of the target, up to {@damage 24d6}",
+				"{@b Pass:} Half damage"
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3769,6 +3876,34 @@
 			],
 			"miscTags": [
 				"SCL"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3810,8 +3945,19 @@
 				]
 			},
 			"entries": [
-				"You draw out your own blood as well as the blood of corpses within 20 feet of you. You may choose to spend a number of hit points, and you may also gain the hit points needed from corpses within the radius, not including those of constructs, elementals, and undead. Each corpse that had a hit point maximum greater than or equal to 5 in life gives 5 hit points towards the casting, and then cannot be used to cast this spell again.",
-				"As a bonus action on your next turn, you can release the blood. Each creature within 20 feet of you must make a Dexterity saving throw. On a failed save, they take {@damage 4d6} + the number of hit points gained or spent as necrotic damage. On a successful save, they take half as much damage."
+				"Blood streams from you and the fallen around you, gathering into a crimson tide that crashes over your foes.",
+				"{@b Target:} {@variantrule Aura|MOD} 4",
+				"{@b Effect:} You can spend any number of hit points as you cast this, and can also draw them from corpses in the area. Each corpse that had a hit point maximum of 5 or more gives 5 hit points, and can't be used for this spell again. Constructs, elementals and undead don't count.",
+				{
+					"type": "inset",
+					"name": "Bonus Action: Release the Blood",
+					"entries": [
+						"On your next turn, release the blood. Creatures in the area make the save.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@damage 4d6} + the hit points spent and drawn as necrotic damage",
+						"{@b Pass:} Half damage"
+					]
+				}
 			],
 			"source": "DAPC",
 			"page": 31,
@@ -3822,15 +3968,6 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"type": "entries",
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d6} for each slot level above 3rd."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -3843,6 +3980,52 @@
 			"areaTags": [
 				"MT",
 				"R"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 4d6|3-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -3890,10 +4073,17 @@
 				]
 			},
 			"entries": [
-				"You transform your blood into a protective dome.",
-				"{@b Target:} Sphere 2, centered on self. Dome has HP equal to 20 + double the amount of hit points spent to cast this spell.",
-				"{@b Effect:} The boundary of the sphere forms a protective Dome. Creatures and objects cannot pass through the dome, and no line-of-effect can be drawn into or out of it. Any harmful effect that would pass through or extend through the dome instead hits the dome, damaging it and halting. The dome automatically fails all saving throws, is automatically hit by attacks, and is immune to psychic damage. As long as the Dome exists, you may use your action to spend any number of your hit points and add this amount to the Dome's current hit points.",
-				"The dome is semi-transparent. It can be seen through, but things seen through the walls appear distorted and blurred with the red color of the dome."
+				"Your blood rises into a crimson dome, shielding everyone inside from the outside world.",
+				"{@b Target:} Sphere 2, centered on Self",
+				"{@b Effect:} The boundary of the sphere is a {@b {@style Dome|small-caps}} with hit points equal to 20 + twice the hit points spent on this spell. Creatures, objects and line of effect can't pass through it. A harmful effect that would pass or extend through it hits the {@b {@style Dome|small-caps}} instead, damaging it and stopping there.",
+				{
+					"type": "inset",
+					"name": "Action: Feed the Dome",
+					"entries": [
+						"Spend any number of your hit points to add that amount to the {@b {@style Dome|small-caps}}'s current hit points."
+					]
+				},
+				"{@b Extra:} The {@b {@style Dome|small-caps}} fails all saves, is hit automatically by attacks, and is immune to psychic damage. It is semi-transparent: things seen through it are distorted, blurred and tinted red."
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -3904,17 +4094,23 @@
 				"v": true,
 				"s": true
 			},
+			"miscTags": [
+				"SCL"
+			],
 			"entriesHigherLevel": [
 				{
-					"name": "At Higher Levels",
+					"type": "entries",
+					"name": "Upcast",
 					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the dome's base hit point value increases by 10 for each slot level above 4th."
+						"+10 base hit points for the {@b {@style Dome|small-caps}} per level."
 					]
 				}
 			],
-			"miscTags": [
-				"SCL"
-			]
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Sanguine Rope",
@@ -3956,22 +4152,58 @@
 				"s": true
 			},
 			"entries": [
-				"You draw out a portion of your blood, forming it into a rope that you can use to either pull yourself to a location, or pull an object or creature to you. As you cast the spell, you must spend a number of hit points. Then, you immediately send the rope to grab a target that you can see within a range equal to 5 times the number of hit points spent. Once you grab a target, you can either pull yourself to a location within 5 feet of the target, or you can attempt to pull the target to a location within 5 feet of you. In order to pull the target to you, it must weigh less than 100 pounds, and if it is a creature it can make a Strength saving throw to avoid being pulled. If you pull yourself to a target, you move in a straight line towards the target and take opportunity attacks as normal."
-			],
-			"entriesHigherLevel": [
+				"A rope of your own blood lashes out, hauling your target to you or you to it.",
+				"{@b Target:} Range 1 per hit point spent, Sight, a creature or object",
+				"{@b Effect:} Spend any number of hit points as you cast this. The rope grabs the target. Then choose one:",
 				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the amount of weight you can pull increases by 100 pounds for each slot level above 2nd."
+					"type": "list",
+					"items": [
+						"{@b Swing:} You are pulled in a straight line to a space within 1 space of the target. This movement provokes opportunity attacks as normal.",
+						"{@b Haul:} The target is pulled to a space within 1 space of you. It must weigh less than 100 pounds, and if it is a creature, it makes the save."
 					]
-				}
+				},
+				"{@b Save:} Strength (Haul)",
+				"{@b Fail:} It is pulled to you"
 			],
 			"areaTags": [
 				"ST"
 			],
 			"miscTags": [
 				"FMV",
-				"SCL"
+				"SCL",
+				"SGT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+100 pounds of weight you can pull per level."
+					]
+				}
+			],
+			"savingThrow": [
+				"strength"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4030,8 +4262,9 @@
 				]
 			},
 			"entries": [
-				"You gain the ability to blink from one shadow to another. When you are in dim light or darkness, you can use 5 feet of movement to teleport up to 30 feet to an unoccupied space you can see that is also in dim light or darkness.",
-				"You can use this teleportation ability twice per round for the duration."
+				"You become one with the dark, blinking from shadow to shadow in the space of a breath.",
+				"{@b Target:} Self",
+				"{@b Effect:} Twice per round, while you are in dim light or darkness, you can spend 1 space of movement to teleport up to 6 spaces to an empty space you can see that is also in dim light or darkness."
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4080,11 +4313,11 @@
 				]
 			},
 			"entries": [
-				"You rip the shadows from four creatures, animating them into malicious wraiths.",
-				"{@b Target:} Range 12, 4 Targets, Sight",
-				"{@b Effect:} Create one Summon ({@creature shadow|MM}) per target in a free space next to them. The creature that a shadow was created from is referred to as its Host.",
-				"{@b Summon:} Each Shadow acts immediately before their Host, and seeks only to attack them. Shadows can only take the Strength Drain and Dash actions, and always spend their turns moving directly toward their Host (even through hazardous terrain) and attacking them.",
-				"The Host does not cast a shadow while their Shadow is separate. If the Shadow is killed, the Host resumes casting a shadow after 1 minute. If the Host dies, their Shadow disappears."
+				"You rip the shadows from your enemies, twisting them into malicious wraiths that hunt their former owners.",
+				"{@b Target:} Range 12, 4 creatures, Sight",
+				"{@b Effect:} Create one {@variantrule Summon|MOD} ({@creature shadow|MM}) in a free space next to each target. The target becomes that {@b {@style Shadow|small-caps}}'s {@b {@style Host|small-caps}}, and casts no shadow of its own.",
+				"{@b Shadows:} The {@b {@style Shadows|small-caps}} don't obey you, and only act as described here. Each {@b {@style Shadow|small-caps}} acts immediately before its {@b {@style Host|small-caps}}, and seeks only to attack it. It can only take the Strength Drain and {@action Dash} actions, and always spends its turn moving directly toward its {@b {@style Host|small-caps}} (even through hazardous terrain) and attacking it.",
+				"{@b End:} If a {@b {@style Shadow|small-caps}} is killed, its {@b {@style Host|small-caps}} casts a shadow again after 1 minute. If a {@b {@style Host|small-caps}} dies, its {@b {@style Shadow|small-caps}} disappears."
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4092,19 +4325,21 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using certain higher level spell slots, you can target more creatures: twice as many with a 6th-level slot and three times as many with an 8th-level slot."
-					]
-				}
-			],
 			"areaTags": [
 				"MT"
 			],
 			"miscTags": [
+				"SGT",
 				"SMN"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"Twice as many targets with a 6th-level slot, or three times as many with an 8th-level slot."
+					]
+				}
 			]
 		},
 		{
@@ -4147,8 +4382,18 @@
 				]
 			},
 			"entries": [
-				"You create a scythe out of necrotic energy in your free hands. The scythe is a large weapon, requires both hands to wield, and lasts for the duration. If you let go of the scythe, it disappears, but you can conjure it again as a bonus action.",
-				"When you attack using the scythe, you may make melee spell attacks instead of melee weapon attacks. Whenever you hit a creature with the scythe, the target takes {@damage 2d6} necrotic damage, and you gain temporary hit points equal to half the damage dealt."
+				"A scythe of pure necrotic energy forms in your hands, reaping the life from those it strikes.",
+				"{@b Target:} Self",
+				"{@b Effect:} A {@b {@style Scythe|small-caps}} of necrotic energy appears in your hands. It is a large weapon that needs both hands. If you let go of it, it disappears. When you attack with it, you can make a melee spell attack instead of a melee weapon attack.",
+				"{@b Attack:} Melee, with the {@b {@style Scythe|small-caps}}",
+				"{@b Hit:} {@damage 2d6} necrotic damage, and you gain temporary hit points equal to half the damage dealt",
+				{
+					"type": "inset",
+					"name": "Bonus Action: Reform the Scythe",
+					"entries": [
+						"Create the {@b {@style Scythe|small-caps}} again."
+					]
+				}
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4157,14 +4402,6 @@
 				"s": true,
 				"m": "a piece of a scythe blade"
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d6} for each slot level above 1st."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -4173,6 +4410,45 @@
 			],
 			"spellAttack": [
 				"M"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 2d6|1-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
 			]
 		},
 		{
@@ -4211,10 +4487,11 @@
 				]
 			},
 			"entries": [
-				"You cause a creature of your choice to be overtaken by {@condition exhaustion}.",
+				"A pallid ray drains the strength from your victim, dragging it down into crushing exhaustion.",
 				"{@b Target:} Range 2",
-				"{@b Save:} Constitution",
-				"{@b Fail:} Target gains one level of {@condition exhaustion}, and at the end of their turns, repeats the save. They gain one more level of exhaustion if they fail (to a max of 4), but the spell ends if they pass."
+				"{@b Save:} Constitution (on cast, and at the end of each of the target's turns)",
+				"{@b Fail:} It gains a level of exhaustion, to a maximum of 4",
+				"{@b Pass:} The spell ends"
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4230,6 +4507,26 @@
 			],
 			"conditionInflict": [
 				"exhaustion"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4273,9 +4570,17 @@
 				]
 			},
 			"entries": [
-				"You transform up to ten {@creature bat|MM|bats}, {@creature rat|MM|rats}, or {@creature raven|MM|ravens}, three {@creature quipper|MM|quippers}, five insects, or one {@creature poisonous snake|MM} within range into swarms of shadowy replicas for the duration. Each creature becomes a swarm, as described in the monster manual.",
-				"Each creature obeys your verbal commands, and in combat, they act on your tum each round. The DM has the statistics for these creatures and resolves their actions and movement.",
-				"A creature remains a swarm for the duration, until it drops to 0 hit points, or until you use an action to dismiss the effect on it."
+				"Tiny creatures burst apart into swarms of shadowy replicas, each one eager to serve you.",
+				"{@b Target:} Range 4, up to 10 {@creature bat|MM|bats}, {@creature rat|MM|rats} or {@creature raven|MM|ravens}, 3 {@creature quipper|MM|quippers}, 5 insects, or 1 {@creature poisonous snake|MM}",
+				"{@b Effect:} Each target becomes a swarm of shadowy replicas of itself, as described in the Monster Manual. They obey your verbal commands, and act on your turn. The DM has their statistics, and resolves their actions and movement.",
+				{
+					"type": "inset",
+					"name": "Action: Dismiss",
+					"entries": [
+						"End the effect on one of them."
+					]
+				},
+				"{@b End:} A creature returns to normal when it drops to 0 hit points."
 			],
 			"source": "DAPC",
 			"page": 29,
@@ -4307,7 +4612,13 @@
 			},
 			"duration": [
 				{
-					"type": "instant"
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1,
+						"upTo": true
+					},
+					"concentration": true
 				}
 			],
 			"classes": {
@@ -4323,7 +4634,12 @@
 				]
 			},
 			"entries": [
-				"You draw out your blood, turning it into rain that pours down over a 45-foot radius area within range. As you cast this spell, you must spend a number of hit points. A creature that starts its turn in the area must make a Dexterity saving throw. On a failed save, a target takes {@damage 4d6} + half the number of hit points spent as necrotic damage, and its movement speed is slowed by 5 feet for the duration of the spell. On a success, the target takes half as much damage and is not slowed. The slow can stack with itself, but it cannot reduce a creature's speed below half."
+				"You hurl your own blood into the sky, where it falls as a crimson rain that saps the life from all it touches.",
+				"{@b Target:} Range 30 Circle 9",
+				"{@b Effect:} Spend any number of hit points as you cast this. The area is a {@variantrule Hazard|MOD}.",
+				"{@b Save:} Dexterity ({@variantrule Hazard|MOD})",
+				"{@b Fail:} {@damage 4d6} + half the hit points spent as necrotic damage, and its speed is reduced by 1 space until the spell ends. This reduction stacks, but can't bring its speed below half.",
+				"{@b Pass:} Half damage"
 			],
 			"source": "DAPC",
 			"page": 29,
@@ -4334,14 +4650,6 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 7th level or higher, the damage increases by {@dice 1d6} for each slot level above 6th."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -4353,6 +4661,52 @@
 			],
 			"miscTags": [
 				"SCL"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 4d6|6-9|1d6} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "circle",
+				"target.template.size": 45,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4390,7 +4744,12 @@
 				]
 			},
 			"entries": [
-				"You cause the corpse of a creature to explode into a burst of necrotic energy. Choose a corpse within range. The creature and everything it is wearing and carrying, except magic items, are reduced to black dust. The creature can be restored to life only by means of a reincarnate, true resurrection, or a wish spell. Each creature within 5 feet of the target must succeed on a Dexterity saving throw or take {@damage 3d8} necrotic damage."
+				"You unleash the death lingering inside a corpse, making it explode in a burst of necrotic energy.",
+				"{@b Target:} Range 6, a corpse",
+				"{@b Effect:} The corpse and everything it wears and carries, except magic items, turn to black dust. Creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 3d8} necrotic damage",
+				"{@b Extra:} The dead creature can only be brought back by {@spell reincarnate|MOD}, {@spell true resurrection|MOD} or {@spell wish|MOD}."
 			],
 			"source": "DAPC",
 			"page": 29,
@@ -4398,14 +4757,6 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d8} for each slot level above 2nd"
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -4417,6 +4768,52 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d8|2-9|1d8} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4438,7 +4835,13 @@
 			},
 			"duration": [
 				{
-					"type": "instant"
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1,
+						"upTo": true
+					},
+					"concentration": true
 				}
 			],
 			"classes": {
@@ -4454,10 +4857,13 @@
 				]
 			},
 			"entries": [
-				"This spell dominates the minds and bodies of humanoids, consuming them in a frenzy of death. As you cast the spell, you must spend a number of hit points. Roll {@dice 14d8} and add twice the number of hit points spent to the roll; the total is how many hit points of creatures this spell can affect. Humanoids within 30 feet of a point you choose within range are affected in ascending order of their current hit points (ignoring {@condition unconscious} creatures).",
-				"Starting with the creature that has the lowest current hit points, each creature affected by this spell is under your control until the spell ends. Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected. Creatures immune to being {@condition charmed} aren't affected by this spell.",
-				"On each of your turns, you can issue commands to the creatures under your control, directing them where to move and attack. If a creature doesn't receive orders from you, they attack the closest creature to them. If a creature hasn't made an attack by the end of its turn, the spell ends for them.",
-				"If you maintain your concentration on this spell for its whole duration, each creature that is still under the spell's effect when the spell ends dies."
+				"You seize the minds and bodies of a crowd, driving them into a frenzy that ends only in death.",
+				"{@b Target:} Range 18 Sphere 6",
+				"{@b Restrictions:} Only affects humanoids",
+				"{@b Effect:} Spend any number of hit points as you cast this. Roll {@dice 14d8}, and add twice the hit points spent. This is the total number of hit points of creatures that the spell can affect. Start with the humanoid in the area that has the lowest current hit points, ignoring {@condition unconscious} ones. If its hit points are no higher than the total, it is under your control. Subtract its hit points from the total, then move on to the next lowest.",
+				"{@b Immunity:} {@variantrule Charm Effect|MOD}",
+				"{@b Control:} On each of your turns, you can tell the creatures you control where to move and what to attack. Without orders, they attack the closest creature.",
+				"{@b End:} The spell ends for a creature that hasn't made an attack by the end of its turn. If you maintain concentration for the whole duration, each creature that is still affected when the spell ends dies."
 			],
 			"source": "DAPC",
 			"page": 29,
@@ -4474,7 +4880,12 @@
 			"areaTags": [
 				"MT",
 				"R"
-			]
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Maim",
@@ -4506,7 +4917,12 @@
 				]
 			},
 			"entries": [
-				"You touch a creature, transferring a virulent disease into their body. The target must make a Constitution saving throw. On a failed save, it takes {@damage 8d4} necrotic damage, or half as much damage on a successful save. The damage can't reduce a target's hit points below 1. If the target fails the saving throw, it can't take reactions for the next 10 minutes as the disease clouds their brain. Any effect that removes a disease allows a creature to remove the secondary effect."
+				"Your touch plants a virulent disease in a creature, clouding its mind and ravaging its body.",
+				"{@b Target:} Touch",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 8d4} necrotic damage, and it can't take reactions for 10 minutes. Any effect that removes a disease ends this early.",
+				"{@b Pass:} Half damage",
+				"{@b Extra:} This damage can't reduce the target below 1 hit point."
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -4515,14 +4931,6 @@
 				"s": true,
 				"m": "flake of skin or bone from an undead"
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 2d4} for each slot level above 3rd."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -4531,6 +4939,47 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 8d4|3-9|2d4} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4576,8 +5025,12 @@
 				]
 			},
 			"entries": [
-				"You create a binding thread that ties your soul to the soul of creature within 5 feet of you. If that creature moves more than 5 feet away from you, it must succeed on a Charisma saving throw or take {@damage 2d6} necrotic damage, and the spell ends. The spell also ends if you move more than 5 feet away from the creature.",
-				"The spell's damage increases by {@dice 2d6} when you reach 5th level ({@dice 4d6}), 11th level ({@dice 6d6}), and 17th level ({@dice 8d6})."
+				"You bind your soul to another's with a gossamer thread, which tears painfully if it strays.",
+				"{@b Target:} Range 1",
+				"{@b Effect:} You tie your soul to the target's. If the target moves more than 1 space away from you, it makes the save, and the spell ends.",
+				"{@b Save:} Charisma",
+				"{@b Fail:} {@damage 2d6} necrotic damage",
+				"{@b End:} The spell also ends if you move more than 1 space away from the target."
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -4594,6 +5047,47 @@
 			"areaTags": [
 				"ST",
 				"R"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 2d6} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4639,8 +5133,12 @@
 				]
 			},
 			"entries": [
-				"Two bolts of necrotic energy shoot from your fingertips towards a single creature within range. Make two ranged spell attacks against the target. On a hit, the target takes {@damage 1d4} necrotic damage. If both bolts hit the target, they strike simultaneously as a single instance of damage, and the target's hit point maximum is reduced by an amount equal to the necrotic damage it took. The target's hit point maximum returns to normal after 10 minutes.",
-				"The spell's damage increases by {@dice 1d4} when you reach 5th level ({@dice 2d4}), 11th level ({@dice 3d4}), and 17th level ({@dice 4d4})."
+				"Twin bolts of necrotic energy rake across your victim, tearing at its very life force.",
+				"{@b Target:} Range 6",
+				"{@b Effect:} Make two attacks against the target.",
+				"{@b Attack:} Ranged",
+				"{@b Hit:} {@damage 1d4} necrotic damage",
+				"{@b Extra:} If both hit, they count as a single instance of damage, and the target's hit point maximum is reduced by the damage it took for 10 minutes."
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -4656,6 +5154,45 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d4} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -4676,7 +5213,13 @@
 			},
 			"duration": [
 				{
-					"type": "instant"
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 10,
+						"upTo": true
+					},
+					"concentration": true
 				}
 			],
 			"classes": {
@@ -4692,13 +5235,14 @@
 				]
 			},
 			"entries": [
-				"Until the spell ends, shadows swirl around you, and you gain the following benefits:",
+				"Living shadows swirl around you, hiding you from sight and making the darkness your domain.",
+				"{@b Target:} Self",
+				"{@b Effect:} At the start of each of your turns, you become {@condition invisible}, until you attack or cast a spell. You can see normally in darkness, magical or not, for 24 spaces.",
 				{
-					"type": "list",
-					"items": [
-						"At the start of each of your turns, you turn {@condition invisible}. If you attack or cast a spell, this invisibility ends.",
-						"You can see normally in darkness, both magical and nonmagical, to a distance of 120 feet.",
-						"You can use your action to create a 15-foot radius sphere of magical darkness centered on a point you can see within 60 feet of you, as per the darkness spell. This darkness lasts for the duration, or until you activate this ability again."
+					"type": "inset",
+					"name": "Action: Spread the Dark",
+					"entries": [
+						"Create a {@variantrule Area Templates|MOD|Sphere 3} of magical darkness within Range 12, Sight, as the {@spell darkness} spell. It lasts until the spell ends, or until you do this again."
 					]
 				}
 			],
@@ -4743,7 +5287,10 @@
 				]
 			},
 			"entries": [
-				"You touch a creature, inflicting them with negative energy and racking them with excruciating pain. The target must succeed on a Constitution saving throw or take {@damage 1d10} necrotic damage and become {@condition incapacitated} with pain until the start of your next turn."
+				"Your touch sends excruciating pain through a creature's body, leaving it helpless.",
+				"{@b Target:} Touch",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 1d10} necrotic damage, and {@condition incapacitated} until the start of your next turn"
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -4762,6 +5309,48 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "incapacitated"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "incapacitated",
+					"name": "Incapacitated",
+					"statuses": [
+						"incapacitated"
+					]
+				}
 			]
 		},
 		{
@@ -4800,7 +5389,10 @@
 				]
 			},
 			"entries": [
-				"You imbue a weapon with a portion of your life force, spending a number of hit points as you cast the spell. The first time you hit with a melee weapon attack during this spell's duration, the attack deals additional necrotic damage equal to {@dice 2d4} + the number of hit points spent."
+				"Your weapon drinks deep of your own blood, repaying the pain with a vicious, necrotic blow.",
+				"{@b Target:} Self",
+				"{@b Effect:} Spend any number of hit points as you cast this.",
+				"{@b {@variantrule Imbue|MOD} (Melee):} +{@damage 2d4} + the hit points spent as necrotic damage."
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -4811,16 +5403,40 @@
 				"v": true,
 				"s": true
 			},
+			"damageInflict": [
+				"necrotic"
+			],
 			"entriesHigherLevel": [
 				{
-					"name": "At Higher Levels",
+					"type": "entries",
+					"name": "Upcast",
 					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d4} for each slot level above 2nd."
+						"+{@scaledamage 2d4|2-9|1d4} damage per level."
 					]
 				}
 			],
-			"damageInflict": [
-				"necrotic"
+			"foundryActivities": [
+				{
+					"type": "damage",
+					"activation": {
+						"type": "bonus"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
 			]
 		},
 		{
@@ -4868,11 +5484,12 @@
 				]
 			},
 			"entries": [
-				"You draw out a portion of your blood, infecting it with a vile poison before causing it to streak towards your foes.",
-				"{@b Target:} Range 12, Sight; targets one creature per 5 hit points spent on this spell.",
+				"You corrupt your own blood into a virulent plague, sending it streaking into the veins of your foes.",
+				"{@b Target:} Range 12, Sight, 1 creature per 5 hit points spent",
 				"{@b Save:} Constitution",
-				"{@b Fail:} {@damage 6d8} necrotic and becomes {@condition poisoned}. While poisoned, they cannot regain hit points, and whenever they take bludgeoning, peircing, or slashing damage, they take an extra {@damage 2d8} necrotic damage. Target may repeat the save at the end of their turns, ending the effect on a success.",
-				"{@b Pass:} Half damage, and is {@condition poisoned} (with above rider effects) until the end of their next turn."
+				"{@b Fail:} {@damage 6d8} necrotic damage, and {@b {@style Plagued|small-caps}}: it is {@condition poisoned}, can't regain hit points, and takes an extra {@damage 2d8} necrotic damage whenever it takes bludgeoning, piercing or slashing damage",
+				"{@b Pass:} Half damage, and {@b {@style Plagued|small-caps}} until the end of its next turn",
+				"{@b End:} {@variantrule Save Ends|MOD}"
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -4887,20 +5504,73 @@
 			"conditionInflict": [
 				"poisoned"
 			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 8th level or higher, the initial damage increases by {@dice 1d8} for each slot level above 7th."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
 			"areaTags": [
 				"ST",
 				"MT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 6d8|7-9|1d8} initial damage per level."
+					]
+				}
+			],
+			"miscTags": [
+				"SGT"
+			],
+			"savingThrow": [
+				"constitution"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "poisoned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "poisoned",
+					"name": "Poisoned",
+					"statuses": [
+						"poisoned"
+					]
+				}
 			]
 		},
 		{
@@ -4946,9 +5616,13 @@
 				]
 			},
 			"entries": [
-				"When you cast this spell, you bury a humanoid hand into a patch of loose earth at least 5 feet in diameter to conceal it. The area is nearly undisturbed and requires a successful Intelligence ({@skill Investigation}) check against your spell save DC to be found.",
-				"The hand animates when a medium or smaller creature walks over the area of earth. You can further refine the trigger so the spell activates only under certain circumstances or according to physical characteristics (such as height or weight), creature kind (for example, the spell could be set to affect aberrations or drow), or alignment. You can also set conditions for creatures that don't trigger the spell, such as those who say a certain password.",
-				"When the hand animates, it attempts to grab whatever creature triggered it. That creature must succeed on a Strength saving throw or take {@damage 2d6} bludgeoning damage and become {@condition restrained} as the hand grasps it with an inhumanly strong grip. The creature can use an action on its turn to make a Strength check against your spell save DC, freeing itself on a success. Once the hand has animated for 1 minute, the spell ends, and the hand returns to normal. If the creature dies while {@condition restrained}, the hand pulls it underground, burying it."
+				"A severed hand waits beneath the earth, ready to drag the unwary down into the grave.",
+				"{@b Target:} Range 2, a patch of loose earth at least 1 space wide",
+				"{@b Effect:} Bury a humanoid hand in the earth, which becomes a {@variantrule Trap|MOD}. When it is triggered, the creature that triggered it makes the save.",
+				"{@b Trigger:} A Medium or smaller creature moves over it. You can narrow this by circumstance, physical characteristics (such as height or weight), creature type or alignment, and can set conditions for creatures that don't trigger it, such as a password.",
+				"{@b Save:} Strength",
+				"{@b Fail:} {@damage 2d6} bludgeoning damage and {@condition restrained}. If the creature dies while restrained, the hand pulls it underground and buries it.",
+				"{@b End:} {@variantrule Escape|MOD} (Strength). The spell ends 1 minute after the hand is triggered."
 			],
 			"source": "DAPC",
 			"components": {
@@ -4967,6 +5641,48 @@
 			],
 			"savingThrow": [
 				"strength"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "minute"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
 			]
 		},
 		{
@@ -5013,11 +5729,23 @@
 				]
 			},
 			"entries": [
-				"Your body begins to flicker in and out of existence as shadow magic envelops you.",
+				"Shadow magic envelops your body, making you flicker in and out of existence.",
 				"{@b Target:} Self",
-				"You gain the following actions for the spell's duration:",
-				"{@b Bonus:} You can teleport 5 feet.",
-				"{@b Reaction:} When hit by an attack, you can use a reaction to attempt to teleport out of harms way. Roll a {@dice d20}; on a 10 or lower, the attack misses and you teleport 5 feet. Otherwise, the attack hits and you teleport afterward. If the d20 rolls a 1 or a 2, the spell ends afterward."
+				{
+					"type": "inset",
+					"name": "Bonus Action: Flicker",
+					"entries": [
+						"Teleport 1 space."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Reaction: Slip Away",
+					"entries": [
+						"{@b Trigger:} An attack hits you",
+						"Roll a {@dice d20}. On a 10 or lower, the attack misses and you teleport 1 space. Otherwise it hits, and you teleport 1 space afterward. If you rolled a 1 or 2, the spell then ends."
+					]
+				}
 			],
 			"source": "DAPC",
 			"page": 27,
@@ -5066,8 +5794,11 @@
 				]
 			},
 			"entries": [
-				"Choose two creatures within range that are within 5 feet of each other. Each target must succeed on a Dexterity saving throw or take {@damage 1d4} necrotic damage as their shadows lash out at each other. If one of the creatures moves before the start of your next turn, both targets must repeat the saving throw as the shadows lash out again, dealing another {@damage 1d4} necrotic damage.",
-				"The spell's damage increases by {@dice 1d4} when you reach 5th level ({@dice 2d4}), 11th level ({@dice 3d4}), and 17th level ({@dice 4d4})."
+				"Two creatures' shadows come alive and lash out viciously at each other.",
+				"{@b Target:} Range 6, 2 creatures within 1 space of each other",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 1d4} necrotic damage",
+				"{@b Extra:} If either creature moves before the start of your next turn, both make the save again, taking another {@damage 1d4} necrotic damage on a failure."
 			],
 			"source": "DAPC",
 			"page": 27,
@@ -5083,6 +5814,47 @@
 			],
 			"areaTags": [
 				"MT"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d4} to both damage rolls at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -5120,7 +5892,12 @@
 				]
 			},
 			"entries": [
-				"You open a deep wound on your body, draining the life of another creature as your own blood leaves your body. As you cast the spell, you must spend a number of hit points. The creature must then make a Constitution saving throw. The creature takes {@damage 12d12} + double the number of hit points spent as necrotic damage on a failed save, or half as much damage on a successful one."
+				"You tear open your own flesh, ripping the life from a creature in a torrent of blood.",
+				"{@b Target:} Range 6",
+				"{@b Effect:} Spend any number of hit points as you cast this.",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 12d12} + twice the hit points spent as necrotic damage",
+				"{@b Pass:} Half damage"
 			],
 			"source": "DAPC",
 			"page": 27,
@@ -5139,6 +5916,34 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 12,
+								"denomination": 12,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -5180,7 +5985,13 @@
 				]
 			},
 			"entries": [
-				"You open a wound on your body, shooting out a thread of blood between yourself and a creature within range. As you cast the spell, you must spend a number of hit points. The creature must then succeed on a Dexterity saving throw or take {@damage 7d6} + the number of hit points spent as necrotic damage; on a failure, they take half damage. If this damage brings the target to 0 hit points, half the hit point cost is refunded as blood drains through the thread back into your body."
+				"A crimson thread springs from your open wound, hungrily draining your victim's life force.",
+				"{@b Target:} Range 12",
+				"{@b Effect:} Spend any number of hit points as you cast this.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 7d6} + the hit points spent as necrotic damage",
+				"{@b Pass:} Half damage",
+				"{@b Extra:} If this damage brings the target to 0 hit points, half of the hit points you spent are refunded."
 			],
 			"source": "DAPC",
 			"page": 27,
@@ -5191,14 +6002,6 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 5th level or higher, the damage increases by {@dice 2d6} for each slot level above 4th."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -5207,6 +6010,47 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 7d6|4-9|2d6} damage per level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -5261,19 +6105,10 @@
 				]
 			},
 			"entries": [
-				"You conjure up a small dome of darkness, filled with a glorious mirror of the night sky.",
+				"A dome of magical darkness descends, its interior a glorious mirror of the night sky.",
 				"{@b Target:} Range 12 Sphere 3",
-				"{@b Effect:} The boundary of the Sphere is magical darkness; creatures cannot see into or out of the Sphere, unless they can see through magical darkness. Creatures on the boundary of the sphere are unaffected.",
-				"The interior of the sphere is dim light, and shows an accurate reprsentation of the night sky, including the current location of the stars. Nonmagical light cannot illuminate the inside, or pierce the boundary.",
-				"If any of this spell's area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled."
-			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell at 3rd level or higher, the radius of the sphere is increased by 2 spaces for every level above 2nd."
-					]
-				}
+				"{@b Effect:} The boundary of the sphere is magical darkness. Creatures can't see into or out of the sphere unless they can see through magical darkness, though creatures on the boundary are unaffected. The inside is dim light, and nonmagical light can't illuminate it or pierce the boundary.",
+				"{@b Extra:} If any of the area overlaps an area of light created by a spell of 2nd level or lower, that spell is dispelled. The sky inside shows the current positions of the stars."
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5284,7 +6119,21 @@
 			},
 			"areaTags": [
 				"H"
-			]
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+2 spaces of radius per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Cruorwhip",
@@ -5328,8 +6177,25 @@
 				]
 			},
 			"entries": [
-				"You create a whip out of your own blood in your free hand. By spending a number of hit points, you create a whip similar in size and shape to a normal whip. If you let go of the whip, it disappears, but you can recreate it again as a bonus action.",
-				"You can use your action to make a melee spell attack with the whip. For every 5 hit points spent in the casting of this spell the reach increases by 5 feet, with a minimum health cost of 5 hit points. On a hit, the target takes {@damage 2d6} necrotic damage."
+				"Your own blood lashes out from your palm as a crimson whip, hungry for the life of others.",
+				"{@b Target:} Self",
+				"{@b Effect:} Spend 5 or more hit points as you cast this. A {@b {@style Whip|small-caps}} of blood appears in your free hand, about the size of a normal whip. Its reach increases by 1 space for every 5 hit points spent. If you let go of it, it disappears.",
+				{
+					"type": "inset",
+					"name": "Action: Lash",
+					"entries": [
+						"Attack a creature within the reach of the {@b {@style Whip|small-caps}}.",
+						"{@b Attack:} Melee",
+						"{@b Hit:} {@damage 2d6} necrotic damage"
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Bonus Action: Reform the Whip",
+					"entries": [
+						"Create the {@b {@style Whip|small-caps}} again."
+					]
+				}
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -5340,14 +6206,6 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases to {@dice 3d6}. When you use a spell slot of 5th level or higher, the damage increases to {@dice 4d6}. When you use a spell slot of 7th level or higher, the damage increases to {@dice 5d6}. When you use a 9th level spell slot, the damage increases to {@dice 6d6}."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
@@ -5356,6 +6214,41 @@
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"The damage becomes {@dice 3d6} (3rd level), {@dice 4d6} (5th), {@dice 5d6} (7th) or {@dice 6d6} (9th)."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
 			]
 		},
 		{
@@ -5407,12 +6300,21 @@
 				]
 			},
 			"entries": [
+				"The shadows themselves come to life, seizing creatures in a cold, unyielding grip.",
 				"{@b Target:} Range 12 Cube 4",
-				"{@b Restrictions:} Only affects areas of dim light or darkness.",
+				"{@b Restrictions:} Only affects areas of dim light or darkness",
 				"{@b Save:} Strength",
-				"{@b Fail:} Target is {@condition restrained} by shadows until spell expires.",
-				"{@b End:} A creature restrained by shadows can use an action to make a Strength ({@skill Athletics}) check against your spell save DC. On success, it frees itself.",
-				"{@b Action:} While the spell is active, you can use an action to cause a tendril of shadow to reach out and grab a creature within 15 feet of the area; that creature must make a Strength save. On failure, they are {@condition restrained} and pulled into the area."
+				"{@b Fail:} {@condition Restrained} by shadows until the spell ends",
+				{
+					"type": "inset",
+					"name": "Action: Reaching Tendril",
+					"entries": [
+						"A tendril of shadow grabs at a creature within 3 spaces of the area.",
+						"{@b Save:} Strength",
+						"{@b Fail:} {@condition Restrained}, and pulled into the area"
+					]
+				},
+				"{@b End:} {@variantrule Escape|MOD} (Strength)"
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5429,6 +6331,45 @@
 			],
 			"areaTags": [
 				"C"
+			],
+			"foundrySystem": {
+				"target.template.type": "cube",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
 			]
 		},
 		{
@@ -5471,10 +6412,9 @@
 				]
 			},
 			"entries": [
-				"You draw out a portion of your blood, causing your eyes to take on a crimson hue and granting yourself the ability to see the life force of nearby creatures.",
+				"Your eyes turn a deep crimson, revealing the life force that pulses inside every creature nearby.",
 				"{@b Target:} Self",
-				"{@b Effect:} You gain bloodsight with a range (in spaces) equal to the number of hit points spent on this spell.",
-				"In that range, you can detect when a creature is below 1/4 and 1/2 of their hit point maximums. If a creature is bloodied (below 1/2), you can see them even if they are invisible, and you can detect their location through walls.",
+				"{@b Effect:} Spend any number of hit points as you cast this. Within that many spaces of you, you can tell when a creature is below 1/2 or 1/4 of its hit point maximum. You can see bloodied creatures (below 1/2) even if they are {@condition invisible}, and can detect their location through walls.",
 				{
 					"type": "inset",
 					"name": "DM Note",
@@ -5494,11 +6434,15 @@
 			},
 			"entriesHigherLevel": [
 				{
-					"name": "At Higher Levels",
+					"type": "entries",
+					"name": "Upcast",
 					"entries": [
-						"If you cast this spell using a spell slot of 5th level or higher, the duration is 1 hour. If you use a slot of 7th level or higher, the duration is 8 hours. If you use a 9th level spell slot, the duration is 24 hours. Using a spell slot of 5th level or higher grants a duration that doesn't require concentration."
+						"From 5th level it needs no concentration, and lasts 1 hour (5th level), 8 hours (7th) or 24 hours (9th)."
 					]
 				}
+			],
+			"miscTags": [
+				"SGT"
 			]
 		},
 		{
@@ -5544,7 +6488,9 @@
 				]
 			},
 			"entries": [
-				"You inflict a wound upon yourself to create a protective seal on another creature within range. As you cast the spell, you spend a number of hit points and the target gains {@dice 1d10} + the number of hit points spent as temporary hit points for the duration."
+				"Your own blood forms a crimson seal around a creature, shielding it from harm.",
+				"{@b Target:} Range 6",
+				"{@b Effect:} Spend any number of hit points as you cast this. The target gains {@dice 1d10} + the hit points spent as temporary hit points for the duration."
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5562,19 +6508,20 @@
 					"cost": 100
 				}
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the target gains {@dice 1d10} additional temporary hit points for each slot level above 2nd."
-					]
-				}
-			],
 			"miscTags": [
 				"THP"
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledice 1d10|2-9|1d10} temporary hit points per level."
+					]
+				}
 			]
 		},
 		{
@@ -5611,8 +6558,11 @@
 				]
 			},
 			"entries": [
-				"You touch a creature and spend 1 hit point, opening a wound where you touch. Make a melee spell attack against the target. On a hit, the target takes {@damage 1d12} necrotic damage. If this damage reduces the target to 0 hit points, you gain temporary hit points equal to half the damage dealt. These temporary hit points last for up to 1 minute.",
-				"The spell's damage increases by {@dice 1d12} when you reach 5th level ({@dice 2d12}), 11th level ({@dice 3d12}), and 17th level ({@dice 4d12})."
+				"Your cruel touch tears open a wound, trading a drop of your blood for a torrent of theirs.",
+				"{@b Target:} Touch",
+				"{@b Effect:} Spend 1 hit point.",
+				"{@b Attack:} Melee",
+				"{@b Hit:} {@damage 1d12} necrotic damage. If this reduces the target to 0 hit points, you gain temporary hit points equal to half the damage dealt, which last for up to 1 minute."
 			],
 			"source": "DAPC",
 			"page": 26,
@@ -5631,6 +6581,45 @@
 			],
 			"spellAttack": [
 				"M"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"+{@dice 1d12} at 5th, 11th and 17th level."
+					]
+				}
+			],
+			"foundryActivities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 12,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -5671,9 +6660,12 @@
 				]
 			},
 			"entries": [
-				"You touch a creature's open wound and bestow a curse. As you spend a number of hit points to cast the spell, that creature must succeed on a Wisdom saving throw or become cursed. During the casting of the spell, you can make a Charisma ({@skill Deception}) check against the target's Wisdom ({@skill Insight}) check to attempt to conceal the spell's true nature, such as pretending to bandage their wound.",
-				"The curse has no effect until 1 hour passes. Thereafter, the curse lasts for a number of days equal to the number of hit points spent, and for that duration the cursed creature can't regain hit points and is {@condition poisoned}. Every 8 hours the creature is cursed, they take {@damage 3d4} necrotic damage as the curse rots away at them.",
-				"A {@spell remove curse} spell ends this effect."
+				"A rotting curse seeps into an open wound, slowly devouring your victim from within.",
+				"{@b Target:} Touch, a creature with an open wound",
+				"{@b Effect:} Spend any number of hit points as you cast this. You can make a {@skill Deception} check against the target's {@skill Insight} check to hide what you are doing, for example by pretending to bandage the wound.",
+				"{@b Save:} Wisdom",
+				"{@b Fail:} After 1 hour, a curse takes hold of the target, and lasts for 1 day per hit point you spent. During that time, the target can't regain hit points, is {@condition poisoned}, and takes {@damage 3d4} necrotic damage every 8 hours.",
+				"{@b End:} A {@spell remove curse} spell ends the curse."
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -5683,19 +6675,69 @@
 			"components": {
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 6th level or higher, the damage increases by {@dice 1d4} for each slot level above 5th."
-					]
-				}
-			],
 			"damageInflict": [
 				"necrotic"
 			],
 			"areaTags": [
 				"ST"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 3d4|5-9|1d4} damage per level."
+					]
+				}
+			],
+			"savingThrow": [
+				"wisdom"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "minute"
+					},
+					"effects": [
+						{
+							"foundryId": "poisoned"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "poisoned",
+					"name": "Poisoned",
+					"statuses": [
+						"poisoned"
+					]
+				}
 			]
 		},
 		{
@@ -5733,7 +6775,13 @@
 				]
 			},
 			"entries": [
-				"You inflict a burning pain upon yourself, causing another creature that you can see within range to feel an even more excruciating pain as their blood boils. As you cast the spell, you must spend a number of hit points. The creature must then make a Constitution saving throw. On a failed save, the creature takes {@damage 2d6} + the number of hit points spent as fire damage, and immediately falls {@condition prone} as they become wracked with pain. On a successful save, the target takes half as much damage and doesn't fall {@condition prone}. Constructs, elementals, and undead are immune to this spell."
+				"You set your own blood ablaze with pain, making your victim's blood boil in its veins.",
+				"{@b Target:} Range 18, Sight",
+				"{@b Restrictions:} Creatures without blood (such as most constructs, elementals, and undead) are immune",
+				"{@b Effect:} Spend any number of hit points as you cast this.",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 2d6} + the hit points spent as fire damage, and {@condition prone}",
+				"{@b Pass:} Half damage"
 			],
 			"source": "DAPC",
 			"subschools": [
@@ -5749,9 +6797,62 @@
 			],
 			"entriesHigherLevel": [
 				{
-					"name": "At Higher Levels",
+					"type": "entries",
+					"name": "Upcast",
 					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the damage increases by {@dice 1d6} for each slot level above 1st."
+						"+{@scaledamage 2d6|1-9|1d6} damage per level."
+					]
+				}
+			],
+			"miscTags": [
+				"SGT"
+			],
+			"savingThrow": [
+				"constitution"
+			],
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
 					]
 				}
 			]
@@ -5816,7 +6917,12 @@
 				]
 			},
 			"entries": [
-				"You choose a flame that you can see within range and that fits within a 5-foot cube. The flame momentarily changes color into a deep black, and then lashes out at surrounding creatures. Each creature within a 5-foot radius extending from the flame must make a Dexterity saving throw. A creature takes {@damage 1d6} necrotic damage and {@damage 2d6} fire damage on a failed save, or half as much damage on a successful one."
+				"A nearby flame turns pitch-black and lashes out hungrily at everyone around it.",
+				"{@b Target:} Range 12, Sight, a flame no larger than 1 space",
+				"{@b Effect:} The flame lashes out. Creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+				"{@b Save:} Dexterity",
+				"{@b Fail:} {@damage 1d6} necrotic damage and {@damage 2d6} fire damage",
+				"{@b Pass:} Half damage"
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -5824,14 +6930,6 @@
 				"v": true,
 				"s": true
 			},
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, the necrotic damage increases by {@dice 1d6} for each slot level above 1st."
-					]
-				}
-			],
 			"areaTags": [
 				"R"
 			],
@@ -5841,6 +6939,62 @@
 			],
 			"savingThrow": [
 				"dexterity"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 1d6|1-9|1d6} necrotic damage per level."
+					]
+				}
+			],
+			"miscTags": [
+				"SGT"
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							},
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
 			]
 		},
 		{
@@ -5881,7 +7035,9 @@
 				]
 			},
 			"entries": [
-				"You transform a portion of your blood into a poisonous substance. As you cast this spell, you must spend a number of hit points. You gain a number of temporary hit points equal to the amount spent. For as long as these temporary hit points last, whenever a creature hits you with an attack while within 5 feet of you they take {@damage 1d8} poison damage and become {@condition poisoned} until the start of their next turn."
+				"You turn your own blood into vile poison, which sprays over anyone foolish enough to wound you.",
+				"{@b Target:} Self",
+				"{@b Effect:} Spend any number of hit points as you cast this. You gain that many temporary hit points. While you have them, any creature within 1 space of you that hits you with an attack takes {@damage 1d8} poison damage, and is {@condition poisoned} until the start of its next turn."
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -5895,19 +7051,20 @@
 			"conditionInflict": [
 				"poisoned"
 			],
-			"entriesHigherLevel": [
-				{
-					"name": "At Higher Levels",
-					"entries": [
-						"When you cast this spell using a spell slot of 2nd level or higher, you gain 5 additional temporary hit points for each slot level above 1st."
-					]
-				}
-			],
 			"miscTags": [
 				"THP"
 			],
 			"damageInflict": [
 				"poison"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+5 temporary hit points per level."
+					]
+				}
 			]
 		},
 		{
@@ -5959,9 +7116,9 @@
 				]
 			},
 			"entries": [
-				"You project an area of necromantic energy to bolster yourself and your summons.",
-				"{@b Target:} Aura 30",
-				"{@b Effect:} While in the area, you and your allied {@b Summons} gain {@dice 2d4} temporary hit points at the start of each of their turns. These temporary hit points last until they leave the area."
+				"Dark necromantic energy radiates from you, bolstering you and your summoned minions with unnatural vitality.",
+				"{@b Target:} {@variantrule Aura|MOD} 6",
+				"{@b Effect:} While in the Aura, you and your allied {@variantrule Summon|MOD|Summons} each gain {@dice 2d4} temporary hit points at the start of your own turns. These last until the creature leaves the Aura."
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -5976,7 +7133,12 @@
 			],
 			"miscTags": [
 				"THP"
-			]
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Banshee's Wail",
@@ -6034,8 +7196,13 @@
 				]
 			},
 			"entries": [
-				"You release a mournful wail that pierces into the mind of those that hear it. Each creature within 20 feet of you must make a Constitution saving throw. On a failed save, a creature takes {@damage 4d8} psychic damage, falls {@condition unconscious}, and is {@condition deafened} for 1 minute. On a success, it takes half as much damage and suffers no other effect. An {@condition unconscious} creature wakes up after 1 hour, if it takes any damage, or if another creature uses its action to shake them awake. A {@condition deafened} creature automatically succeeds on the save.",
-				"A creature immune to psychic damag eautomatically succeeds on the save."
+				"You unleash a mournful, soul-rending wail that shatters the minds of all who hear it.",
+				"{@b Target:} {@variantrule Aura|MOD} 4",
+				"{@b Restrictions:} Creatures that are {@condition deafened} or immune to psychic damage pass the save automatically",
+				"{@b Save:} Constitution",
+				"{@b Fail:} {@damage 4d8} psychic damage, {@condition unconscious} for 1 hour, and {@condition deafened} for 1 minute",
+				"{@b Pass:} Half damage",
+				"{@b End:} A creature wakes early if it takes any damage, or if another creature uses an action to shake it awake."
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -6056,6 +7223,63 @@
 			],
 			"savingThrow": [
 				"constitution"
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "unconscious"
+						},
+						{
+							"foundryId": "deafened"
+						}
+					]
+				}
+			],
+			"foundryEffects": [
+				{
+					"foundryId": "unconscious",
+					"name": "Unconscious",
+					"statuses": [
+						"unconscious"
+					]
+				},
+				{
+					"foundryId": "deafened",
+					"name": "Deafened",
+					"statuses": [
+						"deafened"
+					]
+				}
 			]
 		},
 		{
@@ -6113,7 +7337,10 @@
 				]
 			},
 			"entries": [
-				"You create a 15-foot radius sphere of shadow magic centered on a point within range. The area appears to be wreathed in swirling shadows and darkness, and is easily identifiable when it is in an area of bright or dim light. The sphere spreads around corners, and each creature that ends their turn within the area becomes {@condition invisible}. This invisibility ends for a creature if they attack, cast a spell, or leave the area. Anything they are wearing or carrying is also {@condition invisible} as long as they are."
+				"Swirling shadows flood the area, hiding anyone who lingers in their embrace.",
+				"{@b Target:} Range 18 Sphere 3 (spreads around corners)",
+				"{@b Effect:} Swirling shadows fill the area, which are easy to notice in bright or dim light. A creature that ends its turn there becomes {@condition invisible}, along with anything it wears or carries.",
+				"{@b End:} The invisibility ends for a creature that attacks, casts a spell, or leaves the area."
 			],
 			"source": "DAPC",
 			"page": 25,
@@ -6124,7 +7351,12 @@
 			},
 			"areaTags": [
 				"S"
-			]
+			],
+			"foundrySystem": {
+				"target.template.type": "sphere",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			}
 		},
 		{
 			"name": "Animate Blood",
@@ -6180,17 +7412,24 @@
 				"m": "droplets of blood"
 			},
 			"entries": [
-				"You animate small globules of your own blood to act under your command.",
-				"{@b Target:} Create 1 Nexus (Blood Droplet) per 3 HP spent, within Range 2 of self, and then move each up to 30 feet.",
-				"{@b Bonus:} As a bonus action, you may move all active Blood Droplets up to 30 feet, and you may choose to see and hear from the location of one Dropletuntil the end of your turn (becoming {@condition blinded} and {@condition deafened} to your own surroundings.",
-				"{@b Action:} You can cause one Blood Droplet to explode; all adjacent creatures must make a Dexterity save, taking {@damage 6d4} necrotic on a failed save (half on success).",
-				"{@b Nexus:} If a Blood Droplet is more than Range 24 (120 feet) from you, they are inert and cannot be controlled until you are back within range."
-			],
-			"entriesHigherLevel": [
+				"Globules of your own blood spring to life, creeping toward your foes before they violently burst.",
+				"{@b Target:} Range 2, 1 {@variantrule Nexus|MOD} per 3 hit points spent",
+				"{@b Effect:} Create the Nexuses ({@b {@style Blood Droplets|small-caps}}), then move each one up to 6 spaces. A {@b {@style Droplet|small-caps}} more than Range 24 from you is inert, and can't be controlled until you are back within range.",
 				{
-					"name": "At Higher Levels",
+					"type": "inset",
+					"name": "Bonus Action: Move the Droplets",
 					"entries": [
-						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d4} for each slot level above 3rd."
+						"Move all active {@b {@style Droplets|small-caps}} up to 6 spaces. You can also see and hear from the location of one {@b {@style Droplet|small-caps}} until the end of your turn, becoming {@condition blinded} and {@condition deafened} to your own surroundings."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Action: Burst",
+					"entries": [
+						"One {@b {@style Droplet|small-caps}} explodes. Creatures in an {@variantrule Aura|MOD} 1 around it make the save.",
+						"{@b Save:} Dexterity",
+						"{@b Fail:} {@damage 6d4} necrotic damage",
+						"{@b Pass:} Half damage"
 					]
 				}
 			],
@@ -6202,6 +7441,52 @@
 			],
 			"areaTags": [
 				"S"
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Upcast",
+					"entries": [
+						"+{@scaledamage 6d4|3-9|1d4} damage per level."
+					]
+				}
+			],
+			"foundrySystem": {
+				"target.template.type": "radius",
+				"target.template.size": 5,
+				"target.template.units": "ft"
+			},
+			"foundryActivities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
 			]
 		}
 	],

@@ -21,19 +21,72 @@
 			"name": "Call Lightning",
 			"source": "PHB",
 			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "radius"
-			}
+				"target.template.type": "cylinder",
+				"target.template.size": 60,
+				"target.template.height": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 10,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Calm Emotions",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Circle of Death",
@@ -48,19 +101,71 @@
 			"name": "Cloudkill",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 8,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Confusion",
 			"source": "PHB",
 			"system": {
-				"target.value": 10,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Conjure Volley",
@@ -75,10 +180,38 @@
 			"name": "Control Water",
 			"source": "PHB",
 			"system": {
-				"target.value": 100,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 100,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Creation",
@@ -93,9 +226,9 @@
 			"name": "Darkness",
 			"source": "PHB",
 			"system": {
-				"target.value": 15,
-				"target.units": "ft",
-				"target.type": "sphere"
+				"target.template.type": "sphere",
+				"target.template.size": 15,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -111,17 +244,8 @@
 			"name": "Delayed Blast Fireball",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
-		},
-		{
-			"name": "Earthquake",
-			"source": "PHB",
-			"system": {
-				"target.template.type": "circle",
-				"target.template.size": 100,
+				"target.template.type": "sphere",
+				"target.template.size": 20,
 				"target.template.units": "ft"
 			},
 			"activities": [
@@ -136,84 +260,42 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
-						"parts": []
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 12,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
 					},
-					"name": "Shaking Ground: Dexterity Save",
 					"activation": {
 						"type": "action"
-					},
-					"effects": [
-						{
-							"foundryId": "prone"
-						}
-					]
-				},
+					}
+				}
+			]
+		},
+		{
+			"name": "Earthquake",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "circle",
+				"target.template.size": 100,
+				"target.template.units": "ft"
+			},
+			"activities": [
 				{
 					"type": "save",
 					"save": {
 						"ability": [
+							"dex",
 							"con"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
-					},
-					"damage": {
-						"onSave": "none",
-						"parts": []
-					},
-					"name": "Shaking Ground: Constitution Save",
-					"activation": {
-						"type": "action"
-					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					}
-				},
-				{
-					"type": "save",
-					"save": {
-						"ability": [
-							"dex"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
-					},
-					"damage": {
-						"onSave": "none",
-						"parts": []
-					},
-					"name": "Fissures",
-					"activation": {
-						"type": "action"
-					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					}
-				},
-				{
-					"type": "save",
-					"save": {
-						"ability": [
-							"dex"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -231,7 +313,6 @@
 							}
 						]
 					},
-					"name": "Collapsing Structures",
 					"activation": {
 						"type": "action"
 					},
@@ -239,18 +320,7 @@
 						{
 							"foundryId": "prone"
 						}
-					],
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					}
+					]
 				}
 			],
 			"effects": [
@@ -268,10 +338,45 @@
 			"name": "Entangle",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "square"
-			}
+				"target.template.type": "square",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
 		},
 		{
 			"name": "Evard's Black Tentacles",
@@ -295,10 +400,30 @@
 			"name": "Faerie Fire",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Fire Storm",
@@ -322,10 +447,54 @@
 			"name": "Flame Strike",
 			"source": "PHB",
 			"system": {
-				"target.value": 10,
-				"target.units": "ft",
-				"target.type": "cylinder"
-			}
+				"target.template.type": "cylinder",
+				"target.template.size": 10,
+				"target.template.height": 40,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							},
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Flaming Sphere",
@@ -362,27 +531,8 @@
 							}
 						]
 					},
-					"name": "Dexterity Save",
 					"activation": {
 						"type": "action"
-					}
-				},
-				{
-					"type": "utility",
-					"name": "Move the Flame",
-					"activation": {
-						"type": "bonus"
-					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
 					}
 				}
 			]
@@ -391,19 +541,54 @@
 			"name": "Fog Cloud",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
 			}
 		},
 		{
 			"name": "Grease",
 			"source": "PHB",
 			"system": {
-				"target.value": 10,
-				"target.units": "ft",
-				"target.type": "square"
-			}
+				"target.template.type": "square",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
 		},
 		{
 			"name": "Hallucinatory Terrain",
@@ -418,46 +603,219 @@
 			"name": "Hunger of Hadar",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"acid"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Hypnotic Pattern",
 			"source": "PHB",
 			"system": {
-				"target.value": 30,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "charmed"
+						},
+						{
+							"foundryId": "incapacitated"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "charmed",
+					"name": "Charmed",
+					"statuses": [
+						"charmed"
+					]
+				},
+				{
+					"foundryId": "incapacitated",
+					"name": "Incapacitated",
+					"statuses": [
+						"incapacitated"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
 		},
 		{
 			"name": "Ice Storm",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "cylinder"
-			}
+				"target.template.type": "cylinder",
+				"target.template.size": 20,
+				"target.template.height": 40,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							},
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"cold"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Incendiary Cloud",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 8,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Insect Plague",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 10,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Magic Circle",
@@ -471,21 +829,33 @@
 		{
 			"name": "Magic Stone",
 			"source": "XGE",
-			"system": {
-				"activation.cost": 1,
-				"activation.type": "action",
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature",
-				"range.value": 60,
-				"range.units": "ft",
-				"damage.parts": [
-					[
-						"1d6 + @mod",
-						"bludgeoning"
-					]
-				]
-			}
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"bludgeoning"
+								],
+								"bonus": "@mod"
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Magic Missile",
@@ -502,16 +872,37 @@
 		{
 			"name": "Spiritual Weapon",
 			"source": "PHB",
-			"system": {
-				"damage.parts": [
-					[
-						"(floor((@item.level) / 2))d8 + @mod",
-						"force"
-					]
-				],
-				"scaling.mode": "none",
-				"scaling.formula": ""
-			}
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"force"
+								],
+								"bonus": "@mod",
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Spirit Shroud",
@@ -526,16 +917,36 @@
 		{
 			"name": "Flame Blade",
 			"source": "PHB",
-			"system": {
-				"damage.parts": [
-					[
-						"(floor((@item.level) / 2) + 2)d6",
-						"fire"
-					]
-				],
-				"scaling.mode": "none",
-				"scaling.formula": ""
-			}
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
 		},
 		{
 			"name": "Major Image",
@@ -550,9 +961,9 @@
 			"name": "Mass Cure Wounds",
 			"source": "PHB",
 			"system": {
-				"target.value": 30,
-				"target.units": "ft",
-				"target.type": "sphere"
+				"target.template.type": "sphere",
+				"target.template.size": 30,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -571,10 +982,46 @@
 			"name": "Meteor Swarm",
 			"source": "PHB",
 			"system": {
-				"target.value": 40,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 40,
+				"target.template.count": "4",
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 20,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							},
+							{
+								"number": 20,
+								"denomination": 6,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Minor Illusion",
@@ -615,11 +1062,34 @@
 		{
 			"name": "Phantasmal Force",
 			"source": "PHB",
-			"system": {
-				"target.value": 10,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Plant Growth",
@@ -652,27 +1122,80 @@
 			"name": "Reverse Gravity",
 			"source": "PHB",
 			"system": {
-				"target.value": 50,
-				"target.units": "ft",
-				"target.type": "cylinder"
-			}
+				"target.template.type": "cylinder",
+				"target.template.size": 50,
+				"target.template.height": 100,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Shatter",
 			"source": "PHB",
 			"system": {
-				"target.value": 10,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Silence",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -706,28 +1229,91 @@
 			"name": "Spike Growth",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "radius"
+				"target.template.type": "circle",
+				"target.template.size": 20,
+				"target.template.units": "ft"
 			}
 		},
 		{
 			"name": "Stinking Cloud",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Sunburst",
 			"source": "PHB",
 			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "radius"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 12,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
 		},
 		{
 			"name": "Teleport",
@@ -767,20 +1353,69 @@
 		{
 			"name": "Wall of Stone",
 			"source": "PHB",
-			"system": {
-				"target.value": 100,
-				"target.units": "ft",
-				"target.type": "wall"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Wall of Thorns",
 			"source": "PHB",
 			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "wall"
-			}
+				"target.template.type": "wall",
+				"target.template.size": 60,
+				"target.template.width": 5,
+				"target.template.height": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Web",
@@ -830,11 +1465,34 @@
 		{
 			"name": "Bones of the Earth",
 			"source": "XGE",
-			"system": {
-				"target.value": 3,
-				"target.units": "ft",
-				"target.type": "radius"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Control Flames",
@@ -849,19 +1507,85 @@
 			"name": "Control Winds",
 			"source": "XGE",
 			"system": {
-				"target.value": 100,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 100,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			]
 		},
 		{
 			"name": "Create Bonfire",
 			"source": "XGE",
 			"system": {
-				"target.value": 5,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 5,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Dawn",
@@ -876,10 +1600,42 @@
 			"name": "Dust Devil",
 			"source": "XGE",
 			"system": {
-				"target.value": 5,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 7.5,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Erupting Earth",
@@ -902,29 +1658,123 @@
 		{
 			"name": "Illusory Dragon",
 			"source": "XGE",
-			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "cone"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis",
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 6,
+								"types": [
+									"acid",
+									"cold",
+									"fire",
+									"lightning",
+									"necrotic",
+									"poison"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "frightened"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "frightened",
+					"name": "Frightened",
+					"statuses": [
+						"frightened"
+					]
+				}
+			]
 		},
 		{
 			"name": "Immolation",
 			"source": "XGE",
-			"system": {
-				"target.value": 30,
-				"target.units": "ft",
-				"target.type": "radius"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Maddening Darkness",
 			"source": "XGE",
 			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Mold Earth",
@@ -957,10 +1807,38 @@
 			"name": "Sickening Radiance",
 			"source": "XGE",
 			"system": {
-				"target.value": 30,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 10,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Snilloc's Snowball Swarm",
@@ -982,6 +1860,7 @@
 			"activities": [
 				{
 					"type": "save",
+					"name": "Cast",
 					"save": {
 						"ability": [
 							"str"
@@ -1006,7 +1885,6 @@
 							}
 						]
 					},
-					"name": "Strength Save",
 					"activation": {
 						"type": "action"
 					}
@@ -1035,9 +1913,15 @@
 							}
 						]
 					},
-					"name": "Lightning Strike",
 					"activation": {
 						"type": "bonus"
+					},
+					"name": "Lightning Strike",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
 					},
 					"duration": {
 						"units": "inst",
@@ -1108,19 +1992,6 @@
 					},
 					"damage": {
 						"onSave": "none",
-						"parts": []
-					},
-					"activation": {
-						"type": "action"
-					}
-				},
-				{
-					"type": "damage",
-					"name": "Torment",
-					"activation": {
-						"type": "special"
-					},
-					"damage": {
 						"parts": [
 							{
 								"number": 1,
@@ -1131,16 +2002,8 @@
 							}
 						]
 					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
+					"activation": {
+						"type": "action"
 					}
 				}
 			]
@@ -1149,46 +2012,6 @@
 			"name": "Ensnaring Strike",
 			"source": "PHB",
 			"activities": [
-				{
-					"type": "utility",
-					"name": "Cast",
-					"activation": {
-						"type": "bonus"
-					}
-				},
-				{
-					"type": "damage",
-					"name": "Weapon Hit",
-					"activation": {
-						"type": "special"
-					},
-					"damage": {
-						"parts": [
-							{
-								"number": 1,
-								"denomination": 6,
-								"types": [
-									"piercing"
-								],
-								"scaling": {
-									"mode": "whole",
-									"number": 1
-								}
-							}
-						]
-					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					}
-				},
 				{
 					"type": "save",
 					"save": {
@@ -1201,36 +2024,6 @@
 					},
 					"damage": {
 						"onSave": "none",
-						"parts": []
-					},
-					"name": "Strength Save",
-					"activation": {
-						"type": "bonus"
-					},
-					"effects": [
-						{
-							"foundryId": "restrained"
-						}
-					],
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					}
-				},
-				{
-					"type": "damage",
-					"name": "Afflicted",
-					"activation": {
-						"type": "turnEnd"
-					},
-					"damage": {
 						"parts": [
 							{
 								"number": 1,
@@ -1245,17 +2038,14 @@
 							}
 						]
 					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
+					"activation": {
+						"type": "bonus"
 					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					}
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
 				}
 			],
 			"effects": [
@@ -1271,14 +2061,12 @@
 		{
 			"name": "Dragon's Breath",
 			"source": "XGE",
+			"system": {
+				"target.template.type": "cone",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			},
 			"activities": [
-				{
-					"type": "utility",
-					"name": "Cast",
-					"activation": {
-						"type": "bonus"
-					}
-				},
 				{
 					"type": "save",
 					"save": {
@@ -1309,28 +2097,8 @@
 							}
 						]
 					},
-					"name": "Breathe",
 					"activation": {
-						"type": "action"
-					},
-					"duration": {
-						"units": "inst",
-						"concentration": false,
-						"override": true
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": false
-						},
-						"spellSlot": false
-					},
-					"target": {
-						"template": {
-							"type": "cone",
-							"size": "15",
-							"units": "ft"
-						},
-						"override": true
+						"type": "bonus"
 					}
 				}
 			]
@@ -1339,37 +2107,169 @@
 			"name": "Synaptic Static",
 			"source": "XGE",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Transmute Rock",
 			"source": "XGE",
 			"system": {
-				"target.value": 40,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 40,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str",
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		},
 		{
 			"name": "Vitriolic Sphere",
 			"source": "XGE",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 4,
+								"types": [
+									"acid"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Watery Sphere",
 			"source": "XGE",
-			"system": {
-				"target.value": 5,
-				"target.units": "ft",
-				"target.type": "radius"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
 		},
 		{
 			"name": "Whirlwind",
@@ -1384,19 +2284,143 @@
 			"name": "Wrath of Nature",
 			"source": "XGE",
 			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "cube"
-			}
+				"target.template.type": "cube",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"name": "Cast",
+					"save": {
+						"ability": [
+							"dex",
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"slashing"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						},
+						{
+							"foundryId": "prone"
+						}
+					]
+				},
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"name": "Rocks",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				},
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			]
 		},
 		{
 			"name": "Maelstrom",
 			"source": "XGE",
 			"system": {
-				"target.value": 30,
-				"target.units": "ft",
-				"target.type": "radius"
-			}
+				"target.template.type": "circle",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Blade Barrier",
@@ -1420,18 +2444,55 @@
 			"name": "Prismatic Wall",
 			"source": "PHB",
 			"system": {
-				"target.value": 90,
-				"target.units": "ft",
-				"target.type": "wall"
-			}
+				"target.template.type": "wall",
+				"target.template.size": 90,
+				"target.template.width": 5,
+				"target.template.height": 30,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
 		},
 		{
 			"name": "Sleep",
 			"source": "PHB",
 			"system": {
-				"target.value": 20,
-				"target.units": "ft",
-				"target.type": "sphere"
+				"target.template.type": "sphere",
+				"target.template.size": 20,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -1481,10 +2542,40 @@
 			"name": "Wind Wall",
 			"source": "PHB",
 			"system": {
-				"target.value": 50,
-				"target.units": "ft",
-				"target.type": "wall"
-			}
+				"target.template.type": "wall",
+				"target.template.size": 50,
+				"target.template.width": 5,
+				"target.template.height": 15,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Arcane Gate",
@@ -1499,9 +2590,9 @@
 			"name": "Cloud of Daggers",
 			"source": "PHB",
 			"system": {
-				"target.value": 5,
-				"target.units": "ft",
-				"target.type": "cube"
+				"target.template.type": "cube",
+				"target.template.size": 5,
+				"target.template.units": "ft"
 			}
 		},
 		{
@@ -1544,10 +2635,42 @@
 			"name": "Thunder Step",
 			"source": "XGE",
 			"system": {
-				"target.value": 10,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "sphere",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 10,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Thunderclap",
@@ -1571,10 +2694,105 @@
 			"name": "Wall of Light",
 			"source": "XGE",
 			"system": {
-				"target.value": 60,
-				"target.units": "ft",
-				"target.type": "wall"
-			}
+				"target.template.type": "wall",
+				"target.template.size": 60,
+				"target.template.width": 5,
+				"target.template.height": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"name": "Cast",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						}
+					]
+				},
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"name": "Launch a Beam",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				}
+			]
 		},
 		{
 			"name": "Wall of Sand",
@@ -1606,70 +2824,180 @@
 		{
 			"name": "Thorn Whip",
 			"source": "PHB",
-			"system": {
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature"
-			}
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Booming Blade",
 			"source": "TCE",
 			"system": {
-				"actionType": "mwak",
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature",
-				"damage.parts": [
-					[
-						"(floor(((@details.level + @details.spellLevel) + 1) / 6))d8[on hit]",
-						"thunder"
-					]
-				],
-				"damage.versatile": "(floor(((@details.level + @details.spellLevel) + 1) / 6) + 1)d8[on willing movement]",
-				"scaling.mode": "none",
-				"scaling.formula": ""
-			}
+				"target.template.type": "",
+				"target.template.size": "",
+				"target.template.units": ""
+			},
+			"activities": [
+				{
+					"type": "damage",
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Green-Flame Blade",
 			"source": "TCE",
 			"system": {
-				"actionType": "mwak",
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature",
-				"damage.parts": [
-					[
-						"(floor(((@details.level + @details.spellLevel) + 1) / 6))d8[on hit]",
-						"fire"
-					],
-					[
-						"@mod + (floor(((@details.level + @details.spellLevel) + 1) / 6))d8[splash]",
-						"fire"
-					]
-				],
-				"scaling.mode": "none",
-				"scaling.formula": ""
-			}
+				"target.template.type": "",
+				"target.template.size": "",
+				"target.template.units": ""
+			},
+			"activities": [
+				{
+					"type": "damage",
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(floor((@details.level + 1) / 6))d8 + @mod"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Lightning Lure",
 			"source": "TCE",
 			"system": {
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature"
-			}
+				"target.template.type": "",
+				"target.template.size": "",
+				"target.template.units": ""
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Sword Burst",
 			"source": "TCE",
 			"system": {
-				"target.value": 5,
-				"target.units": "ft",
-				"target.type": "sphere"
-			}
+				"target.template.type": "radius",
+				"target.template.size": 5,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Word of Radiance",
@@ -1692,20 +3020,62 @@
 		{
 			"name": "Frostbite",
 			"source": "XGE",
-			"system": {
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Gust",
 			"source": "XGE",
-			"system": {
-				"target.value": 1,
-				"target.units": "",
-				"target.type": "creature"
-			}
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Infestation",
@@ -1755,20 +3125,36 @@
 		{
 			"name": "Melf's Acid Arrow",
 			"source": "PHB",
-			"system": {
-				"damage.parts": [
-					[
-						"4d4[immediate]",
-						"acid"
-					],
-					[
-						"(@item.level)d4[end of turn]",
-						"acid"
-					]
-				],
-				"scaling.mode": "none",
-				"scaling.formula": ""
-			}
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 4,
+								"types": [
+									"acid"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Lightning Arrow",
@@ -1812,15 +3198,57 @@
 		{
 			"name": "Chaos Bolt",
 			"source": "XGE",
-			"system": {
-				"damage.parts": [
-					[
-						"2d8 + 1d6",
-						""
-					]
-				],
-				"formula": ""
-			}
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"poison",
+									"psychic",
+									"thunder"
+								]
+							},
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"poison",
+									"psychic",
+									"thunder"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
 		},
 		{
 			"name": "Blade Ward",
@@ -1849,6 +3277,2534 @@
 					],
 					"duration": {
 						"rounds": 1
+					}
+				}
+			]
+		},
+		{
+			"name": "Summon Draconic Spirit",
+			"source": "FTD",
+			"activities": [
+				{
+					"type": "summon",
+					"profiles": [
+						{
+							"name": "Chromatic",
+							"uuid": "@creature[draconic spirit (chromatic)|ftd]"
+						},
+						{
+							"name": "Gem",
+							"uuid": "@creature[draconic spirit (gem)|ftd]"
+						},
+						{
+							"name": "Metallic",
+							"uuid": "@creature[draconic spirit (metallic)|ftd]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 5) * 10",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Enlarge/Reduce",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Spirit Guardians",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"radiant",
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Banishment",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Circle of Power",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			}
+		},
+		{
+			"name": "Blight",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Burning Hands",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "cone",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Chain Lightning",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 8,
+								"types": [
+									"lightning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Cone of Cold",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "cone",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Destructive Wave",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"thunder"
+								]
+							},
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"radiant",
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			]
+		},
+		{
+			"name": "Disintegrate",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"bonus": "40",
+								"scaling": {
+									"mode": "whole",
+									"number": 3
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dissonant Whispers",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Divine Word",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
+		},
+		{
+			"name": "Feeblemind",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Finger of Death",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"bonus": "30"
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Harm",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 14,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Hellish Rebuke",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "reaction"
+					}
+				}
+			]
+		},
+		{
+			"name": "Inflict Wounds",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Lightning Bolt",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "line",
+				"target.template.size": 100,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 6,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Poison Spray",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 12,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Power Word Stun",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "stunned"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "stunned",
+					"name": "Stunned",
+					"statuses": [
+						"stunned"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Ray of Frost",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Ray of Sickness",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"name": "Cast",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "poisoned"
+						}
+					],
+					"name": "Save",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "poisoned",
+					"name": "Poisoned",
+					"statuses": [
+						"poisoned"
+					]
+				}
+			]
+		},
+		{
+			"name": "Scorching Ray",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Shocking Grasp",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Banishing Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "damage",
+					"activation": {
+						"type": "bonus"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"force"
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Blinding Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				}
+			]
+		},
+		{
+			"name": "Branding Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "damage",
+					"activation": {
+						"type": "bonus"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Searing Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
+		},
+		{
+			"name": "Staggering Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
+		},
+		{
+			"name": "Thunderous Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"thunder"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			]
+		},
+		{
+			"name": "Wrathful Smite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"effects": [
+						{
+							"foundryId": "frightened"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "frightened",
+					"name": "Frightened",
+					"statuses": [
+						"frightened"
+					]
+				}
+			]
+		},
+		{
+			"name": "Bane",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Blindness/Deafness",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						},
+						{
+							"foundryId": "deafened"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				},
+				{
+					"foundryId": "deafened",
+					"name": "Deafened",
+					"statuses": [
+						"deafened"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Flesh to Stone",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Guardian of Faith",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "sphere",
+				"target.template.size": 15.0,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "20"
+								},
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Guiding Bolt",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Hold Monster",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "paralyzed"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "paralyzed",
+					"name": "Paralyzed",
+					"statuses": [
+						"paralyzed"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Phantasmal Killer",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "frightened"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "frightened",
+					"name": "Frightened",
+					"statuses": [
+						"frightened"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Ray of Enfeeblement",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Sanctuary",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
+		},
+		{
+			"name": "Tasha's Hideous Laughter",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prone"
+						},
+						{
+							"foundryId": "incapacitated"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "prone",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				},
+				{
+					"foundryId": "incapacitated",
+					"name": "Incapacitated",
+					"statuses": [
+						"incapacitated"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Crusader's Mantle",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			}
+		},
+		{
+			"name": "Fear",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "cone",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "frightened"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "frightened",
+					"name": "Frightened",
+					"statuses": [
+						"frightened"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Gust of Wind",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "line",
+				"target.template.size": 60,
+				"target.template.width": 10,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Crown of Madness",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "charmed"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "charmed",
+					"name": "Charmed",
+					"statuses": [
+						"charmed"
+					]
+				}
+			]
+		},
+		{
+			"name": "Heat Metal",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Produce Flame",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Sunbeam",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "line",
+				"target.template.size": 60,
+				"target.template.width": 5,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Vampiric Touch",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Command",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dispel Evil and Good",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "attack",
+					"name": "Cast",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"name": "Save",
+					"target": {
+						"affects": {
+							"type": "creature"
+						},
+						"override": true
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					}
+				}
+			]
+		},
+		{
+			"name": "Dominate Beast",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "charmed"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "charmed",
+					"name": "Charmed",
+					"statuses": [
+						"charmed"
+					]
+				}
+			],
+			"ignoreSrdEffects": true
+		},
+		{
+			"name": "Eyebite",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Prismatic Spray",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "cone",
+				"target.template.size": 60,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 6,
+								"types": [
+									"fire",
+									"acid",
+									"lightning",
+									"poison",
+									"cold"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "True Polymorph",
+			"source": "PHB",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Tsunami",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "line",
+				"target.template.size": 300,
+				"target.template.width": 50,
+				"target.template.height": 300,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 10,
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "minute"
+					}
+				}
+			]
+		},
+		{
+			"name": "Antilife Shell",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			}
+		},
+		{
+			"name": "Antimagic Field",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			}
+		},
+		{
+			"name": "Color Spray",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "cone",
+				"target.template.size": 15,
+				"target.template.units": "ft"
+			}
+		},
+		{
+			"name": "Globe of Invulnerability",
+			"source": "PHB",
+			"system": {
+				"target.template.type": "circle",
+				"target.template.size": 10,
+				"target.template.units": "ft"
+			}
+		},
+		{
+			"name": "Blade of Disaster",
+			"source": "TCE",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 12,
+								"types": [
+									"force"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			]
+		},
+		{
+			"name": "Enemies Abound",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Catapult",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"bludgeoning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Negative Energy Flood",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 12,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Power Word Pain",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Scatter",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Charm Monster",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "charmed"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "charmed",
+					"name": "Charmed",
+					"statuses": [
+						"charmed"
+					]
+				}
+			]
+		},
+		{
+			"name": "Elemental Bane",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"acid",
+									"cold",
+									"fire",
+									"lightning",
+									"thunder"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Mental Prison",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "full",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "restrained"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "restrained",
+					"name": "Restrained",
+					"statuses": [
+						"restrained"
+					]
+				}
+			]
+		},
+		{
+			"name": "Crown of Stars",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "attack",
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": false,
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 12,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Enervation",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"activation": {
+						"type": "action"
+					}
+				}
+			]
+		},
+		{
+			"name": "Holy Weapon",
+			"source": "XGE",
+			"system": {
+				"target.template.type": "radius",
+				"target.template.size": 30,
+				"target.template.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"activation": {
+						"type": "bonus"
+					},
+					"effects": [
+						{
+							"foundryId": "blinded"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blinded",
+					"name": "Blinded",
+					"statuses": [
+						"blinded"
+					]
+				}
+			]
+		},
+		{
+			"name": "Mass Polymorph",
+			"source": "XGE",
+			"activities": [
+				{
+					"type": "save",
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": []
+					},
+					"activation": {
+						"type": "action"
 					}
 				}
 			]
