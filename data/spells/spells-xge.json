@@ -85,7 +85,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "a bit of fur wrapped in a cloth"
 			},
@@ -141,7 +140,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -324,7 +322,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -474,7 +471,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -490,7 +486,7 @@
 				"Your magic soothes even the most savage heart, turning a hostile creature into a friend.",
 				"{@b Target:} Range 6, Sight",
 				"{@b Save:} Wisdom, with advantage if you or your companions are fighting it",
-				"{@b Fail:} {@condition Charmed} by you, and friendly to you",
+				"{@b Fail:} {@condition Charmed} by you, and friendly to you. It doesn't realize that you cast a spell until the effect ends.",
 				"{@b End:} The effect ends early if you or your companions do anything harmful to the target. When the spell ends, it knows that you {@condition charmed} it."
 			],
 			"conditionInflict": [
@@ -603,8 +599,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -690,8 +685,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -761,8 +755,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -831,7 +824,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -892,7 +884,6 @@
 			},
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "a hot pepper"
 			},
 			"duration": [
@@ -1059,7 +1050,6 @@
 			},
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "a pinch of dust"
 			},
 			"duration": [
@@ -1134,8 +1124,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -1200,8 +1189,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -1251,7 +1239,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -1435,8 +1422,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -1569,7 +1555,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -1623,8 +1608,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -1701,7 +1685,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -1908,7 +1891,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -2019,7 +2001,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "paper or leaf in the shape of a funnel"
 			},
@@ -2079,7 +2060,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -2397,8 +2377,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -2501,8 +2480,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -2627,7 +2605,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"duration": [
@@ -2686,8 +2663,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -2736,8 +2712,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{
@@ -2980,7 +2955,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "clay and water"
 			},
@@ -3123,7 +3097,6 @@
 				}
 			},
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "a hand mirror"
 			},
@@ -3211,7 +3184,6 @@
 			},
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "a droplet of water"
 			},
 			"duration": [
@@ -3275,8 +3247,7 @@
 				}
 			},
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"duration": [
 				{

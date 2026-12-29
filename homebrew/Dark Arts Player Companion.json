@@ -3520,7 +3520,6 @@
 			"page": 31,
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "a skeletal hand"
 			},
 			"conditionInflict": [
@@ -3624,7 +3623,7 @@
 				"{@b Target:} Touch, 1 humanoid",
 				"{@b Effect:} Spend any number of hit points as you cast this.",
 				"{@b Save:} Wisdom, with advantage if you or your companions are fighting it",
-				"{@b Fail:} {@condition Charmed} by you for 10 minutes per hit point spent. It falls hopelessly in love with you.",
+				"{@b Fail:} {@condition Charmed} by you for 10 minutes per hit point spent. It falls hopelessly in love with you. It doesn't realize that you cast a spell until the effect ends.",
 				"{@b End:} The effect ends early if you or your companions do anything harmful to the target. When the spell ends, it knows that you {@condition charmed} it."
 			],
 			"source": "DAPC",
@@ -3746,8 +3745,7 @@
 			"source": "DAPC",
 			"page": 31,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"miscTags": [
 				"SGT"
@@ -3812,7 +3810,6 @@
 			"source": "DAPC",
 			"page": 31,
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "a drop of black ink"
 			}
@@ -3865,7 +3862,6 @@
 			"source": "DAPC",
 			"page": 31,
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -3965,7 +3961,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -4091,8 +4086,7 @@
 			],
 			"page": 30,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"miscTags": [
 				"SCL"
@@ -4148,7 +4142,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"entries": [
@@ -4269,8 +4262,7 @@
 			"source": "DAPC",
 			"page": 30,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"miscTags": [
 				"SGT"
@@ -4322,8 +4314,7 @@
 			"source": "DAPC",
 			"page": 30,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"areaTags": [
 				"MT"
@@ -4399,7 +4390,6 @@
 			"page": 30,
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "a piece of a scythe blade"
 			},
 			"damageInflict": [
@@ -4496,7 +4486,6 @@
 			"source": "DAPC",
 			"page": 30,
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"savingThrow": [
@@ -4585,7 +4574,6 @@
 			"source": "DAPC",
 			"page": 29,
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "a poison or venom"
 			},
@@ -4647,7 +4635,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -4754,8 +4741,7 @@
 			"source": "DAPC",
 			"page": 29,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"damageInflict": [
 				"necrotic"
@@ -4871,8 +4857,7 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"miscTags": [
 				"PRM"
@@ -4927,7 +4912,6 @@
 			"source": "DAPC",
 			"page": 28,
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "flake of skin or bone from an undead"
 			},
@@ -5143,7 +5127,6 @@
 			"source": "DAPC",
 			"page": 28,
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"spellAttack": [
@@ -5249,7 +5232,6 @@
 			"source": "DAPC",
 			"page": 28,
 			"components": {
-				"v": true,
 				"s": true
 			}
 		},
@@ -5295,7 +5277,6 @@
 			"source": "DAPC",
 			"page": 28,
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"conditionInflict": [
@@ -5400,8 +5381,7 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"damageInflict": [
 				"necrotic"
@@ -5497,7 +5477,6 @@
 			],
 			"page": 28,
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "a poison or venom"
 			},
@@ -5751,7 +5730,6 @@
 			"page": 27,
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "displacer beast fur"
 			}
 		},
@@ -5803,7 +5781,6 @@
 			"source": "DAPC",
 			"page": 27,
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -5905,7 +5882,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -5999,7 +5975,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -6114,7 +6089,6 @@
 			"page": 26,
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "owl feathers"
 			},
 			"areaTags": [
@@ -6203,7 +6177,6 @@
 			],
 			"page": 26,
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -6319,7 +6292,6 @@
 			"source": "DAPC",
 			"page": 26,
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "bat fur"
 			},
@@ -6429,7 +6401,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"entriesHigherLevel": [
@@ -6501,7 +6472,6 @@
 				"ritual": true
 			},
 			"components": {
-				"v": true,
 				"s": true,
 				"m": {
 					"text": "an ornate dagger worth at least 1 COIN",
@@ -6570,7 +6540,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true
 			},
 			"damageInflict": [
@@ -6789,8 +6758,7 @@
 			],
 			"page": 25,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"conditionInflict": [
 				"prone"
@@ -6927,8 +6895,7 @@
 			"source": "DAPC",
 			"page": 25,
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"areaTags": [
 				"R"
@@ -7045,8 +7012,7 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
-				"s": true
+				"v": true
 			},
 			"conditionInflict": [
 				"poisoned"
@@ -7124,7 +7090,6 @@
 			"page": 25,
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "alcohol or distilled spirits"
 			},
 			"areaTags": [
@@ -7208,7 +7173,6 @@
 			"page": 25,
 			"components": {
 				"v": true,
-				"s": true,
 				"m": "a strand of banshee hair"
 			},
 			"conditionInflict": [
@@ -7345,7 +7309,6 @@
 			"source": "DAPC",
 			"page": 25,
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "a deep black stone"
 			},
@@ -7407,7 +7370,6 @@
 				"hemomancy"
 			],
 			"components": {
-				"v": true,
 				"s": true,
 				"m": "droplets of blood"
 			},
