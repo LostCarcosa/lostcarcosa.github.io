@@ -868,6 +868,7 @@
 				"{@b Target:} Touch, Sight, 1 creature",
 				"{@b Save:} Charisma",
 				"{@b Fail:} It is sent to its home plane, or to a harmless demiplane if it is already on its home plane. When the spell ends, it reappears in the space it left, or in the nearest empty one.",
+				"{@b Pass:} It is banished in the same way, but only until the end of the current turn",
 				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}",
 				"{@b Extra:} If you banish a creature to its home plane and maintain the spell for its full duration, it stays there. If you use this on a creature summoned by a spell of the same level or lower (such as {@spell summon aberration|TCE}), that spell ends immediately."
 			],
@@ -1024,6 +1025,7 @@
 						"{@b Torment:} Your attacks and spells deal an extra {@damage 1d8} necrotic damage to the target."
 					]
 				},
+				"{@b Pass:} The curse lasts only until the end of your next turn, and you can't choose Stupor",
 				"{@b End:} {@variantrule Spell Keywords|MOD|Fragile}. {@spell Remove curse} also ends the spell."
 			],
 			"damageInflict": [
@@ -2781,8 +2783,16 @@
 				"A jagged iron crown of madness closes around a creature's head, forcing it to strike down its own allies.",
 				"{@b Target:} Range 24, Sight, 1 humanoid",
 				"{@b Save:} Wisdom",
-				"{@b Fail:} {@condition Charmed} by you. A twisted iron crown appears on its head, and madness glows in its eyes. On each of its turns, before moving, it must use its action to make a melee attack against a creature other than itself that you mentally choose. If you choose none, or none are in its reach, it acts normally.",
-				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}. On each of your turns after the first, you must also use your action to keep control, or the spell ends."
+				"{@b Fail:} {@condition Charmed} by you. A twisted iron crown appears on its head, and madness glows in its eyes. On cast, use the effect below.",
+				"{@b Pass:} The crown moves on to another humanoid of your choice within 2 spaces of the target, which makes the save instead. It can only move once.",
+				{
+					"type": "inset",
+					"name": "Action: Drive to Violence",
+					"entries": [
+						"The target moves up to half its speed toward the nearest creature other than you, by the safest path, then makes a melee attack against it if it can. If several are equally near, you choose. The target still gets its own turn."
+					]
+				},
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],
 			"conditionInflict": [
 				"charmed"
@@ -3369,6 +3379,7 @@
 				"{@b Target:} Range 12, Sight, a creature, an object or a creation of magical force",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 10d6 + 40} force damage. If this leaves it with 0 hit points, it is disintegrated.",
+				"{@b Pass:} {@damage 5d6} force damage, and it isn't disintegrated",
 				"{@b Objects:} A Large or smaller nonmagical object or creation of magical force (such as a wall of force) is disintegrated automatically. If it is Huge or larger, a {@variantrule Area Templates|MOD|Cube 2} portion of it is. Magic items are unaffected.",
 				"{@b Extra:} A disintegrated creature and everything it wears and carries, except magic items, turn to fine gray dust. Only {@spell true resurrection|MOD} or {@spell wish|MOD} can bring it back."
 			],
@@ -3389,7 +3400,7 @@
 					"type": "entries",
 					"name": "Upcast",
 					"entries": [
-						"+{@scaledamage 10d6 + 40|6-9|3d6} damage per level."
+						"+{@scaledamage 10d6 + 40|6-9|3d6} damage per level on a failed save."
 					]
 				}
 			]
@@ -3659,6 +3670,7 @@
 				"{@b Target:} Range 12, Sight, 1 beast",
 				"{@b Save:} Wisdom, with advantage if you or creatures friendly to you are fighting it",
 				"{@b Fail:} {@condition Charmed} by you, with a telepathic link for as long as you are both on the same plane. While you are conscious, you can use the link to give simple commands (no action required), such as \"Attack that creature\" or \"Fetch that object\". It does its best to obey. Without orders, it defends itself.",
+				"{@b Pass:} {@condition Charmed} by you until the end of its next turn, but not compelled to obey",
 				{
 					"type": "inset",
 					"name": "Action: Total Control",
@@ -5040,7 +5052,8 @@
 				"{@b Target:} Range 12, Sight, a creature whose body is made of flesh",
 				"{@b Save:} Constitution",
 				"{@b Fail:} {@condition Restrained}, as its flesh begins to harden",
-				"{@b End:} A {@condition restrained} target repeats the save at the end of each of its turns. After three successes, the spell ends. After three failures, it turns to stone and is {@condition petrified} for the duration. These don't need to be in a row.",
+				"{@b Pass:} Its speed is halved until the spell ends, and it starts with two successes",
+				"{@b End:} The target repeats the save at the end of each of its turns, until it turns to stone. After three successes, the spell ends. After three failures, it turns to stone and is {@condition petrified} for the duration. These don't need to be in a row.",
 				"{@b Extra:} If you maintain Concentration for the whole duration, the target stays stone until the effect is removed. If it is physically broken while {@condition petrified}, it has similar deformities when it turns back."
 			],
 			"conditionInflict": [
@@ -6237,8 +6250,7 @@
 			"range": {
 				"type": "point",
 				"distance": {
-					"type": "feet",
-					"amount": 90
+					"type": "touch"
 				}
 			},
 			"components": {
@@ -6249,19 +6261,20 @@
 				{
 					"type": "timed",
 					"duration": {
-						"type": "minute",
-						"amount": 1
+						"type": "round",
+						"amount": 3
 					},
 					"concentration": true
 				}
 			],
 			"entries": [
 				"An invisible force clamps down on a creature, freezing even the fiercest monster in place.",
-				"{@b Target:} Range 18, Sight",
+				"{@b Target:} Touch, Sight",
 				"{@b Restrictions:} Undead are unaffected",
 				"{@b Save:} Wisdom",
-				"{@b Fail:} {@condition Paralyzed}",
-				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
+				"{@b Fail:} {@condition Paralyzed} until the spell ends",
+				"{@b Pass:} {@condition Slowed|MOD} until the end of its next turn",
+				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}. {@variantrule Spell Keywords|MOD|Tolerance} (1 minute)."
 			],
 			"conditionInflict": [
 				"paralyzed"
@@ -6295,7 +6308,7 @@
 					"type": "entries",
 					"name": "Upcast",
 					"entries": [
-						"+1 target per level. The targets must be within 6 spaces of each other."
+						"+1 target per level."
 					]
 				}
 			]
@@ -8075,6 +8088,7 @@
 				"{@b Effect:} Imagine an object, a creature or another visible phenomenon ({@b {@style Phantasm|small-caps}}) that fits in a {@variantrule Area Templates|MOD|Cube 2}. Only the target can perceive it, including its sound, temperature and so on.",
 				"{@b Save:} Intelligence",
 				"{@b Fail:} It believes that the {@b {@style Phantasm|small-caps}} is real, and explains away anything that doesn't make sense. For example, if it falls through an imagined bridge, it believes that the bridge exists, and that it slipped or was pushed.",
+				"{@b Pass:} It sees through the {@b {@style Phantasm|small-caps}}, and the spell ends. It subtracts {@dice 1d4} from the next save it makes before the end of your next turn.",
 				"{@b Harm:} If the {@b {@style Phantasm|small-caps}} is something that could deal damage, such as a creature, fire or acid, it can deal {@damage 1d6} psychic damage to the target on each of your turns, if the target is in its area or within 1 space of it. The target perceives this as a fitting type of damage.",
 				"{@b End:} The target can use its action to examine the {@b {@style Phantasm|small-caps}} with an {@skill Investigation} check against your spell save DC, ending the spell on a success."
 			],
@@ -8122,7 +8136,7 @@
 				"type": "point",
 				"distance": {
 					"type": "feet",
-					"amount": 120
+					"amount": 30
 				}
 			},
 			"components": {
@@ -8140,9 +8154,8 @@
 			],
 			"entries": [
 				"You drag a creature's darkest nightmare into the waking world, visible to no one else.",
-				"{@b Target:} Range 24, Sight",
-				"{@b Save:} Wisdom (on cast)",
-				"{@b Fail:} {@condition Frightened} until the spell ends",
+				"{@b Target:} Range 6, Sight",
+				"{@b Effect:} The target is {@condition frightened} of you until the spell ends.",
 				"{@b Save:} Wisdom (at the end of each of the target's turns)",
 				"{@b Fail:} {@damage 4d10} psychic damage",
 				"{@b Pass:} The spell ends",
@@ -10517,6 +10530,7 @@
 				"{@b Restrictions:} Creatures with an Intelligence score of 4 or lower are unaffected",
 				"{@b Save:} Wisdom",
 				"{@b Fail:} It falls {@condition prone} laughing, is {@condition incapacitated}, and can't stand up",
+				"{@b Pass:} The laughter spreads to another creature of your choice within 2 spaces of the target, which makes the save instead. It can only spread once.",
 				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}. It also repeats the save each time it takes damage, with advantage."
 			],
 			"conditionInflict": [

@@ -1113,14 +1113,14 @@
 			"time": [
 				{
 					"number": 1,
-					"unit": "action"
+					"unit": "bonus"
 				}
 			],
 			"range": {
 				"type": "point",
 				"distance": {
 					"type": "feet",
-					"amount": 90
+					"amount": 30
 				}
 			},
 			"components": {
@@ -1138,7 +1138,7 @@
 			],
 			"entries": [
 				"You strip away a creature's defenses against the elements, leaving it painfully vulnerable.",
-				"{@b Target:} Range 18, Sight",
+				"{@b Target:} Range 6, Sight",
 				"{@b Effect:} Choose acid, cold, fire, lightning or thunder.",
 				"{@b Save:} Constitution",
 				"{@b Fail:} It loses any resistance to the chosen damage type. The first time each turn that it takes damage of that type, it takes an extra {@damage 2d6}."
@@ -1206,6 +1206,7 @@
 				"{@b Target:} Range 12, Sight",
 				"{@b Save:} Intelligence",
 				"{@b Fail:} It can't tell friend from foe, and all other creatures count as hostile to it. When it chooses a creature as a target, it must choose at random from all valid targets it can see in range. When a creature provokes an opportunity attack from it, it must make the attack if it can.",
+				"{@b Pass:} The paranoia moves on to another creature of your choice within 2 spaces of the target, which makes the save instead. It can only move once.",
 				"{@b Immunity:} {@variantrule Spell Keywords|MOD|Fear Effect}",
 				"{@b End:} {@variantrule Spell Keywords|MOD|Save Ends}"
 			],

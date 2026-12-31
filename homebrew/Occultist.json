@@ -3085,9 +3085,10 @@
 			"source": "OCC",
 			"entries": [
 				"Your victim's blood begins to boil in its veins, crippling it with searing agony.",
-				"{@b Target:} Range 12, a creature that took slashing or piercing damage in the last minute",
-				"{@b Save:} Constitution (on cast, and at the end of each of the target's turns)",
-				"{@b Fail:} {@damage 3d4} fire damage. Until the spell ends, the target is crippled with agony, and all terrain is {@quickref difficult terrain||3} for it.",
+				"{@b Target:} Range 12, a creature that took slashing or piercing damage since the start of your last turn",
+				"{@b Effect:} The target takes {@damage 3d4} fire damage. Until the spell ends, it is crippled with agony, and all terrain is {@quickref difficult terrain||3} for it.",
+				"{@b Save:} Constitution (at the end of each of the target's turns)",
+				"{@b Fail:} {@damage 3d4} fire damage",
 				"{@b Pass:} The spell ends"
 			],
 			"page": 16,
@@ -3108,7 +3109,7 @@
 					"type": "entries",
 					"name": "Upcast",
 					"entries": [
-						"+{@scaledamage 3d4|2-9|2d4} damage per level."
+						"+{@scaledamage 3d4|2-9|2d4} to both damage rolls per level."
 					]
 				}
 			],
@@ -3900,7 +3901,8 @@
 						"{@b Slam:} It takes {@damage 2d8} bludgeoning damage, moves 1 space in a direction you choose, and falls {@condition prone}.",
 						"{@b Spike:} A spike of earth impales it for {@damage 4d8} piercing damage."
 					]
-				}
+				},
+				"{@b Pass:} Half damage from the effect you choose, and nothing else"
 			],
 			"page": 18,
 			"damageInflict": [
@@ -3925,7 +3927,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "half",
 						"parts": [
 							{
 								"number": 1,
@@ -4216,6 +4218,7 @@
 				"{@b Target:} Touch",
 				"{@b Save:} Strength",
 				"{@b Fail:} {@damage 1d8} necrotic damage, and {@condition restrained} by your grip. While restrained, it is {@variantrule Spell Keywords|MOD|Afflicted} ({@damage 1d8} necrotic).",
+				"{@b Pass:} Full damage, but it isn't {@condition restrained}",
 				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity)",
 				"{@b Extra:} You regain hit points equal to half the damage dealt by this spell."
 			],
@@ -4257,7 +4260,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "full",
 						"parts": [
 							{
 								"number": 1,

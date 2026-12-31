@@ -1439,7 +1439,8 @@
 				"You siphon the energy from a creature's mind, feeding on its thoughts to restore your own.",
 				"{@b Target:} Range 12, Sight",
 				"{@b Save:} Charisma",
-				"{@b Fail:} {@damage 3d8} psychic damage. You gain temporary hit points equal to half the damage dealt, and regain one expended psi point."
+				"{@b Fail:} {@damage 3d8} psychic damage. You gain temporary hit points equal to half the damage dealt, and regain one expended psi point.",
+				"{@b Pass:} Half damage. You still gain the temporary hit points, but no psi point."
 			],
 			"page": 33,
 			"savingThrow": [
@@ -1483,7 +1484,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "half",
 						"parts": [
 							{
 								"number": 3,

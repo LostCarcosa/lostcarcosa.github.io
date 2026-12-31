@@ -5727,7 +5727,7 @@
 							"items": [
 								"{@b Target} is listed with the range and duration at the top of the spell.",
 								"{@b Effect} covers anything that happens without a roll. If it mentions a save, the save is described right below it.",
-								"{@b Save} names the ability. {@b Fail} and {@b Pass} say what happens on each result. If there is no Pass line, nothing happens on a success.",
+								"{@b Save} names the ability. {@b Fail} and {@b Pass} say what happens on each result. If there is no Pass line, nothing happens on a success. A creature that is immune to everything under Fail is also unaffected by Pass.",
 								"{@b Attack} is a spell attack, and {@b Hit} says what happens if it lands.",
 								"{@b Action}, {@b Bonus Action} and {@b Reaction} boxes are things you can keep doing while the spell lasts. See {@variantrule Spell Keywords|MOD|Action Box}.",
 								"{@b Trigger} says what sets off a reaction or a {@variantrule Spell Keywords|MOD|Trap}.",
@@ -20857,6 +20857,7 @@
 				"{@b Target:} Range 12, Sight, a Large or smaller creature, or a loose object of up to 500 pounds",
 				"{@b Save:} Constitution. A willing creature can choose to fail.",
 				"{@b Fail:} The target rises up to 4 spaces and hangs there. It can only move by pushing or pulling against something fixed within its reach, such as a wall or a ceiling, as if it were climbing.",
+				"{@b Pass:} You move it up to 2 spaces in any horizontal direction, and the spell ends",
 				{
 					"type": "inset",
 					"name": "Action: Raise or Lower",

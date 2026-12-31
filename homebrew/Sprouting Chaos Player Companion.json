@@ -1914,10 +1914,11 @@
 			],
 			"entries": [
 				"With a thunderous crack, a mighty tree topples, crushing everything beneath its trunk.",
-				"{@b Target:} Range 6, a nonmagical tree no more than 1 space thick",
-				"{@b Effect:} The tree falls in a direction you choose. The area is the Line of its trunk, so it depends on how tall the tree is.",
+				"{@b Target:} Range 6, a nonmagical tree no more than 2 spaces thick",
+				"{@b Effect:} The tree falls in a direction you choose. The area is a Line with Width 2, as long as the tree is tall.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 7d8} bludgeoning damage",
+				"{@b Pass:} Half damage",
 				"{@b Extra:} The tree stays on the ground, giving partial cover to creatures behind it."
 			],
 			"damageInflict": [
@@ -1964,7 +1965,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "half",
 						"parts": [
 							{
 								"number": 7,
@@ -3288,6 +3289,7 @@
 				"{@b Effect:} The tree grasps at a creature within 2 spaces of it.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 6d8} bludgeoning damage, and the creature is pulled to the tree and {@condition restrained}. While restrained, it is {@variantrule Spell Keywords|MOD|Afflicted} ({@damage 2d8} bludgeoning).",
+				"{@b Pass:} Half damage, and it isn't pulled or {@condition restrained}",
 				"{@b End:} {@variantrule Spell Keywords|MOD|Escape} (Strength or Dexterity)"
 			],
 			"damageInflict": [
@@ -3333,7 +3335,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "half",
 						"parts": [
 							{
 								"number": 6,

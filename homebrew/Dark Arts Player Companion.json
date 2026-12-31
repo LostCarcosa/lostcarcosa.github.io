@@ -4481,7 +4481,7 @@
 				"{@b Target:} Range 2",
 				"{@b Save:} Constitution (on cast, and at the end of each of the target's turns)",
 				"{@b Fail:} It gains a level of exhaustion, to a maximum of 4",
-				"{@b Pass:} The spell ends"
+				"{@b Pass:} The spell ends. On cast, the target's speed is also halved until the end of its next turn."
 			],
 			"source": "DAPC",
 			"page": 30,
@@ -4736,6 +4736,7 @@
 				"{@b Effect:} The corpse and everything it wears and carries, except magic items, turn to black dust. Creatures in an {@variantrule Spell Keywords|MOD|Aura} 1 around it make the save.",
 				"{@b Save:} Dexterity",
 				"{@b Fail:} {@damage 3d8} necrotic damage",
+				"{@b Pass:} Half damage",
 				"{@b Extra:} The dead creature can only be brought back by {@spell reincarnate|MOD}, {@spell true resurrection|MOD} or {@spell wish|MOD}."
 			],
 			"source": "DAPC",
@@ -4781,7 +4782,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "half",
 						"parts": [
 							{
 								"number": 3,
@@ -5272,7 +5273,8 @@
 				"Your touch sends excruciating pain through a creature's body, leaving it helpless.",
 				"{@b Target:} Touch",
 				"{@b Save:} Constitution",
-				"{@b Fail:} {@damage 1d10} necrotic damage, and {@condition incapacitated} until the start of your next turn"
+				"{@b Fail:} {@damage 1d10} necrotic damage, and {@condition incapacitated} until the start of your next turn",
+				"{@b Pass:} Full damage, but it isn't {@condition incapacitated}"
 			],
 			"source": "DAPC",
 			"page": 28,
@@ -5303,7 +5305,7 @@
 						}
 					},
 					"damage": {
-						"onSave": "none",
+						"onSave": "full",
 						"parts": [
 							{
 								"number": 1,
